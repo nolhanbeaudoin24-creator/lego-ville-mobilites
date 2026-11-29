@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centre de contrôle — LEGO Ville Mobilités</title>
+<style>
+:root {
+    --navy:#101d35;
+    --navy-light:#1b2d4b;
+    --blue:#2463a8;
+    --blue-light:#eaf2fc;
+    --yellow:#f5c542;
+    --background:#f2f5f9;
+    --white:#fff;
+    --text:#26364d;
+    --muted:#8190a5;
+    --border:#e3e9f0;
+    --red:#c74646;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {font-family:Arial,sans-serif;background:var(--background);color:var(--text)}
+.app {display:flex;min-height:100vh}
+.sidebar {width:255px;background:var(--navy);color:white;padding:25px 16px;flex-shrink:0}
+.brand {padding:5px 12px 28px;border-bottom:1px solid #34445d}
+.brand h1 {font-size:19px;line-height:1.4}
+.brand span {color:var(--yellow)}
+.brand p {margin-top:7px;color:#aab8cc;font-size:11px;letter-spacing:1.5px}
+.menu-title {color:#8292aa;font-size:10px;font-weight:bold;margin:28px 12px 12px;letter-spacing:1.5px}
+.menu button {display:block;width:100%;border:none;background:transparent;color:#c4cfde;padding:13px 14px;text-align:left;border-radius:7px;cursor:pointer;font-size:14px;margin-bottom:5px}
+.menu button:hover {background:var(--navy-light);color:white}
+.menu button.active {background:var(--blue);color:white;border-left:4px solid var(--yellow)}
+.sidebar-footer {margin-top:45px;padding:15px 12px;border-top:1px solid #34445d;color:#aab8cc;font-size:12px}
+.main {flex:1;min-width:0}
+.topbar {min-height:76px;background:white;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;padding:15px 35px}
+.topbar h2 {font-size:19px}
+.admin {display:flex;align-items:center;gap:12px;font-size:13px}
+.avatar {width:38px;height:38px;border-radius:50%;background:var(--blue-light);color:var(--blue);display:grid;place-items:center;font-weight:bold}
+.content {padding:32px}
+.page {display:none}
+.page.active {display:block}
+.welcome {margin-bottom:28px}
+.welcome h2 {font-size:25px;margin-bottom:8px}
+.welcome p,.page-title p {color:var(--muted);font-size:14px}
+.stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:28px}
+.stat-card {background:white;padding:22px;border-radius:10px;border:1px solid var(--border)}
+.stat-card p {color:var(--muted);font-size:13px;margin-bottom:14px}
+.stat-card strong {font-size:29px;color:var(--navy)}
+.stat-card small {display:block;margin-top:9px;color:var(--muted);font-size:11px}
+.panel-grid {display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+.panel {background:white;border:1px solid var(--border);border-radius:10px;padding:23px;margin-bottom:20px}
+.panel h3 {font-size:16px;margin-bottom:20px}
+.empty-state {padding:28px 10px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
+.status {display:inline-block;padding:6px 10px;border-radius:20px;background:#edf2f7;color:#64748b;font-size:11px}
+.page-title {margin-bottom:25px}
+.page-title h2 {font-size:24px;margin-bottom:8px}
+.toolbar {display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.primary-button,.secondary-button,.danger-button {border:none;border-radius:7px;padding:11px 16px;cursor:pointer;font-size:13px;font-weight:bold}
+.primary-button {background:var(--blue);color:white}
+.primary-button:hover {background:#194e88}
+.secondary-button {background:#eaf0f7;color:var(--text)}
+.danger-button {background:#fff0f0;color:var(--red)}
+.form-panel {display:none;margin-bottom:20px}
+.form-panel.visible {display:block}
+.form-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field {display:flex;flex-direction:column;gap:7px}
+.field label {font-size:12px;font-weight:bold}
+.field input {width:100%;padding:11px;border:1px solid var(--border);border-radius:6px;font-size:14px;background:white}
+.field input:focus {outline:2px solid #b7d3f2;border-color:var(--blue)}
+.field input[type="color"] {height:43px;padding:4px}
+.form-actions {display:flex;gap:10px;margin-top:20px}
+.table-wrap {overflow-x:auto}
+table {width:100%;border-collapse:collapse;min-width:650px}
+th {background:#f6f8fb;color:#65758b;font-size:11px;text-align:left;padding:14px;text-transform:uppercase}
+td {padding:15px 14px;border-bottom:1px solid var(--border);font-size:13px}
+.line-number {display:inline-flex;align-items:center;gap:9px;font-weight:bold}
+.color-dot {width:13px;height:13px;border-radius:50%;display:inline-block}
+.table-actions {display:flex;gap:8px}
+.table-actions button {border:none;padding:7px 10px;border-radius:5px;cursor:pointer;font-size:11px;font-weight:bold}
+.edit-button {background:#eaf2fc;color:var(--blue)}
+.delete-button {background:#fff0f0;color:var(--red)}
+.module-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.module-card {background:white;border:1px solid var(--border);border-radius:10px;padding:22px}
+.module-card h3 {font-size:15px;margin-bottom:9px}
+.module-card p {color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:1050px) {
+.stats {grid-template-columns:repeat(2,1fr)}
+.panel-grid {grid-template-columns:1fr}
+.module-grid {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px) {
+.app {display:block}
+.sidebar {width:100%}
+.topbar {padding:15px 18px}
+.content {padding:20px}
+.module-grid,.form-grid {grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand">
+<h1>LEGO Ville <span>Mobilités</span></h1>
+<p>CENTRE DE CONTRÔLE</p>
+</div>
+<div class="menu">
+<p class="menu-title">PILOTAGE</p>
+<button class="active" data-page="dashboard">Tableau de bord</button>
+<p class="menu-title">RÉSEAU</p>
+<button data-page="lignes">Lignes</button>
+<button data-page="arrets">Arrêts</button>
+<button data-page="itineraires">Itinéraires</button>
+<button data-page="horaires">Horaires</button>
+<p class="menu-title">EXPLOITATION</p>
+<button data-page="vehicules">Véhicules</button>
+<button data-page="trafic">Trafic et perturbations</button>
+<p class="menu-title">INFORMATION VOYAGEURS</p>
+<button data-page="actualites">Actualités</button>
+<p class="menu-title">ADMINISTRATION</p>
+<button data-page="sauvegardes">Sauvegardes</button>
+<button data-page="parametres">Paramètres</button>
+</div>
+<div class="sidebar-footer">Version administrateur<br>LEGO Ville Mobilités</div>
+</aside>
+<main class="main">
+<header class="topbar">
+<h2 id="topbar-title">Tableau de bord</h2>
+<div class="admin">
+<div class="avatar">A</div>
+<div><strong>Administrateur</strong><br><span style="color:#8190a5;font-size:11px">Gestion du réseau</span></div>
+</div>
+</header>
+<div class="content">
+<section class="page active" id="dashboard">
+<div class="welcome">
+<h2>Bienvenue au Centre de contrôle</h2>
+<p>Vue générale de votre réseau de transport.</p>
+</div>
+<div class="stats">
+<div class="stat-card"><p>Lignes du réseau</p><strong id="dashboard-lines">0</strong><small>Lignes enregistrées</small></div>
+<div class="stat-card"><p>Arrêts</p><strong>0</strong><small>Aucun arrêt enregistré</small></div>
+<div class="stat-card"><p>Véhicules</p><strong>0</strong><small>Aucun véhicule enregistré</small></div>
+<div class="stat-card"><p>Perturbations actives</p><strong>0</strong><small>Aucune perturbation enregistrée</small></div>
+</div>
+<div class="panel-grid">
+<div class="panel"><h3>État du réseau</h3><div class="empty-state"><strong>Réseau en attente de configuration</strong><br>Les informations apparaîtront ici au fur et à mesure de la création du réseau.</div></div>
+<div class="panel"><h3>Dernières opérations</h3><div class="empty-state">Aucune opération pour le moment.</div></div>
+</div>
+<div class="panel"><h3>État du système</h3><span class="status">Synchronisation locale activée</span></div>
+</section>
+<section class="page" id="lignes">
+<div class="page-title"><h2>Gestion des lignes</h2><p>Crée et organise les lignes de ton réseau de transport.</p></div>
+<div class="toolbar">
+<span id="line-count">0 ligne enregistrée</span>
+<button class="primary-button" id="add-line-button">+ Ajouter une ligne</button>
+</div>
+<div class="panel form-panel" id="line-form-panel">
+<h3 id="form-title">Créer une nouvelle ligne</h3>
+<form id="line-form">
+<div class="form-grid">
+<div class="field"><label for="line-number">Numéro de ligne</label><input id="line-number" required placeholder="Exemple : C1"></div>
+<div class="field"><label for="line-name">Nom de la ligne</label><input id="line-name" required placeholder="Exemple : Ligne du Centre"></div>
+<div class="field"><label for="line-start">Terminus de départ</label><input id="line-start" required placeholder="Arrêt de départ"></div>
+<div class="field"><label for="line-end">Terminus d'arrivée</label><input id="line-end" required placeholder="Arrêt d'arrivée"></div>
+<div class="field"><label for="line-color">Couleur de la ligne</label><input id="line-color" type="color" value="#2463a8"></div>
+</div>
+<div class="form-actions">
+<button class="primary-button" type="submit" id="save-line-button">Enregistrer la ligne</button>
+<button class="secondary-button" type="button" id="cancel-line-button">Annuler</button>
+</div>
+</form>
+</div>
+<div class="panel">
+<h3>Liste des lignes</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Ligne</th><th>Nom</th><th>Départ</th><th>Arrivée</th><th>Actions</th></tr></thead>
+<tbody id="lines-table-body"></tbody>
+</table>
+</div>
+<div class="empty-state" id="lines-empty">Aucune ligne enregistrée.<br>Clique sur « Ajouter une ligne » pour commencer.</div>
+</div>
+</section>
+<section class="page" id="modules">
+<div class="page-title"><h2 id="module-title">Module</h2><p id="module-description"></p></div>
+<div class="panel"><h3 id="module-heading">Gestion</h3><div class="empty-state">Ce module sera développé dans une prochaine étape.</div></div>
+</section>
+<section class="page" id="sauvegardes">
+<div class="page-title"><h2>Sauvegardes</h2><p>Gestion des sauvegardes du réseau.</p></div>
+<div class="panel"><h3>Archives du système</h3><div class="empty-state">Aucune sauvegarde disponible pour le moment.</div></div>
+</section>
+<section class="page" id="parametres">
+<div class="page-title"><h2>Paramètres</h2><p>Configuration générale de l'administration.</p></div>
+<div class="panel"><h3>Configuration</h3><div class="empty-state">Les paramètres seront configurés lors des prochaines étapes.</div></div>
+</section>
+</div>
+</main>
+</div>
+<script>
+/* STOCKAGE COMMUN */
+const STORAGE_KEY = "legoVilleAdminLines_v1";
+let lignes = [];
+let editingId = null;
+
+function normaliserLigne(ligne) {
+    return {
+        id: String(ligne.id ?? Date.now()),
+        numero: String(ligne.numero ?? ligne.name ?? ""),
+        nom: String(ligne.nom ?? ligne.name ?? ligne.numero ?? ""),
+        depart: String(ligne.depart ?? ligne.start ?? ""),
+        arrivee: String(ligne.arrivee ?? ligne.end ?? ""),
+        couleur: /^#[0-9a-f]{6}$/i.test(ligne.couleur || ligne.color || "")
+            ? (ligne.couleur || ligne.color)
+            : "#2463a8",
+        type: ligne.type || "Bus",
+        description: ligne.description || ""
+    };
+}
+
+function lireLignes() {
+    try {
+        const donnees = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(donnees) ? donnees.map(normaliserLigne) : [];
+    } catch (error) {
+        console.error("Erreur de lecture des lignes :", error);
+        return [];
+    }
+}
+
+function sauvegarderLignes() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(lignes));
+}
+
+function synchroniserDepuisStockage() {
+    lignes = lireLignes();
+    afficherLignes();
+}
+
+/* NAVIGATION */
+const modules = {
+    arrets:["Arrêts","Gestion des arrêts du réseau."],
+    itineraires:["Itinéraires","Organisation des parcours et des trajets."],
+    horaires:["Horaires","Gestion des horaires et des passages."],
+    vehicules:["Véhicules","Gestion du parc de véhicules."],
+    trafic:["Trafic et perturbations","Suivi des incidents et perturbations."],
+    actualites:["Actualités","Publication des informations voyageurs."]
+};
+
+const buttons = document.querySelectorAll(".menu button");
+const pages = document.querySelectorAll(".page");
+
+function afficherPage(pageId) {
+    pages.forEach(page => page.classList.remove("active"));
+    buttons.forEach(button => button.classList.remove("active"));
+
+    const bouton = document.querySelector(`.menu button[data-page="${pageId}"]`);
+    if (bouton) bouton.classList.add("active");
+
+    if (["dashboard","lignes","sauvegardes","parametres"].includes(pageId)) {
+        document.getElementById(pageId).classList.add("active");
+        const titres = {
+            dashboard:"Tableau de bord",
+            lignes:"Gestion des lignes",
+            sauvegardes:"Sauvegardes",
+            parametres:"Paramètres"
+        };
+        document.getElementById("topbar-title").textContent = titres[pageId];
+        return;
+    }
+
+    if (modules[pageId]) {
+        document.getElementById("modules").classList.add("active");
+        const [titre,description] = modules[pageId];
+        document.getElementById("topbar-title").textContent = titre;
+        document.getElementById("module-title").textContent = titre;
+        document.getElementById("module-heading").textContent = titre;
+        document.getElementById("module-description").textContent = description;
+    }
+}
+
+buttons.forEach(button => button.addEventListener("click", () => afficherPage(button.dataset.page)));
+
+/* FORMULAIRE DES LIGNES */
+const lineForm = document.getElementById("line-form");
+const formPanel = document.getElementById("line-form-panel");
+const tableBody = document.getElementById("lines-table-body");
+const emptyMessage = document.getElementById("lines-empty");
+
+function ouvrirFormulaire(ligne = null) {
+    formPanel.classList.add("visible");
+    if (ligne) {
+        editingId = ligne.id;
+        document.getElementById("form-title").textContent = "Modifier la ligne";
+        document.getElementById("line-number").value = ligne.numero;
+        document.getElementById("line-name").value = ligne.nom;
+        document.getElementById("line-start").value = ligne.depart;
+        document.getElementById("line-end").value = ligne.arrivee;
+        document.getElementById("line-color").value = ligne.couleur;
+        document.getElementById("save-line-button").textContent = "Enregistrer les modifications";
+    } else {
+        editingId = null;
+        lineForm.reset();
+        document.getElementById("line-color").value = "#2463a8";
+        document.getElementById("form-title").textContent = "Créer une nouvelle ligne";
+        document.getElementById("save-line-button").textContent = "Enregistrer la ligne";
+    }
+    document.getElementById("line-number").focus();
+}
+
+function fermerFormulaire() {
+    formPanel.classList.remove("visible");
+    lineForm.reset();
+    editingId = null;
+}
+
+document.getElementById("add-line-button").addEventListener("click", () => ouvrirFormulaire());
+document.getElementById("cancel-line-button").addEventListener("click", fermerFormulaire);
+
+lineForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    // Relire le stockage avant chaque modification pour éviter d'écraser
+    // une modification faite depuis une autre page.
+    lignes = lireLignes();
+
+    const numero = document.getElementById("line-number").value.trim();
+    const nom = document.getElementById("line-name").value.trim();
+    const depart = document.getElementById("line-start").value.trim();
+    const arrivee = document.getElementById("line-end").value.trim();
+    const couleur = document.getElementById("line-color").value;
+
+    const doublon = lignes.some(ligne =>
+        ligne.numero.toLowerCase() === numero.toLowerCase() &&
+        ligne.id !== editingId
+    );
+
+    if (doublon) {
+        alert("Ce numéro de ligne existe déjà.");
+        return;
+    }
+
+    if (editingId !== null) {
+        const index = lignes.findIndex(ligne => ligne.id === editingId);
+        if (index !== -1) {
+            lignes[index] = {
+                ...lignes[index],
+                numero,nom,depart,arrivee,couleur,
+                name:numero,
+                type:lignes[index].type || "Bus",
+                start:depart,
+                end:arrivee,
+                color:couleur
+            };
+        }
+    } else {
+        lignes.push({
+            id:Date.now().toString(),
+            numero,nom,depart,arrivee,couleur,
+            name:numero,
+            type:"Bus",
+            start:depart,
+            end:arrivee,
+            color:couleur,
+            description:""
+        });
+    }
+
+    sauvegarderLignes();
+    afficherLignes();
+    fermerFormulaire();
+});
+
+function ajouterCellule(ligne, texte) {
+    const cellule = document.createElement("td");
+    cellule.textContent = texte;
+    ligne.appendChild(cellule);
+}
+
+function afficherLignes() {
+    tableBody.replaceChildren();
+    document.getElementById("dashboard-lines").textContent = lignes.length;
+    document.getElementById("line-count").textContent =
+        lignes.length + (lignes.length > 1 ? " lignes enregistrées" : " ligne enregistrée");
+    emptyMessage.style.display = lignes.length ? "none" : "block";
+
+    lignes.forEach(ligne => {
+        const tr = document.createElement("tr");
+        const celluleNumero = document.createElement("td");
+        const numeroContainer = document.createElement("span");
+        numeroContainer.className = "line-number";
+
+        const point = document.createElement("span");
+        point.className = "color-dot";
+        point.style.backgroundColor = ligne.couleur;
+
+        const numeroTexte = document.createElement("span");
+        numeroTexte.textContent = ligne.numero;
+        numeroContainer.append(point,numeroTexte);
+        celluleNumero.appendChild(numeroContainer);
+        tr.appendChild(celluleNumero);
+
+        ajouterCellule(tr,ligne.nom);
+        ajouterCellule(tr,ligne.depart);
+        ajouterCellule(tr,ligne.arrivee);
+
+        const actions = document.createElement("td");
+        const actionContainer = document.createElement("div");
+        actionContainer.className = "table-actions";
+
+        const editButton = document.createElement("button");
+        editButton.className = "edit-button";
+        editButton.textContent = "Modifier";
+        editButton.addEventListener("click",() => ouvrirFormulaire(ligne));
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-button";
+        deleteButton.textContent = "Supprimer";
+        deleteButton.addEventListener("click",() => supprimerLigne(ligne.id));
+
+        actionContainer.append(editButton,deleteButton);
+        actions.appendChild(actionContainer);
+        tr.appendChild(actions);
+        tableBody.appendChild(tr);
+    });
+}
+
+function supprimerLigne(id) {
+    const ligne = lignes.find(item => item.id === id);
+    if (!ligne) return;
+    if (!confirm(`Veux-tu vraiment supprimer la ligne ${ligne.numero} ?`)) return;
+
+    lignes = lireLignes().filter(item => item.id !== id);
+    sauvegarderLignes();
+    afficherLignes();
+}
+
+/* SYNCHRONISATION ENTRE LES ONGLETS */
+window.addEventListener("storage", event => {
+    if (event.key === STORAGE_KEY) synchroniserDepuisStockage();
+});
+
+/* SYNCHRONISATION AU RETOUR SUR LA PAGE */
+window.addEventListener("focus", synchroniserDepuisStockage);
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) synchroniserDepuisStockage();
+});
+
+/* DÉMARRAGE */
+synchroniserDepuisStockage();
+</script>
+<script src="arrets.js"></script>
+<script src="itineraires.js"></script>
+</body>
+</html>
