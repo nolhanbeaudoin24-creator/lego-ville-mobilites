@@ -1,783 +1,437 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#174b91">
-  <meta name="description" content="Toutes les informations du réseau fictif LEGO Ville Mobilités : lignes, arrêts, favoris et informations trafic.">
-  <title>LEGO Ville Mobilités — Se déplacer</title>
-  <style>
-    :root {
-      --blue:#174b91; --blue-deep:#103568; --blue-mid:#2868b5;
-      --yellow:#ffd84d; --ink:#142b49; --muted:#68788d;
-      --paper:#f4f7fb; --line:#dce4ee; --white:#fff;
-    }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:var(--paper); }
-    a { color:inherit; text-decoration:none; }
-    button,input,select { font:inherit; }
-    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
-      outline:3px solid #78aaf0; outline-offset:3px;
-    }
-    .header { background:#fff; border-bottom:1px solid #e7edf4; }
-    .header-inner {
-      max-width:1320px; min-height:88px; margin:auto; padding:14px 28px;
-      display:flex; align-items:center; justify-content:space-between; gap:24px;
-    }
-    .brand { display:flex; align-items:center; gap:12px; min-width:220px; }
-    .brand-mark {
-      width:48px; height:48px; border-radius:14px; display:grid; place-items:center;
-      color:#fff; font-weight:900; font-size:17px; background:var(--blue);
-      box-shadow:inset 0 -5px 0 rgba(0,0,0,.12);
-    }
-    .brand-name { font-weight:800; font-size:19px; line-height:1.1; }
-    .brand-name span {
-      display:block; color:var(--blue); font-size:12px; letter-spacing:.11em;
-      text-transform:uppercase; margin-top:5px;
-    }
-    nav { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:5px; }
-    nav a { padding:12px 13px; border-radius:9px; font-size:14px; font-weight:700; color:#253c59; }
-    nav a:hover,nav a.active { background:#eaf2ff; color:var(--blue); }
-    .alert {
-      background:#fff4c8; color:#594715; padding:12px 28px; text-align:center;
-      font-size:14px; font-weight:700; border-bottom:1px solid #f1df9a;
-    }
-    .hero {
-      min-height:565px; position:relative; overflow:hidden; isolation:isolate;
-      display:flex; align-items:center; padding:54px max(5vw,28px);
-      background:linear-gradient(115deg,#103568 0%,#174b91 58%,#2868b5 100%);
-    }
-    .hero::before {
-      content:""; position:absolute; inset:0; z-index:-1;
-      background-image:radial-gradient(rgba(255,255,255,.18) 17%,transparent 19%);
-      background-size:31px 31px; opacity:.95;
-    }
-    .hero::after {
-      content:""; position:absolute; z-index:-1; width:520px; height:520px;
-      right:-100px; bottom:-270px; border:65px solid rgba(255,216,77,.16);
-      border-radius:50%; box-shadow:0 0 0 48px rgba(255,255,255,.05),0 0 0 105px rgba(255,255,255,.035);
-    }
-    .hero-inner {
-      width:100%; max-width:1320px; margin:auto; display:grid;
-      grid-template-columns:minmax(360px,570px) minmax(280px,1fr);
-      align-items:center; gap:clamp(35px,7vw,105px);
-    }
-    .journey-card {
-      background:#fff; border-radius:26px; padding:28px;
-      box-shadow:0 22px 55px rgba(4,22,48,.28); width:100%;
-    }
-    .tabs { display:grid; grid-template-columns:1fr 1fr; gap:12px; border-bottom:1px solid #e7edf4; margin-bottom:24px; }
-    .tab {
-      border:0; border-radius:0; background:transparent; color:#263b57;
-      padding:8px 4px 17px; margin:0; font-size:20px; font-weight:800;
-      border-bottom:5px solid transparent; cursor:pointer;
-    }
-    .tab.active { color:var(--blue); border-bottom-color:var(--blue); }
-    .field { margin:15px 0; }
-    .field label,.timetable-search-field label {
-      display:block; font-size:13px; font-weight:700; margin:0 0 7px 3px; color:#53657b;
-    }
-    .field select,.field input,.timetable-search-field input {
-      width:100%; height:54px; border:1px solid #aeb8c5; border-radius:28px;
-      background:#fff; padding:0 18px; font-size:16px; color:var(--ink); outline:none;
-    }
-    .field select:focus,.field input:focus,.timetable-search-field input:focus { border:2px solid var(--blue-mid); }
-    .submit {
-      width:100%; border:0; border-radius:28px; margin-top:13px; padding:17px;
-      background:var(--yellow); color:#3b3214; font-size:16px; font-weight:800;
-      cursor:pointer; transition:.15s;
-    }
-    .submit:hover { background:#ffcf24; transform:translateY(-1px); }
-    .hero-copy { color:#fff; max-width:550px; }
-    .eyebrow {
-      display:inline-block; padding:8px 13px; border:1px solid rgba(255,255,255,.35);
-      background:rgba(255,255,255,.12); border-radius:30px; font-size:12px;
-      font-weight:800; text-transform:uppercase; letter-spacing:.1em;
-    }
-    h1 { font-size:clamp(36px,4.2vw,58px); line-height:1.04; margin:20px 0 18px; letter-spacing:-.035em; }
-    h1 span { color:var(--yellow); }
-    .hero-copy p { max-width:470px; font-size:17px; line-height:1.65; color:#e0ebfa; }
-    .transport-tags { display:flex; gap:10px; flex-wrap:wrap; margin-top:25px; }
-    .transport-tags span {
-      padding:9px 14px; border-radius:30px; background:rgba(255,255,255,.15);
-      border:1px solid rgba(255,255,255,.16); font-size:13px; font-weight:700;
-    }
-    .feedback {
-      display:none; margin-top:16px; padding:13px 15px; border-radius:12px;
-      background:#edf5ff; color:#173d6c; font-size:14px; line-height:1.5;
-    }
-    main { max-width:1320px; margin:0 auto; padding:35px 28px 65px; }
-    main section { scroll-margin-top:20px; }
-    .section-title { display:flex; align-items:center; justify-content:space-between; gap:15px; margin:8px 0 17px; }
-    .section-title h2 { margin:0; font-size:25px; }
-    .section-title a { color:var(--blue); font-weight:700; font-size:14px; }
-    .status {
-      display:flex; align-items:center; gap:14px; background:#fff; padding:19px 21px;
-      border:1px solid #e2e9f1; border-left:5px solid #2aa477; border-radius:13px;
-    }
-    .status-mark { width:12px; height:12px; border-radius:50%; background:#2aa477; flex:0 0 12px; }
-    .status strong { display:block; margin-bottom:4px; }
-    .status p { color:var(--muted); font-size:13px; margin:0; }
-    .network-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-    .network-card { background:#fff; border:1px solid #e2e9f1; border-radius:15px; padding:19px; min-width:0; }
-    .network-card h3 { margin:0 0 13px; font-size:17px; }
-    .network-card p { color:var(--muted); font-size:13px; line-height:1.5; margin:0; }
-    .line-badge {
-      display:inline-flex; min-width:43px; min-height:36px; padding:0 10px;
-      align-items:center; justify-content:center; border-radius:9px;
-      background:var(--blue); color:#fff; font-weight:800;
-    }
-    .line-card { border:1px solid #e2e9f1; border-radius:12px; padding:16px; background:#fff; }
-    .line-card + .line-card { margin-top:12px; }
-    .line-card-top { display:flex; align-items:center; gap:12px; }
-    .line-card h3 { margin:0 0 5px; }
-    .line-card p { margin:0; }
-    .line-card .line-description { margin-top:10px; color:var(--muted); font-size:13px; line-height:1.5; }
-    .line-heading { flex:1; min-width:0; }
-    .favorite-button {
-      flex:0 0 42px; width:42px; height:42px; border:1px solid #dce4ee;
-      border-radius:50%; background:#f8faff; color:#7b899a; font-size:25px;
-      line-height:1; cursor:pointer; display:grid; place-items:center; transition:.15s;
-    }
-    .favorite-button:hover,.favorite-button.is-favorite { color:#bd8c00; background:#fff7d6; border-color:#e5bd36; }
-    .dynamic-list { display:grid; gap:12px; }
-    .empty-message {
-      background:#f8faff; border:1px dashed #cbd5e1; border-radius:12px;
-      padding:20px; color:var(--muted); text-align:center; line-height:1.5;
-    }
-    .traffic-entry,.news-entry,.stop-entry {
-      background:#fff; border:1px solid #e2e9f1; border-radius:12px;
-      padding:15px; margin-top:10px;
-    }
-    .traffic-entry strong,.news-entry strong,.stop-entry strong { display:block; margin-bottom:6px; }
-    .entry-meta { color:var(--muted); font-size:12px; margin-bottom:7px; }
-    .traffic-entry p,.news-entry p,.stop-entry p { color:var(--muted); font-size:13px; line-height:1.5; margin:0; }
-    .timetable-search-field { margin:18px 0 8px; }
-    .timetable-search-field[hidden],.field[hidden],.submit[hidden] { display:none !important; }
-    .timetable-examples { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin:14px 0 4px; color:var(--ink); font-size:13px; font-weight:700; }
-    .timetable-example {
-      border:1px solid #c9d7e8; border-radius:22px; background:#edf4ff;
-      color:var(--blue-deep); padding:8px 13px; cursor:pointer; font-weight:700;
-    }
-    .timetable-example:hover { background:#dceaff; }
-    .timetable-results { display:none; margin-top:18px; padding:17px; border:1px solid #c8dcf7; border-radius:15px; background:#fff; }
-    .timetable-results.visible { display:block; }
-    .timetable-results h3 { font-size:16px; margin:8px 0; }
-    .timetable-result { display:flex; align-items:center; gap:13px; padding:13px 0; border-bottom:1px solid #e7edf4; }
-    .timetable-result:last-child { border-bottom:0; }
-    .timetable-result-main { flex:1; min-width:0; }
-    .timetable-result-main strong { display:block; margin-bottom:5px; }
-    .timetable-result-main p { margin:0; color:var(--muted); font-size:13px; line-height:1.45; }
-    .timetable-note { margin-top:13px; padding:12px 14px; border-radius:11px; background:#edf5ff; color:#173d6c; font-size:13px; line-height:1.5; }
-    .timetable-empty { padding:15px; border-radius:11px; background:#f8faff; color:var(--muted); line-height:1.5; }
-    footer { background:#0e2f5b; color:#dce8f8; padding:24px 28px; }
-    .footer-inner { max-width:1320px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap; font-size:13px; }
-    @media (max-width:950px) {
-      .header-inner { flex-wrap:wrap; }
-      .hero-inner { grid-template-columns:1fr; max-width:650px; }
-      .hero { padding-top:38px; padding-bottom:45px; }
-      .hero-copy { grid-row:1; }
-    }
-    @media (max-width:620px) {
-      .header-inner { padding:13px 16px; }
-      nav { justify-content:flex-start; }
-      nav a { padding:9px; font-size:12px; }
-      .hero { padding:28px 15px; }
-      .hero-inner { grid-template-columns:minmax(0,1fr); }
-      .journey-card { padding:20px; border-radius:20px; }
-      .tab { font-size:16px; }
-      main { padding:27px 15px 45px; }
-      .network-grid { grid-template-columns:1fr; }
-      .timetable-result { align-items:flex-start; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174b91">
+<title>LEGO Ville Mobilités</title>
+<style>
+:root{--blue:#174b91;--dark:#103568;--yellow:#ffd84d;--bg:#f3f6fb;--text:#172d49}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;border-bottom:1px solid #ddd}
+.brand{font-size:22px;font-weight:bold;color:var(--blue)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:0;background:transparent;color:var(--blue);padding:10px 12px;border-radius:8px;cursor:pointer;font-weight:bold}
+nav button.active,nav button:hover{background:#eaf2ff}
+.hero{background:linear-gradient(120deg,#103568,#2873bd);color:white;padding:55px 7%;min-height:220px}
+.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 12px}
+.hero p{max-width:650px;line-height:1.6}
+.container{max-width:1100px;margin:30px auto;padding:0 20px}
+.page{display:none}.page.active{display:block}
+.card{background:white;border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 4px 16px #17365b0c}
+.card h3{margin-top:0}
+.line-card{border-left:6px solid var(--blue)}
+.line-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.line-number{font-size:23px;font-weight:bold}
+.tag{display:inline-block;background:#eaf2ff;color:var(--blue);padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+button{font:inherit}
+.action{border:0;background:#e7effb;color:var(--blue);padding:9px 12px;border-radius:8px;cursor:pointer;font-weight:bold}
+.action.active{background:#fff0b5;color:#6b5100}
+.searchbar{display:grid;grid-template-columns:1fr 180px;gap:10px;margin:18px 0}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:white}
+.empty{background:white;border:1px dashed #cbd5e1;border-radius:12px;padding:25px;text-align:center;color:#758399}
+.stop-card{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.notice{border-left:5px solid #e2a72e}
+.notice.perturbation{border-color:#d94b4b}
+.notice.normal{border-color:#24945b}
+.schedule-row{padding:12px 0;border-bottom:1px solid #e5eaf1;display:flex;justify-content:space-between;gap:12px}
+.schedule-time{font-size:20px;font-weight:bold;color:var(--blue)}
+footer{text-align:center;padding:30px;color:#758399;font-size:13px}
+@media(max-width:650px){header{align-items:flex-start}nav{width:100%}.searchbar{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <header class="header">
-    <div class="header-inner">
-      <a class="brand" href="index.html" aria-label="LEGO Ville Mobilités, accueil">
-        <span class="brand-mark">LV</span>
-        <span class="brand-name">LEGO Ville <span>Mobilités</span></span>
-      </a>
-      <nav aria-label="Navigation principale">
-        <a class="active" href="index.html">Accueil</a>
-        <a href="#lignes">Lignes</a>
-        <a href="#favoris">Mes favoris</a>
-        <a href="#arrets">Arrêts</a>
-        <a href="#itineraire">Itinéraire</a>
-        <a href="#trafic">Trafic</a>
-        <a href="#nouveautes">Nouveautés</a>
-      </nav>
-    </div>
-  </header>
 
-  <section class="hero" id="itineraire">
-    <div class="hero-inner">
-      <form class="journey-card" id="journeyForm">
-        <div class="tabs" role="tablist" aria-label="Type de recherche">
-          <button class="tab active" id="routeTab" type="button" role="tab" aria-selected="true">Itinéraire</button>
-          <button class="tab" id="timeTab" type="button" role="tab" aria-selected="false">Horaires</button>
+<header>
+  <div class="brand">LEGO Ville Mobilités</div>
+  <nav>
+    <button class="active" data-page="home">Accueil</button>
+    <button data-page="lines">Lignes</button>
+    <button data-page="favorites">Mes favoris</button>
+    <button data-page="stops">Arrêts</button>
+    <button data-page="schedules">Horaires</button>
+    <button data-page="traffic">Trafic</button>
+    <button data-page="news">Nouveautés</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Bienvenue sur le réseau LEGO Ville</h1>
+  <p>Retrouve les lignes, les arrêts, les horaires et les informations du réseau de transport.</p>
+</section>
+
+<main class="container">
+
+<section class="page active" id="home">
+  <div class="card">
+    <h2>Voyagez avec LEGO Ville</h2>
+    <p>Consulte les lignes disponibles, recherche un arrêt et retrouve les dernières informations du réseau.</p>
+  </div>
+  <h2>Les lignes du réseau</h2>
+  <div id="homeLines"></div>
+  <h2>Dernières informations</h2>
+  <div id="homeTraffic"></div>
+</section>
+
+<section class="page" id="lines">
+  <h2>Les lignes</h2>
+  <div class="searchbar">
+    <input id="lineSearch" placeholder="Rechercher une ligne...">
+    <select id="lineTypeFilter">
+      <option value="">Tous les transports</option>
+      <option value="Bus">Bus</option>
+      <option value="Tramway">Tramway</option>
+      <option value="Autre">Autre</option>
+    </select>
+  </div>
+  <div id="lineList"></div>
+</section>
+
+<section class="page" id="favorites">
+  <h2>Mes lignes favorites</h2>
+  <p>Retrouve ici les lignes que tu as ajoutées à tes favoris.</p>
+  <div id="favoriteList"></div>
+</section>
+
+<section class="page" id="stops">
+  <h2>Les arrêts</h2>
+  <input id="stopSearch" placeholder="Rechercher un arrêt...">
+  <div id="stopList"></div>
+</section>
+
+<section class="page" id="schedules">
+  <h2>Horaires de passage</h2>
+  <p>Sélectionne une ligne et un arrêt pour consulter les horaires enregistrés.</p>
+  <label for="scheduleLine">Ligne</label>
+  <select id="scheduleLine"></select>
+  <label for="scheduleStop" style="display:block;margin-top:12px">Arrêt</label>
+  <select id="scheduleStop"></select>
+  <div id="scheduleResults"></div>
+</section>
+
+<section class="page" id="traffic">
+  <h2>Information trafic</h2>
+  <div id="trafficList"></div>
+</section>
+
+<section class="page" id="news">
+  <h2>Nouveautés du réseau</h2>
+  <div id="newsList"></div>
+</section>
+
+</main>
+
+<footer>LEGO Ville Mobilités — Réseau fictif de transport</footer>
+
+<script>
+"use strict";
+
+const DATA_KEY = "legoVilleMobilitesData_v2";
+const FAVORITES_KEY = "legoVilleFavoriteLines_v1";
+
+const emptyData = () => ({
+  version: 2,
+  lines: [],
+  stops: [],
+  schedules: [],
+  traffic: [],
+  news: []
+});
+
+const $ = id => document.getElementById(id);
+
+function readJSON(key) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : null;
+  } catch {
+    return null;
+  }
+}
+
+function normalizeLine(x = {}) {
+  const number = String(x.number ?? x.numero ?? x.name ?? x.nom ?? "").trim();
+  return {
+    id: String(x.id || ""),
+    number,
+    name: String(x.name ?? x.nom ?? number),
+    type: String(x.type || "Bus"),
+    start: String(x.start ?? x.depart ?? ""),
+    end: String(x.end ?? x.arrivee ?? ""),
+    color: /^#[0-9a-f]{6}$/i.test(x.color ?? x.couleur ?? "") ? (x.color ?? x.couleur) : "#174b91",
+    description: String(x.description || "")
+  };
+}
+
+function normalizeStop(x = {}) {
+  return {
+    id: String(x.id || ""),
+    name: String(x.name ?? x.nom ?? "").trim(),
+    place: String(x.place ?? x.secteur ?? ""),
+    description: String(x.description || "")
+  };
+}
+
+function normalizeData(raw) {
+  const d = raw && typeof raw === "object" ? raw : {};
+  return {
+    version: 2,
+    lines: (Array.isArray(d.lines) ? d.lines : []).map(normalizeLine),
+    stops: (Array.isArray(d.stops) ? d.stops : []).map(normalizeStop),
+    schedules: (Array.isArray(d.schedules) ? d.schedules : []).map(x => ({
+      id: String(x.id || ""),
+      lineId: String(x.lineId || ""),
+      stopId: String(x.stopId || ""),
+      time: String(x.time || ""),
+      days: Array.isArray(x.days) ? x.days.map(String) : []
+    })),
+    traffic: (Array.isArray(d.traffic) ? d.traffic : []).map(x => ({
+      id: String(x.id || ""),
+      title: String(x.title || ""),
+      text: String(x.text ?? x.description ?? ""),
+      type: String(x.type || "Information")
+    })),
+    news: (Array.isArray(d.news) ? d.news : []).map(x => ({
+      id: String(x.id || ""),
+      title: String(x.title || ""),
+      text: String(x.text ?? x.description ?? "")
+    }))
+  };
+}
+
+/* Lecture de la même clé que l'administration. */
+function loadData() {
+  const current = readJSON(DATA_KEY);
+  if (current) return normalizeData(current);
+
+  /* Migration des anciennes données si la page voyageurs est ouverte en premier. */
+  const oldData = readJSON("legoVilleMobilitesData_v1") || {};
+  const oldLines = readJSON("legoVilleAdminLines_v1");
+  const oldStops = readJSON("legoVilleAdminStops_v1");
+
+  const migrated = normalizeData({
+    ...oldData,
+    lines: Array.isArray(oldLines) ? oldLines : (oldData.lines || []),
+    stops: Array.isArray(oldStops) ? oldStops : (oldData.stops || [])
+  });
+
+  try {
+    localStorage.setItem(DATA_KEY, JSON.stringify(migrated));
+  } catch (error) {
+    console.error(error);
+  }
+  return migrated;
+}
+
+let data = loadData();
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
+
+function getFavorites() {
+  const saved = readJSON(FAVORITES_KEY);
+  return Array.isArray(saved) ? saved : [];
+}
+
+function saveFavorites(favorites) {
+  localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+}
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(x => x.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(x => x.classList.remove("active"));
+  $(page).classList.add("active");
+  document.querySelector(`nav button[data-page="${page}"]`).classList.add("active");
+}
+
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
+});
+
+function lineCard(line) {
+  const favorites = getFavorites();
+  const isFavorite = favorites.includes(line.id);
+  return `
+    <article class="card line-card" style="border-left-color:${escapeHTML(line.color)}">
+      <div class="line-top">
+        <div>
+          <span class="line-number">${escapeHTML(line.number)}</span>
+          <strong> — ${escapeHTML(line.name)}</strong>
+          <span class="tag">${escapeHTML(line.type)}</span>
         </div>
-
-        <div class="timetable-search-field" id="timetableSearchField" hidden>
-          <label for="timetableSearch">Ligne ou arrêt</label>
-          <input id="timetableSearch" type="search" placeholder="Rechercher une ligne ou un arrêt..." autocomplete="off">
-          <div class="timetable-examples">
-            <span>Exemples populaires :</span>
-            <button class="timetable-example" type="button" data-search="Ligne 4">Ligne 4</button>
-            <button class="timetable-example" type="button" data-search="Gare routière">Gare routière</button>
-            <button class="timetable-example" type="button" data-search="Hôtel de Ville">Hôtel de Ville</button>
-          </div>
-          <div class="timetable-results" id="timetableResults" aria-live="polite"></div>
-        </div>
-
-        <div class="field" id="departureField">
-          <label for="departure">Départ</label>
-          <select id="departure" required>
-            <option value="">Choisir un arrêt...</option>
-          </select>
-        </div>
-        <div class="field" id="arrivalField">
-          <label for="arrival">Arrivée</label>
-          <select id="arrival" required>
-            <option value="">Choisir un arrêt...</option>
-          </select>
-        </div>
-        <button class="submit" id="searchButton" type="submit">Rechercher un itinéraire</button>
-        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
-      </form>
-
-      <div class="hero-copy">
-        <span class="eyebrow">Le réseau de transport LEGO Ville</span>
-        <h1>Bougez dans <span>LEGO Ville</span>, en bus et en tram.</h1>
-        <p>Retrouvez les lignes, les arrêts, les horaires et les informations trafic du réseau LEGO Ville Mobilités au même endroit.</p>
-        <div class="transport-tags"><span>Bus</span><span>Tramway</span><span>Un réseau, tous vos trajets</span></div>
+        <button class="action ${isFavorite ? "active" : ""}" data-favorite="${escapeHTML(line.id)}">
+          ${isFavorite ? "★ Favori" : "☆ Ajouter aux favoris"}
+        </button>
       </div>
-    </div>
-  </section>
-
-  <main>
-    <section id="trafic">
-      <div class="section-title"><h2>Info trafic</h2><a href="#trafic">Tout voir</a></div>
-      <div id="trafficContent">
-        <div class="status">
-          <span class="status-mark"></span>
-          <div><strong>Aucune perturbation renseignée</strong><p>Les alertes du réseau apparaîtront dans cet espace.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="favoris" style="margin-top:36px">
-      <div class="section-title"><h2>Mes lignes favorites</h2><a href="#lignes">Voir toutes les lignes</a></div>
-      <div id="favoritesContent" class="dynamic-list">
-        <div class="empty-message">Tu n'as pas encore ajouté de ligne favorite. Clique sur l'étoile d'une ligne pour la retrouver ici.</div>
-      </div>
-    </section>
-
-    <section id="lignes" style="margin-top:36px">
-      <div class="section-title"><h2>Les lignes du réseau</h2><a href="#lignes">Toutes les lignes</a></div>
-      <div id="linesContent" class="dynamic-list">
-        <div class="empty-message">Aucune ligne publiée pour le moment.</div>
-      </div>
-    </section>
-
-    <section id="arrets" style="margin-top:36px">
-      <div class="section-title"><h2>Le réseau LEGO Ville</h2></div>
-      <div class="network-grid">
-        <article class="network-card">
-          <h3>Arrêts</h3>
-          <div id="stopsContent"><p>Consultez les arrêts desservis par les lignes du réseau.</p></div>
-        </article>
-        <article class="network-card">
-          <h3>Horaires</h3>
-          <p>Préparez votre déplacement en consultant les horaires. Les heures de passage seront affichées lorsqu'elles seront disponibles.</p>
-        </article>
-        <article class="network-card" id="nouveautes">
-          <h3>Nouveautés</h3>
-          <div id="newsContent"><p>Retrouvez ici les actualités et les évolutions du réseau.</p></div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-      <span>© <span id="year"></span> LEGO Ville Mobilités · Réseau fictif</span>
-      <span>Espace voyageurs</span>
-    </div>
-  </footer>
-
-  <script>
-    "use strict";
-
-    const LINES_KEY = "legoVilleAdminLines_v1";
-    const DATA_KEY = "legoVilleMobilitesData_v1";
-    const ADMIN_STOPS_KEY = "legoVilleAdminStops_v1";
-    const FAVORITES_KEY = "legoVilleFavoriteLines_v1";
-
-    const elements = {
-      routeTab: document.getElementById("routeTab"),
-      timeTab: document.getElementById("timeTab"),
-      departureField: document.getElementById("departureField"),
-      arrivalField: document.getElementById("arrivalField"),
-      timetableSearchField: document.getElementById("timetableSearchField"),
-      timetableSearch: document.getElementById("timetableSearch"),
-      timetableResults: document.getElementById("timetableResults"),
-      searchButton: document.getElementById("searchButton"),
-      departure: document.getElementById("departure"),
-      arrival: document.getElementById("arrival"),
-      feedback: document.getElementById("feedback"),
-      journeyForm: document.getElementById("journeyForm")
-    };
-
-    let searchMode = "route";
-
-    const defaultStops = [
-      "Gare routière",
-      "Hôtel de Ville",
-      "Université",
-      "Fleury Collège Hawking",
-      "Grand Hameau",
-      "Sanvic Église"
-    ];
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    function readJSON(key, fallback) {
-      try {
-        const value = localStorage.getItem(key);
-        return value === null ? fallback : JSON.parse(value);
-      } catch (error) {
-        console.error("Erreur de lecture :", key, error);
-        return fallback;
-      }
-    }
-
-    function createElement(tag, className, text) {
-      const element = document.createElement(tag);
-      if (className) element.className = className;
-      if (text !== undefined && text !== null) element.textContent = String(text);
-      return element;
-    }
-
-    function getLines() {
-      const lines = readJSON(LINES_KEY, []);
-      return Array.isArray(lines) ? lines.filter(line => line && typeof line === "object") : [];
-    }
-
-    function normalizeStop(stop) {
-      if (!stop || typeof stop !== "object") return null;
-      const name = String(stop.nom ?? stop.name ?? "").trim();
-      if (!name) return null;
-
-      const place = String(stop.secteur ?? stop.place ?? "").trim();
-      let description = stop.description ?? "";
-      if (Array.isArray(stop.lignes) && stop.lignes.length) {
-        const lineNames = stop.lignes.map(item => {
-          if (item && typeof item === "object") {
-            return item.numero ?? item.nom ?? item.name ?? "";
-          }
-          return item;
-        }).filter(Boolean).map(String);
-        if (lineNames.length) {
-          description = [String(description).trim(), "Lignes : " + lineNames.join(", ")]
-            .filter(Boolean).join(" · ");
-        }
-      }
-
-      return {
-        id: stop.id ?? null,
-        name,
-        place,
-        description: String(description || "").trim()
-      };
-    }
-
-    function getOtherData() {
-      const data = readJSON(DATA_KEY, {});
-      const safeData = data && typeof data === "object" && !Array.isArray(data) ? data : {};
-      const legacyStops = Array.isArray(safeData.stops) ? safeData.stops : [];
-      const adminStops = readJSON(ADMIN_STOPS_KEY, []);
-      const allStops = [
-        ...(Array.isArray(adminStops) ? adminStops : []),
-        ...legacyStops
-      ].map(normalizeStop).filter(Boolean);
-
-      const uniqueStops = [];
-      const seenStops = new Set();
-      allStops.forEach(stop => {
-        const key = normalizeSearch(stop.name);
-        if (key && !seenStops.has(key)) {
-          seenStops.add(key);
-          uniqueStops.push(stop);
-        }
-      });
-
-      return {
-        stops: uniqueStops,
-        traffic: Array.isArray(safeData.traffic) ? safeData.traffic : [],
-        news: Array.isArray(safeData.news) ? safeData.news : []
-      };
-    }
-
-    function getFavorites() {
-      const favorites = readJSON(FAVORITES_KEY, []);
-      return Array.isArray(favorites) ? favorites.map(String) : [];
-    }
-
-    function saveFavorites(favorites) {
-      try {
-        localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
-      } catch (error) {
-        console.error("Impossible d'enregistrer les favoris :", error);
-        alert("Les favoris n'ont pas pu être enregistrés dans ce navigateur.");
-      }
-    }
-
-    function getLineNumber(line) {
-      return String(line.numero ?? line.name ?? line.nom ?? "Ligne");
-    }
-
-    function getLineName(line) {
-      return String(line.nom ?? line.label ?? line.name ?? getLineNumber(line));
-    }
-
-    function getLineStart(line) {
-      return String(line.depart ?? line.start ?? "");
-    }
-
-    function getLineEnd(line) {
-      return String(line.arrivee ?? line.end ?? "");
-    }
-
-    function getLineColor(line) {
-      const color = String(line.couleur ?? line.color ?? "#174b91");
-      return /^#[0-9a-fA-F]{6}$/.test(color) ? color : "#174b91";
-    }
-
-    function getLineKey(line) {
-      if (line.id !== undefined && line.id !== null) return "id:" + String(line.id);
-      return "line:" + JSON.stringify([
-        getLineNumber(line), getLineName(line), getLineStart(line), getLineEnd(line)
-      ]);
-    }
-
-    function isFavorite(line) {
-      return getFavorites().includes(getLineKey(line));
-    }
-
-    function toggleFavorite(line) {
-      const key = getLineKey(line);
-      const favorites = getFavorites();
-      const index = favorites.indexOf(key);
-      if (index === -1) favorites.push(key);
-      else favorites.splice(index, 1);
-      saveFavorites(favorites);
-      renderLines();
-      renderFavorites();
-    }
-
-    function createLineCard(line) {
-      const card = createElement("article", "line-card");
-      const top = createElement("div", "line-card-top");
-      const badge = createElement("span", "line-badge", getLineNumber(line));
-      badge.style.backgroundColor = getLineColor(line);
-
-      const heading = createElement("div", "line-heading");
-      heading.appendChild(createElement("h3", "", getLineName(line)));
-
-      const type = line.type ? String(line.type) : "Transport";
-      const terminus = [getLineStart(line), getLineEnd(line)].filter(Boolean).join(" → ");
-      heading.appendChild(createElement("p", "", terminus ? type + " · " + terminus : type));
-
-      const favorite = isFavorite(line);
-      const favoriteButton = createElement("button", "favorite-button" + (favorite ? " is-favorite" : ""), favorite ? "★" : "☆");
-      favoriteButton.type = "button";
-      favoriteButton.setAttribute("aria-pressed", String(favorite));
-      favoriteButton.setAttribute("aria-label", favorite
-        ? "Retirer la ligne " + getLineNumber(line) + " des favoris"
-        : "Ajouter la ligne " + getLineNumber(line) + " aux favoris");
-      favoriteButton.title = favorite ? "Retirer des favoris" : "Ajouter aux favoris";
-      favoriteButton.addEventListener("click", () => toggleFavorite(line));
-
-      top.append(badge, heading, favoriteButton);
-      card.appendChild(top);
-
-      if (line.description) {
-        card.appendChild(createElement("p", "line-description", line.description));
-      }
-      return card;
-    }
-
-    function renderLines() {
-      const container = document.getElementById("linesContent");
-      const lines = getLines();
-      container.replaceChildren();
-
-      if (!lines.length) {
-        container.appendChild(createElement("div", "empty-message", "Aucune ligne publiée pour le moment. Les lignes apparaîtront ici lorsqu'elles seront enregistrées dans le Centre de contrôle ou l'Administration."));
-        return;
-      }
-      lines.forEach(line => container.appendChild(createLineCard(line)));
-    }
-
-    function renderFavorites() {
-      const container = document.getElementById("favoritesContent");
-      const favorites = getFavorites();
-      const favoriteLines = getLines().filter(line => favorites.includes(getLineKey(line)));
-      container.replaceChildren();
-
-      if (!favoriteLines.length) {
-        container.appendChild(createElement("div", "empty-message", "Tu n'as pas encore ajouté de ligne favorite. Clique sur l'étoile d'une ligne pour la retrouver ici."));
-        return;
-      }
-      favoriteLines.forEach(line => container.appendChild(createLineCard(line)));
-    }
-
-    function renderTraffic() {
-      const container = document.getElementById("trafficContent");
-      const traffic = getOtherData().traffic;
-      container.replaceChildren();
-
-      if (!traffic.length) {
-        const status = createElement("div", "status");
-        status.appendChild(createElement("span", "status-mark"));
-        const content = document.createElement("div");
-        content.appendChild(createElement("strong", "", "Aucune perturbation renseignée"));
-        content.appendChild(createElement("p", "", "Les alertes du réseau apparaîtront dans cet espace."));
-        status.appendChild(content);
-        container.appendChild(status);
-        return;
-      }
-
-      traffic.forEach(item => {
-        if (!item || typeof item !== "object") return;
-        const entry = createElement("article", "traffic-entry");
-        entry.appendChild(createElement("strong", "", item.title || "Information trafic"));
-        entry.appendChild(createElement("div", "entry-meta", item.type || "Information"));
-        entry.appendChild(createElement("p", "", item.text || item.description || ""));
-        container.appendChild(entry);
-      });
-    }
-
-    function renderStops() {
-      const container = document.getElementById("stopsContent");
-      const stops = getOtherData().stops;
-      container.replaceChildren();
-
-      if (!stops.length) {
-        container.appendChild(createElement("p", "", "Aucun arrêt n'est encore publié. Les arrêts ajoutés dans l'Administration apparaîtront ici."));
-        return;
-      }
-
-      stops.forEach(stop => {
-        const entry = createElement("div", "stop-entry");
-        entry.appendChild(createElement("strong", "", stop.name));
-        const details = [stop.place, stop.description].filter(Boolean).join(" · ");
-        if (details) entry.appendChild(createElement("p", "", details));
-        container.appendChild(entry);
-      });
-    }
-
-    function renderNews() {
-      const container = document.getElementById("newsContent");
-      const news = getOtherData().news;
-      container.replaceChildren();
-
-      if (!news.length) {
-        container.appendChild(createElement("p", "", "Retrouvez ici les actualités et les évolutions du réseau."));
-        return;
-      }
-
-      news.forEach(item => {
-        if (!item || typeof item !== "object") return;
-        const entry = createElement("div", "news-entry");
-        entry.appendChild(createElement("strong", "", item.title || "Nouveauté"));
-        entry.appendChild(createElement("p", "", item.text || item.description || ""));
-        container.appendChild(entry);
-      });
-    }
-
-    function renderStopOptions() {
-      const stops = getOtherData().stops;
-      const names = stops.length ? stops.map(stop => stop.name) : defaultStops;
-      const uniqueNames = [...new Set(names)];
-      const oldDeparture = elements.departure.value;
-      const oldArrival = elements.arrival.value;
-
-      [elements.departure, elements.arrival].forEach(select => {
-        select.replaceChildren();
-        const placeholder = document.createElement("option");
-        placeholder.value = "";
-        placeholder.textContent = "Choisir un arrêt...";
-        select.appendChild(placeholder);
-
-        uniqueNames.forEach(name => {
-          const option = document.createElement("option");
-          option.value = name;
-          option.textContent = name;
-          select.appendChild(option);
-        });
-      });
-
-      if (uniqueNames.includes(oldDeparture)) elements.departure.value = oldDeparture;
-      if (uniqueNames.includes(oldArrival)) elements.arrival.value = oldArrival;
-    }
-
-    function refreshPublicPage() {
-      renderLines();
-      renderFavorites();
-      renderTraffic();
-      renderStops();
-      renderNews();
-      renderStopOptions();
-    }
-
-    function setMode(mode) {
-      searchMode = mode;
-      const isRoute = mode === "route";
-
-      elements.routeTab.classList.toggle("active", isRoute);
-      elements.timeTab.classList.toggle("active", !isRoute);
-      elements.routeTab.setAttribute("aria-selected", String(isRoute));
-      elements.timeTab.setAttribute("aria-selected", String(!isRoute));
-
-      elements.departureField.hidden = !isRoute;
-      elements.arrivalField.hidden = !isRoute;
-      elements.departure.required = isRoute;
-      elements.arrival.required = isRoute;
-      elements.timetableSearchField.hidden = isRoute;
-      elements.searchButton.textContent = isRoute ? "Rechercher un itinéraire" : "Rechercher les horaires";
-      elements.feedback.style.display = "none";
-      elements.timetableResults.classList.remove("visible");
-      elements.timetableResults.replaceChildren();
-
-      if (!isRoute && elements.timetableSearch.value.trim()) {
-        searchTimetables(elements.timetableSearch.value);
-      }
-    }
-
-    elements.routeTab.addEventListener("click", () => setMode("route"));
-    elements.timeTab.addEventListener("click", () => setMode("time"));
-
-    function normalizeSearch(value) {
-      return String(value || "")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .trim();
-    }
-
-    function searchTimetables(query) {
-      const term = normalizeSearch(query);
-      const container = elements.timetableResults;
-      container.replaceChildren();
-      container.classList.add("visible");
-
-      if (!term) {
-        container.appendChild(createElement("div", "timetable-empty", "Saisissez un numéro de ligne ou le nom d'un arrêt pour lancer la recherche."));
-        return;
-      }
-
-      const lines = getLines();
-      const stops = getOtherData().stops;
-      const matchingLines = lines.filter(line => {
-        const searchable = [
-          getLineNumber(line), getLineName(line), getLineStart(line),
-          getLineEnd(line), line.type, line.description
-        ].filter(Boolean).join(" ");
-        return normalizeSearch(searchable).includes(term);
-      });
-      const matchingStops = stops.filter(stop => {
-        const searchable = [stop.name, stop.place, stop.description].filter(Boolean).join(" ");
-        return normalizeSearch(searchable).includes(term);
-      });
-
-      if (!matchingLines.length && !matchingStops.length) {
-        container.appendChild(createElement("div", "timetable-empty", "Aucune ligne ou aucun arrêt ne correspond à « " + query + " ». Vérifiez votre recherche."));
-        return;
-      }
-
-      if (matchingLines.length) {
-        container.appendChild(createElement("h3", "", "Lignes trouvées"));
-        matchingLines.forEach(line => {
-          const result = createElement("div", "timetable-result");
-          const badge = createElement("span", "line-badge", getLineNumber(line));
-          badge.style.backgroundColor = getLineColor(line);
-          const details = createElement("div", "timetable-result-main");
-          details.appendChild(createElement("strong", "", getLineName(line)));
-          const route = [getLineStart(line), getLineEnd(line)].filter(Boolean).join(" → ");
-          details.appendChild(createElement("p", "", route || (line.type ? String(line.type) : "Ligne du réseau")));
-          result.append(badge, details);
-          container.appendChild(result);
-        });
-      }
-
-      if (matchingStops.length) {
-        container.appendChild(createElement("h3", "", "Arrêts trouvés"));
-        matchingStops.forEach(stop => {
-          const result = createElement("div", "timetable-result");
-          const details = createElement("div", "timetable-result-main");
-          details.appendChild(createElement("strong", "", stop.name));
-          const description = [stop.place, stop.description].filter(Boolean).join(" · ");
-          details.appendChild(createElement("p", "", description || "Arrêt du réseau LEGO Ville"));
-          result.appendChild(details);
-          container.appendChild(result);
-        });
-      }
-
-      container.appendChild(createElement("div", "timetable-note",
-        "Cette recherche retrouve les lignes et les arrêts publiés. Les heures de passage ne sont pas encore présentes dans les données de l'espace voyageurs : aucun horaire n'est inventé."));
-    }
-
-    elements.timetableSearch.addEventListener("input", () => {
-      if (searchMode === "time") searchTimetables(elements.timetableSearch.value);
-    });
-
-    document.querySelectorAll(".timetable-example").forEach(button => {
-      button.addEventListener("click", () => {
-        elements.timetableSearch.value = button.dataset.search || "";
-        searchTimetables(elements.timetableSearch.value);
-      });
-    });
-
-    elements.journeyForm.addEventListener("submit", event => {
-      event.preventDefault();
-
-      if (searchMode === "time") {
-        searchTimetables(elements.timetableSearch.value);
-        return;
-      }
-
-      const departure = elements.departure.value;
-      const destination = elements.arrival.value;
-
-      if (!departure || !destination) {
-        elements.feedback.textContent = "Sélectionnez un arrêt de départ et un arrêt d'arrivée.";
-      } else if (departure === destination) {
-        elements.feedback.textContent = "Choisissez deux arrêts différents.";
-      } else {
-        elements.feedback.textContent =
-          "Recherche demandée : " + departure + " → " + destination +
-          ". Le calcul des trajets sera connecté aux itinéraires dans une prochaine étape.";
-      }
-      elements.feedback.style.display = "block";
-    });
-
-    window.addEventListener("storage", event => {
-      if ([LINES_KEY, DATA_KEY, ADMIN_STOPS_KEY, FAVORITES_KEY].includes(event.key)) {
-        refreshPublicPage();
-      }
-    });
-
-    window.addEventListener("focus", refreshPublicPage);
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) refreshPublicPage();
-    });
-
-    refreshPublicPage();
-    setMode("route");
-  </script>
+      <p>${escapeHTML([line.start, line.end].filter(Boolean).join(" → "))}</p>
+      ${line.description ? `<p>${escapeHTML(line.description)}</p>` : ""}
+    </article>`;
+}
+
+function renderLines() {
+  const search = $("lineSearch").value.trim().toLowerCase();
+  const type = $("lineTypeFilter").value;
+
+  const filtered = data.lines.filter(line => {
+    const content = [line.number, line.name, line.start, line.end, line.description].join(" ").toLowerCase();
+    return content.includes(search) && (!type || line.type === type);
+  });
+
+  $("lineList").innerHTML = filtered.length
+    ? filtered.map(lineCard).join("")
+    : '<div class="empty">Aucune ligne ne correspond à ta recherche.</div>';
+
+  $("homeLines").innerHTML = data.lines.length
+    ? data.lines.slice(0, 3).map(lineCard).join("")
+    : '<div class="empty">Aucune ligne publiée pour le moment.</div>';
+
+  renderFavorites();
+}
+
+function renderFavorites() {
+  const favorites = getFavorites();
+  const lines = data.lines.filter(line => favorites.includes(line.id));
+
+  $("favoriteList").innerHTML = lines.length
+    ? lines.map(lineCard).join("")
+    : '<div class="empty">Tu n’as pas encore ajouté de ligne favorite.</div>';
+}
+
+function renderStops() {
+  const search = $("stopSearch").value.trim().toLowerCase();
+  const stops = data.stops.filter(stop =>
+    [stop.name, stop.place, stop.description].join(" ").toLowerCase().includes(search)
+  );
+
+  $("stopList").innerHTML = stops.length ? stops.map(stop => `
+    <article class="card stop-card">
+      <div><strong>${escapeHTML(stop.name)}</strong>
+      <div style="color:#758399;margin-top:5px">${escapeHTML([stop.place, stop.description].filter(Boolean).join(" · "))}</div></div>
+    </article>`).join("") : '<div class="empty">Aucun arrêt trouvé.</div>';
+}
+
+function renderSchedules() {
+  const selectedLine = $("scheduleLine").value;
+  const selectedStop = $("scheduleStop").value;
+
+  $("scheduleLine").innerHTML =
+    '<option value="">Toutes les lignes</option>' +
+    data.lines.map(line => `<option value="${escapeHTML(line.id)}">${escapeHTML(line.number)} — ${escapeHTML(line.name)}</option>`).join("");
+
+  $("scheduleStop").innerHTML =
+    '<option value="">Tous les arrêts</option>' +
+    data.stops.map(stop => `<option value="${escapeHTML(stop.id)}">${escapeHTML(stop.name)}</option>`).join("");
+
+  if (data.lines.some(x => x.id === selectedLine)) $("scheduleLine").value = selectedLine;
+  if (data.stops.some(x => x.id === selectedStop)) $("scheduleStop").value = selectedStop;
+
+  const lineId = $("scheduleLine").value;
+  const stopId = $("scheduleStop").value;
+
+  const results = data.schedules
+    .filter(item => (!lineId || item.lineId === lineId) && (!stopId || item.stopId === stopId))
+    .sort((a, b) => a.time.localeCompare(b.time));
+
+  $("scheduleResults").innerHTML = results.length ? `
+    <div class="card">
+      <h3>Passages enregistrés</h3>
+      ${results.map(item => {
+        const line = data.lines.find(x => x.id === item.lineId);
+        const stop = data.stops.find(x => x.id === item.stopId);
+        return `<div class="schedule-row">
+          <div><strong>${escapeHTML(line ? line.number + " — " + line.name : "Ligne inconnue")}</strong>
+          <div>${escapeHTML(stop ? stop.name : "Arrêt inconnu")}</div>
+          <small>${escapeHTML(item.days.join(", "))}</small></div>
+          <span class="schedule-time">${escapeHTML(item.time)}</span>
+        </div>`;
+      }).join("")}
+    </div>` : '<div class="empty">Aucun horaire enregistré pour cette sélection.</div>';
+}
+
+function renderTraffic() {
+  $("trafficList").innerHTML = data.traffic.length ? data.traffic.map(item => {
+    const type = item.type === "Perturbation" ? "perturbation" :
+                 item.type === "Retour à la normale" ? "normal" : "";
+    return `<article class="card notice ${type}">
+      <span class="tag">${escapeHTML(item.type)}</span>
+      <h3>${escapeHTML(item.title)}</h3>
+      <p>${escapeHTML(item.text)}</p>
+    </article>`;
+  }).join("") : '<div class="empty">Aucune information trafic actuellement.</div>';
+
+  $("homeTraffic").innerHTML = data.traffic.length
+    ? data.traffic.slice(0, 2).map(item => `
+      <article class="card notice">
+        <strong>${escapeHTML(item.title)}</strong>
+        <p>${escapeHTML(item.text)}</p>
+      </article>`).join("")
+    : '<div class="empty">Aucune information trafic.</div>';
+}
+
+function renderNews() {
+  $("newsList").innerHTML = data.news.length ? data.news.map(item => `
+    <article class="card">
+      <h3>${escapeHTML(item.title)}</h3>
+      <p>${escapeHTML(item.text)}</p>
+    </article>`).join("") : '<div class="empty">Aucune nouveauté publiée.</div>';
+}
+
+function renderAll() {
+  renderLines();
+  renderStops();
+  renderSchedules();
+  renderTraffic();
+  renderNews();
+}
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-favorite]");
+  if (!button) return;
+
+  const id = button.dataset.favorite;
+  let favorites = getFavorites();
+
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(x => x !== id);
+  } else {
+    favorites.push(id);
+  }
+
+  saveFavorites(favorites);
+  renderAll();
+});
+
+$("lineSearch").addEventListener("input", renderLines);
+$("lineTypeFilter").addEventListener("change", renderLines);
+$("stopSearch").addEventListener("input", renderStops);
+$("scheduleLine").addEventListener("change", renderSchedules);
+$("scheduleStop").addEventListener("change", renderSchedules);
+
+/* Actualisation lorsque l'administration enregistre des changements dans un autre onglet. */
+window.addEventListener("storage", event => {
+  if (event.key === DATA_KEY) {
+    data = loadData();
+    renderAll();
+  }
+});
+
+window.addEventListener("focus", () => {
+  data = loadData();
+  renderAll();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    data = loadData();
+    renderAll();
+  }
+});
+
+renderAll();
+</script>
 </body>
 </html>
