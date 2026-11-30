@@ -1,437 +1,73 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#174b91">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#174b91">
 <title>LEGO Ville Mobilités</title>
 <style>
 :root{--blue:#174b91;--dark:#103568;--yellow:#ffd84d;--bg:#f3f6fb;--text:#172d49}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
 header{background:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;border-bottom:1px solid #ddd}
-.brand{font-size:22px;font-weight:bold;color:var(--blue)}
-nav{display:flex;gap:6px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:bold;color:var(--blue)}nav{display:flex;gap:6px;flex-wrap:wrap}
 nav button{border:0;background:transparent;color:var(--blue);padding:10px 12px;border-radius:8px;cursor:pointer;font-weight:bold}
-nav button.active,nav button:hover{background:#eaf2ff}
-.hero{background:linear-gradient(120deg,#103568,#2873bd);color:white;padding:55px 7%;min-height:220px}
-.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 12px}
-.hero p{max-width:650px;line-height:1.6}
-.container{max-width:1100px;margin:30px auto;padding:0 20px}
-.page{display:none}.page.active{display:block}
-.card{background:white;border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 4px 16px #17365b0c}
-.card h3{margin-top:0}
-.line-card{border-left:6px solid var(--blue)}
-.line-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.line-number{font-size:23px;font-weight:bold}
-.tag{display:inline-block;background:#eaf2ff;color:var(--blue);padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}
-button{font:inherit}
-.action{border:0;background:#e7effb;color:var(--blue);padding:9px 12px;border-radius:8px;cursor:pointer;font-weight:bold}
-.action.active{background:#fff0b5;color:#6b5100}
-.searchbar{display:grid;grid-template-columns:1fr 180px;gap:10px;margin:18px 0}
+nav button.active,nav button:hover{background:#eaf2ff}.hero{background:linear-gradient(120deg,#103568,#2873bd);color:white;padding:55px 7%;min-height:220px}
+.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 12px}.hero p{max-width:650px;line-height:1.6}
+.container{max-width:1100px;margin:30px auto;padding:0 20px}.page{display:none}.page.active{display:block}
+.card{background:white;border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 4px 16px #17365b0c}.card h3{margin-top:0}
+.line-card{border-left:6px solid var(--blue)}.line-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.line-number{font-size:23px;font-weight:bold}.tag{display:inline-block;background:#eaf2ff;color:var(--blue);padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+button{font:inherit}.action{border:0;background:#e7effb;color:var(--blue);padding:9px 12px;border-radius:8px;cursor:pointer;font-weight:bold}
+.action.active{background:#fff0b5;color:#6b5100}.searchbar{display:grid;grid-template-columns:1fr 180px;gap:10px;margin:18px 0}
 input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:white}
 .empty{background:white;border:1px dashed #cbd5e1;border-radius:12px;padding:25px;text-align:center;color:#758399}
 .stop-card{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.notice{border-left:5px solid #e2a72e}
-.notice.perturbation{border-color:#d94b4b}
-.notice.normal{border-color:#24945b}
+.notice{border-left:5px solid #e2a72e}.notice.perturbation{border-color:#d94b4b}.notice.normal{border-color:#24945b}
 .schedule-row{padding:12px 0;border-bottom:1px solid #e5eaf1;display:flex;justify-content:space-between;gap:12px}
-.schedule-time{font-size:20px;font-weight:bold;color:var(--blue)}
+.schedule-time{font-size:20px;font-weight:bold;color:var(--blue)}.route-stops{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:12px}
+.route-stop{background:#f0f5fc;padding:7px 10px;border-radius:8px;font-size:14px}.route-arrow{color:#718096}
 footer{text-align:center;padding:30px;color:#758399;font-size:13px}
 @media(max-width:650px){header{align-items:flex-start}nav{width:100%}.searchbar{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-
-<header>
-  <div class="brand">LEGO Ville Mobilités</div>
-  <nav>
-    <button class="active" data-page="home">Accueil</button>
-    <button data-page="lines">Lignes</button>
-    <button data-page="favorites">Mes favoris</button>
-    <button data-page="stops">Arrêts</button>
-    <button data-page="schedules">Horaires</button>
-    <button data-page="traffic">Trafic</button>
-    <button data-page="news">Nouveautés</button>
-  </nav>
-</header>
-
-<section class="hero">
-  <h1>Bienvenue sur le réseau LEGO Ville</h1>
-  <p>Retrouve les lignes, les arrêts, les horaires et les informations du réseau de transport.</p>
-</section>
-
+</style></head><body>
+<header><div class="brand">LEGO Ville Mobilités</div><nav>
+<button class="active" data-page="home">Accueil</button><button data-page="lines">Lignes</button><button data-page="favorites">Mes favoris</button><button data-page="stops">Arrêts</button><button data-page="routes">Itinéraires</button><button data-page="schedules">Horaires</button><button data-page="traffic">Trafic</button><button data-page="news">Nouveautés</button>
+</nav></header>
+<section class="hero"><h1>Bienvenue sur le réseau LEGO Ville</h1><p>Retrouve les lignes, les arrêts, les itinéraires, les horaires et les informations du réseau de transport.</p></section>
 <main class="container">
-
-<section class="page active" id="home">
-  <div class="card">
-    <h2>Voyagez avec LEGO Ville</h2>
-    <p>Consulte les lignes disponibles, recherche un arrêt et retrouve les dernières informations du réseau.</p>
-  </div>
-  <h2>Les lignes du réseau</h2>
-  <div id="homeLines"></div>
-  <h2>Dernières informations</h2>
-  <div id="homeTraffic"></div>
-</section>
-
-<section class="page" id="lines">
-  <h2>Les lignes</h2>
-  <div class="searchbar">
-    <input id="lineSearch" placeholder="Rechercher une ligne...">
-    <select id="lineTypeFilter">
-      <option value="">Tous les transports</option>
-      <option value="Bus">Bus</option>
-      <option value="Tramway">Tramway</option>
-      <option value="Autre">Autre</option>
-    </select>
-  </div>
-  <div id="lineList"></div>
-</section>
-
-<section class="page" id="favorites">
-  <h2>Mes lignes favorites</h2>
-  <p>Retrouve ici les lignes que tu as ajoutées à tes favoris.</p>
-  <div id="favoriteList"></div>
-</section>
-
-<section class="page" id="stops">
-  <h2>Les arrêts</h2>
-  <input id="stopSearch" placeholder="Rechercher un arrêt...">
-  <div id="stopList"></div>
-</section>
-
-<section class="page" id="schedules">
-  <h2>Horaires de passage</h2>
-  <p>Sélectionne une ligne et un arrêt pour consulter les horaires enregistrés.</p>
-  <label for="scheduleLine">Ligne</label>
-  <select id="scheduleLine"></select>
-  <label for="scheduleStop" style="display:block;margin-top:12px">Arrêt</label>
-  <select id="scheduleStop"></select>
-  <div id="scheduleResults"></div>
-</section>
-
-<section class="page" id="traffic">
-  <h2>Information trafic</h2>
-  <div id="trafficList"></div>
-</section>
-
-<section class="page" id="news">
-  <h2>Nouveautés du réseau</h2>
-  <div id="newsList"></div>
-</section>
-
-</main>
-
-<footer>LEGO Ville Mobilités — Réseau fictif de transport</footer>
-
+<section class="page active" id="home"><div class="card"><h2>Voyagez avec LEGO Ville</h2><p>Consulte les lignes disponibles, recherche un arrêt et retrouve les dernières informations du réseau.</p></div><h2>Les lignes du réseau</h2><div id="homeLines"></div><h2>Dernières informations</h2><div id="homeTraffic"></div></section>
+<section class="page" id="lines"><h2>Les lignes</h2><div class="searchbar"><input id="lineSearch" placeholder="Rechercher une ligne..."><select id="lineTypeFilter"><option value="">Tous les transports</option><option value="Bus">Bus</option><option value="Tramway">Tramway</option><option value="Autre">Autre</option></select></div><div id="lineList"></div></section>
+<section class="page" id="favorites"><h2>Mes lignes favorites</h2><p>Retrouve ici les lignes que tu as ajoutées à tes favoris.</p><div id="favoriteList"></div></section>
+<section class="page" id="stops"><h2>Les arrêts</h2><input id="stopSearch" placeholder="Rechercher un arrêt..."><div id="stopList"></div></section>
+<section class="page" id="routes"><h2>Les itinéraires</h2><input id="routeSearch" placeholder="Rechercher un itinéraire, une ligne ou un arrêt..."><div id="routeList"></div></section>
+<section class="page" id="schedules"><h2>Horaires de passage</h2><p>Sélectionne une ligne et un arrêt pour consulter les horaires enregistrés.</p><label for="scheduleLine">Ligne</label><select id="scheduleLine"></select><label for="scheduleStop" style="display:block;margin-top:12px">Arrêt</label><select id="scheduleStop"></select><div id="scheduleResults"></div></section>
+<section class="page" id="traffic"><h2>Information trafic</h2><div id="trafficList"></div></section>
+<section class="page" id="news"><h2>Nouveautés du réseau</h2><div id="newsList"></div></section>
+</main><footer>LEGO Ville Mobilités — Réseau fictif de transport</footer>
 <script>
 "use strict";
-
-const DATA_KEY = "legoVilleMobilitesData_v2";
-const FAVORITES_KEY = "legoVilleFavoriteLines_v1";
-
-const emptyData = () => ({
-  version: 2,
-  lines: [],
-  stops: [],
-  schedules: [],
-  traffic: [],
-  news: []
-});
-
-const $ = id => document.getElementById(id);
-
-function readJSON(key) {
-  try {
-    const value = localStorage.getItem(key);
-    return value ? JSON.parse(value) : null;
-  } catch {
-    return null;
-  }
-}
-
-function normalizeLine(x = {}) {
-  const number = String(x.number ?? x.numero ?? x.name ?? x.nom ?? "").trim();
-  return {
-    id: String(x.id || ""),
-    number,
-    name: String(x.name ?? x.nom ?? number),
-    type: String(x.type || "Bus"),
-    start: String(x.start ?? x.depart ?? ""),
-    end: String(x.end ?? x.arrivee ?? ""),
-    color: /^#[0-9a-f]{6}$/i.test(x.color ?? x.couleur ?? "") ? (x.color ?? x.couleur) : "#174b91",
-    description: String(x.description || "")
-  };
-}
-
-function normalizeStop(x = {}) {
-  return {
-    id: String(x.id || ""),
-    name: String(x.name ?? x.nom ?? "").trim(),
-    place: String(x.place ?? x.secteur ?? ""),
-    description: String(x.description || "")
-  };
-}
-
-function normalizeData(raw) {
-  const d = raw && typeof raw === "object" ? raw : {};
-  return {
-    version: 2,
-    lines: (Array.isArray(d.lines) ? d.lines : []).map(normalizeLine),
-    stops: (Array.isArray(d.stops) ? d.stops : []).map(normalizeStop),
-    schedules: (Array.isArray(d.schedules) ? d.schedules : []).map(x => ({
-      id: String(x.id || ""),
-      lineId: String(x.lineId || ""),
-      stopId: String(x.stopId || ""),
-      time: String(x.time || ""),
-      days: Array.isArray(x.days) ? x.days.map(String) : []
-    })),
-    traffic: (Array.isArray(d.traffic) ? d.traffic : []).map(x => ({
-      id: String(x.id || ""),
-      title: String(x.title || ""),
-      text: String(x.text ?? x.description ?? ""),
-      type: String(x.type || "Information")
-    })),
-    news: (Array.isArray(d.news) ? d.news : []).map(x => ({
-      id: String(x.id || ""),
-      title: String(x.title || ""),
-      text: String(x.text ?? x.description ?? "")
-    }))
-  };
-}
-
-/* Lecture de la même clé que l'administration. */
-function loadData() {
-  const current = readJSON(DATA_KEY);
-  if (current) return normalizeData(current);
-
-  /* Migration des anciennes données si la page voyageurs est ouverte en premier. */
-  const oldData = readJSON("legoVilleMobilitesData_v1") || {};
-  const oldLines = readJSON("legoVilleAdminLines_v1");
-  const oldStops = readJSON("legoVilleAdminStops_v1");
-
-  const migrated = normalizeData({
-    ...oldData,
-    lines: Array.isArray(oldLines) ? oldLines : (oldData.lines || []),
-    stops: Array.isArray(oldStops) ? oldStops : (oldData.stops || [])
-  });
-
-  try {
-    localStorage.setItem(DATA_KEY, JSON.stringify(migrated));
-  } catch (error) {
-    console.error(error);
-  }
-  return migrated;
-}
-
-let data = loadData();
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-  })[char]);
-}
-
-function getFavorites() {
-  const saved = readJSON(FAVORITES_KEY);
-  return Array.isArray(saved) ? saved : [];
-}
-
-function saveFavorites(favorites) {
-  localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
-}
-
-function showPage(page) {
-  document.querySelectorAll(".page").forEach(x => x.classList.remove("active"));
-  document.querySelectorAll("nav button").forEach(x => x.classList.remove("active"));
-  $(page).classList.add("active");
-  document.querySelector(`nav button[data-page="${page}"]`).classList.add("active");
-}
-
-document.querySelectorAll("nav button").forEach(button => {
-  button.addEventListener("click", () => showPage(button.dataset.page));
-});
-
-function lineCard(line) {
-  const favorites = getFavorites();
-  const isFavorite = favorites.includes(line.id);
-  return `
-    <article class="card line-card" style="border-left-color:${escapeHTML(line.color)}">
-      <div class="line-top">
-        <div>
-          <span class="line-number">${escapeHTML(line.number)}</span>
-          <strong> — ${escapeHTML(line.name)}</strong>
-          <span class="tag">${escapeHTML(line.type)}</span>
-        </div>
-        <button class="action ${isFavorite ? "active" : ""}" data-favorite="${escapeHTML(line.id)}">
-          ${isFavorite ? "★ Favori" : "☆ Ajouter aux favoris"}
-        </button>
-      </div>
-      <p>${escapeHTML([line.start, line.end].filter(Boolean).join(" → "))}</p>
-      ${line.description ? `<p>${escapeHTML(line.description)}</p>` : ""}
-    </article>`;
-}
-
-function renderLines() {
-  const search = $("lineSearch").value.trim().toLowerCase();
-  const type = $("lineTypeFilter").value;
-
-  const filtered = data.lines.filter(line => {
-    const content = [line.number, line.name, line.start, line.end, line.description].join(" ").toLowerCase();
-    return content.includes(search) && (!type || line.type === type);
-  });
-
-  $("lineList").innerHTML = filtered.length
-    ? filtered.map(lineCard).join("")
-    : '<div class="empty">Aucune ligne ne correspond à ta recherche.</div>';
-
-  $("homeLines").innerHTML = data.lines.length
-    ? data.lines.slice(0, 3).map(lineCard).join("")
-    : '<div class="empty">Aucune ligne publiée pour le moment.</div>';
-
-  renderFavorites();
-}
-
-function renderFavorites() {
-  const favorites = getFavorites();
-  const lines = data.lines.filter(line => favorites.includes(line.id));
-
-  $("favoriteList").innerHTML = lines.length
-    ? lines.map(lineCard).join("")
-    : '<div class="empty">Tu n’as pas encore ajouté de ligne favorite.</div>';
-}
-
-function renderStops() {
-  const search = $("stopSearch").value.trim().toLowerCase();
-  const stops = data.stops.filter(stop =>
-    [stop.name, stop.place, stop.description].join(" ").toLowerCase().includes(search)
-  );
-
-  $("stopList").innerHTML = stops.length ? stops.map(stop => `
-    <article class="card stop-card">
-      <div><strong>${escapeHTML(stop.name)}</strong>
-      <div style="color:#758399;margin-top:5px">${escapeHTML([stop.place, stop.description].filter(Boolean).join(" · "))}</div></div>
-    </article>`).join("") : '<div class="empty">Aucun arrêt trouvé.</div>';
-}
-
-function renderSchedules() {
-  const selectedLine = $("scheduleLine").value;
-  const selectedStop = $("scheduleStop").value;
-
-  $("scheduleLine").innerHTML =
-    '<option value="">Toutes les lignes</option>' +
-    data.lines.map(line => `<option value="${escapeHTML(line.id)}">${escapeHTML(line.number)} — ${escapeHTML(line.name)}</option>`).join("");
-
-  $("scheduleStop").innerHTML =
-    '<option value="">Tous les arrêts</option>' +
-    data.stops.map(stop => `<option value="${escapeHTML(stop.id)}">${escapeHTML(stop.name)}</option>`).join("");
-
-  if (data.lines.some(x => x.id === selectedLine)) $("scheduleLine").value = selectedLine;
-  if (data.stops.some(x => x.id === selectedStop)) $("scheduleStop").value = selectedStop;
-
-  const lineId = $("scheduleLine").value;
-  const stopId = $("scheduleStop").value;
-
-  const results = data.schedules
-    .filter(item => (!lineId || item.lineId === lineId) && (!stopId || item.stopId === stopId))
-    .sort((a, b) => a.time.localeCompare(b.time));
-
-  $("scheduleResults").innerHTML = results.length ? `
-    <div class="card">
-      <h3>Passages enregistrés</h3>
-      ${results.map(item => {
-        const line = data.lines.find(x => x.id === item.lineId);
-        const stop = data.stops.find(x => x.id === item.stopId);
-        return `<div class="schedule-row">
-          <div><strong>${escapeHTML(line ? line.number + " — " + line.name : "Ligne inconnue")}</strong>
-          <div>${escapeHTML(stop ? stop.name : "Arrêt inconnu")}</div>
-          <small>${escapeHTML(item.days.join(", "))}</small></div>
-          <span class="schedule-time">${escapeHTML(item.time)}</span>
-        </div>`;
-      }).join("")}
-    </div>` : '<div class="empty">Aucun horaire enregistré pour cette sélection.</div>';
-}
-
-function renderTraffic() {
-  $("trafficList").innerHTML = data.traffic.length ? data.traffic.map(item => {
-    const type = item.type === "Perturbation" ? "perturbation" :
-                 item.type === "Retour à la normale" ? "normal" : "";
-    return `<article class="card notice ${type}">
-      <span class="tag">${escapeHTML(item.type)}</span>
-      <h3>${escapeHTML(item.title)}</h3>
-      <p>${escapeHTML(item.text)}</p>
-    </article>`;
-  }).join("") : '<div class="empty">Aucune information trafic actuellement.</div>';
-
-  $("homeTraffic").innerHTML = data.traffic.length
-    ? data.traffic.slice(0, 2).map(item => `
-      <article class="card notice">
-        <strong>${escapeHTML(item.title)}</strong>
-        <p>${escapeHTML(item.text)}</p>
-      </article>`).join("")
-    : '<div class="empty">Aucune information trafic.</div>';
-}
-
-function renderNews() {
-  $("newsList").innerHTML = data.news.length ? data.news.map(item => `
-    <article class="card">
-      <h3>${escapeHTML(item.title)}</h3>
-      <p>${escapeHTML(item.text)}</p>
-    </article>`).join("") : '<div class="empty">Aucune nouveauté publiée.</div>';
-}
-
-function renderAll() {
-  renderLines();
-  renderStops();
-  renderSchedules();
-  renderTraffic();
-  renderNews();
-}
-
-document.addEventListener("click", event => {
-  const button = event.target.closest("[data-favorite]");
-  if (!button) return;
-
-  const id = button.dataset.favorite;
-  let favorites = getFavorites();
-
-  if (favorites.includes(id)) {
-    favorites = favorites.filter(x => x !== id);
-  } else {
-    favorites.push(id);
-  }
-
-  saveFavorites(favorites);
-  renderAll();
-});
-
-$("lineSearch").addEventListener("input", renderLines);
-$("lineTypeFilter").addEventListener("change", renderLines);
-$("stopSearch").addEventListener("input", renderStops);
-$("scheduleLine").addEventListener("change", renderSchedules);
-$("scheduleStop").addEventListener("change", renderSchedules);
-
-/* Actualisation lorsque l'administration enregistre des changements dans un autre onglet. */
-window.addEventListener("storage", event => {
-  if (event.key === DATA_KEY) {
-    data = loadData();
-    renderAll();
-  }
-});
-
-window.addEventListener("focus", () => {
-  data = loadData();
-  renderAll();
-});
-
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) {
-    data = loadData();
-    renderAll();
-  }
-});
-
+const DATA_KEY="legoVilleMobilitesData_v2",FAVORITES_KEY="legoVilleFavoriteLines_v1",OLD_ROUTES_KEY="legoVilleAdminRoutes_v1",$=id=>document.getElementById(id);
+function readJSON(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch{return null}}
+function normalizeLine(x={}){const n=String(x.number??x.numero??x.name??x.nom??"").trim();return{id:String(x.id||""),number:n,name:String(x.name??x.nom??n),type:String(x.type||"Bus"),start:String(x.start??x.depart??""),end:String(x.end??x.arrivee??""),color:/^#[0-9a-f]{6}$/i.test(x.color??x.couleur??"")?(x.color??x.couleur):"#174b91",description:String(x.description||"")}}
+function normalizeStop(x={}){return{id:String(x.id||""),name:String(x.name??x.nom??"").trim(),place:String(x.place??x.secteur??""),description:String(x.description||"")}}
+function normalizeRoute(x={}){const a=Array.isArray(x.stopIds)?x.stopIds:(Array.isArray(x.arrets)?x.arrets:[]);return{id:String(x.id||""),name:String(x.name??x.nom??"Itinéraire"),lineId:String(x.lineId??x.ligneId??""),direction:String(x.direction||""),description:String(x.description||""),stopIds:a.map(String)}}
+function normalizeData(raw){const d=raw&&typeof raw==="object"?raw:{};return{version:2,lines:(Array.isArray(d.lines)?d.lines:[]).map(normalizeLine),stops:(Array.isArray(d.stops)?d.stops:[]).map(normalizeStop),routes:(Array.isArray(d.routes)?d.routes:[]).map(normalizeRoute),schedules:(Array.isArray(d.schedules)?d.schedules:[]).map(x=>({id:String(x.id||""),lineId:String(x.lineId||""),stopId:String(x.stopId||""),time:String(x.time||""),days:Array.isArray(x.days)?x.days.map(String):[]})),traffic:(Array.isArray(d.traffic)?d.traffic:[]).map(x=>({id:String(x.id||""),title:String(x.title||""),text:String(x.text??x.description??""),type:String(x.type||"Information")})),news:(Array.isArray(d.news)?d.news:[]).map(x=>({id:String(x.id||""),title:String(x.title||""),text:String(x.text??x.description??"")}))}}
+function loadData(){const current=readJSON(DATA_KEY),legacy=readJSON(OLD_ROUTES_KEY);if(current){const merged={...current};if(!Array.isArray(current.routes))merged.routes=Array.isArray(legacy)?legacy:[];const result=normalizeData(merged);if(!Array.isArray(current.routes)){try{localStorage.setItem(DATA_KEY,JSON.stringify(result))}catch(e){console.error(e)}}return result}
+const old=readJSON("legoVilleMobilitesData_v1")||{},lines=readJSON("legoVilleAdminLines_v1"),stops=readJSON("legoVilleAdminStops_v1");const result=normalizeData({...old,lines:Array.isArray(lines)?lines:(old.lines||[]),stops:Array.isArray(stops)?stops:(old.stops||[]),routes:Array.isArray(legacy)?legacy:(old.routes||[])});try{localStorage.setItem(DATA_KEY,JSON.stringify(result))}catch(e){console.error(e)}return result}
+let data=loadData();
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function favorites(){const x=readJSON(FAVORITES_KEY);return Array.isArray(x)?x:[]}function saveFavorites(x){localStorage.setItem(FAVORITES_KEY,JSON.stringify(x))}
+function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));$(p).classList.add("active");document.querySelector(`nav button[data-page="${p}"]`).classList.add("active")}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function lineCard(x){const fav=favorites().includes(x.id);return `<article class="card line-card" style="border-left-color:${esc(x.color)}"><div class="line-top"><div><span class="line-number">${esc(x.number)}</span><strong> — ${esc(x.name)}</strong> <span class="tag">${esc(x.type)}</span></div><button class="action ${fav?"active":""}" data-favorite="${esc(x.id)}">${fav?"★ Favori":"☆ Ajouter aux favoris"}</button></div><p>${esc([x.start,x.end].filter(Boolean).join(" → "))}</p>${x.description?`<p>${esc(x.description)}</p>`:""}</article>`}
+function renderLines(){const q=$("lineSearch").value.trim().toLowerCase(),type=$("lineTypeFilter").value,arr=data.lines.filter(x=>[x.number,x.name,x.start,x.end,x.description].join(" ").toLowerCase().includes(q)&&(!type||x.type===type));$("lineList").innerHTML=arr.length?arr.map(lineCard).join(""):'<div class="empty">Aucune ligne ne correspond à ta recherche.</div>';$("homeLines").innerHTML=data.lines.length?data.lines.slice(0,3).map(lineCard).join(""):'<div class="empty">Aucune ligne publiée pour le moment.</div>';renderFavorites()}
+function renderFavorites(){const arr=data.lines.filter(x=>favorites().includes(x.id));$("favoriteList").innerHTML=arr.length?arr.map(lineCard).join(""):'<div class="empty">Tu n’as pas encore ajouté de ligne favorite.</div>'}
+function renderStops(){const q=$("stopSearch").value.trim().toLowerCase(),arr=data.stops.filter(x=>[x.name,x.place,x.description].join(" ").toLowerCase().includes(q));$("stopList").innerHTML=arr.length?arr.map(x=>`<article class="card stop-card"><div><strong>${esc(x.name)}</strong><div style="color:#758399;margin-top:5px">${esc([x.place,x.description].filter(Boolean).join(" · "))}</div></div></article>`).join(""):'<div class="empty">Aucun arrêt trouvé.</div>'}
+function renderRoutes(){const q=$("routeSearch").value.trim().toLowerCase(),arr=data.routes.filter(r=>{const l=data.lines.find(x=>x.id===r.lineId),stops=r.stopIds.map(id=>data.stops.find(s=>s.id===id)?.name||"").join(" ");return[r.name,r.direction,r.description,l?.number,l?.name,stops].join(" ").toLowerCase().includes(q)});$("routeList").innerHTML=arr.length?arr.map(r=>{const l=data.lines.find(x=>x.id===r.lineId),stops=r.stopIds.map(id=>data.stops.find(s=>s.id===id)).filter(Boolean);return `<article class="card"><div class="line-top"><h3>${esc(r.name)}</h3><span class="tag">${esc(l?l.number+" — "+l.name:"Ligne inconnue")}</span></div>${r.direction?`<p><strong>${esc(r.direction)}</strong></p>`:""}${r.description?`<p>${esc(r.description)}</p>`:""}<div class="route-stops">${stops.length?stops.map((s,i)=>`${i?'<span class="route-arrow">→</span>':""}<span class="route-stop">${esc(s.name)}</span>`).join(""):'<span class="empty">Arrêts non disponibles.</span>'}</div></article>`}).join(""):'<div class="empty">Aucun itinéraire trouvé.</div>'}
+function renderSchedules(){const oldL=$("scheduleLine").value,oldS=$("scheduleStop").value;$("scheduleLine").innerHTML='<option value="">Toutes les lignes</option>'+data.lines.map(x=>`<option value="${esc(x.id)}">${esc(x.number)} — ${esc(x.name)}</option>`).join("");$("scheduleStop").innerHTML='<option value="">Tous les arrêts</option>'+data.stops.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");if(data.lines.some(x=>x.id===oldL))$("scheduleLine").value=oldL;if(data.stops.some(x=>x.id===oldS))$("scheduleStop").value=oldS;const l=$("scheduleLine").value,s=$("scheduleStop").value,arr=data.schedules.filter(x=>(!l||x.lineId===l)&&(!s||x.stopId===s)).sort((a,b)=>a.time.localeCompare(b.time));$("scheduleResults").innerHTML=arr.length?`<div class="card"><h3>Passages enregistrés</h3>${arr.map(x=>{const line=data.lines.find(y=>y.id===x.lineId),stop=data.stops.find(y=>y.id===x.stopId);return `<div class="schedule-row"><div><strong>${esc(line?line.number+" — "+line.name:"Ligne inconnue")}</strong><div>${esc(stop?stop.name:"Arrêt inconnu")}</div><small>${esc(x.days.join(", "))}</small></div><span class="schedule-time">${esc(x.time)}</span></div>`}).join("")}</div>`:'<div class="empty">Aucun horaire enregistré pour cette sélection.</div>'}
+function renderTraffic(){$("trafficList").innerHTML=data.traffic.length?data.traffic.map(x=>{const c=x.type==="Perturbation"?"perturbation":x.type==="Retour à la normale"?"normal":"";return `<article class="card notice ${c}"><span class="tag">${esc(x.type)}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></article>`}).join(""):'<div class="empty">Aucune information trafic actuellement.</div>';$("homeTraffic").innerHTML=data.traffic.length?data.traffic.slice(0,2).map(x=>`<article class="card notice"><strong>${esc(x.title)}</strong><p>${esc(x.text)}</p></article>`).join(""):'<div class="empty">Aucune information trafic.</div>'}
+function renderNews(){$("newsList").innerHTML=data.news.length?data.news.map(x=>`<article class="card"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></article>`).join(""):'<div class="empty">Aucune nouveauté publiée.</div>'}
+function renderAll(){renderLines();renderStops();renderRoutes();renderSchedules();renderTraffic();renderNews()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-favorite]");if(!b)return;const id=b.dataset.favorite;let f=favorites();f=f.includes(id)?f.filter(x=>x!==id):[...f,id];saveFavorites(f);renderAll()});
+$("lineSearch").addEventListener("input",renderLines);$("lineTypeFilter").addEventListener("change",renderLines);$("stopSearch").addEventListener("input",renderStops);$("routeSearch").addEventListener("input",renderRoutes);$("scheduleLine").addEventListener("change",renderSchedules);$("scheduleStop").addEventListener("change",renderSchedules);
+window.addEventListener("storage",e=>{if(e.key===DATA_KEY){data=loadData();renderAll()}});
+window.addEventListener("focus",()=>{data=loadData();renderAll()});document.addEventListener("visibilitychange",()=>{if(!document.hidden){data=loadData();renderAll()}});
 renderAll();
-</script>
-</body>
-</html>
+</script></body></html>
