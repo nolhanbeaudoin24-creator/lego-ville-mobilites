@@ -4,201 +4,204 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#174b91">
+  <meta name="description" content="Toutes les informations du réseau fictif LEGO Ville Mobilités : lignes, arrêts, favoris et informations trafic.">
   <title>LEGO Ville Mobilités — Se déplacer</title>
   <style>
     :root {
-      --blue: #174b91;
-      --blue-deep: #103568;
-      --blue-mid: #2868b5;
-      --yellow: #ffd84d;
-      --ink: #142b49;
-      --muted: #68788d;
-      --paper: #f4f7fb;
-      --line: #dce4ee;
-      --white: #fff;
+      --blue:#174b91; --blue-deep:#103568; --blue-mid:#2868b5;
+      --yellow:#ffd84d; --ink:#142b49; --muted:#68788d;
+      --paper:#f4f7fb; --line:#dce4ee; --white:#fff;
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--paper); }
-    a { color: inherit; text-decoration: none; }
-    .header { background: white; border-bottom: 1px solid #e7edf4; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:var(--paper); }
+    a { color:inherit; text-decoration:none; }
+    button,input,select { font:inherit; }
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
+      outline:3px solid #78aaf0; outline-offset:3px;
+    }
+    .header { background:#fff; border-bottom:1px solid #e7edf4; }
     .header-inner {
-      max-width: 1320px; min-height: 88px; margin: auto; padding: 14px 28px;
-      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      max-width:1320px; min-height:88px; margin:auto; padding:14px 28px;
+      display:flex; align-items:center; justify-content:space-between; gap:24px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; min-width: 220px; }
+    .brand { display:flex; align-items:center; gap:12px; min-width:220px; }
     .brand-mark {
-      width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
-      color: white; font-weight: 900; font-size: 17px; background: var(--blue);
-      box-shadow: inset 0 -5px 0 rgba(0,0,0,.12);
+      width:48px; height:48px; border-radius:14px; display:grid; place-items:center;
+      color:#fff; font-weight:900; font-size:17px; background:var(--blue);
+      box-shadow:inset 0 -5px 0 rgba(0,0,0,.12);
     }
-    .brand-name { font-weight: 800; font-size: 19px; line-height: 1.1; }
-    .brand-name span { display: block; color: var(--blue); font-size: 12px; letter-spacing: .11em; text-transform: uppercase; margin-top: 5px; }
-    nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 5px; }
-    nav a { padding: 12px 13px; border-radius: 9px; font-size: 14px; font-weight: 700; color: #253c59; }
-    nav a:hover, nav a.active { background: #eaf2ff; color: var(--blue); }
-    .account-link { background: var(--blue); color: white; padding: 13px 18px; border-radius: 28px; font-weight: 700; font-size: 14px; white-space: nowrap; }
-    .account-link:hover { background: var(--blue-deep); }
+    .brand-name { font-weight:800; font-size:19px; line-height:1.1; }
+    .brand-name span {
+      display:block; color:var(--blue); font-size:12px; letter-spacing:.11em;
+      text-transform:uppercase; margin-top:5px;
+    }
+    nav { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:5px; }
+    nav a { padding:12px 13px; border-radius:9px; font-size:14px; font-weight:700; color:#253c59; }
+    nav a:hover,nav a.active { background:#eaf2ff; color:var(--blue); }
     .alert {
-      background: #fff4c8; color: #594715; padding: 12px 28px; text-align: center;
-      font-size: 14px; font-weight: 700; border-bottom: 1px solid #f1df9a;
+      background:#fff4c8; color:#594715; padding:12px 28px; text-align:center;
+      font-size:14px; font-weight:700; border-bottom:1px solid #f1df9a;
     }
     .hero {
-      min-height: 565px; position: relative; overflow: hidden; isolation: isolate;
-      display: flex; align-items: center; padding: 54px max(5vw, 28px);
-      background: linear-gradient(115deg, #103568 0%, #174b91 58%, #2868b5 100%);
+      min-height:565px; position:relative; overflow:hidden; isolation:isolate;
+      display:flex; align-items:center; padding:54px max(5vw,28px);
+      background:linear-gradient(115deg,#103568 0%,#174b91 58%,#2868b5 100%);
     }
     .hero::before {
-      content: ""; position: absolute; inset: 0; z-index: -1;
-      background-image: radial-gradient(rgba(255,255,255,.18) 17%, transparent 19%);
-      background-size: 31px 31px; opacity: .95;
+      content:""; position:absolute; inset:0; z-index:-1;
+      background-image:radial-gradient(rgba(255,255,255,.18) 17%,transparent 19%);
+      background-size:31px 31px; opacity:.95;
     }
     .hero::after {
-      content: ""; position: absolute; z-index: -1; width: 520px; height: 520px;
-      right: -100px; bottom: -270px; border: 65px solid rgba(255,216,77,.16);
-      border-radius: 50%; box-shadow: 0 0 0 48px rgba(255,255,255,.05), 0 0 0 105px rgba(255,255,255,.035);
+      content:""; position:absolute; z-index:-1; width:520px; height:520px;
+      right:-100px; bottom:-270px; border:65px solid rgba(255,216,77,.16);
+      border-radius:50%; box-shadow:0 0 0 48px rgba(255,255,255,.05),0 0 0 105px rgba(255,255,255,.035);
     }
     .hero-inner {
-      width: 100%; max-width: 1320px; margin: auto; display: grid;
-      grid-template-columns: minmax(360px, 570px) minmax(280px, 1fr);
-      align-items: center; gap: clamp(35px, 7vw, 105px);
+      width:100%; max-width:1320px; margin:auto; display:grid;
+      grid-template-columns:minmax(360px,570px) minmax(280px,1fr);
+      align-items:center; gap:clamp(35px,7vw,105px);
     }
     .journey-card {
-      background: white; border-radius: 26px; padding: 28px;
-      box-shadow: 0 22px 55px rgba(4,22,48,.28); width: 100%;
+      background:#fff; border-radius:26px; padding:28px;
+      box-shadow:0 22px 55px rgba(4,22,48,.28); width:100%;
     }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border-bottom: 1px solid #e7edf4; margin-bottom: 24px; }
+    .tabs { display:grid; grid-template-columns:1fr 1fr; gap:12px; border-bottom:1px solid #e7edf4; margin-bottom:24px; }
     .tab {
-      border: 0; border-radius: 0; background: transparent; color: #263b57;
-      padding: 8px 4px 17px; margin: 0; font-size: 20px; font-weight: 800;
-      border-bottom: 5px solid transparent; cursor: pointer;
+      border:0; border-radius:0; background:transparent; color:#263b57;
+      padding:8px 4px 17px; margin:0; font-size:20px; font-weight:800;
+      border-bottom:5px solid transparent; cursor:pointer;
     }
-    .tab.active { color: var(--blue); border-bottom-color: var(--blue); }
-    .tab:hover { transform: none; filter: none; }
-    .field { margin: 15px 0; }
-    .field label { display: block; font-size: 13px; font-weight: 700; margin: 0 0 7px 3px; color: #53657b; }
-    .field select, .field input {
-      width: 100%; height: 54px; border: 1px solid #aeb8c5; border-radius: 28px;
-      background: white; padding: 0 18px; font-size: 16px; color: var(--ink); outline: none;
+    .tab.active { color:var(--blue); border-bottom-color:var(--blue); }
+    .field { margin:15px 0; }
+    .field label,.timetable-search-field label {
+      display:block; font-size:13px; font-weight:700; margin:0 0 7px 3px; color:#53657b;
     }
-    .field select:focus, .field input:focus { border: 2px solid var(--blue-mid); }
+    .field select,.field input,.timetable-search-field input {
+      width:100%; height:54px; border:1px solid #aeb8c5; border-radius:28px;
+      background:#fff; padding:0 18px; font-size:16px; color:var(--ink); outline:none;
+    }
+    .field select:focus,.field input:focus,.timetable-search-field input:focus { border:2px solid var(--blue-mid); }
     .submit {
-      width: 100%; border: 0; border-radius: 28px; margin-top: 13px; padding: 17px;
-      background: var(--yellow); color: #3b3214; font-size: 16px; font-weight: 800;
-      cursor: pointer; transition: .15s;
+      width:100%; border:0; border-radius:28px; margin-top:13px; padding:17px;
+      background:var(--yellow); color:#3b3214; font-size:16px; font-weight:800;
+      cursor:pointer; transition:.15s;
     }
-    .submit:hover { background: #ffcf24; transform: translateY(-1px); }
-    .hero-copy { color: white; max-width: 550px; }
+    .submit:hover { background:#ffcf24; transform:translateY(-1px); }
+    .hero-copy { color:#fff; max-width:550px; }
     .eyebrow {
-      display: inline-block; padding: 8px 13px; border: 1px solid rgba(255,255,255,.35);
-      background: rgba(255,255,255,.12); border-radius: 30px; font-size: 12px;
-      font-weight: 800; text-transform: uppercase; letter-spacing: .1em;
+      display:inline-block; padding:8px 13px; border:1px solid rgba(255,255,255,.35);
+      background:rgba(255,255,255,.12); border-radius:30px; font-size:12px;
+      font-weight:800; text-transform:uppercase; letter-spacing:.1em;
     }
-    h1 { font-size: clamp(36px, 4.2vw, 58px); line-height: 1.04; margin: 20px 0 18px; letter-spacing: -.035em; }
-    h1 span { color: var(--yellow); }
-    .hero-copy p { max-width: 470px; font-size: 17px; line-height: 1.65; color: #e0ebfa; }
-    .transport-tags { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 25px; }
-    .transport-tags span { padding: 9px 14px; border-radius: 30px; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.16); font-size: 13px; font-weight: 700; }
+    h1 { font-size:clamp(36px,4.2vw,58px); line-height:1.04; margin:20px 0 18px; letter-spacing:-.035em; }
+    h1 span { color:var(--yellow); }
+    .hero-copy p { max-width:470px; font-size:17px; line-height:1.65; color:#e0ebfa; }
+    .transport-tags { display:flex; gap:10px; flex-wrap:wrap; margin-top:25px; }
+    .transport-tags span {
+      padding:9px 14px; border-radius:30px; background:rgba(255,255,255,.15);
+      border:1px solid rgba(255,255,255,.16); font-size:13px; font-weight:700;
+    }
     .feedback {
-      display: none; margin-top: 16px; padding: 13px 15px; border-radius: 12px;
-      background: #edf5ff; color: #173d6c; font-size: 14px; line-height: 1.5;
+      display:none; margin-top:16px; padding:13px 15px; border-radius:12px;
+      background:#edf5ff; color:#173d6c; font-size:14px; line-height:1.5;
     }
-    main { max-width: 1320px; margin: 0 auto; padding: 35px 28px 65px; }
-    .section-title { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 8px 0 17px; }
-    .section-title h2 { margin: 0; font-size: 25px; }
-    .section-title a { color: var(--blue); font-weight: 700; font-size: 14px; }
+    main { max-width:1320px; margin:0 auto; padding:35px 28px 65px; }
+    main section { scroll-margin-top:20px; }
+    .section-title { display:flex; align-items:center; justify-content:space-between; gap:15px; margin:8px 0 17px; }
+    .section-title h2 { margin:0; font-size:25px; }
+    .section-title a { color:var(--blue); font-weight:700; font-size:14px; }
     .status {
-      display: flex; align-items: center; gap: 14px; background: white; padding: 19px 21px;
-      border: 1px solid #e2e9f1; border-left: 5px solid #2aa477; border-radius: 13px;
+      display:flex; align-items:center; gap:14px; background:#fff; padding:19px 21px;
+      border:1px solid #e2e9f1; border-left:5px solid #2aa477; border-radius:13px;
     }
-    .status-mark { width: 12px; height: 12px; border-radius: 50%; background: #2aa477; flex: 0 0 12px; }
-    .status strong { display: block; margin-bottom: 4px; }
-    .status p { color: var(--muted); font-size: 13px; margin: 0; }
-    .network-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .network-card { background: white; border: 1px solid #e2e9f1; border-radius: 15px; padding: 19px; }
-    .network-card h3 { margin: 13px 0 7px; font-size: 17px; }
-    .network-card p { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0; }
-    .line-badge { display: inline-flex; min-width: 43px; height: 36px; padding: 0 10px; align-items: center; justify-content: center; border-radius: 9px; background: var(--blue); color: white; font-weight: 800; }
-    .network-card .line-details { margin-top: 9px; }
-    .line-card { border: 1px solid #e2e9f1; border-radius: 12px; padding: 16px; background: white; }
-    .line-card + .line-card { margin-top: 12px; }
-    .line-card-top { display: flex; align-items: center; gap: 12px; }
-    .line-card h3 { margin: 0 0 5px; }
-    .line-card p { margin: 0; }
-    .line-card .line-description { margin-top: 10px; }
-    .line-heading { flex: 1; min-width: 0; }
+    .status-mark { width:12px; height:12px; border-radius:50%; background:#2aa477; flex:0 0 12px; }
+    .status strong { display:block; margin-bottom:4px; }
+    .status p { color:var(--muted); font-size:13px; margin:0; }
+    .network-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .network-card { background:#fff; border:1px solid #e2e9f1; border-radius:15px; padding:19px; min-width:0; }
+    .network-card h3 { margin:0 0 13px; font-size:17px; }
+    .network-card p { color:var(--muted); font-size:13px; line-height:1.5; margin:0; }
+    .line-badge {
+      display:inline-flex; min-width:43px; min-height:36px; padding:0 10px;
+      align-items:center; justify-content:center; border-radius:9px;
+      background:var(--blue); color:#fff; font-weight:800;
+    }
+    .line-card { border:1px solid #e2e9f1; border-radius:12px; padding:16px; background:#fff; }
+    .line-card + .line-card { margin-top:12px; }
+    .line-card-top { display:flex; align-items:center; gap:12px; }
+    .line-card h3 { margin:0 0 5px; }
+    .line-card p { margin:0; }
+    .line-card .line-description { margin-top:10px; color:var(--muted); font-size:13px; line-height:1.5; }
+    .line-heading { flex:1; min-width:0; }
     .favorite-button {
-      flex: 0 0 42px; width: 42px; height: 42px;
-      border: 1px solid #dce4ee; border-radius: 50%;
-      background: #f8faff; color: #7b899a;
-      font-size: 25px; line-height: 1; cursor: pointer;
-      display: grid; place-items: center; transition: .15s;
+      flex:0 0 42px; width:42px; height:42px; border:1px solid #dce4ee;
+      border-radius:50%; background:#f8faff; color:#7b899a; font-size:25px;
+      line-height:1; cursor:pointer; display:grid; place-items:center; transition:.15s;
     }
-    .favorite-button:hover { background: #fff7d6; border-color: #e5bd36; color: #bd8c00; }
-    .favorite-button.is-favorite {
-      color: #d69e00; background: #fff7d6; border-color: #e5bd36;
-    }
-    .favorite-button:focus-visible { outline: 3px solid #2868b5; outline-offset: 3px; }
-    .timetable-search-field { margin: 18px 0 8px; }
-    .timetable-search-field[hidden] { display: none; }
-    .timetable-search-field label { display: block; font-size: 13px; font-weight: 700; margin: 0 0 7px 3px; color: #53657b; }
-    .timetable-search-field input { width: 100%; height: 56px; border: 1px solid #aeb8c5; border-radius: 28px; background: white; padding: 0 20px; font-size: 16px; color: var(--ink); outline: none; }
-    .timetable-search-field input:focus { border: 2px solid var(--blue-mid); }
-    .timetable-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 14px 0 4px; color: var(--ink); font-size: 13px; font-weight: 700; }
-    .timetable-example { border: 1px solid #c9d7e8; border-radius: 22px; background: #edf4ff; color: var(--blue-deep); padding: 8px 13px; cursor: pointer; font-weight: 700; }
-    .timetable-example:hover { background: #dceaff; }
-    .timetable-results { display: none; margin-top: 18px; padding: 17px; border: 1px solid #c8dcf7; border-radius: 15px; background: white; }
-    .timetable-results.visible { display: block; }
-    .timetable-result { display: flex; align-items: center; gap: 13px; padding: 13px 0; border-bottom: 1px solid #e7edf4; }
-    .timetable-result:last-child { border-bottom: 0; }
-    .timetable-result-main { flex: 1; min-width: 0; }
-    .timetable-result-main strong { display: block; margin-bottom: 5px; }
-    .timetable-result-main p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
-    .timetable-note { margin-top: 13px; padding: 12px 14px; border-radius: 11px; background: #edf5ff; color: #173d6c; font-size: 13px; line-height: 1.5; }
-    .timetable-empty { padding: 15px; border-radius: 11px; background: #f8faff; color: var(--muted); line-height: 1.5; }
-    @media (max-width: 620px) { .timetable-result { align-items: flex-start; } }
-    .dynamic-list { display: grid; gap: 12px; }
+    .favorite-button:hover,.favorite-button.is-favorite { color:#bd8c00; background:#fff7d6; border-color:#e5bd36; }
+    .dynamic-list { display:grid; gap:12px; }
     .empty-message {
-      background: #f8faff; border: 1px dashed #cbd5e1; border-radius: 12px;
-      padding: 20px; color: var(--muted); text-align: center; line-height: 1.5;
+      background:#f8faff; border:1px dashed #cbd5e1; border-radius:12px;
+      padding:20px; color:var(--muted); text-align:center; line-height:1.5;
     }
-    .traffic-entry, .news-entry, .stop-entry {
-      background: white; border: 1px solid #e2e9f1; border-radius: 12px;
-      padding: 15px; margin-top: 10px;
+    .traffic-entry,.news-entry,.stop-entry {
+      background:#fff; border:1px solid #e2e9f1; border-radius:12px;
+      padding:15px; margin-top:10px;
     }
-    .traffic-entry strong, .news-entry strong, .stop-entry strong { display: block; margin-bottom: 6px; }
-    .entry-meta { color: var(--muted); font-size: 12px; margin-bottom: 7px; }
-    .traffic-entry p, .news-entry p, .stop-entry p { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0; }
-    footer { background: #0e2f5b; color: #dce8f8; padding: 24px 28px; }
-    .footer-inner { max-width: 1320px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; font-size: 13px; }
-    .admin-link { color: var(--yellow); font-weight: 800; }
-    @media (max-width: 950px) {
-      .header-inner { flex-wrap: wrap; }
-      .hero-inner { grid-template-columns: 1fr; max-width: 650px; }
-      .hero { padding-top: 38px; padding-bottom: 45px; }
-      .hero-copy { grid-row: 1; }
+    .traffic-entry strong,.news-entry strong,.stop-entry strong { display:block; margin-bottom:6px; }
+    .entry-meta { color:var(--muted); font-size:12px; margin-bottom:7px; }
+    .traffic-entry p,.news-entry p,.stop-entry p { color:var(--muted); font-size:13px; line-height:1.5; margin:0; }
+    .timetable-search-field { margin:18px 0 8px; }
+    .timetable-search-field[hidden],.field[hidden],.submit[hidden] { display:none !important; }
+    .timetable-examples { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin:14px 0 4px; color:var(--ink); font-size:13px; font-weight:700; }
+    .timetable-example {
+      border:1px solid #c9d7e8; border-radius:22px; background:#edf4ff;
+      color:var(--blue-deep); padding:8px 13px; cursor:pointer; font-weight:700;
     }
-    @media (max-width: 620px) {
-      .header-inner { padding: 13px 16px; }
-      nav { justify-content: flex-start; }
-      nav a { padding: 9px; font-size: 12px; }
-      .account-link { display: none; }
-      .hero { padding: 28px 15px; }
-      .journey-card { padding: 20px; border-radius: 20px; }
-      .tab { font-size: 16px; }
-      main { padding: 27px 15px 45px; }
-      .network-grid { grid-template-columns: 1fr; }
+    .timetable-example:hover { background:#dceaff; }
+    .timetable-results { display:none; margin-top:18px; padding:17px; border:1px solid #c8dcf7; border-radius:15px; background:#fff; }
+    .timetable-results.visible { display:block; }
+    .timetable-results h3 { font-size:16px; margin:8px 0; }
+    .timetable-result { display:flex; align-items:center; gap:13px; padding:13px 0; border-bottom:1px solid #e7edf4; }
+    .timetable-result:last-child { border-bottom:0; }
+    .timetable-result-main { flex:1; min-width:0; }
+    .timetable-result-main strong { display:block; margin-bottom:5px; }
+    .timetable-result-main p { margin:0; color:var(--muted); font-size:13px; line-height:1.45; }
+    .timetable-note { margin-top:13px; padding:12px 14px; border-radius:11px; background:#edf5ff; color:#173d6c; font-size:13px; line-height:1.5; }
+    .timetable-empty { padding:15px; border-radius:11px; background:#f8faff; color:var(--muted); line-height:1.5; }
+    footer { background:#0e2f5b; color:#dce8f8; padding:24px 28px; }
+    .footer-inner { max-width:1320px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap; font-size:13px; }
+    @media (max-width:950px) {
+      .header-inner { flex-wrap:wrap; }
+      .hero-inner { grid-template-columns:1fr; max-width:650px; }
+      .hero { padding-top:38px; padding-bottom:45px; }
+      .hero-copy { grid-row:1; }
+    }
+    @media (max-width:620px) {
+      .header-inner { padding:13px 16px; }
+      nav { justify-content:flex-start; }
+      nav a { padding:9px; font-size:12px; }
+      .hero { padding:28px 15px; }
+      .hero-inner { grid-template-columns:minmax(0,1fr); }
+      .journey-card { padding:20px; border-radius:20px; }
+      .tab { font-size:16px; }
+      main { padding:27px 15px 45px; }
+      .network-grid { grid-template-columns:1fr; }
+      .timetable-result { align-items:flex-start; }
     }
   </style>
 </head>
 <body>
   <header class="header">
     <div class="header-inner">
-      <a class="brand" href="index(2).html" aria-label="LEGO Ville Mobilités, accueil">
+      <a class="brand" href="index.html" aria-label="LEGO Ville Mobilités, accueil">
         <span class="brand-mark">LV</span>
         <span class="brand-name">LEGO Ville <span>Mobilités</span></span>
       </a>
       <nav aria-label="Navigation principale">
-        <a class="active" href="index(2).html">Accueil</a>
+        <a class="active" href="index.html">Accueil</a>
         <a href="#lignes">Lignes</a>
         <a href="#favoris">Mes favoris</a>
         <a href="#arrets">Arrêts</a>
@@ -206,7 +209,6 @@
         <a href="#trafic">Trafic</a>
         <a href="#nouveautes">Nouveautés</a>
       </nav>
-      <a class="account-link" href="administrateur.html">Espace admin</a>
     </div>
   </header>
 
@@ -217,6 +219,7 @@
           <button class="tab active" id="routeTab" type="button" role="tab" aria-selected="true">Itinéraire</button>
           <button class="tab" id="timeTab" type="button" role="tab" aria-selected="false">Horaires</button>
         </div>
+
         <div class="timetable-search-field" id="timetableSearchField" hidden>
           <label for="timetableSearch">Ligne ou arrêt</label>
           <input id="timetableSearch" type="search" placeholder="Rechercher une ligne ou un arrêt..." autocomplete="off">
@@ -228,6 +231,7 @@
           </div>
           <div class="timetable-results" id="timetableResults" aria-live="polite"></div>
         </div>
+
         <div class="field" id="departureField">
           <label for="departure">Départ</label>
           <select id="departure" required>
@@ -240,12 +244,8 @@
             <option value="">Choisir un arrêt...</option>
           </select>
         </div>
-        <div class="field" id="dateField" hidden>
-          <label for="travelDate">Date du déplacement</label>
-          <input id="travelDate" type="date">
-        </div>
         <button class="submit" id="searchButton" type="submit">Rechercher un itinéraire</button>
-        <div class="feedback" id="feedback" role="status"></div>
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
       </form>
 
       <div class="hero-copy">
@@ -263,34 +263,22 @@
       <div id="trafficContent">
         <div class="status">
           <span class="status-mark"></span>
-          <div>
-            <strong>Aucune perturbation renseignée</strong>
-            <p>Les alertes du réseau apparaîtront dans cet espace.</p>
-          </div>
+          <div><strong>Aucune perturbation renseignée</strong><p>Les alertes du réseau apparaîtront dans cet espace.</p></div>
         </div>
       </div>
     </section>
 
     <section id="favoris" style="margin-top:36px">
-      <div class="section-title">
-        <h2>Mes lignes favorites</h2>
-        <a href="#lignes">Voir toutes les lignes</a>
-      </div>
+      <div class="section-title"><h2>Mes lignes favorites</h2><a href="#lignes">Voir toutes les lignes</a></div>
       <div id="favoritesContent" class="dynamic-list">
-        <div class="empty-message">
-          Tu n'as pas encore ajouté de ligne favorite.<br>
-          Clique sur l'étoile d'une ligne pour la retrouver ici.
-        </div>
+        <div class="empty-message">Tu n'as pas encore ajouté de ligne favorite. Clique sur l'étoile d'une ligne pour la retrouver ici.</div>
       </div>
     </section>
 
     <section id="lignes" style="margin-top:36px">
       <div class="section-title"><h2>Les lignes du réseau</h2><a href="#lignes">Toutes les lignes</a></div>
       <div id="linesContent" class="dynamic-list">
-        <div class="empty-message">
-          Aucune ligne publiée pour le moment.<br>
-          Les lignes apparaîtront ici lorsque tu les auras créées depuis le Centre de contrôle ou l'Administration.
-        </div>
+        <div class="empty-message">Aucune ligne publiée pour le moment.</div>
       </div>
     </section>
 
@@ -299,19 +287,15 @@
       <div class="network-grid">
         <article class="network-card">
           <h3>Arrêts</h3>
-          <div id="stopsContent">
-            <p>Consultez les arrêts desservis par les lignes du réseau.</p>
-          </div>
+          <div id="stopsContent"><p>Consultez les arrêts desservis par les lignes du réseau.</p></div>
         </article>
         <article class="network-card">
           <h3>Horaires</h3>
-          <p>Préparez votre déplacement en consultant les horaires.</p>
+          <p>Préparez votre déplacement en consultant les horaires. Les heures de passage seront affichées lorsqu'elles seront disponibles.</p>
         </article>
         <article class="network-card" id="nouveautes">
           <h3>Nouveautés</h3>
-          <div id="newsContent">
-            <p>Retrouvez ici les actualités et les évolutions du réseau.</p>
-          </div>
+          <div id="newsContent"><p>Retrouvez ici les actualités et les évolutions du réseau.</p></div>
         </article>
       </div>
     </section>
@@ -320,27 +304,32 @@
   <footer>
     <div class="footer-inner">
       <span>© <span id="year"></span> LEGO Ville Mobilités · Réseau fictif</span>
-      <a class="admin-link" href="administrateur.html">Accès administrateur</a>
+      <span>Espace voyageurs</span>
     </div>
   </footer>
 
   <script>
+    "use strict";
+
     const LINES_KEY = "legoVilleAdminLines_v1";
     const DATA_KEY = "legoVilleMobilitesData_v1";
+    const ADMIN_STOPS_KEY = "legoVilleAdminStops_v1";
     const FAVORITES_KEY = "legoVilleFavoriteLines_v1";
 
-    const routeTab = document.getElementById("routeTab");
-    const timeTab = document.getElementById("timeTab");
-    const arrivalField = document.getElementById("arrivalField");
-    const departureField = document.getElementById("departureField");
-    const dateField = document.getElementById("dateField");
-    const timetableSearchField = document.getElementById("timetableSearchField");
-    const timetableSearch = document.getElementById("timetableSearch");
-    const timetableResults = document.getElementById("timetableResults");
-    const searchButton = document.getElementById("searchButton");
-    const arrival = document.getElementById("arrival");
-    const travelDate = document.getElementById("travelDate");
-    const feedback = document.getElementById("feedback");
+    const elements = {
+      routeTab: document.getElementById("routeTab"),
+      timeTab: document.getElementById("timeTab"),
+      departureField: document.getElementById("departureField"),
+      arrivalField: document.getElementById("arrivalField"),
+      timetableSearchField: document.getElementById("timetableSearchField"),
+      timetableSearch: document.getElementById("timetableSearch"),
+      timetableResults: document.getElementById("timetableResults"),
+      searchButton: document.getElementById("searchButton"),
+      departure: document.getElementById("departure"),
+      arrival: document.getElementById("arrival"),
+      feedback: document.getElementById("feedback"),
+      journeyForm: document.getElementById("journeyForm")
+    };
 
     let searchMode = "route";
 
@@ -353,14 +342,12 @@
       "Sanvic Église"
     ];
 
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+    document.getElementById("year").textContent = new Date().getFullYear();
 
     function readJSON(key, fallback) {
       try {
         const value = localStorage.getItem(key);
-        if (value === null) return fallback;
-        return JSON.parse(value);
+        return value === null ? fallback : JSON.parse(value);
       } catch (error) {
         console.error("Erreur de lecture :", key, error);
         return fallback;
@@ -370,27 +357,73 @@
     function createElement(tag, className, text) {
       const element = document.createElement(tag);
       if (className) element.className = className;
-      if (text !== undefined) element.textContent = text;
+      if (text !== undefined && text !== null) element.textContent = String(text);
       return element;
     }
 
     function getLines() {
       const lines = readJSON(LINES_KEY, []);
-      return Array.isArray(lines) ? lines : [];
+      return Array.isArray(lines) ? lines.filter(line => line && typeof line === "object") : [];
+    }
+
+    function normalizeStop(stop) {
+      if (!stop || typeof stop !== "object") return null;
+      const name = String(stop.nom ?? stop.name ?? "").trim();
+      if (!name) return null;
+
+      const place = String(stop.secteur ?? stop.place ?? "").trim();
+      let description = stop.description ?? "";
+      if (Array.isArray(stop.lignes) && stop.lignes.length) {
+        const lineNames = stop.lignes.map(item => {
+          if (item && typeof item === "object") {
+            return item.numero ?? item.nom ?? item.name ?? "";
+          }
+          return item;
+        }).filter(Boolean).map(String);
+        if (lineNames.length) {
+          description = [String(description).trim(), "Lignes : " + lineNames.join(", ")]
+            .filter(Boolean).join(" · ");
+        }
+      }
+
+      return {
+        id: stop.id ?? null,
+        name,
+        place,
+        description: String(description || "").trim()
+      };
     }
 
     function getOtherData() {
       const data = readJSON(DATA_KEY, {});
+      const safeData = data && typeof data === "object" && !Array.isArray(data) ? data : {};
+      const legacyStops = Array.isArray(safeData.stops) ? safeData.stops : [];
+      const adminStops = readJSON(ADMIN_STOPS_KEY, []);
+      const allStops = [
+        ...(Array.isArray(adminStops) ? adminStops : []),
+        ...legacyStops
+      ].map(normalizeStop).filter(Boolean);
+
+      const uniqueStops = [];
+      const seenStops = new Set();
+      allStops.forEach(stop => {
+        const key = normalizeSearch(stop.name);
+        if (key && !seenStops.has(key)) {
+          seenStops.add(key);
+          uniqueStops.push(stop);
+        }
+      });
+
       return {
-        stops: Array.isArray(data.stops) ? data.stops : [],
-        traffic: Array.isArray(data.traffic) ? data.traffic : [],
-        news: Array.isArray(data.news) ? data.news : []
+        stops: uniqueStops,
+        traffic: Array.isArray(safeData.traffic) ? safeData.traffic : [],
+        news: Array.isArray(safeData.news) ? safeData.news : []
       };
     }
 
     function getFavorites() {
       const favorites = readJSON(FAVORITES_KEY, []);
-      return Array.isArray(favorites) ? favorites : [];
+      return Array.isArray(favorites) ? favorites.map(String) : [];
     }
 
     function saveFavorites(favorites) {
@@ -423,49 +456,31 @@
       return /^#[0-9a-fA-F]{6}$/.test(color) ? color : "#174b91";
     }
 
-    /* IDENTIFIANT STABLE D'UNE LIGNE */
-
     function getLineKey(line) {
-      if (line.id !== undefined && line.id !== null) {
-        return "id:" + String(line.id);
-      }
-
+      if (line.id !== undefined && line.id !== null) return "id:" + String(line.id);
       return "line:" + JSON.stringify([
-        getLineNumber(line),
-        getLineName(line),
-        getLineStart(line),
-        getLineEnd(line)
+        getLineNumber(line), getLineName(line), getLineStart(line), getLineEnd(line)
       ]);
-    }
-
-    /* AJOUT / RETRAIT DES FAVORIS */
-
-    function toggleFavorite(line) {
-      const key = getLineKey(line);
-      const favorites = getFavorites();
-      const index = favorites.indexOf(key);
-
-      if (index === -1) {
-        favorites.push(key);
-      } else {
-        favorites.splice(index, 1);
-      }
-
-      saveFavorites(favorites);
-      renderLines();
-      renderFavorites();
     }
 
     function isFavorite(line) {
       return getFavorites().includes(getLineKey(line));
     }
 
-    /* CRÉATION D'UNE CARTE DE LIGNE */
+    function toggleFavorite(line) {
+      const key = getLineKey(line);
+      const favorites = getFavorites();
+      const index = favorites.indexOf(key);
+      if (index === -1) favorites.push(key);
+      else favorites.splice(index, 1);
+      saveFavorites(favorites);
+      renderLines();
+      renderFavorites();
+    }
 
     function createLineCard(line) {
       const card = createElement("article", "line-card");
       const top = createElement("div", "line-card-top");
-
       const badge = createElement("span", "line-badge", getLineNumber(line));
       badge.style.backgroundColor = getLineColor(line);
 
@@ -473,218 +488,126 @@
       heading.appendChild(createElement("h3", "", getLineName(line)));
 
       const type = line.type ? String(line.type) : "Transport";
-      const terminus = [getLineStart(line), getLineEnd(line)]
-        .filter(Boolean)
-        .join(" → ");
-
-      heading.appendChild(createElement(
-        "p",
-        "",
-        terminus ? type + " · " + terminus : type
-      ));
+      const terminus = [getLineStart(line), getLineEnd(line)].filter(Boolean).join(" → ");
+      heading.appendChild(createElement("p", "", terminus ? type + " · " + terminus : type));
 
       const favorite = isFavorite(line);
-      const favoriteButton = createElement(
-        "button",
-        "favorite-button" + (favorite ? " is-favorite" : ""),
-        favorite ? "★" : "☆"
-      );
-
+      const favoriteButton = createElement("button", "favorite-button" + (favorite ? " is-favorite" : ""), favorite ? "★" : "☆");
       favoriteButton.type = "button";
       favoriteButton.setAttribute("aria-pressed", String(favorite));
-      favoriteButton.setAttribute(
-        "aria-label",
-        favorite
-          ? "Retirer la ligne " + getLineNumber(line) + " des favoris"
-          : "Ajouter la ligne " + getLineNumber(line) + " aux favoris"
-      );
-      favoriteButton.title = favorite
-        ? "Retirer des favoris"
-        : "Ajouter aux favoris";
-
-      favoriteButton.addEventListener("click", () => {
-        toggleFavorite(line);
-      });
+      favoriteButton.setAttribute("aria-label", favorite
+        ? "Retirer la ligne " + getLineNumber(line) + " des favoris"
+        : "Ajouter la ligne " + getLineNumber(line) + " aux favoris");
+      favoriteButton.title = favorite ? "Retirer des favoris" : "Ajouter aux favoris";
+      favoriteButton.addEventListener("click", () => toggleFavorite(line));
 
       top.append(badge, heading, favoriteButton);
       card.appendChild(top);
 
       if (line.description) {
-        card.appendChild(createElement(
-          "p",
-          "line-description",
-          String(line.description)
-        ));
+        card.appendChild(createElement("p", "line-description", line.description));
       }
-
       return card;
     }
-
-    /* AFFICHAGE DES LIGNES */
 
     function renderLines() {
       const container = document.getElementById("linesContent");
       const lines = getLines();
-
       container.replaceChildren();
 
-      if (lines.length === 0) {
-        container.appendChild(createElement(
-          "div",
-          "empty-message",
-          "Aucune ligne publiée pour le moment. Les lignes apparaîtront ici lorsque tu les auras créées depuis le Centre de contrôle ou l'Administration."
-        ));
+      if (!lines.length) {
+        container.appendChild(createElement("div", "empty-message", "Aucune ligne publiée pour le moment. Les lignes apparaîtront ici lorsqu'elles seront enregistrées dans le Centre de contrôle ou l'Administration."));
         return;
       }
-
-      lines.forEach(line => {
-        container.appendChild(createLineCard(line));
-      });
+      lines.forEach(line => container.appendChild(createLineCard(line)));
     }
-
-    /* AFFICHAGE DES LIGNES FAVORITES */
 
     function renderFavorites() {
       const container = document.getElementById("favoritesContent");
-      const lines = getLines();
       const favorites = getFavorites();
-
+      const favoriteLines = getLines().filter(line => favorites.includes(getLineKey(line)));
       container.replaceChildren();
 
-      const favoriteLines = lines.filter(line =>
-        favorites.includes(getLineKey(line))
-      );
-
-      if (favoriteLines.length === 0) {
-        container.appendChild(createElement(
-          "div",
-          "empty-message",
-          "Tu n'as pas encore ajouté de ligne favorite. Clique sur l'étoile d'une ligne pour la retrouver ici."
-        ));
+      if (!favoriteLines.length) {
+        container.appendChild(createElement("div", "empty-message", "Tu n'as pas encore ajouté de ligne favorite. Clique sur l'étoile d'une ligne pour la retrouver ici."));
         return;
       }
-
-      favoriteLines.forEach(line => {
-        container.appendChild(createLineCard(line));
-      });
+      favoriteLines.forEach(line => container.appendChild(createLineCard(line)));
     }
-
-    /* AFFICHAGE DU TRAFIC */
 
     function renderTraffic() {
       const container = document.getElementById("trafficContent");
       const traffic = getOtherData().traffic;
-
       container.replaceChildren();
 
-      if (traffic.length === 0) {
+      if (!traffic.length) {
         const status = createElement("div", "status");
         status.appendChild(createElement("span", "status-mark"));
-
         const content = document.createElement("div");
-        content.appendChild(createElement(
-          "strong",
-          "",
-          "Aucune perturbation renseignée"
-        ));
-        content.appendChild(createElement(
-          "p",
-          "",
-          "Les alertes du réseau apparaîtront dans cet espace."
-        ));
-
+        content.appendChild(createElement("strong", "", "Aucune perturbation renseignée"));
+        content.appendChild(createElement("p", "", "Les alertes du réseau apparaîtront dans cet espace."));
         status.appendChild(content);
         container.appendChild(status);
         return;
       }
 
       traffic.forEach(item => {
+        if (!item || typeof item !== "object") return;
         const entry = createElement("article", "traffic-entry");
         entry.appendChild(createElement("strong", "", item.title || "Information trafic"));
         entry.appendChild(createElement("div", "entry-meta", item.type || "Information"));
-        entry.appendChild(createElement("p", "", item.text || ""));
+        entry.appendChild(createElement("p", "", item.text || item.description || ""));
         container.appendChild(entry);
       });
     }
 
-    /* AFFICHAGE DES ARRÊTS */
-
     function renderStops() {
       const container = document.getElementById("stopsContent");
       const stops = getOtherData().stops;
-
       container.replaceChildren();
 
-      if (stops.length === 0) {
-        container.appendChild(createElement(
-          "p",
-          "",
-          "Consultez les arrêts desservis par les lignes du réseau."
-        ));
+      if (!stops.length) {
+        container.appendChild(createElement("p", "", "Aucun arrêt n'est encore publié. Les arrêts ajoutés dans l'Administration apparaîtront ici."));
         return;
       }
 
       stops.forEach(stop => {
         const entry = createElement("div", "stop-entry");
-        entry.appendChild(createElement("strong", "", stop.name || "Arrêt"));
-
-        const details = [stop.place, stop.description]
-          .filter(Boolean)
-          .join(" · ");
-
-        if (details) {
-          entry.appendChild(createElement("p", "", details));
-        }
-
+        entry.appendChild(createElement("strong", "", stop.name));
+        const details = [stop.place, stop.description].filter(Boolean).join(" · ");
+        if (details) entry.appendChild(createElement("p", "", details));
         container.appendChild(entry);
       });
     }
-
-    /* AFFICHAGE DES NOUVEAUTÉS */
 
     function renderNews() {
       const container = document.getElementById("newsContent");
       const news = getOtherData().news;
-
       container.replaceChildren();
 
-      if (news.length === 0) {
-        container.appendChild(createElement(
-          "p",
-          "",
-          "Retrouvez ici les actualités et les évolutions du réseau."
-        ));
+      if (!news.length) {
+        container.appendChild(createElement("p", "", "Retrouvez ici les actualités et les évolutions du réseau."));
         return;
       }
 
       news.forEach(item => {
+        if (!item || typeof item !== "object") return;
         const entry = createElement("div", "news-entry");
         entry.appendChild(createElement("strong", "", item.title || "Nouveauté"));
-        entry.appendChild(createElement("p", "", item.text || ""));
+        entry.appendChild(createElement("p", "", item.text || item.description || ""));
         container.appendChild(entry);
       });
     }
 
-    /* ARRÊTS DANS LE FORMULAIRE */
-
     function renderStopOptions() {
       const stops = getOtherData().stops;
-
-      const names = stops.length
-        ? stops.map(stop => String(stop.name || "")).filter(Boolean)
-        : defaultStops;
-
+      const names = stops.length ? stops.map(stop => stop.name) : defaultStops;
       const uniqueNames = [...new Set(names)];
+      const oldDeparture = elements.departure.value;
+      const oldArrival = elements.arrival.value;
 
-      const departure = document.getElementById("departure");
-      const arrivalSelect = document.getElementById("arrival");
-
-      const oldDeparture = departure.value;
-      const oldArrival = arrivalSelect.value;
-
-      [departure, arrivalSelect].forEach(select => {
+      [elements.departure, elements.arrival].forEach(select => {
         select.replaceChildren();
-
         const placeholder = document.createElement("option");
         placeholder.value = "";
         placeholder.textContent = "Choisir un arrêt...";
@@ -698,16 +621,9 @@
         });
       });
 
-      if (uniqueNames.includes(oldDeparture)) {
-        departure.value = oldDeparture;
-      }
-
-      if (uniqueNames.includes(oldArrival)) {
-        arrivalSelect.value = oldArrival;
-      }
+      if (uniqueNames.includes(oldDeparture)) elements.departure.value = oldDeparture;
+      if (uniqueNames.includes(oldArrival)) elements.arrival.value = oldArrival;
     }
-
-    /* ACTUALISATION GÉNÉRALE */
 
     function refreshPublicPage() {
       renderLines();
@@ -718,39 +634,32 @@
       renderStopOptions();
     }
 
-    /* ONGLETS ITINÉRAIRE / HORAIRES */
-
     function setMode(mode) {
       searchMode = mode;
+      const isRoute = mode === "route";
 
-      const route = mode === "route";
+      elements.routeTab.classList.toggle("active", isRoute);
+      elements.timeTab.classList.toggle("active", !isRoute);
+      elements.routeTab.setAttribute("aria-selected", String(isRoute));
+      elements.timeTab.setAttribute("aria-selected", String(!isRoute));
 
-      routeTab.classList.toggle("active", route);
-      timeTab.classList.toggle("active", !route);
+      elements.departureField.hidden = !isRoute;
+      elements.arrivalField.hidden = !isRoute;
+      elements.departure.required = isRoute;
+      elements.arrival.required = isRoute;
+      elements.timetableSearchField.hidden = isRoute;
+      elements.searchButton.textContent = isRoute ? "Rechercher un itinéraire" : "Rechercher les horaires";
+      elements.feedback.style.display = "none";
+      elements.timetableResults.classList.remove("visible");
+      elements.timetableResults.replaceChildren();
 
-      routeTab.setAttribute("aria-selected", String(route));
-      timeTab.setAttribute("aria-selected", String(!route));
-
-      departureField.hidden = !route;
-      arrivalField.hidden = !route;
-      arrival.required = route;
-
-      dateField.hidden = true;
-      travelDate.required = false;
-      timetableSearchField.hidden = route;
-      searchButton.hidden = false;
-      searchButton.textContent = route
-        ? "Rechercher un itinéraire"
-        : "Rechercher les horaires";
-      feedback.style.display = "none";
-      timetableResults.classList.remove("visible");
-      timetableResults.replaceChildren();
+      if (!isRoute && elements.timetableSearch.value.trim()) {
+        searchTimetables(elements.timetableSearch.value);
+      }
     }
 
-    routeTab.addEventListener("click", () => setMode("route"));
-    timeTab.addEventListener("click", () => setMode("time"));
-
-    /* RECHERCHE D'HORAIRES PAR LIGNE OU PAR ARRÊT */
+    elements.routeTab.addEventListener("click", () => setMode("route"));
+    elements.timeTab.addEventListener("click", () => setMode("time"));
 
     function normalizeSearch(value) {
       return String(value || "")
@@ -762,21 +671,22 @@
 
     function searchTimetables(query) {
       const term = normalizeSearch(query);
-      timetableResults.replaceChildren();
-      timetableResults.classList.add("visible");
+      const container = elements.timetableResults;
+      container.replaceChildren();
+      container.classList.add("visible");
 
       if (!term) {
-        timetableResults.appendChild(createElement(
-          "div", "timetable-empty", "Saisissez un numéro de ligne ou le nom d'un arrêt pour lancer la recherche."
-        ));
+        container.appendChild(createElement("div", "timetable-empty", "Saisissez un numéro de ligne ou le nom d'un arrêt pour lancer la recherche."));
         return;
       }
 
       const lines = getLines();
       const stops = getOtherData().stops;
       const matchingLines = lines.filter(line => {
-        const searchable = [getLineNumber(line), getLineName(line), getLineStart(line), getLineEnd(line), line.type, line.description]
-          .filter(Boolean).join(" ");
+        const searchable = [
+          getLineNumber(line), getLineName(line), getLineStart(line),
+          getLineEnd(line), line.type, line.description
+        ].filter(Boolean).join(" ");
         return normalizeSearch(searchable).includes(term);
       });
       const matchingStops = stops.filter(stop => {
@@ -785,14 +695,12 @@
       });
 
       if (!matchingLines.length && !matchingStops.length) {
-        timetableResults.appendChild(createElement(
-          "div", "timetable-empty", "Aucune ligne ou aucun arrêt ne correspond à « " + query + " ». Vérifiez votre recherche."
-        ));
+        container.appendChild(createElement("div", "timetable-empty", "Aucune ligne ou aucun arrêt ne correspond à « " + query + " ». Vérifiez votre recherche."));
         return;
       }
 
       if (matchingLines.length) {
-        timetableResults.appendChild(createElement("h3", "", "Lignes trouvées"));
+        container.appendChild(createElement("h3", "", "Lignes trouvées"));
         matchingLines.forEach(line => {
           const result = createElement("div", "timetable-result");
           const badge = createElement("span", "line-badge", getLineNumber(line));
@@ -802,95 +710,74 @@
           const route = [getLineStart(line), getLineEnd(line)].filter(Boolean).join(" → ");
           details.appendChild(createElement("p", "", route || (line.type ? String(line.type) : "Ligne du réseau")));
           result.append(badge, details);
-          timetableResults.appendChild(result);
+          container.appendChild(result);
         });
       }
 
       if (matchingStops.length) {
-        timetableResults.appendChild(createElement("h3", "", "Arrêts trouvés"));
+        container.appendChild(createElement("h3", "", "Arrêts trouvés"));
         matchingStops.forEach(stop => {
           const result = createElement("div", "timetable-result");
           const details = createElement("div", "timetable-result-main");
-          details.appendChild(createElement("strong", "", String(stop.name || "Arrêt")));
+          details.appendChild(createElement("strong", "", stop.name));
           const description = [stop.place, stop.description].filter(Boolean).join(" · ");
           details.appendChild(createElement("p", "", description || "Arrêt du réseau LEGO Ville"));
           result.appendChild(details);
-          timetableResults.appendChild(result);
+          container.appendChild(result);
         });
       }
 
-      timetableResults.appendChild(createElement(
-        "div", "timetable-note",
-        "La recherche retrouve les lignes et les arrêts publiés. Les heures de passage ne sont pas encore présentes dans les données de l'espace voyageurs : aucun horaire n'est inventé."
-      ));
+      container.appendChild(createElement("div", "timetable-note",
+        "Cette recherche retrouve les lignes et les arrêts publiés. Les heures de passage ne sont pas encore présentes dans les données de l'espace voyageurs : aucun horaire n'est inventé."));
     }
 
-    timetableSearch.addEventListener("input", () => {
-      if (searchMode === "time") searchTimetables(timetableSearch.value);
+    elements.timetableSearch.addEventListener("input", () => {
+      if (searchMode === "time") searchTimetables(elements.timetableSearch.value);
     });
 
     document.querySelectorAll(".timetable-example").forEach(button => {
       button.addEventListener("click", () => {
-        timetableSearch.value = button.dataset.search || "";
-        searchTimetables(timetableSearch.value);
+        elements.timetableSearch.value = button.dataset.search || "";
+        searchTimetables(elements.timetableSearch.value);
       });
     });
 
-    /* RECHERCHE */
-
-    document.getElementById("journeyForm").addEventListener("submit", event => {
+    elements.journeyForm.addEventListener("submit", event => {
       event.preventDefault();
 
       if (searchMode === "time") {
-        searchTimetables(timetableSearch.value);
+        searchTimetables(elements.timetableSearch.value);
         return;
       }
 
-      const departure = document.getElementById("departure").value;
-      if (!departure) return;
-      feedback.style.display = "block";
+      const departure = elements.departure.value;
+      const destination = elements.arrival.value;
 
-      if (searchMode === "route") {
-        const destination = arrival.value;
-
-        if (departure === destination) {
-          feedback.textContent = "Choisissez deux arrêts différents.";
-        } else {
-          feedback.textContent =
-            `Recherche demandée : ${departure} → ${destination}. Le calcul des trajets sera connecté aux itinéraires dans une prochaine étape.`;
-        }
+      if (!departure || !destination) {
+        elements.feedback.textContent = "Sélectionnez un arrêt de départ et un arrêt d'arrivée.";
+      } else if (departure === destination) {
+        elements.feedback.textContent = "Choisissez deux arrêts différents.";
       } else {
-        feedback.textContent =
-          `Consultation des horaires demandée pour l'arrêt ${departure}${travelDate.value ? " le " + travelDate.value : ""}. Les horaires seront reliés aux données du réseau dans une prochaine étape.`;
+        elements.feedback.textContent =
+          "Recherche demandée : " + departure + " → " + destination +
+          ". Le calcul des trajets sera connecté aux itinéraires dans une prochaine étape.";
       }
+      elements.feedback.style.display = "block";
     });
 
-    /* SYNCHRONISATION ENTRE LES ONGLETS */
-
     window.addEventListener("storage", event => {
-      if (
-        event.key === LINES_KEY ||
-        event.key === DATA_KEY ||
-        event.key === FAVORITES_KEY
-      ) {
+      if ([LINES_KEY, DATA_KEY, ADMIN_STOPS_KEY, FAVORITES_KEY].includes(event.key)) {
         refreshPublicPage();
       }
     });
 
     window.addEventListener("focus", refreshPublicPage);
-
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) {
-        refreshPublicPage();
-      }
+      if (!document.hidden) refreshPublicPage();
     });
-
-    /* PREMIER CHARGEMENT */
 
     refreshPublicPage();
     setMode("route");
   </script>
 </body>
 </html>
-
-```
