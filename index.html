@@ -5,18 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#174b80">
-<title>LEGO Ville Mobilités</title>
+<title>LEGO Ville Mobilités — Espace voyageurs</title>
 
 <style>
 :root{
   --blue:#174b80;
   --blue2:#246daf;
-  --blue-light:#eaf3ff;
+  --blue-light:#eaf2fc;
   --yellow:#ffd447;
-  --bg:#f4f6f9;
-  --text:#203b59;
-  --muted:#718096;
-  --border:#e0e6ed;
+  --bg:#edf3fc;
+  --text:#183b64;
+  --muted:#71839b;
+  --border:#dce6f3;
 }
 *{box-sizing:border-box}
 
@@ -28,124 +28,242 @@ body{
   min-height:100vh;
 }
 
-/* EN-TÊTE */
+/* BANDEAU SUPERIEUR */
 header{
-  background:var(--blue);
+  height:58px;
+  background:linear-gradient(110deg,#123f70,#246eae);
   color:white;
-  padding:15px 4%;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-  border-bottom:5px solid var(--yellow);
+  padding:0 24px;
+  border-bottom:4px solid var(--yellow);
   box-shadow:0 3px 12px rgba(20,50,80,.15);
+  position:relative;
+  z-index:2;
 }
 
 .brand{
-  font-size:23px;
+  font-size:21px;
   font-weight:bold;
   color:white;
-  letter-spacing:.2px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-mark{
+  width:34px;
+  height:34px;
+  border:2px solid white;
+  border-radius:9px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:19px;
+}
+
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:13px;
+}
+
+.header-label{
+  background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.2);
+  padding:9px 14px;
+  border-radius:20px;
+}
+
+/* STRUCTURE GENERALE */
+.layout{
+  display:grid;
+  grid-template-columns:220px minmax(0,1fr);
+  min-height:calc(100vh - 58px);
+}
+
+/* MENU LATERAL */
+.sidebar{
+  background:white;
+  border-right:1px solid #d6e1ef;
+  padding:18px 12px;
+  min-height:calc(100vh - 58px);
+}
+
+.sidebar-title{
+  color:#8b9bb0;
+  font-size:10px;
+  font-weight:bold;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  padding:5px 12px 13px;
 }
 
 nav{
   display:flex;
+  flex-direction:column;
   gap:5px;
-  flex-wrap:wrap;
 }
 
 nav button{
-  border:1px solid transparent;
+  width:100%;
+  border:0;
   background:transparent;
-  color:white;
-  padding:10px 12px;
+  color:#254c78;
+  padding:11px 12px;
   border-radius:7px;
   cursor:pointer;
-  font-weight:bold;
-  transition:.2s;
+  font-size:13px;
+  font-weight:600;
+  text-align:left;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  transition:background .18s,color .18s;
 }
 
-nav button.active,
+nav button .nav-icon{
+  width:19px;
+  text-align:center;
+  font-size:16px;
+  flex-shrink:0;
+}
+
 nav button:hover{
-  background:white;
-  color:var(--blue);
+  background:#edf3fa;
 }
 
-/* BANNIÈRE D'ACCUEIL */
-.hero{
-  position:relative;
-  overflow:hidden;
-  background:linear-gradient(110deg,#e6f0fa,#f7faff);
-  color:var(--blue);
-  padding:55px 7%;
-  min-height:235px;
-  border-bottom:1px solid var(--border);
+nav button.active{
+  background:var(--blue);
+  color:white;
+  box-shadow:0 3px 8px rgba(23,75,128,.15);
 }
 
-.hero::after{
-  content:"";
-  position:absolute;
-  width:280px;
-  height:280px;
-  right:8%;
-  top:-110px;
-  border:18px solid rgba(36,109,175,.07);
-  border-radius:50%;
-  box-shadow:0 0 0 25px rgba(36,109,175,.035);
-  pointer-events:none;
-}
-
-.hero h1{
-  font-size:clamp(28px,5vw,44px);
-  margin:0 0 12px;
-  position:relative;
-  z-index:1;
-}
-
-.hero p{
-  max-width:650px;
-  line-height:1.6;
-  color:#526d89;
-  position:relative;
-  z-index:1;
-}
-
-/* CONTENU */
-.container{
-  max-width:1200px;
-  margin:30px auto;
-  padding:0 20px;
+/* ZONE PRINCIPALE */
+.content{
+  min-width:0;
+  padding:25px 28px 40px;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(83,139,203,.09),transparent 30%),
+    #edf3fc;
 }
 
 .page{display:none}
 .page.active{display:block}
 
 .page h2{
-  color:var(--blue);
-  margin-top:25px;
+  color:#174b80;
+  font-size:22px;
+  margin:0 0 17px;
+}
+
+.page > p{
+  color:#657b96;
+  line-height:1.6;
+}
+
+/* TITRES */
+.page-heading{
+  margin-bottom:19px;
+}
+
+.page-heading h2{
+  margin:0 0 5px;
+}
+
+.page-heading p{
+  color:#71839b;
+  font-size:13px;
+  margin:0;
+}
+
+/* BANNIERE ACCUEIL */
+.hero{
+  position:relative;
+  min-height:145px;
+  overflow:hidden;
+  border:1px solid #c8d9ef;
+  border-radius:9px;
+  background:linear-gradient(105deg,#e1edfc,#f7faff);
+  margin-bottom:20px;
+  padding:25px 28px;
+  display:flex;
+  align-items:center;
+}
+
+.hero-content{
+  position:relative;
+  z-index:1;
+  max-width:58%;
+}
+
+.hero h1{
+  color:#174b80;
+  font-size:25px;
+  margin:0 0 9px;
+}
+
+.hero p{
+  color:#526e8e;
+  font-size:13px;
+  line-height:1.6;
+  margin:0;
+}
+
+.tram-art{
+  position:absolute;
+  right:0;
+  bottom:0;
+  width:43%;
+  height:100%;
+  display:flex;
+  align-items:flex-end;
+  justify-content:flex-end;
+  pointer-events:none;
+}
+
+.tram-art svg{
+  width:100%;
+  max-height:145px;
 }
 
 /* CARTES */
 .card{
   background:white;
-  border:1px solid var(--border);
-  border-radius:11px;
-  padding:21px;
-  margin:14px 0;
-  box-shadow:0 3px 12px rgba(30,60,90,.045);
+  border:1px solid #dce5f0;
+  border-radius:9px;
+  padding:20px;
+  margin:13px 0;
+  box-shadow:0 3px 10px rgba(30,65,110,.045);
 }
 
 .card h3{
+  color:#174b80;
   margin-top:0;
-  color:var(--blue);
 }
 
 .card p{
-  color:#61758b;
+  color:#61758d;
   line-height:1.6;
+  font-size:14px;
 }
 
+.home-intro{
+  border-left:4px solid var(--yellow);
+}
+
+.home-intro h2{
+  font-size:18px;
+  margin:0 0 8px;
+}
+
+.home-intro p{
+  margin:0;
+}
+
+/* CARTES DE LIGNES */
 .line-card{
   border-left:5px solid var(--blue);
 }
@@ -159,20 +277,20 @@ nav button:hover{
 }
 
 .line-number{
-  font-size:25px;
+  font-size:24px;
   font-weight:bold;
-  color:var(--blue2);
+  color:#1761a2;
 }
 
-/* ÉTIQUETTES */
+/* ETIQUETTES */
 .tag{
   display:inline-block;
-  background:#edf3f9;
-  border:1px solid #dce6f0;
+  background:#edf3fa;
+  border:1px solid #d8e4f1;
   color:#315d85;
   padding:5px 10px;
   border-radius:20px;
-  font-size:12px;
+  font-size:11px;
   font-weight:bold;
 }
 
@@ -180,27 +298,28 @@ nav button:hover{
 button{font:inherit}
 
 .action{
-  border:1px solid #d3deea;
-  background:#f0f5fa;
-  color:var(--blue);
+  border:1px solid #d1deec;
+  background:#edf4fc;
+  color:#205c94;
   padding:9px 13px;
   border-radius:7px;
   cursor:pointer;
+  font-size:13px;
   font-weight:bold;
   transition:.2s;
 }
 
 .action:hover{
-  background:#e2edf8;
+  background:#dceafa;
 }
 
 .action.active{
   background:var(--yellow);
-  color:#604900;
+  color:#654d00;
   border-color:#edc638;
 }
 
-/* RECHERCHE ET FORMULAIRES */
+/* RECHERCHE */
 .searchbar{
   display:grid;
   grid-template-columns:1fr 180px;
@@ -211,39 +330,34 @@ button{font:inherit}
 input,select{
   width:100%;
   padding:12px;
-  border:1px solid #d3deea;
+  border:1px solid #cfdaea;
   border-radius:7px;
   font:inherit;
+  font-size:14px;
   background:white;
-  color:#203b59;
+  color:#173e68;
 }
 
-input::placeholder{
-  color:#94a3b4;
-}
+input::placeholder{color:#91a1b4}
 
 input:focus,select:focus{
   outline:none;
-  border-color:var(--blue2);
-  box-shadow:0 0 0 3px rgba(36,109,175,.12);
+  border-color:#3986c9;
+  box-shadow:0 0 0 3px rgba(57,134,201,.12);
 }
 
-select option{
-  background:white;
-  color:#203b59;
-}
-
-/* ÉTATS VIDES */
+/* ETATS VIDES */
 .empty{
   background:white;
-  border:1px dashed #cbd6e2;
-  border-radius:10px;
-  padding:28px;
+  border:1px dashed #c3d2e4;
+  border-radius:9px;
+  padding:27px;
   text-align:center;
-  color:#718096;
+  color:#71849c;
+  font-size:13px;
 }
 
-/* ARRÊTS */
+/* ARRETS */
 .stop-card{
   display:flex;
   align-items:center;
@@ -253,27 +367,22 @@ select option{
 }
 
 .stop-card strong{
-  color:var(--blue);
-  font-size:17px;
+  color:#174b80;
+  font-size:16px;
 }
 
-/* INFORMATIONS TRAFIC */
+/* TRAFIC */
 .notice{
   border-left:5px solid #e8b52d;
 }
 
-.notice.perturbation{
-  border-color:#df626b;
-}
-
-.notice.normal{
-  border-color:#25a875;
-}
+.notice.perturbation{border-color:#e35b68}
+.notice.normal{border-color:#25a875}
 
 /* HORAIRES */
 .schedule-row{
   padding:13px 0;
-  border-bottom:1px solid #e5eaf0;
+  border-bottom:1px solid #e2eaf4;
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -283,10 +392,10 @@ select option{
 .schedule-time{
   font-size:21px;
   font-weight:bold;
-  color:var(--blue2);
+  color:#1761a2;
 }
 
-/* ITINÉRAIRES */
+/* ITINERAIRES */
 .route-stops{
   display:flex;
   flex-wrap:wrap;
@@ -296,149 +405,259 @@ select option{
 }
 
 .route-stop{
-  background:#edf4fb;
-  border:1px solid #d8e5f2;
-  color:#315d85;
+  background:#eaf3ff;
+  border:1px solid #d2e3f7;
+  color:#245d96;
   padding:8px 11px;
   border-radius:7px;
-  font-size:14px;
+  font-size:13px;
 }
 
 .route-arrow{
-  color:var(--blue2);
+  color:#3986c9;
   font-weight:bold;
 }
 
 /* PIED DE PAGE */
 footer{
   text-align:center;
-  padding:30px;
-  color:#718096;
-  font-size:13px;
-  border-top:1px solid var(--border);
-  background:white;
-  margin-top:45px;
+  padding:20px;
+  color:#8292a7;
+  font-size:12px;
+  border-top:1px solid #dce6f2;
+  background:#f8fbff;
+  margin-top:30px;
 }
 
-/* ADAPTATION MOBILE */
-@media(max-width:650px){
-  header{
-    align-items:flex-start;
+/* TABLETTES ET MOBILES */
+@media(max-width:850px){
+  .layout{
+    grid-template-columns:185px minmax(0,1fr);
   }
 
-  nav{
-    width:100%;
+  .content{
+    padding:22px 18px;
   }
 
   nav button{
-    padding:9px 10px;
+    font-size:12px;
+    padding:10px 9px;
+  }
+}
+
+@media(max-width:600px){
+  header{
+    height:auto;
+    min-height:58px;
+    padding:10px 14px;
   }
 
-  .searchbar{
-    grid-template-columns:1fr;
+  .brand{font-size:17px}
+  .header-label{font-size:11px;padding:7px 9px}
+
+  .layout{
+    display:block;
   }
+
+  .sidebar{
+    min-height:0;
+    padding:9px;
+    border-right:0;
+    border-bottom:1px solid #d6e1ef;
+  }
+
+  .sidebar-title{display:none}
+
+  nav{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:5px;
+  }
+
+  nav button{
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    gap:3px;
+    padding:8px 3px;
+    font-size:10px;
+  }
+
+  nav button .nav-icon{
+    font-size:16px;
+  }
+
+  .content{padding:17px 13px 30px}
 
   .hero{
-    padding:40px 6%;
+    padding:20px;
+    min-height:150px;
   }
 
-  .container{
-    padding:0 14px;
-  }
+  .hero-content{max-width:70%}
+  .hero h1{font-size:20px}
+  .hero p{font-size:12px}
+  .tram-art{width:42%;opacity:.8}
 
-  .card{
-    padding:17px;
-  }
+  .searchbar{grid-template-columns:1fr}
+  .card{padding:16px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
-<div class="brand">LEGO Ville Mobilités</div>
-<nav>
-<button class="active" data-page="home">Accueil</button>
-<button data-page="lines">Lignes</button>
-<button data-page="favorites">Mes favoris</button>
-<button data-page="stops">Arrêts</button>
-<button data-page="routes">Itinéraires</button>
-<button data-page="schedules">Horaires</button>
-<button data-page="traffic">Trafic</button>
-<button data-page="news">Nouveautés</button>
-</nav>
+  <div class="brand">
+    <span class="brand-mark">LV</span>
+    <span>LEGO Ville Mobilités</span>
+  </div>
+  <div class="header-right">
+    <span class="header-label">Espace voyageurs</span>
+  </div>
 </header>
 
-<section class="hero">
-<h1>Bienvenue sur le réseau LEGO Ville</h1>
-<p>Retrouve les lignes, les arrêts, les itinéraires, les horaires et les informations du réseau de transport.</p>
-</section>
+<div class="layout">
 
-<main class="container">
-<section class="page active" id="home">
-<div class="card">
-<h2>Voyagez avec LEGO Ville</h2>
-<p>Consulte les lignes disponibles, recherche un arrêt et retrouve les dernières informations du réseau.</p>
+  <aside class="sidebar">
+    <div class="sidebar-title">Navigation</div>
+    <nav>
+      <button class="active" data-page="home"><span class="nav-icon">⌂</span>Accueil</button>
+      <button data-page="lines"><span class="nav-icon">▣</span>Lignes</button>
+      <button data-page="favorites"><span class="nav-icon">★</span>Mes favoris</button>
+      <button data-page="stops"><span class="nav-icon">●</span>Arrêts</button>
+      <button data-page="routes"><span class="nav-icon">⌘</span>Itinéraires</button>
+      <button data-page="schedules"><span class="nav-icon">◷</span>Horaires</button>
+      <button data-page="traffic"><span class="nav-icon">⚠</span>Information trafic</button>
+      <button data-page="news"><span class="nav-icon">◀</span>Nouveautés</button>
+    </nav>
+  </aside>
+
+  <div class="content">
+
+    <section class="page active" id="home">
+
+      <section class="hero">
+        <div class="hero-content">
+          <h1>Bienvenue sur le réseau LEGO Ville</h1>
+          <p>Retrouve toutes les informations utiles pour préparer tes déplacements sur le réseau.</p>
+        </div>
+
+        <div class="tram-art">
+          <svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 140 L440 140 L440 150 L0 150Z" fill="#ffd447"/>
+            <path d="M250 140 L440 140 L440 132 L270 132Z" fill="#e8b82e"/>
+            <path d="M315 30 L350 30 L350 135 L315 135Z" fill="#b9d1e9"/>
+            <path d="M355 10 L390 10 L390 135 L355 135Z" fill="#c7daee"/>
+            <path d="M395 45 L425 45 L425 135 L395 135Z" fill="#b1cce8"/>
+            <path d="M22 135 L75 135 L75 98 L22 98Z" fill="#d2e2f2"/>
+            <path d="M80 135 L105 135 L105 75 L80 75Z" fill="#c3d9ee"/>
+            <path d="M112 135 L135 135 L135 108 L112 108Z" fill="#d2e2f2"/>
+            <path d="M85 105 Q100 58 175 45 L305 45 Q340 45 365 83 L385 123 L385 133 L85 133Z" fill="#174b80"/>
+            <path d="M100 103 Q117 65 177 54 L301 54 Q329 54 350 86 L361 105Z" fill="#f8fbff"/>
+            <path d="M110 100 Q126 70 179 61 L232 61 L232 101Z" fill="#8fc2ed"/>
+            <path d="M240 61 L299 61 Q321 62 340 91 L345 101 L240 101Z" fill="#8fc2ed"/>
+            <path d="M300 61 Q330 66 350 101 L365 123 L347 123 L315 102Z" fill="#ffd447"/>
+            <path d="M85 112 L372 112 L385 133 L85 133Z" fill="#246daf"/>
+            <path d="M85 124 L380 124 L385 133 L85 133Z" fill="#ffd447"/>
+            <rect x="125" y="130" width="38" height="10" rx="5" fill="#173c65"/>
+            <rect x="310" y="130" width="38" height="10" rx="5" fill="#173c65"/>
+            <circle cx="144" cy="135" r="7" fill="#263d55"/>
+            <circle cx="329" cy="135" r="7" fill="#263d55"/>
+            <path d="M175 45 L183 28 L260 28 L272 45" fill="none" stroke="#174b80" stroke-width="4" stroke-linecap="round"/>
+            <path d="M210 28 L210 18 L239 18 L239 28" fill="none" stroke="#174b80" stroke-width="3"/>
+            <circle cx="365" cy="113" r="5" fill="#fff3bf"/>
+          </svg>
+        </div>
+      </section>
+
+      <div class="card home-intro">
+        <h2>Voyagez avec LEGO Ville</h2>
+        <p>Consulte les lignes disponibles, recherche un arrêt et retrouve les dernières informations du réseau.</p>
+      </div>
+
+      <h2>Les lignes du réseau</h2>
+      <div id="homeLines"></div>
+
+      <h2>Dernières informations</h2>
+      <div id="homeTraffic"></div>
+    </section>
+
+    <section class="page" id="lines">
+      <div class="page-heading">
+        <h2>Les lignes</h2>
+        <p>Découvre les lignes et les transports disponibles sur le réseau.</p>
+      </div>
+      <div class="searchbar">
+        <input id="lineSearch" placeholder="Rechercher une ligne...">
+        <select id="lineTypeFilter">
+          <option value="">Tous les transports</option>
+          <option value="Bus">Bus</option>
+          <option value="Tramway">Tramway</option>
+          <option value="Autre">Autre</option>
+        </select>
+      </div>
+      <div id="lineList"></div>
+    </section>
+
+    <section class="page" id="favorites">
+      <div class="page-heading">
+        <h2>Mes lignes favorites</h2>
+        <p>Retrouve ici les lignes que tu as ajoutées à tes favoris.</p>
+      </div>
+      <div id="favoriteList"></div>
+    </section>
+
+    <section class="page" id="stops">
+      <div class="page-heading">
+        <h2>Les arrêts</h2>
+        <p>Recherche un arrêt du réseau LEGO Ville.</p>
+      </div>
+      <input id="stopSearch" placeholder="Rechercher un arrêt...">
+      <div id="stopList"></div>
+    </section>
+
+    <section class="page" id="routes">
+      <div class="page-heading">
+        <h2>Les itinéraires</h2>
+        <p>Consulte les parcours proposés sur le réseau.</p>
+      </div>
+      <input id="routeSearch" placeholder="Rechercher un itinéraire, une ligne ou un arrêt...">
+      <div id="routeList"></div>
+    </section>
+
+    <section class="page" id="schedules">
+      <div class="page-heading">
+        <h2>Horaires de passage</h2>
+        <p>Sélectionne une ligne et un arrêt pour consulter les horaires enregistrés.</p>
+      </div>
+      <label for="scheduleLine">Ligne</label>
+      <select id="scheduleLine"></select>
+      <label for="scheduleStop" style="display:block;margin-top:12px">Arrêt</label>
+      <select id="scheduleStop"></select>
+      <div id="scheduleResults"></div>
+    </section>
+
+    <section class="page" id="traffic">
+      <div class="page-heading">
+        <h2>Information trafic</h2>
+        <p>Retrouve les informations et les perturbations du réseau.</p>
+      </div>
+      <div id="trafficList"></div>
+    </section>
+
+    <section class="page" id="news">
+      <div class="page-heading">
+        <h2>Nouveautés du réseau</h2>
+        <p>Découvre les dernières actualités de LEGO Ville Mobilités.</p>
+      </div>
+      <div id="newsList"></div>
+    </section>
+
+    <footer>LEGO Ville Mobilités — Réseau fictif de transport</footer>
+
+  </div>
 </div>
-<h2>Les lignes du réseau</h2>
-<div id="homeLines"></div>
-<h2>Dernières informations</h2>
-<div id="homeTraffic"></div>
-</section>
-
-<section class="page" id="lines">
-<h2>Les lignes</h2>
-<div class="searchbar">
-<input id="lineSearch" placeholder="Rechercher une ligne...">
-<select id="lineTypeFilter">
-<option value="">Tous les transports</option>
-<option value="Bus">Bus</option>
-<option value="Tramway">Tramway</option>
-<option value="Autre">Autre</option>
-</select>
-</div>
-<div id="lineList"></div>
-</section>
-
-<section class="page" id="favorites">
-<h2>Mes lignes favorites</h2>
-<p>Retrouve ici les lignes que tu as ajoutées à tes favoris.</p>
-<div id="favoriteList"></div>
-</section>
-
-<section class="page" id="stops">
-<h2>Les arrêts</h2>
-<input id="stopSearch" placeholder="Rechercher un arrêt...">
-<div id="stopList"></div>
-</section>
-
-<section class="page" id="routes">
-<h2>Les itinéraires</h2>
-<input id="routeSearch" placeholder="Rechercher un itinéraire, une ligne ou un arrêt...">
-<div id="routeList"></div>
-</section>
-
-<section class="page" id="schedules">
-<h2>Horaires de passage</h2>
-<p>Sélectionne une ligne et un arrêt pour consulter les horaires enregistrés.</p>
-<label for="scheduleLine">Ligne</label>
-<select id="scheduleLine"></select>
-<label for="scheduleStop" style="display:block;margin-top:12px">Arrêt</label>
-<select id="scheduleStop"></select>
-<div id="scheduleResults"></div>
-</section>
-
-<section class="page" id="traffic">
-<h2>Information trafic</h2>
-<div id="trafficList"></div>
-</section>
-
-<section class="page" id="news">
-<h2>Nouveautés du réseau</h2>
-<div id="newsList"></div>
-</section>
-</main>
-
-<footer>LEGO Ville Mobilités — Réseau fictif de transport</footer>
 
 <script>
 "use strict";
@@ -645,7 +864,7 @@ function renderStops(){
     ?arr.map(x=>`<article class="card stop-card">
       <div>
         <strong>${esc(x.name)}</strong>
-        <div style="color:#9bb2cc;margin-top:5px">${esc([x.place,x.description].filter(Boolean).join(" · "))}</div>
+        <div style="color:#71839b;margin-top:5px">${esc([x.place,x.description].filter(Boolean).join(" · "))}</div>
       </div>
     </article>`).join("")
     :'<div class="empty">Aucun arrêt trouvé.</div>';
@@ -800,5 +1019,6 @@ document.addEventListener("visibilitychange",()=>{
 
 renderAll();
 </script>
+
 </body>
 </html>
