@@ -9,14 +9,14 @@
 
 <style>
 :root{
-  --blue:#174f87;
+  --blue:#174b80;
   --blue2:#246daf;
   --blue-light:#eaf3ff;
   --yellow:#ffd447;
-  --bg:#f1f5fc;
-  --text:#12365f;
-  --muted:#647c99;
-  --border:#d9e5f4;
+  --bg:#f4f6f9;
+  --text:#203b59;
+  --muted:#718096;
+  --border:#e0e6ed;
 }
 *{box-sizing:border-box}
 
@@ -24,24 +24,22 @@ body{
   margin:0;
   font-family:Arial,sans-serif;
   color:var(--text);
-  background:
-    radial-gradient(ellipse at 90% 15%,rgba(75,145,215,.12),transparent 35%),
-    linear-gradient(135deg,#f8fbff,#edf3fc);
+  background:var(--bg);
   min-height:100vh;
 }
 
 /* EN-TÊTE */
 header{
-  background:linear-gradient(110deg,#123f70,#246eae);
+  background:var(--blue);
   color:white;
-  padding:18px 5%;
+  padding:15px 4%;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:15px;
   flex-wrap:wrap;
   border-bottom:5px solid var(--yellow);
-  box-shadow:0 5px 18px rgba(20,65,110,.18);
+  box-shadow:0 3px 12px rgba(20,50,80,.15);
 }
 
 .brand{
@@ -53,7 +51,7 @@ header{
 
 nav{
   display:flex;
-  gap:6px;
+  gap:5px;
   flex-wrap:wrap;
 }
 
@@ -62,7 +60,7 @@ nav button{
   background:transparent;
   color:white;
   padding:10px 12px;
-  border-radius:8px;
+  border-radius:7px;
   cursor:pointer;
   font-weight:bold;
   transition:.2s;
@@ -71,35 +69,30 @@ nav button{
 nav button.active,
 nav button:hover{
   background:white;
-  color:#174f87;
-  box-shadow:0 3px 9px rgba(0,0,0,.12);
+  color:var(--blue);
 }
 
 /* BANNIÈRE D'ACCUEIL */
 .hero{
   position:relative;
   overflow:hidden;
-  background:
-    radial-gradient(circle at 85% 20%,rgba(255,255,255,.2),transparent 30%),
-    linear-gradient(110deg,#dcecff,#b9d8fa 60%,#eaf3ff);
-  color:#123e70;
+  background:linear-gradient(110deg,#e6f0fa,#f7faff);
+  color:var(--blue);
   padding:55px 7%;
-  min-height:240px;
-  border-bottom:1px solid #c7ddf7;
+  min-height:235px;
+  border-bottom:1px solid var(--border);
 }
 
 .hero::after{
   content:"";
   position:absolute;
-  width:300px;
-  height:300px;
+  width:280px;
+  height:280px;
   right:8%;
-  top:-120px;
-  border:2px solid rgba(35,100,165,.12);
+  top:-110px;
+  border:18px solid rgba(36,109,175,.07);
   border-radius:50%;
-  box-shadow:
-    0 0 0 30px rgba(35,100,165,.045),
-    0 0 0 65px rgba(35,100,165,.035);
+  box-shadow:0 0 0 25px rgba(36,109,175,.035);
   pointer-events:none;
 }
 
@@ -113,7 +106,7 @@ nav button:hover{
 .hero p{
   max-width:650px;
   line-height:1.6;
-  color:#315a83;
+  color:#526d89;
   position:relative;
   z-index:1;
 }
@@ -129,7 +122,7 @@ nav button:hover{
 .page.active{display:block}
 
 .page h2{
-  color:#174f87;
+  color:var(--blue);
   margin-top:25px;
 }
 
@@ -137,24 +130,24 @@ nav button:hover{
 .card{
   background:white;
   border:1px solid var(--border);
-  border-radius:13px;
+  border-radius:11px;
   padding:21px;
   margin:14px 0;
-  box-shadow:0 5px 16px rgba(25,70,120,.075);
+  box-shadow:0 3px 12px rgba(30,60,90,.045);
 }
 
 .card h3{
   margin-top:0;
-  color:#174f87;
+  color:var(--blue);
 }
 
 .card p{
-  color:#526d8b;
+  color:#61758b;
   line-height:1.6;
 }
 
 .line-card{
-  border-left:6px solid var(--blue);
+  border-left:5px solid var(--blue);
 }
 
 .line-top{
@@ -168,15 +161,15 @@ nav button:hover{
 .line-number{
   font-size:25px;
   font-weight:bold;
-  color:#1761a2;
+  color:var(--blue2);
 }
 
 /* ÉTIQUETTES */
 .tag{
   display:inline-block;
-  background:#e9f2fc;
-  border:1px solid #d2e3f7;
-  color:#245d96;
+  background:#edf3f9;
+  border:1px solid #dce6f0;
+  color:#315d85;
   padding:5px 10px;
   border-radius:20px;
   font-size:12px;
@@ -187,24 +180,24 @@ nav button:hover{
 button{font:inherit}
 
 .action{
-  border:1px solid #cbdced;
-  background:#edf5ff;
-  color:#205c94;
+  border:1px solid #d3deea;
+  background:#f0f5fa;
+  color:var(--blue);
   padding:9px 13px;
-  border-radius:8px;
+  border-radius:7px;
   cursor:pointer;
   font-weight:bold;
   transition:.2s;
 }
 
 .action:hover{
-  background:#dcecff;
+  background:#e2edf8;
 }
 
 .action.active{
-  background:#fff3c4;
-  color:#755500;
-  border-color:#f0cf61;
+  background:var(--yellow);
+  color:#604900;
+  border-color:#edc638;
 }
 
 /* RECHERCHE ET FORMULAIRES */
@@ -218,38 +211,36 @@ button{font:inherit}
 input,select{
   width:100%;
   padding:12px;
-  border:1px solid #cbdced;
-  border-radius:8px;
+  border:1px solid #d3deea;
+  border-radius:7px;
   font:inherit;
   background:white;
-  color:#173e68;
-  box-shadow:0 2px 5px rgba(20,65,110,.035);
+  color:#203b59;
 }
 
 input::placeholder{
-  color:#8a9db3;
+  color:#94a3b4;
 }
 
 input:focus,select:focus{
   outline:none;
-  border-color:#3986c9;
-  box-shadow:0 0 0 3px rgba(57,134,201,.13);
+  border-color:var(--blue2);
+  box-shadow:0 0 0 3px rgba(36,109,175,.12);
 }
 
 select option{
   background:white;
-  color:#173e68;
+  color:#203b59;
 }
 
 /* ÉTATS VIDES */
 .empty{
   background:white;
-  border:1px dashed #b9cde3;
-  border-radius:12px;
+  border:1px dashed #cbd6e2;
+  border-radius:10px;
   padding:28px;
   text-align:center;
-  color:#7288a2;
-  box-shadow:0 3px 12px rgba(25,70,120,.04);
+  color:#718096;
 }
 
 /* ARRÊTS */
@@ -262,7 +253,7 @@ select option{
 }
 
 .stop-card strong{
-  color:#174f87;
+  color:var(--blue);
   font-size:17px;
 }
 
@@ -272,7 +263,7 @@ select option{
 }
 
 .notice.perturbation{
-  border-color:#e35b68;
+  border-color:#df626b;
 }
 
 .notice.normal{
@@ -282,7 +273,7 @@ select option{
 /* HORAIRES */
 .schedule-row{
   padding:13px 0;
-  border-bottom:1px solid #e2eaf4;
+  border-bottom:1px solid #e5eaf0;
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -292,7 +283,7 @@ select option{
 .schedule-time{
   font-size:21px;
   font-weight:bold;
-  color:#1761a2;
+  color:var(--blue2);
 }
 
 /* ITINÉRAIRES */
@@ -305,16 +296,16 @@ select option{
 }
 
 .route-stop{
-  background:#eaf3ff;
-  border:1px solid #d2e3f7;
-  color:#245d96;
+  background:#edf4fb;
+  border:1px solid #d8e5f2;
+  color:#315d85;
   padding:8px 11px;
-  border-radius:8px;
+  border-radius:7px;
   font-size:14px;
 }
 
 .route-arrow{
-  color:#3986c9;
+  color:var(--blue2);
   font-weight:bold;
 }
 
@@ -322,10 +313,10 @@ select option{
 footer{
   text-align:center;
   padding:30px;
-  color:#7187a0;
+  color:#718096;
   font-size:13px;
-  border-top:1px solid #dce6f2;
-  background:#f8fbff;
+  border-top:1px solid var(--border);
+  background:white;
   margin-top:45px;
 }
 
