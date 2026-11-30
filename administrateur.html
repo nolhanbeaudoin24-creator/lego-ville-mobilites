@@ -6,97 +6,160 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#174b91">
 <title>Administration - LEGO Ville Mobilités</title>
+
 <style>
 :root{
-  --blue:#174b87;
+  --blue:#174b91;
   --blue2:#246daf;
   --dark:#12365f;
   --yellow:#ffd447;
-  --bg:#f1f5fc;
-  --text:#183b63;
+  --bg:#edf3fc;
+  --text:#173b69;
   --muted:#7187a0;
   --border:#dce6f2;
 }
+
 *{box-sizing:border-box}
+
 body{
   margin:0;
-  font-family:Arial,sans-serif;
-  background:linear-gradient(135deg,#f8fbff,#edf3fc);
+  font-family:Arial,Helvetica,sans-serif;
+  background:#edf3fc;
   color:var(--text);
 }
 
 /* EN-TÊTE */
 header{
-  background:linear-gradient(110deg,#123f70,#246eae);
+  height:50px;
+  padding:0 22px;
+  background:linear-gradient(105deg,#123f70,#246eae);
   color:white;
-  padding:18px 5%;
   display:flex;
+  align-items:center;
   justify-content:space-between;
+  gap:15px;
+  border-bottom:3px solid var(--yellow);
+  box-shadow:0 2px 8px rgba(15,48,87,.15);
+  position:relative;
+  z-index:2;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:white;
+  font-size:19px;
+  font-weight:bold;
+  white-space:nowrap;
+}
+
+.brand-icon{
+  width:34px;
+  height:30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.brand-icon svg{
+  width:34px;
+  height:30px;
+}
+
+.header-right{
+  display:flex;
   align-items:center;
   gap:12px;
-  border-bottom:5px solid var(--yellow);
-  box-shadow:0 5px 18px rgba(20,65,110,.15);
 }
-.brand{
-  font-size:22px;
-  font-weight:bold;
-  color:white;
-}
-a{
-  color:white;
+
+header a{
+  color:#174b91;
+  background:#f4f8ff;
+  padding:7px 12px;
+  border-radius:20px;
   text-decoration:none;
+  font-size:11px;
   font-weight:bold;
 }
-a:hover{text-decoration:underline}
+
+header a:hover{background:white}
+
+#logout{
+  display:none;
+  border:0;
+  border-radius:20px;
+  background:var(--yellow);
+  color:#453608;
+  padding:7px 14px;
+  font-size:11px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 2px 5px rgba(0,0,0,.12);
+}
+
+body:has(#dashboard[style*="block"]) #logout{
+  display:block;
+}
 
 /* BOUTONS */
 button{
   border:1px solid transparent;
-  padding:11px 15px;
-  border-radius:8px;
+  padding:10px 14px;
+  border-radius:7px;
   cursor:pointer;
-  font-weight:bold;
   font:inherit;
+  font-weight:bold;
   transition:background .2s,transform .2s;
 }
+
 button:hover{transform:translateY(-1px)}
+
 .primary{
   background:var(--yellow);
-  color:#40330b;
-  border-color:#f0c83d;
-  box-shadow:0 3px 8px rgba(180,135,0,.12);
+  color:#453608;
+  border-color:#efc63c;
+  box-shadow:0 2px 5px rgba(180,135,0,.10);
 }
+
 .primary:hover{background:#ffdf69}
+
 .secondary{
   background:#eaf3ff;
   color:var(--blue);
   border-color:#d4e4f6;
 }
+
 .secondary:hover{background:#dcecff}
+
 .danger{
   background:#ffebed;
   color:#b42e3b;
   border-color:#f5d2d6;
 }
+
 .danger:hover{background:#ffdade}
 
 /* FORMULAIRES */
 input,select,textarea{
   width:100%;
-  padding:12px;
+  padding:11px;
   margin:7px 0 14px;
   border:1px solid #cbd9e9;
-  border-radius:8px;
+  border-radius:7px;
   font:inherit;
   background:white;
   color:#183b63;
 }
+
 input::placeholder,textarea::placeholder{color:#91a2b7}
+
 input:focus,select:focus,textarea:focus{
   outline:none;
   border-color:#3986c9;
   box-shadow:0 0 0 3px rgba(57,134,201,.13);
 }
+
 input[type=color]{
   height:44px;
   padding:4px;
@@ -110,118 +173,267 @@ input[type=color]{
   background:white;
   padding:30px;
   border:1px solid var(--border);
-  border-radius:16px;
-  box-shadow:0 10px 35px rgba(23,54,91,.10);
+  border-radius:12px;
+  box-shadow:0 8px 25px rgba(23,54,91,.09);
 }
+
 .login h1{color:var(--blue)}
 .login p{color:#647c99;line-height:1.5}
+
 .pin{
   text-align:center;
   font-size:25px;
   letter-spacing:10px;
 }
+
 #dashboard{display:none}
 
 /* CONTENU */
 .container{
-  max-width:1250px;
-  margin:30px auto;
-  padding:0 20px;
+  max-width:1450px;
+  margin:0 auto;
+  padding:0 22px 30px;
 }
-.container h1{color:var(--blue)}
-.container h2{color:var(--blue)}
-.container>div:first-child p{color:var(--muted)}
+
+.container h1{
+  color:#153d70;
+  font-size:25px;
+  margin:0 0 4px;
+}
+
+.container h2{
+  color:var(--blue);
+}
+
+.container>div:first-child p{
+  color:#526e91;
+  margin:4px 0 0;
+  font-size:13px;
+}
+
+/* MISE EN PAGE */
 .layout{
   display:grid;
-  grid-template-columns:230px 1fr;
-  gap:20px;
-  margin-top:25px;
+  grid-template-columns:122px minmax(0,1fr);
+  gap:15px;
+  margin-top:17px;
+  align-items:start;
 }
 
 /* MENU LATÉRAL */
 nav{
   background:white;
-  padding:12px;
-  border:1px solid var(--border);
-  border-radius:14px;
-  height:max-content;
-  box-shadow:0 4px 15px rgba(25,70,120,.055);
+  padding:9px 7px;
+  border-right:1px solid #dce6f2;
+  min-height:calc(100vh - 50px);
+  border-radius:0;
 }
+
 nav button{
-  display:block;
+  display:flex;
+  align-items:center;
+  gap:8px;
   width:100%;
   text-align:left;
-  margin:4px 0;
+  margin:3px 0;
   background:white;
-  color:var(--blue);
+  color:#174b91;
   border:1px solid transparent;
-  padding:12px;
+  border-radius:7px;
+  padding:10px 8px;
+  font-size:10px;
+  line-height:1.2;
+  font-weight:normal;
 }
+
+nav button::before{
+  content:"";
+  display:inline-block;
+  flex:0 0 15px;
+  width:15px;
+  height:15px;
+  background:#174b91;
+  mask-size:contain;
+  mask-repeat:no-repeat;
+  mask-position:center;
+}
+
+nav button[data-page="home"]::before{
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='m3 10 9-7 9 7v10H3z'/%3E%3Cpath d='M9 20v-6h6v6'/%3E%3C/svg%3E");
+}
+
+nav button[data-page="lines"]::before{
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='4' y='3' width='16' height='16' rx='4'/%3E%3Cpath d='M7 19v2m10-2v2M4 13h16M8 7h8'/%3E%3C/svg%3E");
+}
+
+nav button[data-page="stops"]::before{
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");
+}
+
+nav button[data-page="routes"]::before{
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='6' cy='5' r='2'/%3E%3Ccircle cx='18' cy='19' r='2'/%3E%3Ccircle cx='18' cy='5' r='2'/%3E%3Cpath d='M6 7v5a4 4 0 0 0 4 4h6M18 7v4'/%3E%3C/svg%3E");
+}
+
+nav button[data-page="schedules"]::before{
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+}
+
+nav button[data-page="traffic"]::before{
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M3 11V5h3l12-3v18L6 17H3z'/%3E%3Cpath d='m8 18 2 4'/%3E%3C/svg%3E");
+}
+
+nav button[data-page="news"]::before{
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M3 11V5h3l12-3v18L6 17H3z'/%3E%3Cpath d='m8 18 2 4'/%3E%3C/svg%3E");
+}
+
+nav button[data-page="backup"]::before{
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cellipse cx='12' cy='5' rx='8' ry='3'/%3E%3Cpath d='M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0'/%3E%3C/svg%3E");
+}
+
+nav button[data-page="settings"]::before{
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='m19 13 2 1-2 4-2-1-2 2v2H9v-2l-2-2-2 1-2-4 2-1v-3L3 9l2-4 2 1 2-2V2h6v2l2 2 2-1 2 4-2 1z'/%3E%3C/svg%3E");
+}
+
 nav button.active,
 nav button:hover{
   background:linear-gradient(110deg,#174f87,#246daf);
   color:white;
   border-color:#174f87;
+  font-weight:bold;
+}
+
+nav button.active::before,
+nav button:hover::before{
+  background:white;
 }
 
 /* PANNEAUX */
 .panel{
   display:none;
   background:white;
-  padding:25px;
-  border:1px solid var(--border);
-  border-radius:14px;
-  box-shadow:0 5px 18px rgba(25,70,120,.055);
+  padding:22px;
+  border:1px solid #e1e9f4;
+  border-radius:9px;
+  box-shadow:0 3px 12px rgba(25,70,120,.035);
+  min-height:280px;
 }
+
 .panel.active{display:block}
+
 .panel h2{
-  margin-top:0;
-  padding-bottom:12px;
-  border-bottom:2px solid #edf2f8;
+  margin:0 0 18px;
+  padding-bottom:11px;
+  border-bottom:1px solid #edf2f8;
+  font-size:19px;
 }
 
 /* STATISTIQUES */
 .stats{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:12px;
-  margin:20px 0;
+  margin:12px 0 14px;
 }
+
 .stat{
-  background:linear-gradient(145deg,#f7faff,#eaf3ff);
-  border:1px solid #dce8f6;
-  border-left:5px solid var(--yellow);
-  padding:19px;
-  border-radius:11px;
-  color:#526d8b;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:58px;
+  background:linear-gradient(145deg,#fff,#f8fbff);
+  border:1px solid #dce6f2;
+  border-left:4px solid var(--yellow);
+  padding:10px 13px;
+  border-radius:7px;
+  color:#174b91;
+  font-size:11px;
+  box-shadow:0 2px 6px rgba(25,70,120,.04);
 }
+
 .stat strong{
   display:block;
-  font-size:30px;
-  color:var(--blue);
-  margin-bottom:5px;
+  font-size:23px;
+  color:#123f70;
+  margin-bottom:2px;
+}
+
+.stat-icon{
+  width:27px;
+  height:27px;
+  flex:0 0 27px;
+  color:#174b91;
+}
+
+/* BANDEAU D'INFORMATION ET TRAMWAY */
+.note{
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:linear-gradient(100deg,#e4f1ff,#d6e9ff);
+  border:1px solid #b8d5f5;
+  border-left:4px solid #3986c9;
+  color:#174b91;
+  padding:11px 13px;
+  border-radius:7px;
+  font-size:11px;
+  line-height:1.5;
+  margin-top:12px;
+}
+
+.note-text{
+  position:relative;
+  z-index:1;
+  max-width:65%;
+}
+
+.note-text strong{
+  display:block;
+  font-size:12px;
+  margin-bottom:2px;
+}
+
+.tram-art{
+  flex:0 0 215px;
+  width:215px;
+  max-width:40%;
+  height:66px;
+  margin:-5px -5px -7px 0;
+}
+
+/* ESPACE SOUS LE BANDEAU */
+.dashboard-space{
+  min-height:95px;
+  background:white;
+  border:1px solid #e6edf6;
+  border-radius:8px;
+  margin-top:14px;
 }
 
 /* LISTES */
 .entry{
   border:1px solid #e0e8f2;
   background:white;
-  border-radius:10px;
-  padding:14px;
-  margin-top:11px;
+  border-radius:8px;
+  padding:13px;
+  margin-top:10px;
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:10px;
-  box-shadow:0 2px 8px rgba(25,70,120,.035);
 }
+
 .entry strong{color:#174f87}
+
 .entry small{
   display:block;
   color:#7187a0;
   margin-top:6px;
   line-height:1.5;
 }
+
 .actions,.form-actions{
   display:flex;
   gap:7px;
@@ -235,20 +447,7 @@ nav button:hover{
   color:#758ba4;
   background:#f8fbff;
   border:1px dashed #cbd9e9;
-  border-radius:10px;
-}
-
-/* INFORMATIONS */
-.note{
-  background:#fff7d9;
-  border:1px solid #f3df9c;
-  border-left:5px solid var(--yellow);
-  color:#735b19;
-  padding:14px;
-  border-radius:9px;
-  font-size:13px;
-  line-height:1.6;
-  margin-top:15px;
+  border-radius:8px;
 }
 
 /* JOURS */
@@ -258,6 +457,7 @@ nav button:hover{
   flex-wrap:wrap;
   margin:8px 0 16px;
 }
+
 .days label{
   display:flex;
   align-items:center;
@@ -267,6 +467,7 @@ nav button:hover{
   padding:9px;
   border-radius:7px;
 }
+
 .days input{
   width:auto;
   margin:0;
@@ -294,8 +495,10 @@ nav button:hover{
   border:1px solid #dce8f6;
   border-radius:8px;
 }
+
 .stop-order span{flex:1}
 .stop-order button{padding:7px 10px}
+
 button:disabled{
   opacity:.45;
   cursor:not-allowed;
@@ -303,68 +506,344 @@ button:disabled{
 }
 
 /* ADAPTATION MOBILE */
-@media(max-width:700px){
+@media(max-width:850px){
+  .container{padding:0 14px 25px}
   .layout{grid-template-columns:1fr}
-  nav{display:grid;grid-template-columns:repeat(2,1fr)}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .entry{
-    align-items:flex-start;
-    flex-direction:column;
+  nav{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    min-height:auto;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:7px;
   }
-  .actions{width:100%}
-  .login{margin:35px auto}
-  .panel{padding:17px}
+  nav button{font-size:11px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:420px){
+
+@media(max-width:520px){
+  header{
+    height:auto;
+    min-height:50px;
+    padding:9px 12px;
+    flex-wrap:wrap;
+  }
+  .brand{font-size:16px}
+  .header-right{gap:6px}
+  header a{font-size:10px;padding:7px}
+  #logout{font-size:10px;padding:7px 9px}
+  .container h1{font-size:21px}
+  nav{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats{grid-template-columns:1fr 1fr}
-  nav{grid-template-columns:1fr 1fr}
-  header{align-items:flex-start;flex-wrap:wrap}
+  .stat{padding:9px;font-size:10px}
+  .stat strong{font-size:20px}
+  .note-text{max-width:100%}
+  .tram-art{max-width:34%;flex-basis:120px}
+  .entry{align-items:flex-start;flex-direction:column}
+  .actions{width:100%}
+  .panel{padding:15px}
+  .login{margin:35px auto}
 }
 </style>
 </head>
+
 <body>
-<header><div class="brand">LEGO Ville | Administration</div><a href="index.html">← Espace voyageurs</a></header>
+
+<header>
+  <div class="brand">
+    <span class="brand-icon">
+      <svg viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M5 31 16 10Q19 5 27 5h24q7 0 8 8l2 17-8 9H13z" fill="#fff"/>
+        <path d="M18 13h13v13H11zM34 13h14q4 0 5 5l1 8H34z" fill="#246daf"/>
+        <path d="M8 31h51l-6 7H14z" fill="#ffd447"/>
+        <circle cx="19" cy="39" r="4" fill="#173b69"/>
+        <circle cx="47" cy="39" r="4" fill="#173b69"/>
+      </svg>
+    </span>
+    <span>LEGO Ville | Administration</span>
+  </div>
+
+  <div class="header-right">
+    <a href="index.html">← Espace voyageurs</a>
+    <button id="logout" type="button">Déconnexion</button>
+  </div>
+</header>
+
 <section class="login" id="login">
-<h1>Connexion administrateur</h1><p>Entre ton code PIN à quatre chiffres.</p>
-<form id="loginForm"><input class="pin" id="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required><button class="primary" style="width:100%">Se connecter</button></form>
-<p id="loginError" style="color:#c03945;display:none">Code incorrect.</p>
-<div class="note">Code provisoire : <strong>1234</strong>. Tu peux le modifier dans les paramètres.</div>
+  <h1>Connexion administrateur</h1>
+  <p>Entre ton code PIN à quatre chiffres.</p>
+  <form id="loginForm">
+    <input class="pin" id="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required>
+    <button class="primary" style="width:100%">Se connecter</button>
+  </form>
+  <p id="loginError" style="color:#c03945;display:none">Code incorrect.</p>
+  <div class="note">
+    <div class="note-text">Code provisoire : <strong>1234</strong>. Tu peux le modifier dans les paramètres.</div>
+  </div>
 </section>
-<main id="dashboard"><div class="container">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h1>Tableau de bord</h1><p>Gestion du réseau LEGO Ville Mobilités</p></div><button class="secondary" id="logout">Déconnexion</button></div>
-<div class="layout"><nav>
-<button class="active" data-page="home">Vue générale</button><button data-page="lines">Lignes</button><button data-page="stops">Arrêts</button><button data-page="routes">Itinéraires</button><button data-page="schedules">Horaires</button><button data-page="traffic">Information trafic</button><button data-page="news">Nouveautés</button><button data-page="backup">Sauvegardes</button><button data-page="settings">Paramètres</button>
-</nav><div>
-<section class="panel active" id="home"><h2>Vue générale</h2><div class="stats">
-<div class="stat"><strong id="countLines">0</strong>Lignes</div><div class="stat"><strong id="countStops">0</strong>Arrêts</div><div class="stat"><strong id="countRoutes">0</strong>Itinéraires</div><div class="stat"><strong id="countNews">0</strong>Nouveautés</div></div>
-<div class="note">Les deux pages utilisent le même stockage local. Ouvre-les sur le même appareil, dans le même navigateur et sur la même adresse du site pour retrouver les mêmes données.</div></section>
 
-<section class="panel" id="lines"><h2>Gestion des lignes</h2><form id="lineForm"><input type="hidden" id="lineId">
-<label>Numéro de ligne *</label><input id="lineNumber" required placeholder="Exemple : L1"><label>Nom de la ligne</label><input id="lineName" placeholder="Nom de la ligne">
-<label>Type</label><select id="lineType"><option>Bus</option><option>Tramway</option><option>Autre</option></select>
-<label>Terminus de départ</label><input id="lineStart"><label>Terminus d'arrivée</label><input id="lineEnd"><label>Couleur</label><input id="lineColor" type="color" value="#174b91">
-<label>Description</label><textarea id="lineDescription" rows="3"></textarea><div class="form-actions"><button class="primary" id="lineSubmit">Créer la ligne</button><button class="secondary" type="button" id="lineCancel" hidden>Annuler</button></div></form><div id="lineList"></div></section>
+<main id="dashboard">
+<div class="container">
 
-<section class="panel" id="stops"><h2>Gestion des arrêts</h2><form id="stopForm"><input type="hidden" id="stopId"><label>Nom de l'arrêt *</label><input id="stopName" required><label>Secteur ou ville</label><input id="stopPlace"><label>Description</label><input id="stopDescription"><div class="form-actions"><button class="primary" id="stopSubmit">Créer l'arrêt</button><button class="secondary" type="button" id="stopCancel" hidden>Annuler</button></div></form><div id="stopList"></div></section>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div>
+      <h1>Tableau de bord</h1>
+      <p>Gestion du réseau LEGO Ville Mobilités</p>
+    </div>
+  </div>
 
-<section class="panel" id="routes"><h2>Gestion des itinéraires</h2><form id="routeForm"><input type="hidden" id="routeId">
-<label>Nom de l'itinéraire *</label><input id="routeName" required placeholder="Exemple : Centre-ville → Gare">
-<label>Ligne associée *</label><select id="routeLine" required></select>
-<label>Direction</label><input id="routeDirection" placeholder="Exemple : Direction Gare">
-<label>Description</label><textarea id="routeDescription" rows="2"></textarea>
-<label>Ajouter un arrêt au parcours</label><div class="form-actions"><select id="routeStop" style="flex:1;min-width:180px;margin:0"><option value="">Choisir un arrêt</option></select><button class="secondary" type="button" id="addRouteStop">Ajouter l'arrêt</button></div>
-<p><strong>Ordre des arrêts</strong></p><div id="routeStopOrder" class="empty">Aucun arrêt ajouté.</div>
-<div class="form-actions" style="margin-top:15px"><button class="primary" id="routeSubmit">Créer l'itinéraire</button><button class="secondary" type="button" id="routeCancel" hidden>Annuler</button></div></form><div id="routeList"></div></section>
+  <div class="layout">
 
-<section class="panel" id="schedules"><h2>Gestion des horaires</h2><form id="scheduleForm"><input type="hidden" id="scheduleId"><label>Ligne *</label><select id="scheduleLine" required></select><label>Arrêt *</label><select id="scheduleStop" required></select><label>Heure de passage *</label><input id="scheduleTime" type="time" required><label>Jours de circulation</label>
-<div class="days"><label><input type="checkbox" name="scheduleDay" value="Lundi"> Lun</label><label><input type="checkbox" name="scheduleDay" value="Mardi"> Mar</label><label><input type="checkbox" name="scheduleDay" value="Mercredi"> Mer</label><label><input type="checkbox" name="scheduleDay" value="Jeudi"> Jeu</label><label><input type="checkbox" name="scheduleDay" value="Vendredi"> Ven</label><label><input type="checkbox" name="scheduleDay" value="Samedi"> Sam</label><label><input type="checkbox" name="scheduleDay" value="Dimanche"> Dim</label></div>
-<div class="form-actions"><button class="primary" id="scheduleSubmit">Ajouter l'horaire</button><button class="secondary" type="button" id="scheduleCancel" hidden>Annuler</button></div></form><div id="scheduleList"></div></section>
+    <nav>
+      <button class="active" data-page="home">Vue générale</button>
+      <button data-page="lines">Lignes</button>
+      <button data-page="stops">Arrêts</button>
+      <button data-page="routes">Itinéraires</button>
+      <button data-page="schedules">Horaires</button>
+      <button data-page="traffic">Information trafic</button>
+      <button data-page="news">Nouveautés</button>
+      <button data-page="backup">Sauvegardes</button>
+      <button data-page="settings">Paramètres</button>
+    </nav>
 
-<section class="panel" id="traffic"><h2>Information trafic</h2><form id="trafficForm"><label>Titre *</label><input id="trafficTitle" required><label>Message *</label><textarea id="trafficText" rows="4" required></textarea><label>Type</label><select id="trafficType"><option>Information</option><option>Perturbation</option><option>Retour à la normale</option></select><button class="primary">Publier</button></form><div id="trafficList"></div></section>
-<section class="panel" id="news"><h2>Nouveautés</h2><form id="newsForm"><label>Titre *</label><input id="newsTitle" required><label>Contenu *</label><textarea id="newsText" rows="4" required></textarea><button class="primary">Ajouter l'actualité</button></form><div id="newsList"></div></section>
-<section class="panel" id="backup"><h2>Sauvegardes</h2><p>Exporter ou restaurer toutes les données du réseau, itinéraires compris.</p><button class="primary" id="export">Exporter mes données</button><label style="display:block;margin-top:20px">Importer une sauvegarde JSON</label><input type="file" id="import" accept=".json,application/json"><div class="note">L'importation remplace les données actuelles. Pense à exporter une sauvegarde avant.</div></section>
-<section class="panel" id="settings"><h2>Paramètres</h2><form id="pinForm"><label>Ancien code PIN</label><input id="oldPin" type="password" inputmode="numeric" maxlength="4" required><label>Nouveau code PIN</label><input id="newPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required><label>Confirmation</label><input id="confirmPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required><button class="primary">Modifier le code</button></form><p id="pinMessage"></p><div class="note">Attention : ce PIN est stocké dans le navigateur. Il sert à éviter les ouvertures accidentelles, pas à protéger des données confidentielles.</div></section>
-</div></div></div></main>
+    <div>
+
+      <section class="panel active" id="home">
+        <h2>Vue générale</h2>
+
+        <div class="stats">
+
+          <div class="stat">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="5" y="2" width="14" height="17" rx="4"/>
+              <path d="M8 19v3m8-3v3M5 12h14M8 6h8"/>
+              <circle cx="8" cy="15" r="1"/>
+              <circle cx="16" cy="15" r="1"/>
+            </svg>
+            <div><strong id="countLines">0</strong>Lignes</div>
+          </div>
+
+          <div class="stat">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+              <circle cx="12" cy="10" r="2.5"/>
+            </svg>
+            <div><strong id="countStops">0</strong>Arrêts</div>
+          </div>
+
+          <div class="stat">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="5" cy="5" r="2"/>
+              <circle cx="19" cy="5" r="2"/>
+              <circle cx="12" cy="19" r="2"/>
+              <path d="M7 5h10M6 7l5 10m7-10-5 10"/>
+            </svg>
+            <div><strong id="countRoutes">0</strong>Itinéraires</div>
+          </div>
+
+          <div class="stat">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 11V5h3l12-3v18L6 17H3z"/>
+              <path d="m8 18 2 4"/>
+            </svg>
+            <div><strong id="countNews">0</strong>Nouveautés</div>
+          </div>
+
+        </div>
+
+        <div class="note">
+          <div class="note-text">
+            <strong>ⓘ Bienvenue dans l'administration de LEGO Ville Mobilités.</strong>
+            Gère facilement ton réseau de transport, ses lignes et ses informations.
+          </div>
+
+          <svg class="tram-art" viewBox="0 0 280 90" xmlns="http://www.w3.org/2000/svg" aria-label="Illustration d'un tramway bleu, blanc et jaune">
+            <path d="M0 78h280v12H0z" fill="#f5c52e"/>
+            <path d="M180 12h18v66h-18zm24-7h17v73h-17zm23 17h18v53h-18zm25-10h18v63h-18z" fill="#7fa7ce" opacity=".45"/>
+            <path d="M10 72h260" stroke="#6b8eb2" stroke-width="2"/>
+            <path d="M26 57 42 25q4-8 15-8h130q10 0 16 9l23 31v18H26z" fill="#fff" stroke="#174b91" stroke-width="2"/>
+            <path d="M48 27q3-5 10-5h29v27H36zM94 22h39v27H94zM139 22h39q8 0 12 7l13 20h-64z" fill="#236eaa"/>
+            <path d="M26 58h200v10H26z" fill="#174b91"/>
+            <path d="M26 68h200l-8 7H34z" fill="#ffd447"/>
+            <path d="M207 49h17l8 9h-22z" fill="#ffd447"/>
+            <circle cx="65" cy="75" r="7" fill="#173b69"/>
+            <circle cx="190" cy="75" r="7" fill="#173b69"/>
+            <circle cx="65" cy="75" r="3" fill="#dce6f2"/>
+            <circle cx="190" cy="75" r="3" fill="#dce6f2"/>
+            <path d="M104 17V8h30v9" fill="none" stroke="#174b91" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="dashboard-space"></div>
+      </section>
+
+      <section class="panel" id="lines">
+        <h2>Gestion des lignes</h2>
+        <form id="lineForm">
+          <input type="hidden" id="lineId">
+          <label>Numéro de ligne *</label>
+          <input id="lineNumber" required placeholder="Exemple : L1">
+          <label>Nom de la ligne</label>
+          <input id="lineName" placeholder="Nom de la ligne">
+          <label>Type</label>
+          <select id="lineType">
+            <option>Bus</option>
+            <option>Tramway</option>
+            <option>Autre</option>
+          </select>
+          <label>Terminus de départ</label>
+          <input id="lineStart">
+          <label>Terminus d'arrivée</label>
+          <input id="lineEnd">
+          <label>Couleur</label>
+          <input id="lineColor" type="color" value="#174b91">
+          <label>Description</label>
+          <textarea id="lineDescription" rows="3"></textarea>
+          <div class="form-actions">
+            <button class="primary" id="lineSubmit">Créer la ligne</button>
+            <button class="secondary" type="button" id="lineCancel" hidden>Annuler</button>
+          </div>
+        </form>
+        <div id="lineList"></div>
+      </section>
+
+      <section class="panel" id="stops">
+        <h2>Gestion des arrêts</h2>
+        <form id="stopForm">
+          <input type="hidden" id="stopId">
+          <label>Nom de l'arrêt *</label>
+          <input id="stopName" required>
+          <label>Secteur ou ville</label>
+          <input id="stopPlace">
+          <label>Description</label>
+          <input id="stopDescription">
+          <div class="form-actions">
+            <button class="primary" id="stopSubmit">Créer l'arrêt</button>
+            <button class="secondary" type="button" id="stopCancel" hidden>Annuler</button>
+          </div>
+        </form>
+        <div id="stopList"></div>
+      </section>
+
+      <section class="panel" id="routes">
+        <h2>Gestion des itinéraires</h2>
+        <form id="routeForm">
+          <input type="hidden" id="routeId">
+          <label>Nom de l'itinéraire *</label>
+          <input id="routeName" required placeholder="Exemple : Centre-ville → Gare">
+          <label>Ligne associée *</label>
+          <select id="routeLine" required></select>
+          <label>Direction</label>
+          <input id="routeDirection" placeholder="Exemple : Direction Gare">
+          <label>Description</label>
+          <textarea id="routeDescription" rows="2"></textarea>
+          <label>Ajouter un arrêt au parcours</label>
+          <div class="form-actions">
+            <select id="routeStop" style="flex:1;min-width:180px;margin:0">
+              <option value="">Choisir un arrêt</option>
+            </select>
+            <button class="secondary" type="button" id="addRouteStop">Ajouter l'arrêt</button>
+          </div>
+          <p><strong>Ordre des arrêts</strong></p>
+          <div id="routeStopOrder" class="empty">Aucun arrêt ajouté.</div>
+          <div class="form-actions" style="margin-top:15px">
+            <button class="primary" id="routeSubmit">Créer l'itinéraire</button>
+            <button class="secondary" type="button" id="routeCancel" hidden>Annuler</button>
+          </div>
+        </form>
+        <div id="routeList"></div>
+      </section>
+
+      <section class="panel" id="schedules">
+        <h2>Gestion des horaires</h2>
+        <form id="scheduleForm">
+          <input type="hidden" id="scheduleId">
+          <label>Ligne *</label>
+          <select id="scheduleLine" required></select>
+          <label>Arrêt *</label>
+          <select id="scheduleStop" required></select>
+          <label>Heure de passage *</label>
+          <input id="scheduleTime" type="time" required>
+          <label>Jours de circulation</label>
+          <div class="days">
+            <label><input type="checkbox" name="scheduleDay" value="Lundi"> Lun</label>
+            <label><input type="checkbox" name="scheduleDay" value="Mardi"> Mar</label>
+            <label><input type="checkbox" name="scheduleDay" value="Mercredi"> Mer</label>
+            <label><input type="checkbox" name="scheduleDay" value="Jeudi"> Jeu</label>
+            <label><input type="checkbox" name="scheduleDay" value="Vendredi"> Ven</label>
+            <label><input type="checkbox" name="scheduleDay" value="Samedi"> Sam</label>
+            <label><input type="checkbox" name="scheduleDay" value="Dimanche"> Dim</label>
+          </div>
+          <div class="form-actions">
+            <button class="primary" id="scheduleSubmit">Ajouter l'horaire</button>
+            <button class="secondary" type="button" id="scheduleCancel" hidden>Annuler</button>
+          </div>
+        </form>
+        <div id="scheduleList"></div>
+      </section>
+
+      <section class="panel" id="traffic">
+        <h2>Information trafic</h2>
+        <form id="trafficForm">
+          <label>Titre *</label>
+          <input id="trafficTitle" required>
+          <label>Message *</label>
+          <textarea id="trafficText" rows="4" required></textarea>
+          <label>Type</label>
+          <select id="trafficType">
+            <option>Information</option>
+            <option>Perturbation</option>
+            <option>Retour à la normale</option>
+          </select>
+          <button class="primary">Publier</button>
+        </form>
+        <div id="trafficList"></div>
+      </section>
+
+      <section class="panel" id="news">
+        <h2>Nouveautés</h2>
+        <form id="newsForm">
+          <label>Titre *</label>
+          <input id="newsTitle" required>
+          <label>Contenu *</label>
+          <textarea id="newsText" rows="4" required></textarea>
+          <button class="primary">Ajouter l'actualité</button>
+        </form>
+        <div id="newsList"></div>
+      </section>
+
+      <section class="panel" id="backup">
+        <h2>Sauvegardes</h2>
+        <p>Exporter ou restaurer toutes les données du réseau, itinéraires compris.</p>
+        <button class="primary" id="export">Exporter mes données</button>
+        <label style="display:block;margin-top:20px">Importer une sauvegarde JSON</label>
+        <input type="file" id="import" accept=".json,application/json">
+        <div class="note">
+          <div class="note-text">L'importation remplace les données actuelles. Pense à exporter une sauvegarde avant.</div>
+        </div>
+      </section>
+
+      <section class="panel" id="settings">
+        <h2>Paramètres</h2>
+        <form id="pinForm">
+          <label>Ancien code PIN</label>
+          <input id="oldPin" type="password" inputmode="numeric" maxlength="4" required>
+          <label>Nouveau code PIN</label>
+          <input id="newPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required>
+          <label>Confirmation</label>
+          <input id="confirmPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required>
+          <button class="primary">Modifier le code</button>
+        </form>
+        <p id="pinMessage"></p>
+        <div class="note">
+          <div class="note-text">Attention : ce PIN est stocké dans le navigateur. Il sert à éviter les ouvertures accidentelles, pas à protéger des données confidentielles.</div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+</main>
 
 <script>
 "use strict";
@@ -424,4 +903,7 @@ $("logout").onclick=()=>{$("dashboard").style.display="none";$("login").style.di
 window.addEventListener("storage",e=>{if(e.key===DATA_KEY){data=loadData();renderAll()}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("dashboard").style.display==="block"){data=loadData();renderAll()}});
 renderAll();
-</script></body></html>
+</script>
+
+</body>
+</html>
