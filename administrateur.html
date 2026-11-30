@@ -3,681 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174b91">
 <title>Administration - LEGO Ville Mobilités</title>
 <style>
 :root{--blue:#174b91;--dark:#103568;--yellow:#ffd84d;--bg:#f3f6fb;--text:#172d49}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
 header{background:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #ddd}
-.brand{font-size:20px;font-weight:bold;color:var(--blue)}
-a{color:var(--blue);text-decoration:none;font-weight:bold}
-button{border:0;padding:11px 15px;border-radius:8px;cursor:pointer;font-weight:bold}
-.primary{background:var(--yellow);color:#40330b}
-.secondary{background:#e7effb;color:var(--blue)}
-.danger{background:#ffebed;color:#b42e3b}
-input,select,textarea{width:100%;padding:11px;margin:7px 0 14px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
-input[type=color]{height:44px;padding:4px}
-.login{width:min(420px,92%);margin:65px auto;background:white;padding:28px;border-radius:16px;box-shadow:0 10px 35px #17365b18}
-.pin{text-align:center;font-size:25px;letter-spacing:10px}
-#dashboard{display:none}
-.container{max-width:1200px;margin:30px auto;padding:0 20px}
-.layout{display:grid;grid-template-columns:220px 1fr;gap:20px}
-nav{background:white;padding:12px;border-radius:14px;height:max-content}
+.brand{font-size:20px;font-weight:bold;color:var(--blue)}a{color:var(--blue);text-decoration:none;font-weight:bold}
+button{border:0;padding:11px 15px;border-radius:8px;cursor:pointer;font-weight:bold;font:inherit}
+.primary{background:var(--yellow);color:#40330b}.secondary{background:#e7effb;color:var(--blue)}.danger{background:#ffebed;color:#b42e3b}
+input,select,textarea{width:100%;padding:11px;margin:7px 0 14px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:white}
+input[type=color]{height:44px;padding:4px}.login{width:min(420px,92%);margin:65px auto;background:white;padding:28px;border-radius:16px;box-shadow:0 10px 35px #17365b18}
+.pin{text-align:center;font-size:25px;letter-spacing:10px}#dashboard{display:none}.container{max-width:1200px;margin:30px auto;padding:0 20px}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:20px}nav{background:white;padding:12px;border-radius:14px;height:max-content}
 nav button{display:block;width:100%;text-align:left;margin:4px 0;background:white;color:var(--blue)}
-nav button.active,nav button:hover{background:#eaf2ff}
-.panel{display:none;background:white;padding:24px;border-radius:14px}
-.panel.active{display:block}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
-.stat{background:#f0f5fc;padding:18px;border-radius:10px}
-.stat strong{display:block;font-size:28px;color:var(--blue)}
-.entry{border:1px solid #e0e6ef;border-radius:9px;padding:13px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.entry small{display:block;color:#718096;margin-top:5px}
-.actions,.form-actions{display:flex;gap:7px;flex-wrap:wrap}
+nav button.active,nav button:hover{background:#eaf2ff}.panel{display:none;background:white;padding:24px;border-radius:14px}.panel.active{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.stat{background:#f0f5fc;padding:18px;border-radius:10px}
+.stat strong{display:block;font-size:28px;color:var(--blue)}.entry{border:1px solid #e0e6ef;border-radius:9px;padding:13px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.entry small{display:block;color:#718096;margin-top:5px}.actions,.form-actions{display:flex;gap:7px;flex-wrap:wrap}
 .empty{padding:20px;text-align:center;color:#758399;background:#f8faff;border:1px dashed #cbd5e1;border-radius:10px}
 .note{background:#fff5cf;padding:13px;border-radius:9px;font-size:13px;line-height:1.5;margin-top:15px}
-.days{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px}
-.days label{display:flex;align-items:center;gap:5px;background:#f3f6fb;padding:8px;border-radius:7px}
-.days input{width:auto;margin:0}
-.line-color{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
-@media(max-width:700px){.layout{grid-template-columns:1fr}nav{display:grid;grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr}.entry{align-items:flex-start;flex-direction:column}}
+.days{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px}.days label{display:flex;align-items:center;gap:5px;background:#f3f6fb;padding:8px;border-radius:7px}
+.days input{width:auto;margin:0}.line-color{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
+.stop-order{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px;margin:6px 0;background:#f3f6fb;border-radius:8px}
+.stop-order span{flex:1}.stop-order button{padding:7px 10px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}nav{display:grid;grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.entry{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="brand">LEGO Ville | Administration</div>
-  <a href="index.html">← Espace voyageurs</a>
-</header>
-
+<header><div class="brand">LEGO Ville | Administration</div><a href="index.html">← Espace voyageurs</a></header>
 <section class="login" id="login">
-  <h1>Connexion administrateur</h1>
-  <p>Entre ton code PIN à quatre chiffres.</p>
-  <form id="loginForm">
-    <input class="pin" id="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required>
-    <button class="primary" style="width:100%">Se connecter</button>
-  </form>
-  <p id="loginError" style="color:#c03945;display:none">Code incorrect.</p>
-  <div class="note">Code provisoire : <strong>1234</strong>. Tu peux le modifier dans les paramètres.</div>
+<h1>Connexion administrateur</h1><p>Entre ton code PIN à quatre chiffres.</p>
+<form id="loginForm"><input class="pin" id="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required><button class="primary" style="width:100%">Se connecter</button></form>
+<p id="loginError" style="color:#c03945;display:none">Code incorrect.</p>
+<div class="note">Code provisoire : <strong>1234</strong>. Tu peux le modifier dans les paramètres.</div>
 </section>
+<main id="dashboard"><div class="container">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h1>Tableau de bord</h1><p>Gestion du réseau LEGO Ville Mobilités</p></div><button class="secondary" id="logout">Déconnexion</button></div>
+<div class="layout"><nav>
+<button class="active" data-page="home">Vue générale</button><button data-page="lines">Lignes</button><button data-page="stops">Arrêts</button><button data-page="routes">Itinéraires</button><button data-page="schedules">Horaires</button><button data-page="traffic">Information trafic</button><button data-page="news">Nouveautés</button><button data-page="backup">Sauvegardes</button><button data-page="settings">Paramètres</button>
+</nav><div>
+<section class="panel active" id="home"><h2>Vue générale</h2><div class="stats">
+<div class="stat"><strong id="countLines">0</strong>Lignes</div><div class="stat"><strong id="countStops">0</strong>Arrêts</div><div class="stat"><strong id="countRoutes">0</strong>Itinéraires</div><div class="stat"><strong id="countNews">0</strong>Nouveautés</div></div>
+<div class="note">Les deux pages utilisent le même stockage local. Ouvre-les sur le même appareil, dans le même navigateur et sur la même adresse du site pour retrouver les mêmes données.</div></section>
 
-<main id="dashboard">
-<div class="container">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-    <div><h1>Tableau de bord</h1><p>Gestion du réseau LEGO Ville Mobilités</p></div>
-    <button class="secondary" id="logout">Déconnexion</button>
-  </div>
+<section class="panel" id="lines"><h2>Gestion des lignes</h2><form id="lineForm"><input type="hidden" id="lineId">
+<label>Numéro de ligne *</label><input id="lineNumber" required placeholder="Exemple : L1"><label>Nom de la ligne</label><input id="lineName" placeholder="Nom de la ligne">
+<label>Type</label><select id="lineType"><option>Bus</option><option>Tramway</option><option>Autre</option></select>
+<label>Terminus de départ</label><input id="lineStart"><label>Terminus d'arrivée</label><input id="lineEnd"><label>Couleur</label><input id="lineColor" type="color" value="#174b91">
+<label>Description</label><textarea id="lineDescription" rows="3"></textarea><div class="form-actions"><button class="primary" id="lineSubmit">Créer la ligne</button><button class="secondary" type="button" id="lineCancel" hidden>Annuler</button></div></form><div id="lineList"></div></section>
 
-  <div class="layout">
-    <nav>
-      <button class="active" data-page="home">Vue générale</button>
-      <button data-page="lines">Lignes</button>
-      <button data-page="stops">Arrêts</button>
-      <button data-page="schedules">Horaires</button>
-      <button data-page="traffic">Information trafic</button>
-      <button data-page="news">Nouveautés</button>
-      <button data-page="backup">Sauvegardes</button>
-      <button data-page="settings">Paramètres</button>
-    </nav>
+<section class="panel" id="stops"><h2>Gestion des arrêts</h2><form id="stopForm"><input type="hidden" id="stopId"><label>Nom de l'arrêt *</label><input id="stopName" required><label>Secteur ou ville</label><input id="stopPlace"><label>Description</label><input id="stopDescription"><div class="form-actions"><button class="primary" id="stopSubmit">Créer l'arrêt</button><button class="secondary" type="button" id="stopCancel" hidden>Annuler</button></div></form><div id="stopList"></div></section>
 
-    <div>
-      <section class="panel active" id="home">
-        <h2>Vue générale</h2>
-        <div class="stats">
-          <div class="stat"><strong id="countLines">0</strong>Lignes</div>
-          <div class="stat"><strong id="countStops">0</strong>Arrêts</div>
-          <div class="stat"><strong id="countNews">0</strong>Nouveautés</div>
-        </div>
-        <div class="note">
-          Les deux pages utilisent le même stockage local. Pour retrouver les mêmes données,
-          ouvre-les sur le même appareil, dans le même navigateur et sur la même adresse du site.
-        </div>
-      </section>
+<section class="panel" id="routes"><h2>Gestion des itinéraires</h2><form id="routeForm"><input type="hidden" id="routeId">
+<label>Nom de l'itinéraire *</label><input id="routeName" required placeholder="Exemple : Centre-ville → Gare">
+<label>Ligne associée *</label><select id="routeLine" required></select>
+<label>Direction</label><input id="routeDirection" placeholder="Exemple : Direction Gare">
+<label>Description</label><textarea id="routeDescription" rows="2"></textarea>
+<label>Ajouter un arrêt au parcours</label><div class="form-actions"><select id="routeStop" style="flex:1;min-width:180px;margin:0"><option value="">Choisir un arrêt</option></select><button class="secondary" type="button" id="addRouteStop">Ajouter l'arrêt</button></div>
+<p><strong>Ordre des arrêts</strong></p><div id="routeStopOrder" class="empty">Aucun arrêt ajouté.</div>
+<div class="form-actions" style="margin-top:15px"><button class="primary" id="routeSubmit">Créer l'itinéraire</button><button class="secondary" type="button" id="routeCancel" hidden>Annuler</button></div></form><div id="routeList"></div></section>
 
-      <section class="panel" id="lines">
-        <h2>Gestion des lignes</h2>
-        <form id="lineForm">
-          <input type="hidden" id="lineId">
-          <label>Numéro de ligne *</label>
-          <input id="lineNumber" required placeholder="Exemple : L1">
-          <label>Nom de la ligne</label>
-          <input id="lineName" placeholder="Nom de la ligne">
-          <label>Type</label>
-          <select id="lineType"><option>Bus</option><option>Tramway</option><option>Autre</option></select>
-          <label>Terminus de départ</label>
-          <input id="lineStart">
-          <label>Terminus d'arrivée</label>
-          <input id="lineEnd">
-          <label>Couleur</label>
-          <input id="lineColor" type="color" value="#174b91">
-          <label>Description</label>
-          <textarea id="lineDescription" rows="3"></textarea>
-          <div class="form-actions">
-            <button class="primary" id="lineSubmit">Créer la ligne</button>
-            <button class="secondary" type="button" id="lineCancel" hidden>Annuler</button>
-          </div>
-        </form>
-        <div id="lineList"></div>
-      </section>
+<section class="panel" id="schedules"><h2>Gestion des horaires</h2><form id="scheduleForm"><input type="hidden" id="scheduleId"><label>Ligne *</label><select id="scheduleLine" required></select><label>Arrêt *</label><select id="scheduleStop" required></select><label>Heure de passage *</label><input id="scheduleTime" type="time" required><label>Jours de circulation</label>
+<div class="days"><label><input type="checkbox" name="scheduleDay" value="Lundi"> Lun</label><label><input type="checkbox" name="scheduleDay" value="Mardi"> Mar</label><label><input type="checkbox" name="scheduleDay" value="Mercredi"> Mer</label><label><input type="checkbox" name="scheduleDay" value="Jeudi"> Jeu</label><label><input type="checkbox" name="scheduleDay" value="Vendredi"> Ven</label><label><input type="checkbox" name="scheduleDay" value="Samedi"> Sam</label><label><input type="checkbox" name="scheduleDay" value="Dimanche"> Dim</label></div>
+<div class="form-actions"><button class="primary" id="scheduleSubmit">Ajouter l'horaire</button><button class="secondary" type="button" id="scheduleCancel" hidden>Annuler</button></div></form><div id="scheduleList"></div></section>
 
-      <section class="panel" id="stops">
-        <h2>Gestion des arrêts</h2>
-        <form id="stopForm">
-          <input type="hidden" id="stopId">
-          <label>Nom de l'arrêt *</label>
-          <input id="stopName" required>
-          <label>Secteur ou ville</label>
-          <input id="stopPlace">
-          <label>Description</label>
-          <input id="stopDescription">
-          <div class="form-actions">
-            <button class="primary" id="stopSubmit">Créer l'arrêt</button>
-            <button class="secondary" type="button" id="stopCancel" hidden>Annuler</button>
-          </div>
-        </form>
-        <div id="stopList"></div>
-      </section>
-
-      <section class="panel" id="schedules">
-        <h2>Gestion des horaires</h2>
-        <form id="scheduleForm">
-          <input type="hidden" id="scheduleId">
-          <label>Ligne *</label>
-          <select id="scheduleLine" required></select>
-          <label>Arrêt *</label>
-          <select id="scheduleStop" required></select>
-          <label>Heure de passage *</label>
-          <input id="scheduleTime" type="time" required>
-          <label>Jours de circulation</label>
-          <div class="days">
-            <label><input type="checkbox" name="scheduleDay" value="Lundi"> Lun</label>
-            <label><input type="checkbox" name="scheduleDay" value="Mardi"> Mar</label>
-            <label><input type="checkbox" name="scheduleDay" value="Mercredi"> Mer</label>
-            <label><input type="checkbox" name="scheduleDay" value="Jeudi"> Jeu</label>
-            <label><input type="checkbox" name="scheduleDay" value="Vendredi"> Ven</label>
-            <label><input type="checkbox" name="scheduleDay" value="Samedi"> Sam</label>
-            <label><input type="checkbox" name="scheduleDay" value="Dimanche"> Dim</label>
-          </div>
-          <div class="form-actions">
-            <button class="primary" id="scheduleSubmit">Ajouter l'horaire</button>
-            <button class="secondary" type="button" id="scheduleCancel" hidden>Annuler</button>
-          </div>
-        </form>
-        <div id="scheduleList"></div>
-      </section>
-
-      <section class="panel" id="traffic">
-        <h2>Information trafic</h2>
-        <form id="trafficForm">
-          <label>Titre *</label>
-          <input id="trafficTitle" required>
-          <label>Message *</label>
-          <textarea id="trafficText" rows="4" required></textarea>
-          <label>Type</label>
-          <select id="trafficType">
-            <option>Information</option>
-            <option>Perturbation</option>
-            <option>Retour à la normale</option>
-          </select>
-          <button class="primary">Publier</button>
-        </form>
-        <div id="trafficList"></div>
-      </section>
-
-      <section class="panel" id="news">
-        <h2>Nouveautés</h2>
-        <form id="newsForm">
-          <label>Titre *</label>
-          <input id="newsTitle" required>
-          <label>Contenu *</label>
-          <textarea id="newsText" rows="4" required></textarea>
-          <button class="primary">Ajouter l'actualité</button>
-        </form>
-        <div id="newsList"></div>
-      </section>
-
-      <section class="panel" id="backup">
-        <h2>Sauvegardes</h2>
-        <p>Exporter ou restaurer toutes les données du réseau.</p>
-        <button class="primary" id="export">Exporter mes données</button>
-        <label style="display:block;margin-top:20px">Importer une sauvegarde JSON</label>
-        <input type="file" id="import" accept=".json,application/json">
-        <div class="note">L'importation remplace les données actuelles. Pense à exporter une sauvegarde avant.</div>
-      </section>
-
-      <section class="panel" id="settings">
-        <h2>Paramètres</h2>
-        <form id="pinForm">
-          <label>Ancien code PIN</label>
-          <input id="oldPin" type="password" inputmode="numeric" maxlength="4" required>
-          <label>Nouveau code PIN</label>
-          <input id="newPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required>
-          <label>Confirmation</label>
-          <input id="confirmPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required>
-          <button class="primary">Modifier le code</button>
-        </form>
-        <p id="pinMessage"></p>
-      </section>
-    </div>
-  </div>
-</div>
-</main>
+<section class="panel" id="traffic"><h2>Information trafic</h2><form id="trafficForm"><label>Titre *</label><input id="trafficTitle" required><label>Message *</label><textarea id="trafficText" rows="4" required></textarea><label>Type</label><select id="trafficType"><option>Information</option><option>Perturbation</option><option>Retour à la normale</option></select><button class="primary">Publier</button></form><div id="trafficList"></div></section>
+<section class="panel" id="news"><h2>Nouveautés</h2><form id="newsForm"><label>Titre *</label><input id="newsTitle" required><label>Contenu *</label><textarea id="newsText" rows="4" required></textarea><button class="primary">Ajouter l'actualité</button></form><div id="newsList"></div></section>
+<section class="panel" id="backup"><h2>Sauvegardes</h2><p>Exporter ou restaurer toutes les données du réseau, itinéraires compris.</p><button class="primary" id="export">Exporter mes données</button><label style="display:block;margin-top:20px">Importer une sauvegarde JSON</label><input type="file" id="import" accept=".json,application/json"><div class="note">L'importation remplace les données actuelles. Pense à exporter une sauvegarde avant.</div></section>
+<section class="panel" id="settings"><h2>Paramètres</h2><form id="pinForm"><label>Ancien code PIN</label><input id="oldPin" type="password" inputmode="numeric" maxlength="4" required><label>Nouveau code PIN</label><input id="newPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required><label>Confirmation</label><input id="confirmPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required><button class="primary">Modifier le code</button></form><p id="pinMessage"></p><div class="note">Attention : ce PIN est stocké dans le navigateur. Il sert à éviter les ouvertures accidentelles, pas à protéger des données confidentielles.</div></section>
+</div></div></div></main>
 
 <script>
 "use strict";
-
-const DATA_KEY = "legoVilleMobilitesData_v2";
-const PIN_KEY = "legoVilleMobilitesPin_v1";
-
-const emptyData = () => ({
-  version: 2,
-  lines: [],
-  stops: [],
-  schedules: [],
-  traffic: [],
-  news: []
+const DATA_KEY="legoVilleMobilitesData_v2", PIN_KEY="legoVilleMobilitesPin_v1", OLD_ROUTES_KEY="legoVilleAdminRoutes_v1";
+const $=id=>document.getElementById(id), makeId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);
+function readJSON(key){try{const v=localStorage.getItem(key);return v?JSON.parse(v):null}catch{return null}}
+function normalizeLine(x={}){const number=String(x.number??x.numero??x.name??x.nom??"").trim();return{id:String(x.id||makeId()),number,name:String(x.name??x.nom??number),type:String(x.type||"Bus"),start:String(x.start??x.depart??""),end:String(x.end??x.arrivee??""),color:/^#[0-9a-f]{6}$/i.test(x.color??x.couleur??"")?(x.color??x.couleur):"#174b91",description:String(x.description||"")}}
+function normalizeStop(x={}){return{id:String(x.id||makeId()),name:String(x.name??x.nom??"").trim(),place:String(x.place??x.secteur??""),description:String(x.description||"")}}
+function normalizeRoute(x={}){const stops=Array.isArray(x.stopIds)?x.stopIds:(Array.isArray(x.arrets)?x.arrets:[]);return{id:String(x.id||makeId()),name:String(x.name??x.nom??"Itinéraire"),lineId:String(x.lineId??x.ligneId??""),direction:String(x.direction||""),description:String(x.description||""),stopIds:stops.map(v=>String(v))}}
+function normalizeData(raw){const d=raw&&typeof raw==="object"?raw:{};return{version:2,lines:(Array.isArray(d.lines)?d.lines:[]).map(normalizeLine),stops:(Array.isArray(d.stops)?d.stops:[]).map(normalizeStop),routes:(Array.isArray(d.routes)?d.routes:[]).map(normalizeRoute),schedules:(Array.isArray(d.schedules)?d.schedules:[]).map(x=>({id:String(x.id||makeId()),lineId:String(x.lineId||""),stopId:String(x.stopId||""),time:String(x.time||""),days:Array.isArray(x.days)?x.days.map(String):[]})),traffic:(Array.isArray(d.traffic)?d.traffic:[]).map(x=>({id:String(x.id||makeId()),title:String(x.title||""),text:String(x.text??x.description??""),type:String(x.type||"Information")})),news:(Array.isArray(d.news)?d.news:[]).map(x=>({id:String(x.id||makeId()),title:String(x.title||""),text:String(x.text??x.description??"")}))}}
+function loadData(){const current=readJSON(DATA_KEY),legacyRoutes=readJSON(OLD_ROUTES_KEY);if(current){const merged={...current};if(!Array.isArray(current.routes))merged.routes=Array.isArray(legacyRoutes)?legacyRoutes:[];const result=normalizeData(merged);if(!Array.isArray(current.routes)){try{localStorage.setItem(DATA_KEY,JSON.stringify(result))}catch(e){console.error(e)}}return result}
+const oldData=readJSON("legoVilleMobilitesData_v1")||{},oldLines=readJSON("legoVilleAdminLines_v1"),oldStops=readJSON("legoVilleAdminStops_v1");
+const result=normalizeData({...oldData,lines:Array.isArray(oldLines)?oldLines:(oldData.lines||[]),stops:Array.isArray(oldStops)?oldStops:(oldData.stops||[]),routes:Array.isArray(legacyRoutes)?legacyRoutes:(oldData.routes||[])});
+try{localStorage.setItem(DATA_KEY,JSON.stringify(result))}catch(e){console.error(e)}return result}
+let data=loadData(), routeStopIds=[];
+function saveData(){try{data=normalizeData(data);localStorage.setItem(DATA_KEY,JSON.stringify(data));renderAll();return true}catch(e){alert("Impossible d'enregistrer les données dans le navigateur.");console.error(e);return false}}
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showPage(page){document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));$(page).classList.add("active");document.querySelector(`nav button[data-page="${page}"]`).classList.add("active")}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function resetForm(formId,hiddenId,submitId,label,cancelId){$(formId).reset();$(hiddenId).value="";$(submitId).textContent=label;$(cancelId).hidden=true}
+function resetLine(){resetForm("lineForm","lineId","lineSubmit","Créer la ligne","lineCancel");$("lineColor").value="#174b91"}
+function resetStop(){resetForm("stopForm","stopId","stopSubmit","Créer l'arrêt","stopCancel")}
+function resetSchedule(){resetForm("scheduleForm","scheduleId","scheduleSubmit","Ajouter l'horaire","scheduleCancel")}
+function resetRoute(){resetForm("routeForm","routeId","routeSubmit","Créer l'itinéraire","routeCancel");routeStopIds=[];renderRouteStopOrder()}
+$("lineCancel").onclick=resetLine;$("stopCancel").onclick=resetStop;$("scheduleCancel").onclick=resetSchedule;$("routeCancel").onclick=resetRoute;
+$("lineForm").addEventListener("submit",e=>{e.preventDefault();const id=$("lineId").value||makeId(),x=normalizeLine({id,number:$("lineNumber").value,name:$("lineName").value||$("lineNumber").value,type:$("lineType").value,start:$("lineStart").value,end:$("lineEnd").value,color:$("lineColor").value,description:$("lineDescription").value});const i=data.lines.findIndex(y=>y.id===id);if(i>=0)data.lines[i]=x;else data.lines.push(x);if(saveData())resetLine()});
+$("stopForm").addEventListener("submit",e=>{e.preventDefault();const id=$("stopId").value||makeId(),x=normalizeStop({id,name:$("stopName").value,place:$("stopPlace").value,description:$("stopDescription").value});const i=data.stops.findIndex(y=>y.id===id);if(i>=0)data.stops[i]=x;else data.stops.push(x);if(saveData())resetStop()});
+$("addRouteStop").addEventListener("click",()=>{const id=$("routeStop").value;if(!id)return;if(routeStopIds.includes(id)){alert("Cet arrêt est déjà dans l'itinéraire.");return}routeStopIds.push(id);renderRouteStopOrder()});
+function renderRouteStopOrder(){$("routeStopOrder").className=routeStopIds.length?"":"empty";$("routeStopOrder").innerHTML=routeStopIds.length?routeStopIds.map((id,i)=>{const s=data.stops.find(x=>x.id===id);return `<div class="stop-order"><strong>${i+1}.</strong><span>${escapeHTML(s?s.name:"Arrêt inconnu")}</span><button type="button" class="secondary" data-route-up="${i}" ${i===0?"disabled":""}>↑</button><button type="button" class="secondary" data-route-down="${i}" ${i===routeStopIds.length-1?"disabled":""}>↓</button><button type="button" class="danger" data-route-remove="${i}">Retirer</button></div>`}).join(""):"Aucun arrêt ajouté."}
+$("routeForm").addEventListener("submit",e=>{e.preventDefault();if(routeStopIds.length<2){alert("Ajoute au moins deux arrêts à cet itinéraire.");return}const id=$("routeId").value||makeId(),x=normalizeRoute({id,name:$("routeName").value,lineId:$("routeLine").value,direction:$("routeDirection").value,description:$("routeDescription").value,stopIds:routeStopIds});const i=data.routes.findIndex(y=>y.id===id);if(i>=0)data.routes[i]=x;else data.routes.push(x);if(saveData())resetRoute()});
+$("scheduleForm").addEventListener("submit",e=>{e.preventDefault();const days=[...document.querySelectorAll('input[name="scheduleDay"]:checked')].map(x=>x.value);if(!days.length){alert("Choisis au moins un jour de circulation.");return}const id=$("scheduleId").value||makeId(),x={id,lineId:$("scheduleLine").value,stopId:$("scheduleStop").value,time:$("scheduleTime").value,days};const i=data.schedules.findIndex(y=>y.id===id);if(i>=0)data.schedules[i]=x;else data.schedules.push(x);if(saveData())resetSchedule()});
+$("trafficForm").addEventListener("submit",e=>{e.preventDefault();data.traffic.unshift({id:makeId(),title:$("trafficTitle").value.trim(),text:$("trafficText").value.trim(),type:$("trafficType").value});if(saveData())$("trafficForm").reset()});
+$("newsForm").addEventListener("submit",e=>{e.preventDefault();data.news.unshift({id:makeId(),title:$("newsTitle").value.trim(),text:$("newsText").value.trim()});if(saveData())$("newsForm").reset()});
+function renderLines(){$("lineList").innerHTML=data.lines.length?data.lines.map(x=>`<div class="entry"><div><strong><span class="line-color" style="background:${escapeHTML(x.color)}"></span>${escapeHTML(x.number)} — ${escapeHTML(x.name)}</strong><small>${escapeHTML([x.type,x.start,x.end,x.description].filter(Boolean).join(" · "))}</small></div><div class="actions"><button class="secondary" data-edit-line="${escapeHTML(x.id)}">Modifier</button><button class="danger" data-delete-line="${escapeHTML(x.id)}">Supprimer</button></div></div>`).join(""):'<p class="empty">Aucune ligne enregistrée.</p>'}
+function renderStops(){$("stopList").innerHTML=data.stops.length?data.stops.map(x=>`<div class="entry"><div><strong>${escapeHTML(x.name)}</strong><small>${escapeHTML([x.place,x.description].filter(Boolean).join(" · "))}</small></div><div class="actions"><button class="secondary" data-edit-stop="${escapeHTML(x.id)}">Modifier</button><button class="danger" data-delete-stop="${escapeHTML(x.id)}">Supprimer</button></div></div>`).join(""):'<p class="empty">Aucun arrêt enregistré.</p>'}
+function renderSelects(){const oldLine=$("scheduleLine").value,oldStop=$("scheduleStop").value,oldRouteLine=$("routeLine").value,oldRouteStop=$("routeStop").value;$("scheduleLine").innerHTML='<option value="">Choisir une ligne</option>'+data.lines.map(x=>`<option value="${escapeHTML(x.id)}">${escapeHTML(x.number)} — ${escapeHTML(x.name)}</option>`).join("");$("scheduleStop").innerHTML='<option value="">Choisir un arrêt</option>'+data.stops.map(x=>`<option value="${escapeHTML(x.id)}">${escapeHTML(x.name)}</option>`).join("");$("routeLine").innerHTML='<option value="">Choisir une ligne</option>'+data.lines.map(x=>`<option value="${escapeHTML(x.id)}">${escapeHTML(x.number)} — ${escapeHTML(x.name)}</option>`).join("");$("routeStop").innerHTML='<option value="">Choisir un arrêt</option>'+data.stops.map(x=>`<option value="${escapeHTML(x.id)}">${escapeHTML(x.name)}</option>`).join("");if(data.lines.some(x=>x.id===oldLine))$("scheduleLine").value=oldLine;if(data.stops.some(x=>x.id===oldStop))$("scheduleStop").value=oldStop;if(data.lines.some(x=>x.id===oldRouteLine))$("routeLine").value=oldRouteLine;if(data.stops.some(x=>x.id===oldRouteStop))$("routeStop").value=oldRouteStop}
+function renderSchedules(){$("scheduleList").innerHTML=data.schedules.length?data.schedules.map(x=>{const l=data.lines.find(y=>y.id===x.lineId),s=data.stops.find(y=>y.id===x.stopId);return `<div class="entry"><div><strong>${escapeHTML(x.time)} — ${escapeHTML(l?l.number:"Ligne inconnue")}</strong><small>${escapeHTML(s?s.name:"Arrêt inconnu")} · ${escapeHTML(x.days.join(", "))}</small></div><div class="actions"><button class="secondary" data-edit-schedule="${escapeHTML(x.id)}">Modifier</button><button class="danger" data-delete-schedule="${escapeHTML(x.id)}">Supprimer</button></div></div>`}).join(""):'<p class="empty">Aucun horaire enregistré.</p>'}
+function renderRoutes(){$("routeList").innerHTML=data.routes.length?data.routes.map(x=>{const l=data.lines.find(y=>y.id===x.lineId),names=x.stopIds.map(id=>{const s=data.stops.find(y=>y.id===id);return s?s.name:"Arrêt inconnu"});return `<div class="entry"><div><strong>${escapeHTML(x.name)}</strong><small>${escapeHTML(l?l.number+" — "+l.name:"Ligne inconnue")} · ${escapeHTML(x.direction)}<br>${escapeHTML(names.join(" → "))}</small></div><div class="actions"><button class="secondary" data-edit-route="${escapeHTML(x.id)}">Modifier</button><button class="danger" data-delete-route="${escapeHTML(x.id)}">Supprimer</button></div></div>`}).join(""):'<p class="empty">Aucun itinéraire enregistré.</p>'}
+function renderSimple(target,items,kind){$(target).innerHTML=items.length?items.map(x=>`<div class="entry"><div><strong>${escapeHTML(x.title)}</strong><small>${escapeHTML([x.type,x.text].filter(Boolean).join(" · "))}</small></div><button class="danger" data-delete-${kind}="${escapeHTML(x.id)}">Supprimer</button></div>`).join(""):'<p class="empty">Aucun élément enregistré.</p>'}
+function renderAll(){$("countLines").textContent=data.lines.length;$("countStops").textContent=data.stops.length;$("countRoutes").textContent=data.routes.length;$("countNews").textContent=data.news.length;renderSelects();renderLines();renderStops();renderSchedules();renderRoutes();renderSimple("trafficList",data.traffic,"traffic");renderSimple("newsList",data.news,"news");renderRouteStopOrder()}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.routeUp!==undefined){const i=+b.dataset.routeUp;[routeStopIds[i-1],routeStopIds[i]]=[routeStopIds[i],routeStopIds[i-1]];renderRouteStopOrder();return}
+if(b.dataset.routeDown!==undefined){const i=+b.dataset.routeDown;[routeStopIds[i+1],routeStopIds[i]]=[routeStopIds[i],routeStopIds[i+1]];renderRouteStopOrder();return}
+if(b.dataset.routeRemove!==undefined){routeStopIds.splice(+b.dataset.routeRemove,1);renderRouteStopOrder();return}
+if(b.dataset.editLine){const x=data.lines.find(y=>y.id===b.dataset.editLine);if(!x)return;$("lineId").value=x.id;$("lineNumber").value=x.number;$("lineName").value=x.name;$("lineType").value=x.type;$("lineStart").value=x.start;$("lineEnd").value=x.end;$("lineColor").value=x.color;$("lineDescription").value=x.description;$("lineSubmit").textContent="Enregistrer les modifications";$("lineCancel").hidden=false;showPage("lines")}
+if(b.dataset.editStop){const x=data.stops.find(y=>y.id===b.dataset.editStop);if(!x)return;$("stopId").value=x.id;$("stopName").value=x.name;$("stopPlace").value=x.place;$("stopDescription").value=x.description;$("stopSubmit").textContent="Enregistrer les modifications";$("stopCancel").hidden=false;showPage("stops")}
+if(b.dataset.editSchedule){const x=data.schedules.find(y=>y.id===b.dataset.editSchedule);if(!x)return;$("scheduleId").value=x.id;$("scheduleLine").value=x.lineId;$("scheduleStop").value=x.stopId;$("scheduleTime").value=x.time;document.querySelectorAll('input[name="scheduleDay"]').forEach(c=>c.checked=x.days.includes(c.value));$("scheduleSubmit").textContent="Enregistrer les modifications";$("scheduleCancel").hidden=false;showPage("schedules")}
+if(b.dataset.editRoute){const x=data.routes.find(y=>y.id===b.dataset.editRoute);if(!x)return;$("routeId").value=x.id;$("routeName").value=x.name;$("routeLine").value=x.lineId;$("routeDirection").value=x.direction;$("routeDescription").value=x.description;routeStopIds=[...x.stopIds];$("routeSubmit").textContent="Enregistrer les modifications";$("routeCancel").hidden=false;renderRouteStopOrder();showPage("routes")}
+const map=[["deleteLine","lines"],["deleteStop","stops"],["deleteRoute","routes"],["deleteSchedule","schedules"],["deleteTraffic","traffic"],["deleteNews","news"]];
+for(const [attr,col] of map){const id=b.dataset[attr];if(id){if(!confirm("Supprimer cet élément ?"))return;data[col]=data[col].filter(x=>x.id!==id);if(col==="lines"){data.schedules=data.schedules.filter(x=>x.lineId!==id);data.routes=data.routes.filter(x=>x.lineId!==id)}if(col==="stops"){data.schedules=data.schedules.filter(x=>x.stopId!==id);data.routes=data.routes.map(r=>({...r,stopIds:r.stopIds.filter(sid=>sid!==id)}))}saveData();break}}
 });
-
-const $ = id => document.getElementById(id);
-const makeId = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
-
-function readJSON(key) {
-  try {
-    const value = localStorage.getItem(key);
-    return value ? JSON.parse(value) : null;
-  } catch {
-    return null;
-  }
-}
-
-function normalizeLine(x = {}) {
-  const number = String(x.number ?? x.numero ?? x.name ?? x.nom ?? "").trim();
-  return {
-    id: String(x.id || makeId()),
-    number,
-    name: String(x.name ?? x.nom ?? number),
-    type: String(x.type || "Bus"),
-    start: String(x.start ?? x.depart ?? ""),
-    end: String(x.end ?? x.arrivee ?? ""),
-    color: /^#[0-9a-f]{6}$/i.test(x.color ?? x.couleur ?? "") ? (x.color ?? x.couleur) : "#174b91",
-    description: String(x.description || "")
-  };
-}
-
-function normalizeStop(x = {}) {
-  return {
-    id: String(x.id || makeId()),
-    name: String(x.name ?? x.nom ?? "").trim(),
-    place: String(x.place ?? x.secteur ?? ""),
-    description: String(x.description || "")
-  };
-}
-
-function normalizeData(raw) {
-  const d = raw && typeof raw === "object" ? raw : {};
-  return {
-    version: 2,
-    lines: (Array.isArray(d.lines) ? d.lines : []).map(normalizeLine),
-    stops: (Array.isArray(d.stops) ? d.stops : []).map(normalizeStop),
-    schedules: (Array.isArray(d.schedules) ? d.schedules : []).map(x => ({
-      id: String(x.id || makeId()),
-      lineId: String(x.lineId || ""),
-      stopId: String(x.stopId || ""),
-      time: String(x.time || ""),
-      days: Array.isArray(x.days) ? x.days.map(String) : []
-    })),
-    traffic: (Array.isArray(d.traffic) ? d.traffic : []).map(x => ({
-      id: String(x.id || makeId()),
-      title: String(x.title || ""),
-      text: String(x.text ?? x.description ?? ""),
-      type: String(x.type || "Information")
-    })),
-    news: (Array.isArray(d.news) ? d.news : []).map(x => ({
-      id: String(x.id || makeId()),
-      title: String(x.title || ""),
-      text: String(x.text ?? x.description ?? "")
-    }))
-  };
-}
-
-/* Migration des anciennes clés vers une seule clé commune. */
-function loadData() {
-  const current = readJSON(DATA_KEY);
-  if (current) return normalizeData(current);
-
-  const oldData = readJSON("legoVilleMobilitesData_v1") || {};
-  const oldLines = readJSON("legoVilleAdminLines_v1");
-  const oldStops = readJSON("legoVilleAdminStops_v1");
-
-  const migrated = {
-    ...oldData,
-    lines: Array.isArray(oldLines) ? oldLines : (oldData.lines || []),
-    stops: Array.isArray(oldStops) ? oldStops : (oldData.stops || [])
-  };
-
-  const result = normalizeData(migrated);
-  try {
-    localStorage.setItem(DATA_KEY, JSON.stringify(result));
-  } catch (error) {
-    console.error(error);
-  }
-  return result;
-}
-
-let data = loadData();
-
-function saveData() {
-  try {
-    data = normalizeData(data);
-    localStorage.setItem(DATA_KEY, JSON.stringify(data));
-    renderAll();
-    return true;
-  } catch (error) {
-    alert("Impossible d'enregistrer les données dans le navigateur.");
-    console.error(error);
-    return false;
-  }
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-  })[char]);
-}
-
-function showPage(page) {
-  document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
-  document.querySelectorAll("nav button").forEach(button => button.classList.remove("active"));
-  $(page).classList.add("active");
-  document.querySelector(`nav button[data-page="${page}"]`).classList.add("active");
-}
-
-document.querySelectorAll("nav button").forEach(button => {
-  button.addEventListener("click", () => showPage(button.dataset.page));
-});
-
-function resetLineForm() {
-  $("lineForm").reset();
-  $("lineId").value = "";
-  $("lineColor").value = "#174b91";
-  $("lineSubmit").textContent = "Créer la ligne";
-  $("lineCancel").hidden = true;
-}
-
-function resetStopForm() {
-  $("stopForm").reset();
-  $("stopId").value = "";
-  $("stopSubmit").textContent = "Créer l'arrêt";
-  $("stopCancel").hidden = true;
-}
-
-function resetScheduleForm() {
-  $("scheduleForm").reset();
-  $("scheduleId").value = "";
-  $("scheduleSubmit").textContent = "Ajouter l'horaire";
-  $("scheduleCancel").hidden = true;
-}
-
-$("lineCancel").addEventListener("click", resetLineForm);
-$("stopCancel").addEventListener("click", resetStopForm);
-$("scheduleCancel").addEventListener("click", resetScheduleForm);
-
-$("lineForm").addEventListener("submit", event => {
-  event.preventDefault();
-
-  const id = $("lineId").value || makeId();
-  const line = normalizeLine({
-    id,
-    number: $("lineNumber").value,
-    name: $("lineName").value || $("lineNumber").value,
-    type: $("lineType").value,
-    start: $("lineStart").value,
-    end: $("lineEnd").value,
-    color: $("lineColor").value,
-    description: $("lineDescription").value
-  });
-
-  const index = data.lines.findIndex(x => x.id === id);
-  if (index >= 0) data.lines[index] = line;
-  else data.lines.push(line);
-
-  if (saveData()) resetLineForm();
-});
-
-$("stopForm").addEventListener("submit", event => {
-  event.preventDefault();
-
-  const id = $("stopId").value || makeId();
-  const stop = normalizeStop({
-    id,
-    name: $("stopName").value,
-    place: $("stopPlace").value,
-    description: $("stopDescription").value
-  });
-
-  const index = data.stops.findIndex(x => x.id === id);
-  if (index >= 0) data.stops[index] = stop;
-  else data.stops.push(stop);
-
-  if (saveData()) resetStopForm();
-});
-
-$("scheduleForm").addEventListener("submit", event => {
-  event.preventDefault();
-
-  const days = [...document.querySelectorAll('input[name="scheduleDay"]:checked')].map(x => x.value);
-  if (!days.length) {
-    alert("Choisis au moins un jour de circulation.");
-    return;
-  }
-
-  const id = $("scheduleId").value || makeId();
-  const schedule = {
-    id,
-    lineId: $("scheduleLine").value,
-    stopId: $("scheduleStop").value,
-    time: $("scheduleTime").value,
-    days
-  };
-
-  const index = data.schedules.findIndex(x => x.id === id);
-  if (index >= 0) data.schedules[index] = schedule;
-  else data.schedules.push(schedule);
-
-  if (saveData()) resetScheduleForm();
-});
-
-$("trafficForm").addEventListener("submit", event => {
-  event.preventDefault();
-  data.traffic.unshift({
-    id: makeId(),
-    title: $("trafficTitle").value.trim(),
-    text: $("trafficText").value.trim(),
-    type: $("trafficType").value
-  });
-  if (saveData()) $("trafficForm").reset();
-});
-
-$("newsForm").addEventListener("submit", event => {
-  event.preventDefault();
-  data.news.unshift({
-    id: makeId(),
-    title: $("newsTitle").value.trim(),
-    text: $("newsText").value.trim()
-  });
-  if (saveData()) $("newsForm").reset();
-});
-
-function renderLines() {
-  $("lineList").innerHTML = data.lines.length ? data.lines.map(line => `
-    <div class="entry">
-      <div>
-        <strong><span class="line-color" style="background:${escapeHTML(line.color)}"></span>${escapeHTML(line.number)} — ${escapeHTML(line.name)}</strong>
-        <small>${escapeHTML([line.type, line.start, line.end, line.description].filter(Boolean).join(" · "))}</small>
-      </div>
-      <div class="actions">
-        <button class="secondary" data-edit-line="${escapeHTML(line.id)}">Modifier</button>
-        <button class="danger" data-delete-line="${escapeHTML(line.id)}">Supprimer</button>
-      </div>
-    </div>`).join("") : '<p class="empty">Aucune ligne enregistrée.</p>';
-}
-
-function renderStops() {
-  $("stopList").innerHTML = data.stops.length ? data.stops.map(stop => `
-    <div class="entry">
-      <div><strong>${escapeHTML(stop.name)}</strong><small>${escapeHTML([stop.place, stop.description].filter(Boolean).join(" · "))}</small></div>
-      <div class="actions">
-        <button class="secondary" data-edit-stop="${escapeHTML(stop.id)}">Modifier</button>
-        <button class="danger" data-delete-stop="${escapeHTML(stop.id)}">Supprimer</button>
-      </div>
-    </div>`).join("") : '<p class="empty">Aucun arrêt enregistré.</p>';
-}
-
-function renderSchedules() {
-  const lineOptions = data.lines.map(x => `<option value="${escapeHTML(x.id)}">${escapeHTML(x.number)} — ${escapeHTML(x.name)}</option>`).join("");
-  const stopOptions = data.stops.map(x => `<option value="${escapeHTML(x.id)}">${escapeHTML(x.name)}</option>`).join("");
-  const oldLine = $("scheduleLine").value;
-  const oldStop = $("scheduleStop").value;
-
-  $("scheduleLine").innerHTML = '<option value="">Choisir une ligne</option>' + lineOptions;
-  $("scheduleStop").innerHTML = '<option value="">Choisir un arrêt</option>' + stopOptions;
-  if (data.lines.some(x => x.id === oldLine)) $("scheduleLine").value = oldLine;
-  if (data.stops.some(x => x.id === oldStop)) $("scheduleStop").value = oldStop;
-
-  $("scheduleList").innerHTML = data.schedules.length ? data.schedules.map(item => {
-    const line = data.lines.find(x => x.id === item.lineId);
-    const stop = data.stops.find(x => x.id === item.stopId);
-    return `<div class="entry">
-      <div><strong>${escapeHTML(item.time)} — ${escapeHTML(line ? line.number : "Ligne inconnue")}</strong>
-      <small>${escapeHTML(stop ? stop.name : "Arrêt inconnu")} · ${escapeHTML(item.days.join(", "))}</small></div>
-      <div class="actions">
-        <button class="secondary" data-edit-schedule="${escapeHTML(item.id)}">Modifier</button>
-        <button class="danger" data-delete-schedule="${escapeHTML(item.id)}">Supprimer</button>
-      </div>
-    </div>`;
-  }).join("") : '<p class="empty">Aucun horaire enregistré.</p>';
-}
-
-function renderSimpleList(target, items, kind) {
-  $(target).innerHTML = items.length ? items.map(item => `
-    <div class="entry">
-      <div><strong>${escapeHTML(item.title)}</strong><small>${escapeHTML([item.type, item.text].filter(Boolean).join(" · "))}</small></div>
-      <button class="danger" data-delete-${kind}="${escapeHTML(item.id)}">Supprimer</button>
-    </div>`).join("") : '<p class="empty">Aucun élément enregistré.</p>';
-}
-
-function renderAll() {
-  $("countLines").textContent = data.lines.length;
-  $("countStops").textContent = data.stops.length;
-  $("countNews").textContent = data.news.length;
-  renderLines();
-  renderStops();
-  renderSchedules();
-  renderSimpleList("trafficList", data.traffic, "traffic");
-  renderSimpleList("newsList", data.news, "news");
-}
-
-document.addEventListener("click", event => {
-  const b = event.target.closest("button");
-  if (!b) return;
-
-  if (b.dataset.editLine) {
-    const x = data.lines.find(y => y.id === b.dataset.editLine);
-    if (!x) return;
-    $("lineId").value = x.id;
-    $("lineNumber").value = x.number;
-    $("lineName").value = x.name;
-    $("lineType").value = x.type;
-    $("lineStart").value = x.start;
-    $("lineEnd").value = x.end;
-    $("lineColor").value = x.color;
-    $("lineDescription").value = x.description;
-    $("lineSubmit").textContent = "Enregistrer les modifications";
-    $("lineCancel").hidden = false;
-    showPage("lines");
-  }
-
-  if (b.dataset.editStop) {
-    const x = data.stops.find(y => y.id === b.dataset.editStop);
-    if (!x) return;
-    $("stopId").value = x.id;
-    $("stopName").value = x.name;
-    $("stopPlace").value = x.place;
-    $("stopDescription").value = x.description;
-    $("stopSubmit").textContent = "Enregistrer les modifications";
-    $("stopCancel").hidden = false;
-    showPage("stops");
-  }
-
-  if (b.dataset.editSchedule) {
-    const x = data.schedules.find(y => y.id === b.dataset.editSchedule);
-    if (!x) return;
-    $("scheduleId").value = x.id;
-    $("scheduleLine").value = x.lineId;
-    $("scheduleStop").value = x.stopId;
-    $("scheduleTime").value = x.time;
-    document.querySelectorAll('input[name="scheduleDay"]').forEach(c => c.checked = x.days.includes(c.value));
-    $("scheduleSubmit").textContent = "Enregistrer les modifications";
-    $("scheduleCancel").hidden = false;
-    showPage("schedules");
-  }
-
-  const deleteMap = [
-    ["deleteLine", "lines"], ["deleteStop", "stops"],
-    ["deleteSchedule", "schedules"], ["deleteTraffic", "traffic"],
-    ["deleteNews", "news"]
-  ];
-
-  for (const [attribute, collection] of deleteMap) {
-    const id = b.dataset[attribute];
-    if (id) {
-      if (!confirm("Supprimer cet élément ?")) return;
-      data[collection] = data[collection].filter(x => x.id !== id);
-      if (collection === "lines") data.schedules = data.schedules.filter(x => x.lineId !== id);
-      if (collection === "stops") data.schedules = data.schedules.filter(x => x.stopId !== id);
-      saveData();
-      break;
-    }
-  }
-});
-
-$("export").addEventListener("click", () => {
-  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "lego-ville-mobilites-sauvegarde.json";
-  a.click();
-  URL.revokeObjectURL(url);
-});
-
-$("import").addEventListener("change", async event => {
-  const file = event.target.files[0];
-  if (!file) return;
-  try {
-    const imported = normalizeData(JSON.parse(await file.text()));
-    if (!confirm("Cette sauvegarde va remplacer toutes les données actuelles. Continuer ?")) return;
-    data = imported;
-    saveData();
-    alert("Sauvegarde importée.");
-  } catch {
-    alert("Fichier JSON invalide.");
-  }
-  event.target.value = "";
-});
-
-$("pinForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const current = localStorage.getItem(PIN_KEY) || "1234";
-  const oldPin = $("oldPin").value;
-  const newPin = $("newPin").value;
-  const confirmPin = $("confirmPin").value;
-
-  if (oldPin !== current) {
-    $("pinMessage").textContent = "Ancien code incorrect.";
-    return;
-  }
-  if (!/^[0-9]{4}$/.test(newPin) || newPin !== confirmPin) {
-    $("pinMessage").textContent = "Le nouveau code doit contenir quatre chiffres identiques à la confirmation.";
-    return;
-  }
-  localStorage.setItem(PIN_KEY, newPin);
-  $("pinMessage").textContent = "Code PIN modifié.";
-  $("pinForm").reset();
-});
-
-$("loginForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const savedPin = localStorage.getItem(PIN_KEY) || "1234";
-  if ($("pin").value === savedPin) {
-    $("login").style.display = "none";
-    $("dashboard").style.display = "block";
-    renderAll();
-  } else {
-    $("loginError").style.display = "block";
-  }
-});
-
-$("logout").addEventListener("click", () => {
-  $("dashboard").style.display = "none";
-  $("login").style.display = "block";
-  $("pin").value = "";
-});
-
-window.addEventListener("storage", event => {
-  if (event.key === DATA_KEY) {
-    data = loadData();
-    renderAll();
-  }
-});
-
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && $("dashboard").style.display === "block") {
-    data = loadData();
-    renderAll();
-  }
-});
-
+$("export").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="lego-ville-mobilites-sauvegarde.json";a.click();URL.revokeObjectURL(url)};
+$("import").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const imported=normalizeData(JSON.parse(await f.text()));if(!confirm("Cette sauvegarde va remplacer toutes les données actuelles. Continuer ?"))return;data=imported;if(saveData())alert("Sauvegarde importée.")}catch{alert("Fichier JSON invalide.")}e.target.value=""});
+$("pinForm").addEventListener("submit",e=>{e.preventDefault();const current=localStorage.getItem(PIN_KEY)||"1234",old=$("oldPin").value,n=$("newPin").value,c=$("confirmPin").value;if(old!==current){$("pinMessage").textContent="Ancien code incorrect.";return}if(!/^[0-9]{4}$/.test(n)||n!==c){$("pinMessage").textContent="Le nouveau code doit contenir quatre chiffres identiques à la confirmation.";return}localStorage.setItem(PIN_KEY,n);$("pinMessage").textContent="Code PIN modifié.";$("pinForm").reset()});
+$("loginForm").addEventListener("submit",e=>{e.preventDefault();const pin=localStorage.getItem(PIN_KEY)||"1234";if($("pin").value===pin){$("login").style.display="none";$("dashboard").style.display="block";renderAll()}else $("loginError").style.display="block"});
+$("logout").onclick=()=>{$("dashboard").style.display="none";$("login").style.display="block";$("pin").value=""};
+window.addEventListener("storage",e=>{if(e.key===DATA_KEY){data=loadData();renderAll()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("dashboard").style.display==="block"){data=loadData();renderAll()}});
 renderAll();
-</script>
-</body>
-</html>
+</script></body></html>
