@@ -6,215 +6,678 @@
 <title>Administration - LEGO Ville Mobilités</title>
 <style>
 :root{--blue:#174b91;--dark:#103568;--yellow:#ffd84d;--bg:#f3f6fb;--text:#172d49}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-header{background:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd}
-.brand{font-size:20px;font-weight:bold;color:var(--blue)}header a{color:var(--blue);text-decoration:none;font-weight:bold}
-button{border:0;padding:12px 16px;border-radius:9px;cursor:pointer;font-weight:bold}
-.primary{background:var(--yellow);color:#40330b}.secondary{background:#e7effb;color:var(--blue)}.danger{background:#ffebed;color:#b42e3b}
-.login{width:min(420px,92%);margin:90px auto;background:white;padding:30px;border-radius:20px;box-shadow:0 10px 35px #17365b18}
-.login h1{margin-top:0}input,select,textarea{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}
-input[type=color]{height:46px;padding:4px;cursor:pointer}.pin{text-align:center;font-size:25px;letter-spacing:10px}.full{width:100%}
-#dashboard{display:none}.container{max-width:1200px;margin:30px auto;padding:0 20px}
-.layout{display:grid;grid-template-columns:220px 1fr;gap:20px}nav{background:white;padding:12px;border-radius:14px;height:max-content}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #ddd}
+.brand{font-size:20px;font-weight:bold;color:var(--blue)}
+a{color:var(--blue);text-decoration:none;font-weight:bold}
+button{border:0;padding:11px 15px;border-radius:8px;cursor:pointer;font-weight:bold}
+.primary{background:var(--yellow);color:#40330b}
+.secondary{background:#e7effb;color:var(--blue)}
+.danger{background:#ffebed;color:#b42e3b}
+input,select,textarea{width:100%;padding:11px;margin:7px 0 14px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+input[type=color]{height:44px;padding:4px}
+.login{width:min(420px,92%);margin:65px auto;background:white;padding:28px;border-radius:16px;box-shadow:0 10px 35px #17365b18}
+.pin{text-align:center;font-size:25px;letter-spacing:10px}
+#dashboard{display:none}
+.container{max-width:1200px;margin:30px auto;padding:0 20px}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:20px}
+nav{background:white;padding:12px;border-radius:14px;height:max-content}
 nav button{display:block;width:100%;text-align:left;margin:4px 0;background:white;color:var(--blue)}
-nav button.active,nav button:hover{background:#eaf2ff}.panel{display:none;background:white;padding:25px;border-radius:15px}
-.panel.active{display:block}.panel h2{margin-top:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
-.stat{background:#f0f5fc;padding:20px;border-radius:12px}.stat strong{display:block;font-size:28px;color:var(--blue)}
-.entry{border:1px solid #e0e6ef;border-radius:10px;padding:13px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.entry small{display:block;color:#718096;margin-top:5px}.actions{display:flex;gap:6px;flex-wrap:wrap}
-.message{padding:12px;margin-top:12px;background:#e8f7ee;color:#17643e;border-radius:9px;display:none}
-.empty{padding:22px;text-align:center;color:#758399;background:#f8faff;border:1px dashed #cbd5e1;border-radius:10px}
-.note{background:#fff5cf;padding:13px;border-radius:10px;font-size:13px;line-height:1.5;margin-top:16px}
-.line-color{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:middle;border:1px solid #0002}
-.days{display:flex;gap:12px;flex-wrap:wrap;margin:5px 0 16px}.days label{display:flex;align-items:center;gap:5px;background:#f3f6fb;padding:8px 10px;border-radius:8px}
-.days input{width:auto;margin:0}.form-actions{display:flex;gap:8px;flex-wrap:wrap}
+nav button.active,nav button:hover{background:#eaf2ff}
+.panel{display:none;background:white;padding:24px;border-radius:14px}
+.panel.active{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.stat{background:#f0f5fc;padding:18px;border-radius:10px}
+.stat strong{display:block;font-size:28px;color:var(--blue)}
+.entry{border:1px solid #e0e6ef;border-radius:9px;padding:13px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.entry small{display:block;color:#718096;margin-top:5px}
+.actions,.form-actions{display:flex;gap:7px;flex-wrap:wrap}
+.empty{padding:20px;text-align:center;color:#758399;background:#f8faff;border:1px dashed #cbd5e1;border-radius:10px}
+.note{background:#fff5cf;padding:13px;border-radius:9px;font-size:13px;line-height:1.5;margin-top:15px}
+.days{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px}
+.days label{display:flex;align-items:center;gap:5px;background:#f3f6fb;padding:8px;border-radius:7px}
+.days input{width:auto;margin:0}
+.line-color{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
 @media(max-width:700px){.layout{grid-template-columns:1fr}nav{display:grid;grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr}.entry{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-<header><div class="brand">LEGO Ville | Administration</div><a href="index(2).html">← Espace voyageurs</a></header>
+
+<header>
+  <div class="brand">LEGO Ville | Administration</div>
+  <a href="index.html">← Espace voyageurs</a>
+</header>
 
 <section class="login" id="login">
-<h1>Connexion administrateur</h1><p>Entre ton code PIN à quatre chiffres.</p>
-<form id="loginForm"><input class="pin" id="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required><button class="primary full">Se connecter</button></form>
-<p id="loginError" style="color:#c03945;display:none">Code incorrect.</p>
-<div class="note">Premier code provisoire : <strong>1234</strong>. Tu pourras le modifier dans les paramètres.</div>
+  <h1>Connexion administrateur</h1>
+  <p>Entre ton code PIN à quatre chiffres.</p>
+  <form id="loginForm">
+    <input class="pin" id="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required>
+    <button class="primary" style="width:100%">Se connecter</button>
+  </form>
+  <p id="loginError" style="color:#c03945;display:none">Code incorrect.</p>
+  <div class="note">Code provisoire : <strong>1234</strong>. Tu peux le modifier dans les paramètres.</div>
 </section>
 
-<main id="dashboard"><div class="container">
-<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h1>Tableau de bord</h1><p>Gestion du réseau LEGO Ville Mobilités</p></div><button class="secondary" id="logout">Déconnexion</button></div>
-<div class="layout">
-<nav>
-<button class="active" data-page="home">Vue générale</button>
-<button data-page="lines">Gestion des lignes</button>
-<button data-page="stops">Gestion des arrêts</button>
-<button data-page="schedules">Gestion des horaires</button>
-<button data-page="traffic">Information trafic</button>
-<button data-page="news">Nouveautés</button>
-<button data-page="backup">Sauvegardes</button>
-<button data-page="settings">Paramètres</button>
-</nav>
-<div>
-<section class="panel active" id="home"><h2>Bienvenue !</h2><p>C'est ici que tu vas construire ton réseau.</p>
-<div class="stats"><div class="stat"><strong id="countLines">0</strong>Lignes</div><div class="stat"><strong id="countStops">0</strong>Arrêts</div><div class="stat"><strong id="countNews">0</strong>Actualités</div></div>
-<div class="note">Les lignes et les horaires sont enregistrés dans les données du réseau. Les pages ouvertes sur le même site peuvent les retrouver.</div></section>
+<main id="dashboard">
+<div class="container">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div><h1>Tableau de bord</h1><p>Gestion du réseau LEGO Ville Mobilités</p></div>
+    <button class="secondary" id="logout">Déconnexion</button>
+  </div>
 
-<section class="panel" id="lines"><h2>Gestion des lignes</h2>
-<form id="lineForm"><input type="hidden" id="lineId"><label>Numéro de la ligne *</label><input id="lineName" required placeholder="Exemple : L1">
-<label>Nom de la ligne</label><input id="lineLabel" placeholder="Exemple : Ligne du centre">
-<label>Type de transport</label><select id="lineType"><option>Bus</option><option>Tramway</option><option>Autre</option></select>
-<label>Terminus de départ</label><input id="lineStart"><label>Terminus d'arrivée</label><input id="lineEnd">
-<label>Couleur de la ligne</label><input id="lineColor" type="color" value="#174b91"><label>Description</label><textarea id="lineDescription" rows="3"></textarea>
-<div class="form-actions"><button class="primary" id="lineSubmit">Créer la ligne</button><button class="secondary" type="button" id="lineCancel" hidden>Annuler</button></div></form>
-<div class="note">Les lignes enregistrées ici sont également enregistrées dans le Centre de contrôle.</div><div id="lineList"></div></section>
+  <div class="layout">
+    <nav>
+      <button class="active" data-page="home">Vue générale</button>
+      <button data-page="lines">Lignes</button>
+      <button data-page="stops">Arrêts</button>
+      <button data-page="schedules">Horaires</button>
+      <button data-page="traffic">Information trafic</button>
+      <button data-page="news">Nouveautés</button>
+      <button data-page="backup">Sauvegardes</button>
+      <button data-page="settings">Paramètres</button>
+    </nav>
 
-<section class="panel" id="stops"><h2>Gestion des arrêts</h2>
-<form id="stopForm"><input type="hidden" id="stopId"><label>Nom de l'arrêt *</label><input id="stopName" required><label>Secteur ou ville</label><input id="stopPlace"><label>Description</label><input id="stopDescription">
-<div class="form-actions"><button class="primary" id="stopSubmit">Créer l'arrêt</button><button class="secondary" type="button" id="stopCancel" hidden>Annuler</button></div></form><div id="stopList"></div></section>
+    <div>
+      <section class="panel active" id="home">
+        <h2>Vue générale</h2>
+        <div class="stats">
+          <div class="stat"><strong id="countLines">0</strong>Lignes</div>
+          <div class="stat"><strong id="countStops">0</strong>Arrêts</div>
+          <div class="stat"><strong id="countNews">0</strong>Nouveautés</div>
+        </div>
+        <div class="note">
+          Les deux pages utilisent le même stockage local. Pour retrouver les mêmes données,
+          ouvre-les sur le même appareil, dans le même navigateur et sur la même adresse du site.
+        </div>
+      </section>
 
-<section class="panel" id="schedules"><h2>Gestion des horaires</h2>
-<p>Ajoute les heures de passage d'une ligne à un arrêt.</p>
-<form id="scheduleForm"><input type="hidden" id="scheduleId">
-<label>Ligne *</label><select id="scheduleLine" required><option value="">Choisir une ligne</option></select>
-<label>Arrêt *</label><select id="scheduleStop" required><option value="">Choisir un arrêt</option></select>
-<label>Heure de passage *</label><input id="scheduleTime" type="time" required>
-<label>Jours de circulation *</label>
-<div class="days">
-<label><input type="checkbox" name="scheduleDay" value="Lundi"> Lun</label>
-<label><input type="checkbox" name="scheduleDay" value="Mardi"> Mar</label>
-<label><input type="checkbox" name="scheduleDay" value="Mercredi"> Mer</label>
-<label><input type="checkbox" name="scheduleDay" value="Jeudi"> Jeu</label>
-<label><input type="checkbox" name="scheduleDay" value="Vendredi"> Ven</label>
-<label><input type="checkbox" name="scheduleDay" value="Samedi"> Sam</label>
-<label><input type="checkbox" name="scheduleDay" value="Dimanche"> Dim</label>
+      <section class="panel" id="lines">
+        <h2>Gestion des lignes</h2>
+        <form id="lineForm">
+          <input type="hidden" id="lineId">
+          <label>Numéro de ligne *</label>
+          <input id="lineNumber" required placeholder="Exemple : L1">
+          <label>Nom de la ligne</label>
+          <input id="lineName" placeholder="Nom de la ligne">
+          <label>Type</label>
+          <select id="lineType"><option>Bus</option><option>Tramway</option><option>Autre</option></select>
+          <label>Terminus de départ</label>
+          <input id="lineStart">
+          <label>Terminus d'arrivée</label>
+          <input id="lineEnd">
+          <label>Couleur</label>
+          <input id="lineColor" type="color" value="#174b91">
+          <label>Description</label>
+          <textarea id="lineDescription" rows="3"></textarea>
+          <div class="form-actions">
+            <button class="primary" id="lineSubmit">Créer la ligne</button>
+            <button class="secondary" type="button" id="lineCancel" hidden>Annuler</button>
+          </div>
+        </form>
+        <div id="lineList"></div>
+      </section>
+
+      <section class="panel" id="stops">
+        <h2>Gestion des arrêts</h2>
+        <form id="stopForm">
+          <input type="hidden" id="stopId">
+          <label>Nom de l'arrêt *</label>
+          <input id="stopName" required>
+          <label>Secteur ou ville</label>
+          <input id="stopPlace">
+          <label>Description</label>
+          <input id="stopDescription">
+          <div class="form-actions">
+            <button class="primary" id="stopSubmit">Créer l'arrêt</button>
+            <button class="secondary" type="button" id="stopCancel" hidden>Annuler</button>
+          </div>
+        </form>
+        <div id="stopList"></div>
+      </section>
+
+      <section class="panel" id="schedules">
+        <h2>Gestion des horaires</h2>
+        <form id="scheduleForm">
+          <input type="hidden" id="scheduleId">
+          <label>Ligne *</label>
+          <select id="scheduleLine" required></select>
+          <label>Arrêt *</label>
+          <select id="scheduleStop" required></select>
+          <label>Heure de passage *</label>
+          <input id="scheduleTime" type="time" required>
+          <label>Jours de circulation</label>
+          <div class="days">
+            <label><input type="checkbox" name="scheduleDay" value="Lundi"> Lun</label>
+            <label><input type="checkbox" name="scheduleDay" value="Mardi"> Mar</label>
+            <label><input type="checkbox" name="scheduleDay" value="Mercredi"> Mer</label>
+            <label><input type="checkbox" name="scheduleDay" value="Jeudi"> Jeu</label>
+            <label><input type="checkbox" name="scheduleDay" value="Vendredi"> Ven</label>
+            <label><input type="checkbox" name="scheduleDay" value="Samedi"> Sam</label>
+            <label><input type="checkbox" name="scheduleDay" value="Dimanche"> Dim</label>
+          </div>
+          <div class="form-actions">
+            <button class="primary" id="scheduleSubmit">Ajouter l'horaire</button>
+            <button class="secondary" type="button" id="scheduleCancel" hidden>Annuler</button>
+          </div>
+        </form>
+        <div id="scheduleList"></div>
+      </section>
+
+      <section class="panel" id="traffic">
+        <h2>Information trafic</h2>
+        <form id="trafficForm">
+          <label>Titre *</label>
+          <input id="trafficTitle" required>
+          <label>Message *</label>
+          <textarea id="trafficText" rows="4" required></textarea>
+          <label>Type</label>
+          <select id="trafficType">
+            <option>Information</option>
+            <option>Perturbation</option>
+            <option>Retour à la normale</option>
+          </select>
+          <button class="primary">Publier</button>
+        </form>
+        <div id="trafficList"></div>
+      </section>
+
+      <section class="panel" id="news">
+        <h2>Nouveautés</h2>
+        <form id="newsForm">
+          <label>Titre *</label>
+          <input id="newsTitle" required>
+          <label>Contenu *</label>
+          <textarea id="newsText" rows="4" required></textarea>
+          <button class="primary">Ajouter l'actualité</button>
+        </form>
+        <div id="newsList"></div>
+      </section>
+
+      <section class="panel" id="backup">
+        <h2>Sauvegardes</h2>
+        <p>Exporter ou restaurer toutes les données du réseau.</p>
+        <button class="primary" id="export">Exporter mes données</button>
+        <label style="display:block;margin-top:20px">Importer une sauvegarde JSON</label>
+        <input type="file" id="import" accept=".json,application/json">
+        <div class="note">L'importation remplace les données actuelles. Pense à exporter une sauvegarde avant.</div>
+      </section>
+
+      <section class="panel" id="settings">
+        <h2>Paramètres</h2>
+        <form id="pinForm">
+          <label>Ancien code PIN</label>
+          <input id="oldPin" type="password" inputmode="numeric" maxlength="4" required>
+          <label>Nouveau code PIN</label>
+          <input id="newPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required>
+          <label>Confirmation</label>
+          <input id="confirmPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required>
+          <button class="primary">Modifier le code</button>
+        </form>
+        <p id="pinMessage"></p>
+      </section>
+    </div>
+  </div>
 </div>
-<div class="form-actions"><button class="primary" id="scheduleSubmit">Ajouter l'horaire</button><button class="secondary" type="button" id="scheduleCancel" hidden>Annuler</button></div>
-</form>
-<div class="note">Les horaires sont sauvegardés avec les données du réseau. Pour les afficher dans l'espace voyageurs, la page voyageurs doit lire la propriété « schedules » de ces mêmes données.</div>
-<div id="scheduleList"></div></section>
-
-<section class="panel" id="traffic"><h2>Information trafic</h2>
-<form id="trafficForm"><label>Titre *</label><input id="trafficTitle" required><label>Message *</label><textarea id="trafficText" rows="4" required></textarea>
-<label>Type d'information</label><select id="trafficType"><option>Information</option><option>Perturbation</option><option>Retour à la normale</option></select><button class="primary">Publier</button></form><div id="trafficList"></div></section>
-
-<section class="panel" id="news"><h2>Nouveautés du réseau</h2>
-<form id="newsForm"><label>Titre *</label><input id="newsTitle" required><label>Contenu *</label><textarea id="newsText" rows="4" required></textarea><button class="primary">Ajouter l'actualité</button></form><div id="newsList"></div></section>
-
-<section class="panel" id="backup"><h2>Sauvegardes</h2><p>Conserve une copie de toutes tes données.</p><button class="primary" id="export">Exporter mes données</button>
-<label>Importer une sauvegarde JSON</label><input type="file" id="import" accept=".json,application/json"><div class="note">Une importation remplace les données actuelles. Pense à exporter une sauvegarde avant.</div></section>
-
-<section class="panel" id="settings"><h2>Paramètres</h2><form id="pinForm"><label>Ancien code PIN</label><input id="oldPin" type="password" inputmode="numeric" maxlength="4" required>
-<label>Nouveau code PIN</label><input id="newPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required>
-<label>Confirmation</label><input id="confirmPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required><button class="primary">Modifier le code</button></form>
-<div id="pinMessage"></div><div class="note">Le code PIN constitue une protection simple sur cet appareil. Sans serveur, ce n'est pas une authentification sécurisée.</div></section>
-</div></div></div></main>
+</main>
 
 <script>
-const KEY="legoVilleMobilitesData_v1",LINES_KEY="legoVilleAdminLines_v1",PIN_KEY="legoVilleMobilitesPin_v1";
-const emptyData=()=>({lines:[],stops:[],schedules:[],traffic:[],news:[]});
-function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2)}
-function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function normalizeLine(line){
- const numero=String(line.numero??line.name??line.nom??""),nom=String(line.nom??line.label??line.name??numero);
- const depart=String(line.depart??line.start??""),arrivee=String(line.arrivee??line.end??""),couleur=String(line.couleur??line.color??"#174b91");
- return {...line,id:String(line.id||id()),numero,nom,depart,arrivee,couleur,type:String(line.type||"Bus"),description:String(line.description||""),name:numero,start:depart,end:arrivee,color:couleur};
-}
-function loadSharedLines(){try{const saved=localStorage.getItem(LINES_KEY);if(saved!==null){const parsed=JSON.parse(saved);return Array.isArray(parsed)?parsed.map(normalizeLine):[]}}catch(e){console.error(e)}return null}
-function saveSharedLines(lines){const normalized=lines.map(normalizeLine);localStorage.setItem(LINES_KEY,JSON.stringify(normalized));data.lines=normalized}
-function loadData(){try{const saved=JSON.parse(localStorage.getItem(KEY));return saved?{...emptyData(),...saved,schedules:Array.isArray(saved.schedules)?saved.schedules:[]}:emptyData()}catch{return emptyData()}}
-let data=loadData();
-function refreshSharedLines(){const lines=loadSharedLines();if(lines!==null)data.lines=lines;render()}
-if(loadSharedLines()===null)saveSharedLines(Array.isArray(data.lines)?data.lines:[]);else data.lines=loadSharedLines();
-function saveOtherData(){localStorage.setItem(KEY,JSON.stringify({...data,lines:data.lines}));render()}
-function save(){saveOtherData()}
+"use strict";
 
-document.getElementById("loginForm").addEventListener("submit",e=>{e.preventDefault();const expected=localStorage.getItem(PIN_KEY)||"1234";if(document.getElementById("pin").value===expected){document.getElementById("login").style.display="none";document.getElementById("dashboard").style.display="block";document.getElementById("loginError").style.display="none";refreshSharedLines()}else document.getElementById("loginError").style.display="block"});
-document.getElementById("logout").onclick=()=>{document.getElementById("dashboard").style.display="none";document.getElementById("login").style.display="block";document.getElementById("pin").value=""};
-document.querySelectorAll("[data-page]").forEach(button=>button.onclick=()=>{document.querySelectorAll("[data-page]").forEach(b=>b.classList.remove("active"));document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));button.classList.add("active");document.getElementById(button.dataset.page).classList.add("active");if(["lines","schedules"].includes(button.dataset.page))refreshSharedLines()});
+const DATA_KEY = "legoVilleMobilitesData_v2";
+const PIN_KEY = "legoVilleMobilitesPin_v1";
 
-function lineLabel(line){return (line.numero||line.name||"")+" — "+(line.nom||line.label||line.name||"")}
-function stopLabel(stop){return stop.name||stop.nom||"Arrêt"}
-function refreshScheduleChoices(selectedLine="",selectedStop=""){
- const lineSelect=document.getElementById("scheduleLine"),stopSelect=document.getElementById("scheduleStop");
- lineSelect.innerHTML='<option value="">Choisir une ligne</option>'+data.lines.map(l=>`<option value="${safe(l.id)}">${safe(lineLabel(l))}</option>`).join("");
- stopSelect.innerHTML='<option value="">Choisir un arrêt</option>'+data.stops.map(s=>`<option value="${safe(s.id)}">${safe(stopLabel(s))}</option>`).join("");
- lineSelect.value=selectedLine;stopSelect.value=selectedStop;
-}
-function renderList(target,entries,kind){
- const area=document.getElementById(target);
- if(!entries.length){area.innerHTML='<p class="empty">Aucun élément créé pour le moment.</p>';return}
- area.innerHTML=entries.map(item=>{
-  if(kind==="lines"){let title=item.numero||item.name||"";if(item.nom&&item.nom!==title)title+=" — "+item.nom;const detail=[item.type,item.depart||item.start,item.arrivee||item.end,item.description].filter(Boolean).join(" · ");return `<div class="entry"><div><strong><span class="line-color" style="background:${safe(item.couleur||item.color||"#174b91")}"></span>${safe(title)}</strong><small>${safe(detail)}</small></div><div class="actions"><button class="secondary" data-edit="${safe(item.id)}" data-kind="lines">Modifier</button><button class="danger" data-delete="${safe(item.id)}" data-kind="lines">Supprimer</button></div></div>`}
-  if(kind==="stops"){const detail=[item.place,item.description].filter(Boolean).join(" · ");return `<div class="entry"><div><strong>${safe(item.name)}</strong><small>${safe(detail)}</small></div><div class="actions"><button class="secondary" data-edit="${safe(item.id)}" data-kind="stops">Modifier</button><button class="danger" data-delete="${safe(item.id)}" data-kind="stops">Supprimer</button></div></div>`}
-  const detail=kind==="traffic"?[item.type,item.text].filter(Boolean).join(" · "):item.text||"";
-  return `<div class="entry"><div><strong>${safe(item.title||"")}</strong><small>${safe(detail)}</small></div><div class="actions"><button class="danger" data-delete="${safe(item.id)}" data-kind="${kind}">Supprimer</button></div></div>`;
- }).join("");
-}
-function renderSchedules(){
- const area=document.getElementById("scheduleList");
- if(!data.schedules.length){area.innerHTML='<p class="empty">Aucun horaire créé pour le moment.</p>';return}
- const sorted=[...data.schedules].sort((a,b)=>(a.time||"").localeCompare(b.time||""));
- area.innerHTML=sorted.map(s=>{
-  const line=data.lines.find(l=>l.id===s.lineId),stop=data.stops.find(x=>x.id===s.stopId);
-  const title=(line?lineLabel(line):"Ligne supprimée")+" · "+(stop?stopLabel(stop):"Arrêt supprimé");
-  const detail=[s.time,(s.days||[]).join(", ")].filter(Boolean).join(" · ");
-  return `<div class="entry"><div><strong>${safe(title)}</strong><small>${safe(detail)}</small></div><div class="actions"><button class="secondary" data-edit="${safe(s.id)}" data-kind="schedules">Modifier</button><button class="danger" data-delete="${safe(s.id)}" data-kind="schedules">Supprimer</button></div></div>`;
- }).join("");
-}
-function render(){
- document.getElementById("countLines").textContent=data.lines.length;document.getElementById("countStops").textContent=data.stops.length;document.getElementById("countNews").textContent=data.news.length;
- renderList("lineList",data.lines,"lines");renderList("stopList",data.stops,"stops");renderList("trafficList",data.traffic,"traffic");renderList("newsList",data.news,"news");refreshScheduleChoices();renderSchedules();
-}
-
-document.getElementById("lineForm").onsubmit=e=>{e.preventDefault();const editId=document.getElementById("lineId").value,previous=data.lines.find(x=>x.id===editId)||{};
- const item=normalizeLine({...previous,id:editId||id(),numero:document.getElementById("lineName").value.trim(),nom:document.getElementById("lineLabel").value.trim()||document.getElementById("lineName").value.trim(),type:document.getElementById("lineType").value,depart:document.getElementById("lineStart").value.trim(),arrivee:document.getElementById("lineEnd").value.trim(),couleur:document.getElementById("lineColor").value,description:document.getElementById("lineDescription").value.trim()});
- data.lines=editId?data.lines.map(x=>x.id===editId?item:x):[...data.lines,item];saveSharedLines(data.lines);saveOtherData();e.target.reset();resetLineForm()};
-function resetLineForm(){document.getElementById("lineForm").reset();document.getElementById("lineId").value="";document.getElementById("lineColor").value="#174b91";document.getElementById("lineSubmit").textContent="Créer la ligne";document.getElementById("lineCancel").hidden=true}
-document.getElementById("lineCancel").onclick=resetLineForm;
-
-document.getElementById("stopForm").onsubmit=e=>{e.preventDefault();const editId=document.getElementById("stopId").value,item={id:editId||id(),name:document.getElementById("stopName").value.trim(),place:document.getElementById("stopPlace").value.trim(),description:document.getElementById("stopDescription").value.trim()};data.stops=editId?data.stops.map(x=>x.id===editId?item:x):[...data.stops,item];saveOtherData();resetStopForm()};
-function resetStopForm(){document.getElementById("stopForm").reset();document.getElementById("stopId").value="";document.getElementById("stopSubmit").textContent="Créer l'arrêt";document.getElementById("stopCancel").hidden=true}
-document.getElementById("stopCancel").onclick=resetStopForm;
-
-document.getElementById("scheduleForm").onsubmit=e=>{
- e.preventDefault();const editId=document.getElementById("scheduleId").value;
- const days=[...document.querySelectorAll('input[name="scheduleDay"]:checked')].map(x=>x.value);
- if(!days.length){alert("Choisis au moins un jour de circulation.");return}
- const item={id:editId||id(),lineId:document.getElementById("scheduleLine").value,stopId:document.getElementById("scheduleStop").value,time:document.getElementById("scheduleTime").value,days};
- data.schedules=editId?data.schedules.map(x=>x.id===editId?item:x):[...data.schedules,item];
- saveOtherData();resetScheduleForm();
-};
-function resetScheduleForm(){document.getElementById("scheduleForm").reset();document.getElementById("scheduleId").value="";document.querySelectorAll('input[name="scheduleDay"]').forEach(x=>x.checked=false);document.getElementById("scheduleSubmit").textContent="Ajouter l'horaire";document.getElementById("scheduleCancel").hidden=true;refreshScheduleChoices()}
-document.getElementById("scheduleCancel").onclick=resetScheduleForm;
-
-document.getElementById("trafficForm").onsubmit=e=>{e.preventDefault();data.traffic.unshift({id:id(),title:document.getElementById("trafficTitle").value.trim(),text:document.getElementById("trafficText").value.trim(),type:document.getElementById("trafficType").value});saveOtherData();e.target.reset()};
-document.getElementById("newsForm").onsubmit=e=>{e.preventDefault();data.news.unshift({id:id(),title:document.getElementById("newsTitle").value.trim(),text:document.getElementById("newsText").value.trim()});saveOtherData();e.target.reset()};
-
-document.addEventListener("click",e=>{
- const edit=e.target.closest("[data-edit]");
- if(edit){const kind=edit.dataset.kind,itemId=edit.dataset.edit;
-  if(kind==="lines"){refreshSharedLines();const x=data.lines.find(v=>v.id===itemId);if(!x)return;document.getElementById("lineId").value=x.id;document.getElementById("lineName").value=x.numero||x.name||"";document.getElementById("lineLabel").value=x.nom||"";document.getElementById("lineType").value=x.type||"Bus";document.getElementById("lineStart").value=x.depart||x.start||"";document.getElementById("lineEnd").value=x.arrivee||x.end||"";document.getElementById("lineColor").value=x.couleur||x.color||"#174b91";document.getElementById("lineDescription").value=x.description||"";document.getElementById("lineSubmit").textContent="Enregistrer les modifications";document.getElementById("lineCancel").hidden=false;document.getElementById("lineForm").scrollIntoView({behavior:"smooth"})}
-  if(kind==="stops"){const x=data.stops.find(v=>v.id===itemId);if(!x)return;document.getElementById("stopId").value=x.id;document.getElementById("stopName").value=x.name||"";document.getElementById("stopPlace").value=x.place||"";document.getElementById("stopDescription").value=x.description||"";document.getElementById("stopSubmit").textContent="Enregistrer les modifications";document.getElementById("stopCancel").hidden=false;document.getElementById("stopForm").scrollIntoView({behavior:"smooth"})}
-  if(kind==="schedules"){const x=data.schedules.find(v=>v.id===itemId);if(!x)return;refreshScheduleChoices(x.lineId,x.stopId);document.getElementById("scheduleId").value=x.id;document.getElementById("scheduleTime").value=x.time||"";document.querySelectorAll('input[name="scheduleDay"]').forEach(c=>c.checked=(x.days||[]).includes(c.value));document.getElementById("scheduleSubmit").textContent="Enregistrer les modifications";document.getElementById("scheduleCancel").hidden=false;document.getElementById("scheduleForm").scrollIntoView({behavior:"smooth"})}
-  return;
- }
- const del=e.target.closest("[data-delete]");if(!del||!confirm("Supprimer cet élément ?"))return;
- const kind=del.dataset.kind,itemId=del.dataset.delete;
- if(kind==="lines"){data.lines=data.lines.filter(x=>x.id!==itemId);saveSharedLines(data.lines)}
- else if(kind==="schedules")data.schedules=data.schedules.filter(x=>x.id!==itemId);
- else data[kind]=data[kind].filter(x=>x.id!==itemId);
- saveOtherData();
+const emptyData = () => ({
+  version: 2,
+  lines: [],
+  stops: [],
+  schedules: [],
+  traffic: [],
+  news: []
 });
 
-document.getElementById("export").onclick=()=>{refreshSharedLines();const blob=new Blob([JSON.stringify({...data,lines:data.lines},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="lego-ville-mobilites-sauvegarde.json";a.click();URL.revokeObjectURL(url)};
-document.getElementById("import").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const imported=JSON.parse(await file.text());if(!imported||!Array.isArray(imported.lines)||!Array.isArray(imported.stops)||!Array.isArray(imported.traffic)||!Array.isArray(imported.news))throw Error("Format incorrect");if(confirm("Remplacer les données actuelles par cette sauvegarde ?")){data={...emptyData(),...imported,lines:imported.lines.map(normalizeLine),schedules:Array.isArray(imported.schedules)?imported.schedules:[]};saveSharedLines(data.lines);saveOtherData();alert("Sauvegarde importée.")}}catch(err){alert("Fichier de sauvegarde invalide.");console.error(err)}e.target.value=""};
+const $ = id => document.getElementById(id);
+const makeId = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
 
-document.getElementById("pinForm").onsubmit=e=>{e.preventDefault();const oldPin=document.getElementById("oldPin").value,newPin=document.getElementById("newPin").value,confirmPin=document.getElementById("confirmPin").value,expected=localStorage.getItem(PIN_KEY)||"1234",message=document.getElementById("pinMessage");
- if(oldPin!==expected)message.textContent="Ancien code incorrect.";else if(!/^\d{4}$/.test(newPin))message.textContent="Le nouveau code doit avoir quatre chiffres.";else if(newPin!==confirmPin)message.textContent="Les codes ne correspondent pas.";else{localStorage.setItem(PIN_KEY,newPin);message.textContent="Code PIN modifié.";e.target.reset()}
- message.className="message";message.style.display="block"};
-window.addEventListener("storage",e=>{if(e.key===LINES_KEY||e.key===KEY){data=loadData();const lines=loadSharedLines();if(lines!==null)data.lines=lines;render()}});
-window.addEventListener("focus",refreshSharedLines);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshSharedLines()});
-render();
+function readJSON(key) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : null;
+  } catch {
+    return null;
+  }
+}
+
+function normalizeLine(x = {}) {
+  const number = String(x.number ?? x.numero ?? x.name ?? x.nom ?? "").trim();
+  return {
+    id: String(x.id || makeId()),
+    number,
+    name: String(x.name ?? x.nom ?? number),
+    type: String(x.type || "Bus"),
+    start: String(x.start ?? x.depart ?? ""),
+    end: String(x.end ?? x.arrivee ?? ""),
+    color: /^#[0-9a-f]{6}$/i.test(x.color ?? x.couleur ?? "") ? (x.color ?? x.couleur) : "#174b91",
+    description: String(x.description || "")
+  };
+}
+
+function normalizeStop(x = {}) {
+  return {
+    id: String(x.id || makeId()),
+    name: String(x.name ?? x.nom ?? "").trim(),
+    place: String(x.place ?? x.secteur ?? ""),
+    description: String(x.description || "")
+  };
+}
+
+function normalizeData(raw) {
+  const d = raw && typeof raw === "object" ? raw : {};
+  return {
+    version: 2,
+    lines: (Array.isArray(d.lines) ? d.lines : []).map(normalizeLine),
+    stops: (Array.isArray(d.stops) ? d.stops : []).map(normalizeStop),
+    schedules: (Array.isArray(d.schedules) ? d.schedules : []).map(x => ({
+      id: String(x.id || makeId()),
+      lineId: String(x.lineId || ""),
+      stopId: String(x.stopId || ""),
+      time: String(x.time || ""),
+      days: Array.isArray(x.days) ? x.days.map(String) : []
+    })),
+    traffic: (Array.isArray(d.traffic) ? d.traffic : []).map(x => ({
+      id: String(x.id || makeId()),
+      title: String(x.title || ""),
+      text: String(x.text ?? x.description ?? ""),
+      type: String(x.type || "Information")
+    })),
+    news: (Array.isArray(d.news) ? d.news : []).map(x => ({
+      id: String(x.id || makeId()),
+      title: String(x.title || ""),
+      text: String(x.text ?? x.description ?? "")
+    }))
+  };
+}
+
+/* Migration des anciennes clés vers une seule clé commune. */
+function loadData() {
+  const current = readJSON(DATA_KEY);
+  if (current) return normalizeData(current);
+
+  const oldData = readJSON("legoVilleMobilitesData_v1") || {};
+  const oldLines = readJSON("legoVilleAdminLines_v1");
+  const oldStops = readJSON("legoVilleAdminStops_v1");
+
+  const migrated = {
+    ...oldData,
+    lines: Array.isArray(oldLines) ? oldLines : (oldData.lines || []),
+    stops: Array.isArray(oldStops) ? oldStops : (oldData.stops || [])
+  };
+
+  const result = normalizeData(migrated);
+  try {
+    localStorage.setItem(DATA_KEY, JSON.stringify(result));
+  } catch (error) {
+    console.error(error);
+  }
+  return result;
+}
+
+let data = loadData();
+
+function saveData() {
+  try {
+    data = normalizeData(data);
+    localStorage.setItem(DATA_KEY, JSON.stringify(data));
+    renderAll();
+    return true;
+  } catch (error) {
+    alert("Impossible d'enregistrer les données dans le navigateur.");
+    console.error(error);
+    return false;
+  }
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
+
+function showPage(page) {
+  document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(button => button.classList.remove("active"));
+  $(page).classList.add("active");
+  document.querySelector(`nav button[data-page="${page}"]`).classList.add("active");
+}
+
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
+});
+
+function resetLineForm() {
+  $("lineForm").reset();
+  $("lineId").value = "";
+  $("lineColor").value = "#174b91";
+  $("lineSubmit").textContent = "Créer la ligne";
+  $("lineCancel").hidden = true;
+}
+
+function resetStopForm() {
+  $("stopForm").reset();
+  $("stopId").value = "";
+  $("stopSubmit").textContent = "Créer l'arrêt";
+  $("stopCancel").hidden = true;
+}
+
+function resetScheduleForm() {
+  $("scheduleForm").reset();
+  $("scheduleId").value = "";
+  $("scheduleSubmit").textContent = "Ajouter l'horaire";
+  $("scheduleCancel").hidden = true;
+}
+
+$("lineCancel").addEventListener("click", resetLineForm);
+$("stopCancel").addEventListener("click", resetStopForm);
+$("scheduleCancel").addEventListener("click", resetScheduleForm);
+
+$("lineForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const id = $("lineId").value || makeId();
+  const line = normalizeLine({
+    id,
+    number: $("lineNumber").value,
+    name: $("lineName").value || $("lineNumber").value,
+    type: $("lineType").value,
+    start: $("lineStart").value,
+    end: $("lineEnd").value,
+    color: $("lineColor").value,
+    description: $("lineDescription").value
+  });
+
+  const index = data.lines.findIndex(x => x.id === id);
+  if (index >= 0) data.lines[index] = line;
+  else data.lines.push(line);
+
+  if (saveData()) resetLineForm();
+});
+
+$("stopForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const id = $("stopId").value || makeId();
+  const stop = normalizeStop({
+    id,
+    name: $("stopName").value,
+    place: $("stopPlace").value,
+    description: $("stopDescription").value
+  });
+
+  const index = data.stops.findIndex(x => x.id === id);
+  if (index >= 0) data.stops[index] = stop;
+  else data.stops.push(stop);
+
+  if (saveData()) resetStopForm();
+});
+
+$("scheduleForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const days = [...document.querySelectorAll('input[name="scheduleDay"]:checked')].map(x => x.value);
+  if (!days.length) {
+    alert("Choisis au moins un jour de circulation.");
+    return;
+  }
+
+  const id = $("scheduleId").value || makeId();
+  const schedule = {
+    id,
+    lineId: $("scheduleLine").value,
+    stopId: $("scheduleStop").value,
+    time: $("scheduleTime").value,
+    days
+  };
+
+  const index = data.schedules.findIndex(x => x.id === id);
+  if (index >= 0) data.schedules[index] = schedule;
+  else data.schedules.push(schedule);
+
+  if (saveData()) resetScheduleForm();
+});
+
+$("trafficForm").addEventListener("submit", event => {
+  event.preventDefault();
+  data.traffic.unshift({
+    id: makeId(),
+    title: $("trafficTitle").value.trim(),
+    text: $("trafficText").value.trim(),
+    type: $("trafficType").value
+  });
+  if (saveData()) $("trafficForm").reset();
+});
+
+$("newsForm").addEventListener("submit", event => {
+  event.preventDefault();
+  data.news.unshift({
+    id: makeId(),
+    title: $("newsTitle").value.trim(),
+    text: $("newsText").value.trim()
+  });
+  if (saveData()) $("newsForm").reset();
+});
+
+function renderLines() {
+  $("lineList").innerHTML = data.lines.length ? data.lines.map(line => `
+    <div class="entry">
+      <div>
+        <strong><span class="line-color" style="background:${escapeHTML(line.color)}"></span>${escapeHTML(line.number)} — ${escapeHTML(line.name)}</strong>
+        <small>${escapeHTML([line.type, line.start, line.end, line.description].filter(Boolean).join(" · "))}</small>
+      </div>
+      <div class="actions">
+        <button class="secondary" data-edit-line="${escapeHTML(line.id)}">Modifier</button>
+        <button class="danger" data-delete-line="${escapeHTML(line.id)}">Supprimer</button>
+      </div>
+    </div>`).join("") : '<p class="empty">Aucune ligne enregistrée.</p>';
+}
+
+function renderStops() {
+  $("stopList").innerHTML = data.stops.length ? data.stops.map(stop => `
+    <div class="entry">
+      <div><strong>${escapeHTML(stop.name)}</strong><small>${escapeHTML([stop.place, stop.description].filter(Boolean).join(" · "))}</small></div>
+      <div class="actions">
+        <button class="secondary" data-edit-stop="${escapeHTML(stop.id)}">Modifier</button>
+        <button class="danger" data-delete-stop="${escapeHTML(stop.id)}">Supprimer</button>
+      </div>
+    </div>`).join("") : '<p class="empty">Aucun arrêt enregistré.</p>';
+}
+
+function renderSchedules() {
+  const lineOptions = data.lines.map(x => `<option value="${escapeHTML(x.id)}">${escapeHTML(x.number)} — ${escapeHTML(x.name)}</option>`).join("");
+  const stopOptions = data.stops.map(x => `<option value="${escapeHTML(x.id)}">${escapeHTML(x.name)}</option>`).join("");
+  const oldLine = $("scheduleLine").value;
+  const oldStop = $("scheduleStop").value;
+
+  $("scheduleLine").innerHTML = '<option value="">Choisir une ligne</option>' + lineOptions;
+  $("scheduleStop").innerHTML = '<option value="">Choisir un arrêt</option>' + stopOptions;
+  if (data.lines.some(x => x.id === oldLine)) $("scheduleLine").value = oldLine;
+  if (data.stops.some(x => x.id === oldStop)) $("scheduleStop").value = oldStop;
+
+  $("scheduleList").innerHTML = data.schedules.length ? data.schedules.map(item => {
+    const line = data.lines.find(x => x.id === item.lineId);
+    const stop = data.stops.find(x => x.id === item.stopId);
+    return `<div class="entry">
+      <div><strong>${escapeHTML(item.time)} — ${escapeHTML(line ? line.number : "Ligne inconnue")}</strong>
+      <small>${escapeHTML(stop ? stop.name : "Arrêt inconnu")} · ${escapeHTML(item.days.join(", "))}</small></div>
+      <div class="actions">
+        <button class="secondary" data-edit-schedule="${escapeHTML(item.id)}">Modifier</button>
+        <button class="danger" data-delete-schedule="${escapeHTML(item.id)}">Supprimer</button>
+      </div>
+    </div>`;
+  }).join("") : '<p class="empty">Aucun horaire enregistré.</p>';
+}
+
+function renderSimpleList(target, items, kind) {
+  $(target).innerHTML = items.length ? items.map(item => `
+    <div class="entry">
+      <div><strong>${escapeHTML(item.title)}</strong><small>${escapeHTML([item.type, item.text].filter(Boolean).join(" · "))}</small></div>
+      <button class="danger" data-delete-${kind}="${escapeHTML(item.id)}">Supprimer</button>
+    </div>`).join("") : '<p class="empty">Aucun élément enregistré.</p>';
+}
+
+function renderAll() {
+  $("countLines").textContent = data.lines.length;
+  $("countStops").textContent = data.stops.length;
+  $("countNews").textContent = data.news.length;
+  renderLines();
+  renderStops();
+  renderSchedules();
+  renderSimpleList("trafficList", data.traffic, "traffic");
+  renderSimpleList("newsList", data.news, "news");
+}
+
+document.addEventListener("click", event => {
+  const b = event.target.closest("button");
+  if (!b) return;
+
+  if (b.dataset.editLine) {
+    const x = data.lines.find(y => y.id === b.dataset.editLine);
+    if (!x) return;
+    $("lineId").value = x.id;
+    $("lineNumber").value = x.number;
+    $("lineName").value = x.name;
+    $("lineType").value = x.type;
+    $("lineStart").value = x.start;
+    $("lineEnd").value = x.end;
+    $("lineColor").value = x.color;
+    $("lineDescription").value = x.description;
+    $("lineSubmit").textContent = "Enregistrer les modifications";
+    $("lineCancel").hidden = false;
+    showPage("lines");
+  }
+
+  if (b.dataset.editStop) {
+    const x = data.stops.find(y => y.id === b.dataset.editStop);
+    if (!x) return;
+    $("stopId").value = x.id;
+    $("stopName").value = x.name;
+    $("stopPlace").value = x.place;
+    $("stopDescription").value = x.description;
+    $("stopSubmit").textContent = "Enregistrer les modifications";
+    $("stopCancel").hidden = false;
+    showPage("stops");
+  }
+
+  if (b.dataset.editSchedule) {
+    const x = data.schedules.find(y => y.id === b.dataset.editSchedule);
+    if (!x) return;
+    $("scheduleId").value = x.id;
+    $("scheduleLine").value = x.lineId;
+    $("scheduleStop").value = x.stopId;
+    $("scheduleTime").value = x.time;
+    document.querySelectorAll('input[name="scheduleDay"]').forEach(c => c.checked = x.days.includes(c.value));
+    $("scheduleSubmit").textContent = "Enregistrer les modifications";
+    $("scheduleCancel").hidden = false;
+    showPage("schedules");
+  }
+
+  const deleteMap = [
+    ["deleteLine", "lines"], ["deleteStop", "stops"],
+    ["deleteSchedule", "schedules"], ["deleteTraffic", "traffic"],
+    ["deleteNews", "news"]
+  ];
+
+  for (const [attribute, collection] of deleteMap) {
+    const id = b.dataset[attribute];
+    if (id) {
+      if (!confirm("Supprimer cet élément ?")) return;
+      data[collection] = data[collection].filter(x => x.id !== id);
+      if (collection === "lines") data.schedules = data.schedules.filter(x => x.lineId !== id);
+      if (collection === "stops") data.schedules = data.schedules.filter(x => x.stopId !== id);
+      saveData();
+      break;
+    }
+  }
+});
+
+$("export").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "lego-ville-mobilites-sauvegarde.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+$("import").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const imported = normalizeData(JSON.parse(await file.text()));
+    if (!confirm("Cette sauvegarde va remplacer toutes les données actuelles. Continuer ?")) return;
+    data = imported;
+    saveData();
+    alert("Sauvegarde importée.");
+  } catch {
+    alert("Fichier JSON invalide.");
+  }
+  event.target.value = "";
+});
+
+$("pinForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const current = localStorage.getItem(PIN_KEY) || "1234";
+  const oldPin = $("oldPin").value;
+  const newPin = $("newPin").value;
+  const confirmPin = $("confirmPin").value;
+
+  if (oldPin !== current) {
+    $("pinMessage").textContent = "Ancien code incorrect.";
+    return;
+  }
+  if (!/^[0-9]{4}$/.test(newPin) || newPin !== confirmPin) {
+    $("pinMessage").textContent = "Le nouveau code doit contenir quatre chiffres identiques à la confirmation.";
+    return;
+  }
+  localStorage.setItem(PIN_KEY, newPin);
+  $("pinMessage").textContent = "Code PIN modifié.";
+  $("pinForm").reset();
+});
+
+$("loginForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const savedPin = localStorage.getItem(PIN_KEY) || "1234";
+  if ($("pin").value === savedPin) {
+    $("login").style.display = "none";
+    $("dashboard").style.display = "block";
+    renderAll();
+  } else {
+    $("loginError").style.display = "block";
+  }
+});
+
+$("logout").addEventListener("click", () => {
+  $("dashboard").style.display = "none";
+  $("login").style.display = "block";
+  $("pin").value = "";
+});
+
+window.addEventListener("storage", event => {
+  if (event.key === DATA_KEY) {
+    data = loadData();
+    renderAll();
+  }
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && $("dashboard").style.display === "block") {
+    data = loadData();
+    renderAll();
+  }
+});
+
+renderAll();
 </script>
 </body>
 </html>
