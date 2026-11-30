@@ -800,6 +800,11 @@ button:disabled{
             <option value="2" selected>2 minutes (tramway ou bus)</option>
             <option value="1">1 minute (bus)</option>
           </select>
+          <div class="note" style="margin:0 0 14px">
+            <div class="note-text"><strong>Changement de sens au terminus</strong>
+              Temps de retournement fixe : 7 minutes. Le premier départ du retour est proposé au plus tôt 7 minutes après l'arrivée du premier tramway à son terminus.
+            </div>
+          </div>
           <label>Jours de circulation</label>
           <div class="days">
             <label><input type="checkbox" name="timetableDay" value="Lundi" checked> Lun</label>
@@ -940,7 +945,49 @@ function minutesFromTime(value){const [h,m]=value.split(":").map(Number);return 
 function timeFromMinutes(value){const n=((value%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
 function updateTimetableRoutes(){const lineId=$("timetableLine").value;for(const [id,label] of [["timetableOutRoute","Choisir l'itinéraire aller"],["timetableBackRoute","Choisir l'itinéraire retour"]]){const select=$(id),previous=select.value,options=data.routes.filter(r=>r.lineId===lineId);select.innerHTML=`<option value="">${label}</option>`+options.map(r=>`<option value="${escapeHTML(r.id)}">${escapeHTML(r.name)}${r.direction?" — "+escapeHTML(r.direction):""}</option>`).join("");if(options.some(r=>r.id===previous))select.value=previous}}
 $("timetableLine").addEventListener("change",()=>{updateTimetableRoutes();const line=data.lines.find(x=>x.id===$("timetableLine").value);const oneMinute=$("timetableStopInterval").querySelector('option[value="1"]');if(line&&line.type==="Tramway"){oneMinute.disabled=true;$("timetableStopInterval").value="2"}else{oneMinute.disabled=false}});
-$("timetableGenerator").addEventListener("submit",e=>{e.preventDefault();const lineId=$("timetableLine").value,line=data.lines.find(x=>x.id===lineId),out=data.routes.find(x=>x.id===$("timetableOutRoute").value),back=data.routes.find(x=>x.id===$("timetableBackRoute").value),days=[...document.querySelectorAll('input[name="timetableDay"]:checked')].map(x=>x.value),frequency=Number($("timetableFrequency").value),interval=Number($("timetableStopInterval").value);if(!line||!out||!back){alert("Choisis une ligne et ses deux itinéraires : Aller et Retour.");return}if(out.id===back.id){alert("Choisis deux itinéraires distincts pour l'aller et le retour.");return}if(!days.length){alert("Choisis au moins un jour de circulation.");return}if(out.stopIds.length<2||back.stopIds.length<2){alert("Chaque itinéraire doit contenir au moins deux arrêts.");return}const specs=[{direction:"Aller",route:out,start:$("timetableOutStart").value,end:$("timetableOutEnd").value},{direction:"Retour",route:back,start:$("timetableBackStart").value,end:$("timetableBackEnd").value}];for(const spec of specs){if(!spec.start||!spec.end||minutesFromTime(spec.end)<minutesFromTime(spec.start)){alert("Pour l'aller et le retour, l'heure de fin doit être égale ou postérieure à l'heure de début.");return}}if(!confirm("Générer les horaires pour les deux sens ? Les horaires précédemment générés pour cette ligne et ces sens seront remplacés."))return;data.schedules=data.schedules.filter(x=>!(x.generatedBy==="timetable-generator"&&x.lineId===lineId&&(x.direction==="Aller"||x.direction==="Retour")));let added=0;for(const spec of specs){const first=minutesFromTime(spec.start),last=minutesFromTime(spec.end);for(let departure=first;departure<=last;departure+=frequency){const tripId=makeId();spec.route.stopIds.forEach((stopId,index)=>{if(!data.stops.some(s=>s.id===stopId))return;data.schedules.push({id:makeId(),lineId,stopId,time:timeFromMinutes(departure+index*interval),days:[...days],generatedBy:"timetable-generator",direction:spec.direction,routeId:spec.route.id,tripId});added++})}}if(saveData()){renderTimetablePreview(lineId);alert(added+" horaires de passage ont été générés.")}});
+$("timetableGenerator").addEventListener("submit",e=>{
+ e.preventDefault();
+ const lineId=$("timetableLine").value,line=data.lines.find(x=>x.id===lineId);
+ const out=data.routes.find(x=>x.id===$("timetableOutRoute").value),back=data.routes.find(x=>x.id===$("timetableBackRoute").value);
+ const days=[...document.querySelectorAll('input[name="timetableDay"]:checked')].map(x=>x.value);
+ const frequency=Number($("timetableFrequency").value),interval=Number($("timetableStopInterval").value),turnaround=7;
+ if(!line||!out||!back){alert("Choisis une ligne et ses deux itinéraires : Aller et Retour.");return}
+ if(out.id===back.id){alert("Choisis deux itinéraires distincts pour l'aller et le retour.");return}
+ if(!days.length){alert("Choisis au moins un jour de circulation.");return}
+ if(out.stopIds.length<2||back.stopIds.length<2){alert("Chaque itinéraire doit contenir au moins deux arrêts.");return}
+ const outStart=$("timetableOutStart").value,outEnd=$("timetableOutEnd").value,backEnd=$("timetableBackEnd").value;
+ if(!outStart||!outEnd||!backEnd||minutesFromTime(outEnd)<minutesFromTime(outStart)||minutesFromTime(backEnd)<minutesFromTime(outStart)){
+  alert("Vérifie les heures de début et de fin : la fin doit être égale ou postérieure au début.");return;
+ }
+ // L'arrivée au terminus Aller est calculée selon l'ordre des arrêts, puis on ajoute 7 minutes de retournement.
+ const outboundJourney=(out.stopIds.length-1)*interval;
+ const earliestBackStart=minutesFromTime(outStart)+outboundJourney+turnaround;
+ const enteredBackStart=$("timetableBackStart").value;
+ const effectiveBackStart=Math.max(minutesFromTime(enteredBackStart||outStart),earliestBackStart);
+ if(effectiveBackStart>minutesFromTime(backEnd)){
+  alert("Le retour ne peut pas commencer avant l'arrivée du tramway au terminus Aller, suivie des 7 minutes de retournement. Repousse l'heure de fin du retour.");return;
+ }
+ const specs=[
+  {direction:"Aller",route:out,start:minutesFromTime(outStart),end:minutesFromTime(outEnd)},
+  {direction:"Retour",route:back,start:effectiveBackStart,end:minutesFromTime(backEnd)}
+ ];
+ if(!confirm("Générer les horaires Aller / Retour ? Le retour commencera au plus tôt 7 minutes après l'arrivée du premier tramway au terminus Aller. Les horaires précédemment générés pour cette ligne seront remplacés."))return;
+ data.schedules=data.schedules.filter(x=>!(x.generatedBy==="timetable-generator"&&x.lineId===lineId&&(x.direction==="Aller"||x.direction==="Retour")));
+ let added=0;
+ for(const spec of specs){
+  for(let departure=spec.start;departure<=spec.end;departure+=frequency){
+   const tripId=makeId();
+   spec.route.stopIds.forEach((stopId,index)=>{
+    if(!data.stops.some(s=>s.id===stopId))return;
+    data.schedules.push({id:makeId(),lineId,stopId,time:timeFromMinutes(departure+index*interval),days:[...days],generatedBy:"timetable-generator",direction:spec.direction,routeId:spec.route.id,tripId});added++;
+   });
+  }
+ }
+ if(saveData()){
+  renderTimetablePreview(lineId);
+  alert(added+" horaires de passage générés. Retournement au terminus : 7 minutes. Premier départ retour : "+timeFromMinutes(effectiveBackStart)+".");
+ }
+});
 function renderTimetablePreview(lineId){const target=$("timetablePreview");if(!target)return;const line=data.lines.find(x=>x.id===lineId);if(!line){target.innerHTML="";return}const blocks=["Aller","Retour"].map(direction=>{const rows=data.schedules.filter(x=>x.generatedBy==="timetable-generator"&&x.lineId===lineId&&x.direction===direction);if(!rows.length)return `<div class="empty">Aucun horaire généré pour le sens ${direction.toLowerCase()}.</div>`;const route=data.routes.find(r=>r.id===rows[0].routeId),stopIds=route?route.stopIds:[],trips=[...new Map(rows.filter(x=>x.stopId===stopIds[0]).map(x=>[x.tripId,x])).values()].sort((a,b)=>a.time.localeCompare(b.time));return `<h3 style="color:var(--blue)">${direction} — ${escapeHTML(route?route.name:"")}</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap"><thead><tr><th style="text-align:left;padding:9px;background:#edf4fc">Arrêt</th>${trips.map(t=>`<th style="padding:9px;background:#edf4fc">${escapeHTML(t.time)}</th>`).join("")}</tr></thead><tbody>${stopIds.map(stopId=>{const stop=data.stops.find(s=>s.id===stopId);return `<tr><td style="padding:9px;border-bottom:1px solid var(--border);font-weight:bold">${escapeHTML(stop?stop.name:"Arrêt inconnu")}</td>${trips.map(trip=>{const match=rows.find(x=>x.stopId===stopId&&x.tripId===trip.tripId);return `<td style="padding:9px;text-align:center;border-bottom:1px solid var(--border)">${match?escapeHTML(match.time):"—"}</td>`}).join("")}</tr>`}).join("")}</tbody></table></div>`}).join("");target.innerHTML=`<h3 style="color:var(--blue);margin-top:22px">Aperçu de la fiche horaire — ${escapeHTML(line.number)}</h3>${blocks}`}
 $("scheduleForm").addEventListener("submit",e=>{e.preventDefault();const days=[...document.querySelectorAll('input[name="scheduleDay"]:checked')].map(x=>x.value);if(!days.length){alert("Choisis au moins un jour de circulation.");return}const id=$("scheduleId").value||makeId(),x={id,lineId:$("scheduleLine").value,stopId:$("scheduleStop").value,time:$("scheduleTime").value,days};const i=data.schedules.findIndex(y=>y.id===id);if(i>=0)data.schedules[i]=x;else data.schedules.push(x);if(saveData())resetSchedule()});
 $("trafficForm").addEventListener("submit",e=>{e.preventDefault();data.traffic.unshift({id:makeId(),title:$("trafficTitle").value.trim(),text:$("trafficText").value.trim(),type:$("trafficType").value});if(saveData())$("trafficForm").reset()});
