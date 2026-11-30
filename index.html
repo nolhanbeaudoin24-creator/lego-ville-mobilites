@@ -4,82 +4,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071426">
+<meta name="theme-color" content="#174b80">
 <title>LEGO Ville Mobilités</title>
+
 <style>
 :root{
-  --blue:#48a5ff;
-  --dark:#071a35;
-  --yellow:#ffd84d;
-  --bg:#071426;
-  --text:#eaf3ff;
-  --border:rgba(117,181,255,.2);
+  --blue:#174f87;
+  --blue2:#246daf;
+  --blue-light:#eaf3ff;
+  --yellow:#ffd447;
+  --bg:#f1f5fc;
+  --text:#12365f;
+  --muted:#647c99;
+  --border:#d9e5f4;
 }
 *{box-sizing:border-box}
+
 body{
   margin:0;
   font-family:Arial,sans-serif;
   color:var(--text);
   background:
-    radial-gradient(ellipse at 15% 10%,rgba(22,105,190,.28),transparent 40%),
-    radial-gradient(ellipse at 85% 55%,rgba(20,75,145,.24),transparent 45%),
-    linear-gradient(135deg,#061326,#0b2342 55%,#071426);
-  background-attachment:fixed;
+    radial-gradient(ellipse at 90% 15%,rgba(75,145,215,.12),transparent 35%),
+    linear-gradient(135deg,#f8fbff,#edf3fc);
   min-height:100vh;
-  position:relative;
 }
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
-  opacity:.22;
-  background-image:
-    linear-gradient(rgba(87,160,230,.12) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(87,160,230,.12) 1px,transparent 1px);
-  background-size:42px 42px;
-}
-body>*{position:relative;z-index:1}
+
+/* EN-TÊTE */
 header{
-  background:rgba(7,22,43,.9);
-  backdrop-filter:blur(14px);
+  background:linear-gradient(110deg,#123f70,#246eae);
+  color:white;
   padding:18px 5%;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:15px;
   flex-wrap:wrap;
-  border-bottom:1px solid var(--border);
-  box-shadow:0 8px 30px #0003;
+  border-bottom:5px solid var(--yellow);
+  box-shadow:0 5px 18px rgba(20,65,110,.18);
 }
-.brand{font-size:22px;font-weight:bold;color:#75bdff}
-nav{display:flex;gap:6px;flex-wrap:wrap}
+
+.brand{
+  font-size:23px;
+  font-weight:bold;
+  color:white;
+  letter-spacing:.2px;
+}
+
+nav{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
 nav button{
   border:1px solid transparent;
   background:transparent;
-  color:#c8dcf5;
+  color:white;
   padding:10px 12px;
   border-radius:8px;
   cursor:pointer;
   font-weight:bold;
+  transition:.2s;
 }
-nav button.active,nav button:hover{
-  background:rgba(54,139,220,.2);
-  border-color:rgba(91,174,255,.35);
-  color:#fff;
+
+nav button.active,
+nav button:hover{
+  background:white;
+  color:#174f87;
+  box-shadow:0 3px 9px rgba(0,0,0,.12);
 }
+
+/* BANNIÈRE D'ACCUEIL */
 .hero{
   position:relative;
   overflow:hidden;
   background:
-    radial-gradient(circle at 85% 20%,rgba(77,177,255,.35),transparent 30%),
-    linear-gradient(115deg,#0b2b52,#12569a 55%,#09264b);
-  color:white;
+    radial-gradient(circle at 85% 20%,rgba(255,255,255,.2),transparent 30%),
+    linear-gradient(110deg,#dcecff,#b9d8fa 60%,#eaf3ff);
+  color:#123e70;
   padding:55px 7%;
   min-height:240px;
-  border-bottom:1px solid rgba(111,185,255,.3);
+  border-bottom:1px solid #c7ddf7;
 }
+
 .hero::after{
   content:"";
   position:absolute;
@@ -87,110 +95,273 @@ nav button.active,nav button:hover{
   height:300px;
   right:8%;
   top:-120px;
-  border:1px solid rgba(170,220,255,.2);
+  border:2px solid rgba(35,100,165,.12);
   border-radius:50%;
-  box-shadow:0 0 0 30px rgba(170,220,255,.035),0 0 0 65px rgba(170,220,255,.025);
+  box-shadow:
+    0 0 0 30px rgba(35,100,165,.045),
+    0 0 0 65px rgba(35,100,165,.035);
   pointer-events:none;
 }
-.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 12px}
-.hero p{max-width:650px;line-height:1.6;color:#d9eaff}
-.container{max-width:1100px;margin:30px auto;padding:0 20px}
+
+.hero h1{
+  font-size:clamp(28px,5vw,44px);
+  margin:0 0 12px;
+  position:relative;
+  z-index:1;
+}
+
+.hero p{
+  max-width:650px;
+  line-height:1.6;
+  color:#315a83;
+  position:relative;
+  z-index:1;
+}
+
+/* CONTENU */
+.container{
+  max-width:1200px;
+  margin:30px auto;
+  padding:0 20px;
+}
+
 .page{display:none}
 .page.active{display:block}
-.card{
-  background:linear-gradient(145deg,rgba(19,49,82,.94),rgba(12,34,61,.96));
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:20px;
-  margin:14px 0;
-  box-shadow:0 8px 28px rgba(0,0,0,.2);
+
+.page h2{
+  color:#174f87;
+  margin-top:25px;
 }
-.card h3{margin-top:0;color:#f2f7ff}
-.line-card{border-left:6px solid var(--blue)}
-.line-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.line-number{font-size:23px;font-weight:bold;color:#80c4ff}
+
+/* CARTES */
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:21px;
+  margin:14px 0;
+  box-shadow:0 5px 16px rgba(25,70,120,.075);
+}
+
+.card h3{
+  margin-top:0;
+  color:#174f87;
+}
+
+.card p{
+  color:#526d8b;
+  line-height:1.6;
+}
+
+.line-card{
+  border-left:6px solid var(--blue);
+}
+
+.line-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.line-number{
+  font-size:25px;
+  font-weight:bold;
+  color:#1761a2;
+}
+
+/* ÉTIQUETTES */
 .tag{
   display:inline-block;
-  background:rgba(62,145,225,.2);
-  border:1px solid rgba(100,177,255,.25);
-  color:#9fd1ff;
-  padding:5px 9px;
+  background:#e9f2fc;
+  border:1px solid #d2e3f7;
+  color:#245d96;
+  padding:5px 10px;
   border-radius:20px;
   font-size:12px;
   font-weight:bold;
 }
+
+/* BOUTONS */
 button{font:inherit}
+
 .action{
-  border:1px solid rgba(100,177,255,.25);
-  background:rgba(54,139,220,.17);
-  color:#b9ddff;
-  padding:9px 12px;
+  border:1px solid #cbdced;
+  background:#edf5ff;
+  color:#205c94;
+  padding:9px 13px;
   border-radius:8px;
   cursor:pointer;
   font-weight:bold;
+  transition:.2s;
 }
-.action:hover{background:rgba(54,139,220,.32)}
+
+.action:hover{
+  background:#dcecff;
+}
+
 .action.active{
-  background:rgba(255,216,77,.18);
-  color:#ffe58a;
-  border-color:#a98c36;
+  background:#fff3c4;
+  color:#755500;
+  border-color:#f0cf61;
 }
-.searchbar{display:grid;grid-template-columns:1fr 180px;gap:10px;margin:18px 0}
+
+/* RECHERCHE ET FORMULAIRES */
+.searchbar{
+  display:grid;
+  grid-template-columns:1fr 180px;
+  gap:10px;
+  margin:18px 0;
+}
+
 input,select{
   width:100%;
   padding:12px;
-  border:1px solid rgba(126,174,222,.3);
+  border:1px solid #cbdced;
   border-radius:8px;
   font:inherit;
-  background:#102945;
-  color:#edf6ff;
+  background:white;
+  color:#173e68;
+  box-shadow:0 2px 5px rgba(20,65,110,.035);
 }
-input::placeholder{color:#8da8c5}
+
+input::placeholder{
+  color:#8a9db3;
+}
+
 input:focus,select:focus{
   outline:none;
-  border-color:#54aaff;
-  box-shadow:0 0 0 3px rgba(65,153,235,.16);
+  border-color:#3986c9;
+  box-shadow:0 0 0 3px rgba(57,134,201,.13);
 }
-select option{background:#102945;color:white}
+
+select option{
+  background:white;
+  color:#173e68;
+}
+
+/* ÉTATS VIDES */
 .empty{
-  background:rgba(16,41,69,.8);
-  border:1px dashed rgba(126,174,222,.35);
+  background:white;
+  border:1px dashed #b9cde3;
   border-radius:12px;
-  padding:25px;
+  padding:28px;
   text-align:center;
-  color:#9bb2cc;
+  color:#7288a2;
+  box-shadow:0 3px 12px rgba(25,70,120,.04);
 }
-.stop-card{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.notice{border-left:5px solid #e2a72e}
-.notice.perturbation{border-color:#ff6b78}
-.notice.normal{border-color:#36c98a}
+
+/* ARRÊTS */
+.stop-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.stop-card strong{
+  color:#174f87;
+  font-size:17px;
+}
+
+/* INFORMATIONS TRAFIC */
+.notice{
+  border-left:5px solid #e8b52d;
+}
+
+.notice.perturbation{
+  border-color:#e35b68;
+}
+
+.notice.normal{
+  border-color:#25a875;
+}
+
+/* HORAIRES */
 .schedule-row{
-  padding:12px 0;
-  border-bottom:1px solid rgba(126,174,222,.2);
+  padding:13px 0;
+  border-bottom:1px solid #e2eaf4;
   display:flex;
   justify-content:space-between;
+  align-items:center;
   gap:12px;
 }
-.schedule-time{font-size:20px;font-weight:bold;color:#80c4ff}
-.route-stops{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:12px}
+
+.schedule-time{
+  font-size:21px;
+  font-weight:bold;
+  color:#1761a2;
+}
+
+/* ITINÉRAIRES */
+.route-stops{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  align-items:center;
+  margin-top:12px;
+}
+
 .route-stop{
-  background:rgba(55,126,194,.2);
-  border:1px solid rgba(100,177,255,.2);
-  color:#d5eaff;
-  padding:7px 10px;
+  background:#eaf3ff;
+  border:1px solid #d2e3f7;
+  color:#245d96;
+  padding:8px 11px;
   border-radius:8px;
   font-size:14px;
 }
-.route-arrow{color:#76baff}
-footer{text-align:center;padding:30px;color:#829bb8;font-size:13px}
+
+.route-arrow{
+  color:#3986c9;
+  font-weight:bold;
+}
+
+/* PIED DE PAGE */
+footer{
+  text-align:center;
+  padding:30px;
+  color:#7187a0;
+  font-size:13px;
+  border-top:1px solid #dce6f2;
+  background:#f8fbff;
+  margin-top:45px;
+}
+
+/* ADAPTATION MOBILE */
 @media(max-width:650px){
-  header{align-items:flex-start}
-  nav{width:100%}
-  .searchbar{grid-template-columns:1fr}
-  .hero{padding:40px 6%}
+  header{
+    align-items:flex-start;
+  }
+
+  nav{
+    width:100%;
+  }
+
+  nav button{
+    padding:9px 10px;
+  }
+
+  .searchbar{
+    grid-template-columns:1fr;
+  }
+
+  .hero{
+    padding:40px 6%;
+  }
+
+  .container{
+    padding:0 14px;
+  }
+
+  .card{
+    padding:17px;
+  }
 }
 </style>
 </head>
+
 <body>
 <header>
 <div class="brand">LEGO Ville Mobilités</div>
