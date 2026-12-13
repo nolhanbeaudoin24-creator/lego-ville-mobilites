@@ -250,7 +250,35 @@
     body[data-ecran="mobile"] .schedule-toolbar button {
       max-width: 100%;
     }
+/* Correction de la barre de navigation des passages */
+.schedule-panel {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
 
+.passage-navigation {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: 10px;
+}
+
+.passage-navigation button {
+  position: static;
+  min-width: 0;
+  white-space: nowrap;
+  flex: initial;
+}
+
+.passage-current {
+  min-width: 0;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 </style>
 </head>
 <body>
