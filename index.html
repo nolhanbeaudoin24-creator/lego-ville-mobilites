@@ -115,14 +115,37 @@
       background:#fff;
       border:1px solid #e1e8f1;
       border-radius:10px;
+      scrollbar-width:none;
+    }
+    .schedule-table-wrap::-webkit-scrollbar { display:none; }
+    .schedule-table {
+      border-collapse:collapse;
+      width:max-content;
+      min-width:max(100%, 900px);
+      font-size:13px;
+    }
+    /* Barre horizontale toujours visible, indépendante du masquage des barres du navigateur */
+    .schedule-scrollbar {
+      display:block;
+      width:100%;
+      max-width:100%;
+      height:17px;
+      margin:7px 0 2px;
+      overflow-x:scroll;
+      overflow-y:hidden;
+      border:1px solid #d5dfec;
+      border-radius:10px;
+      background:#e8eef7;
       scrollbar-width:auto;
       scrollbar-color:#3979b9 #e8eef7;
+      cursor:grab;
     }
-    .schedule-table-wrap::-webkit-scrollbar { height:13px; }
-    .schedule-table-wrap::-webkit-scrollbar-track { background:#e8eef7; border-radius:10px; }
-    .schedule-table-wrap::-webkit-scrollbar-thumb { background:#3979b9; border:3px solid #e8eef7; border-radius:10px; }
-    .schedule-table-wrap::-webkit-scrollbar-thumb:hover { background:#174b91; }
-    .schedule-table { border-collapse:collapse; width:max-content; min-width:100%; font-size:13px; }
+    .schedule-scrollbar:active { cursor:grabbing; }
+    .schedule-scrollbar::-webkit-scrollbar { height:14px; }
+    .schedule-scrollbar::-webkit-scrollbar-track { background:#e8eef7; border-radius:10px; }
+    .schedule-scrollbar::-webkit-scrollbar-thumb { background:#3979b9; border:2px solid #e8eef7; border-radius:10px; }
+    .schedule-scrollbar::-webkit-scrollbar-thumb:hover { background:#174b91; }
+    .schedule-scrollbar-inner { height:1px; min-width:900px; }
     .schedule-table th,.schedule-table td { border-bottom:1px solid #e8edf4; padding:11px 12px; text-align:left; white-space:nowrap; }
     .schedule-table th { background:#edf4ff; color:#173d6c; }
     .schedule-table tr:last-child td { border-bottom:0; }
@@ -994,6 +1017,32 @@ function renderLineTimetable(line,panel,chosenCalendar) {
   table.appendChild(tbody);
   tableWrap.appendChild(table);
   panel.appendChild(tableWrap);
+
+  // Barre de défilement bleue dédiée, synchronisée avec le tableau.
+  const horizontalBar = createElement("div","schedule-scrollbar");
+  horizontalBar.setAttribute("role","scrollbar");
+  horizontalBar.setAttribute("aria-label","Faire défiler les horaires horizontalement");
+  horizontalBar.setAttribute("aria-orientation","horizontal");
+  horizontalBar.tabIndex = 0;
+  const horizontalInner = createElement("div","schedule-scrollbar-inner");
+  horizontalBar.appendChild(horizontalInner);
+  panel.appendChild(horizontalBar);
+
+  const updateScrollbarWidth = () => {
+    horizontalInner.style.width = Math.max(table.scrollWidth, tableWrap.clientWidth, 900) + "px";
+    horizontalBar.scrollLeft = tableWrap.scrollLeft;
+  };
+  updateScrollbarWidth();
+  tableWrap.addEventListener("scroll",() => {
+    if (horizontalBar.scrollLeft !== tableWrap.scrollLeft) horizontalBar.scrollLeft = tableWrap.scrollLeft;
+  },{passive:true});
+  horizontalBar.addEventListener("scroll",() => {
+    if (tableWrap.scrollLeft !== horizontalBar.scrollLeft) tableWrap.scrollLeft = horizontalBar.scrollLeft;
+  },{passive:true});
+  if (typeof ResizeObserver !== "undefined") {
+    const resizeObserver = new ResizeObserver(updateScrollbarWidth);
+    resizeObserver.observe(tableWrap);
+  }
 
   const calendarLabel = CALENDAR_LABELS[calendar] || "Jours configurés";
   const holidayName = getFrenchHoliday(now);
