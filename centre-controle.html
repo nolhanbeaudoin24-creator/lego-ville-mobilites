@@ -4,7 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
 <title>Centre de contrôle — LEGO Ville Mobilités</title>
+
 <style>
 :root {
     --navy:#101d35;
@@ -18,6 +20,7 @@
     --muted:#8190a5;
     --border:#e3e9f0;
     --red:#c74646;
+    --green:#23865b;
 }
 * {box-sizing:border-box;margin:0;padding:0}
 body {font-family:Arial,sans-serif;background:var(--background);color:var(--text)}
@@ -53,37 +56,23 @@ body {font-family:Arial,sans-serif;background:var(--background);color:var(--text
 .panel h3 {font-size:16px;margin-bottom:20px}
 .empty-state {padding:28px 10px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
 .status {display:inline-block;padding:6px 10px;border-radius:20px;background:#edf2f7;color:#64748b;font-size:11px}
+.status.ok {background:#e8f6ef;color:var(--green)}
+.status.warning {background:#fff5df;color:#986b0c}
 .page-title {margin-bottom:25px}
 .page-title h2 {font-size:24px;margin-bottom:8px}
 .toolbar {display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
-.primary-button,.secondary-button,.danger-button {border:none;border-radius:7px;padding:11px 16px;cursor:pointer;font-size:13px;font-weight:bold}
-.primary-button {background:var(--blue);color:white}
-.primary-button:hover {background:#194e88}
-.secondary-button {background:#eaf0f7;color:var(--text)}
-.danger-button {background:#fff0f0;color:var(--red)}
-.form-panel {display:none;margin-bottom:20px}
-.form-panel.visible {display:block}
-.form-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.field {display:flex;flex-direction:column;gap:7px}
-.field label {font-size:12px;font-weight:bold}
-.field input {width:100%;padding:11px;border:1px solid var(--border);border-radius:6px;font-size:14px;background:white}
-.field input:focus {outline:2px solid #b7d3f2;border-color:var(--blue)}
-.field input[type="color"] {height:43px;padding:4px}
-.form-actions {display:flex;gap:10px;margin-top:20px}
+.secondary-button {border:none;border-radius:7px;padding:11px 16px;cursor:pointer;font-size:13px;font-weight:bold;background:#eaf0f7;color:var(--text)}
 .table-wrap {overflow-x:auto}
-table {width:100%;border-collapse:collapse;min-width:650px}
+table {width:100%;border-collapse:collapse;min-width:600px}
 th {background:#f6f8fb;color:#65758b;font-size:11px;text-align:left;padding:14px;text-transform:uppercase}
 td {padding:15px 14px;border-bottom:1px solid var(--border);font-size:13px}
 .line-number {display:inline-flex;align-items:center;gap:9px;font-weight:bold}
-.color-dot {width:13px;height:13px;border-radius:50%;display:inline-block}
-.table-actions {display:flex;gap:8px}
-.table-actions button {border:none;padding:7px 10px;border-radius:5px;cursor:pointer;font-size:11px;font-weight:bold}
-.edit-button {background:#eaf2fc;color:var(--blue)}
-.delete-button {background:#fff0f0;color:var(--red)}
+.color-dot {width:13px;height:13px;border-radius:50%;display:inline-block;flex-shrink:0}
 .module-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .module-card {background:white;border:1px solid var(--border);border-radius:10px;padding:22px}
 .module-card h3 {font-size:15px;margin-bottom:9px}
 .module-card p {color:var(--muted);font-size:12px;line-height:1.5}
+.info-banner {padding:14px 16px;border-radius:8px;background:var(--blue-light);color:#24558b;font-size:13px;line-height:1.6;margin-bottom:20px}
 @media(max-width:1050px) {
 .stats {grid-template-columns:repeat(2,1fr)}
 .panel-grid {grid-template-columns:1fr}
@@ -94,160 +83,621 @@ td {padding:15px 14px;border-bottom:1px solid var(--border);font-size:13px}
 .sidebar {width:100%}
 .topbar {padding:15px 18px}
 .content {padding:20px}
-.module-grid,.form-grid {grid-template-columns:1fr}
+.module-grid {grid-template-columns:1fr}
 }
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <aside class="sidebar">
-<div class="brand">
-<h1>LEGO Ville <span>Mobilités</span></h1>
-<p>CENTRE DE CONTRÔLE</p>
-</div>
-<div class="menu">
-<p class="menu-title">PILOTAGE</p>
-<button class="active" data-page="dashboard">Tableau de bord</button>
-<p class="menu-title">RÉSEAU</p>
-<button data-page="lignes">Lignes</button>
-<button data-page="arrets">Arrêts</button>
-<button data-page="itineraires">Itinéraires</button>
-<button data-page="horaires">Horaires</button>
-<p class="menu-title">EXPLOITATION</p>
-<button data-page="vehicules">Véhicules</button>
-<button data-page="trafic">Trafic et perturbations</button>
-<p class="menu-title">INFORMATION VOYAGEURS</p>
-<button data-page="actualites">Actualités</button>
-<p class="menu-title">ADMINISTRATION</p>
-<button data-page="sauvegardes">Sauvegardes</button>
-<button data-page="parametres">Paramètres</button>
-</div>
-<div class="sidebar-footer">Version administrateur<br>LEGO Ville Mobilités</div>
+    <div class="brand">
+        <h1>LEGO Ville <span>Mobilités</span></h1>
+        <p>CENTRE DE CONTRÔLE</p>
+    </div>
+
+    <div class="menu">
+        <p class="menu-title">PILOTAGE</p>
+        <button class="active" data-page="dashboard">Tableau de bord</button>
+
+        <p class="menu-title">RÉSEAU</p>
+        <button data-page="lignes">Lignes</button>
+        <button data-page="arrets">Arrêts</button>
+        <button data-page="itineraires">Itinéraires</button>
+        <button data-page="horaires">Horaires</button>
+
+        <p class="menu-title">EXPLOITATION</p>
+        <button data-page="vehicules">Véhicules</button>
+        <button data-page="trafic">Trafic et perturbations</button>
+
+        <p class="menu-title">INFORMATION VOYAGEURS</p>
+        <button data-page="actualites">Actualités</button>
+
+        <p class="menu-title">ADMINISTRATION</p>
+        <button data-page="sauvegardes">Sauvegardes</button>
+        <button data-page="parametres">Paramètres</button>
+    </div>
+
+    <div class="sidebar-footer">
+        Version administrateur<br>
+        LEGO Ville Mobilités
+    </div>
 </aside>
+
 <main class="main">
 <header class="topbar">
-<h2 id="topbar-title">Tableau de bord</h2>
-<div class="admin">
-<div class="avatar">A</div>
-<div><strong>Administrateur</strong><br><span style="color:#8190a5;font-size:11px">Gestion du réseau</span></div>
-</div>
+    <h2 id="topbar-title">Tableau de bord</h2>
+    <div class="admin">
+        <div class="avatar">A</div>
+        <div>
+            <strong>Centre de contrôle</strong><br>
+            <span style="color:#8190a5;font-size:11px">Suivi du réseau</span>
+        </div>
+    </div>
 </header>
+
 <div class="content">
+
 <section class="page active" id="dashboard">
-<div class="welcome">
-<h2>Bienvenue au Centre de contrôle</h2>
-<p>Vue générale de votre réseau de transport.</p>
-</div>
-<div class="stats">
-<div class="stat-card"><p>Lignes du réseau</p><strong id="dashboard-lines">0</strong><small>Lignes enregistrées</small></div>
-<div class="stat-card"><p>Arrêts</p><strong>0</strong><small>Aucun arrêt enregistré</small></div>
-<div class="stat-card"><p>Véhicules</p><strong>0</strong><small>Aucun véhicule enregistré</small></div>
-<div class="stat-card"><p>Perturbations actives</p><strong>0</strong><small>Aucune perturbation enregistrée</small></div>
-</div>
-<div class="panel-grid">
-<div class="panel"><h3>État du réseau</h3><div class="empty-state"><strong>Réseau en attente de configuration</strong><br>Les informations apparaîtront ici au fur et à mesure de la création du réseau.</div></div>
-<div class="panel"><h3>Dernières opérations</h3><div class="empty-state">Aucune opération pour le moment.</div></div>
-</div>
-<div class="panel"><h3>État du système</h3><span class="status">Synchronisation locale activée</span></div>
+    <div class="welcome">
+        <h2>Bienvenue au Centre de contrôle</h2>
+        <p>Vue générale du réseau LEGO Ville Mobilités.</p>
+    </div>
+
+    <div class="info-banner">
+        Les données affichées proviennent de l'espace Administration.
+        Les modifications effectuées dans l'administration sont récupérées automatiquement.
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <p>Lignes du réseau</p>
+            <strong id="dashboard-lines">0</strong>
+            <small>Lignes enregistrées</small>
+        </div>
+        <div class="stat-card">
+            <p>Arrêts</p>
+            <strong id="dashboard-stops">0</strong>
+            <small>Arrêts enregistrés</small>
+        </div>
+        <div class="stat-card">
+            <p>Itinéraires</p>
+            <strong id="dashboard-routes">0</strong>
+            <small>Parcours configurés</small>
+        </div>
+        <div class="stat-card">
+            <p>Perturbations</p>
+            <strong id="dashboard-traffic">0</strong>
+            <small>Informations trafic</small>
+        </div>
+    </div>
+
+    <div class="panel-grid">
+        <div class="panel">
+            <h3>État du réseau</h3>
+            <div id="dashboard-network" class="empty-state">
+                Chargement des informations du réseau...
+            </div>
+        </div>
+        <div class="panel">
+            <h3>Dernières actualités</h3>
+            <div id="dashboard-news" class="empty-state">
+                Aucune actualité enregistrée.
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>État du système</h3>
+        <span class="status ok" id="sync-status">Synchronisation locale activée</span>
+        <p style="font-size:12px;color:#8190a5;margin-top:12px" id="sync-detail">
+            Source de données : Administration
+        </p>
+    </div>
 </section>
+
 <section class="page" id="lignes">
-<div class="page-title"><h2>Gestion des lignes</h2><p>Crée et organise les lignes de ton réseau de transport.</p></div>
-<div class="toolbar">
-<span id="line-count">0 ligne enregistrée</span>
-<button class="primary-button" id="add-line-button">+ Ajouter une ligne</button>
-</div>
-<div class="panel form-panel" id="line-form-panel">
-<h3 id="form-title">Créer une nouvelle ligne</h3>
-<form id="line-form">
-<div class="form-grid">
-<div class="field"><label for="line-number">Numéro de ligne</label><input id="line-number" required placeholder="Exemple : C1"></div>
-<div class="field"><label for="line-name">Nom de la ligne</label><input id="line-name" required placeholder="Exemple : Ligne du Centre"></div>
-<div class="field"><label for="line-start">Terminus de départ</label><input id="line-start" required placeholder="Arrêt de départ"></div>
-<div class="field"><label for="line-end">Terminus d'arrivée</label><input id="line-end" required placeholder="Arrêt d'arrivée"></div>
-<div class="field"><label for="line-color">Couleur de la ligne</label><input id="line-color" type="color" value="#2463a8"></div>
-</div>
-<div class="form-actions">
-<button class="primary-button" type="submit" id="save-line-button">Enregistrer la ligne</button>
-<button class="secondary-button" type="button" id="cancel-line-button">Annuler</button>
-</div>
-</form>
-</div>
-<div class="panel">
-<h3>Liste des lignes</h3>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Ligne</th><th>Nom</th><th>Départ</th><th>Arrivée</th><th>Actions</th></tr></thead>
-<tbody id="lines-table-body"></tbody>
-</table>
-</div>
-<div class="empty-state" id="lines-empty">Aucune ligne enregistrée.<br>Clique sur « Ajouter une ligne » pour commencer.</div>
-</div>
+    <div class="page-title">
+        <h2>Lignes du réseau</h2>
+        <p>Consultation des lignes configurées dans l'administration.</p>
+    </div>
+    <div class="panel">
+        <div class="toolbar">
+            <span id="line-count">0 ligne enregistrée</span>
+            <span class="status">Lecture seule</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ligne</th>
+                        <th>Nom</th>
+                        <th>Départ</th>
+                        <th>Arrivée</th>
+                        <th>Type</th>
+                    </tr>
+                </thead>
+                <tbody id="lines-table-body"></tbody>
+            </table>
+        </div>
+        <div class="empty-state" id="lines-empty">Aucune ligne enregistrée dans l'administration.</div>
+    </div>
 </section>
-<section class="page" id="modules">
-<div class="page-title"><h2 id="module-title">Module</h2><p id="module-description"></p></div>
-<div class="panel"><h3 id="module-heading">Gestion</h3><div class="empty-state">Ce module sera développé dans une prochaine étape.</div></div>
+
+<section class="page" id="arrets">
+    <div class="page-title">
+        <h2>Arrêts du réseau</h2>
+        <p>Consultation des arrêts enregistrés dans l'administration.</p>
+    </div>
+    <div class="panel">
+        <div class="toolbar">
+            <span id="stop-count">0 arrêt enregistré</span>
+            <span class="status">Lecture seule</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Nom de l'arrêt</th><th>Lieu</th><th>Description</th></tr></thead>
+                <tbody id="stops-table-body"></tbody>
+            </table>
+        </div>
+        <div class="empty-state" id="stops-empty">Aucun arrêt enregistré.</div>
+    </div>
 </section>
+
+<section class="page" id="itineraires">
+    <div class="page-title">
+        <h2>Itinéraires</h2>
+        <p>Suivi des parcours configurés dans l'administration.</p>
+    </div>
+    <div class="panel">
+        <div class="toolbar">
+            <span id="route-count">0 itinéraire enregistré</span>
+            <span class="status">Lecture seule</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Itinéraire</th><th>Ligne</th><th>Direction</th><th>Nombre d'arrêts</th></tr></thead>
+                <tbody id="routes-table-body"></tbody>
+            </table>
+        </div>
+        <div class="empty-state" id="routes-empty">Aucun itinéraire enregistré.</div>
+    </div>
+</section>
+
+<section class="page" id="horaires">
+    <div class="page-title">
+        <h2>Horaires</h2>
+        <p>Consultation des horaires enregistrés dans l'administration.</p>
+    </div>
+    <div class="panel">
+        <div class="toolbar">
+            <span id="schedule-count">0 horaire enregistré</span>
+            <span class="status">Lecture seule</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Ligne</th><th>Arrêt</th><th>Heure</th><th>Jours</th><th>Direction</th></tr></thead>
+                <tbody id="schedules-table-body"></tbody>
+            </table>
+        </div>
+        <div class="empty-state" id="schedules-empty">Aucun horaire enregistré.</div>
+    </div>
+</section>
+
+<section class="page" id="vehicules">
+    <div class="page-title">
+        <h2>Véhicules</h2>
+        <p>Suivi du parc de véhicules de LEGO Ville Mobilités.</p>
+    </div>
+    <div class="panel">
+        <h3>Gestion du parc</h3>
+        <div class="empty-state">
+            Le module véhicules n'est pas encore relié à une base de données.
+            <br>Il pourra être développé dans une prochaine étape.
+        </div>
+    </div>
+</section>
+
+<section class="page" id="trafic">
+    <div class="page-title">
+        <h2>Trafic et perturbations</h2>
+        <p>Informations enregistrées dans l'administration.</p>
+    </div>
+    <div id="traffic-list"></div>
+    <div class="panel empty-state" id="traffic-empty">
+        Aucune information trafic enregistrée.
+    </div>
+</section>
+
+<section class="page" id="actualites">
+    <div class="page-title">
+        <h2>Actualités</h2>
+        <p>Informations destinées aux voyageurs.</p>
+    </div>
+    <div id="news-list"></div>
+    <div class="panel empty-state" id="news-empty">
+        Aucune actualité enregistrée.
+    </div>
+</section>
+
 <section class="page" id="sauvegardes">
-<div class="page-title"><h2>Sauvegardes</h2><p>Gestion des sauvegardes du réseau.</p></div>
-<div class="panel"><h3>Archives du système</h3><div class="empty-state">Aucune sauvegarde disponible pour le moment.</div></div>
+    <div class="page-title">
+        <h2>Sauvegardes</h2>
+        <p>Gestion des sauvegardes du réseau.</p>
+    </div>
+    <div class="panel">
+        <h3>Archives du système</h3>
+        <div class="empty-state">
+            Les sauvegardes sont actuellement gérées depuis l'espace Administration.
+        </div>
+    </div>
 </section>
+
 <section class="page" id="parametres">
-<div class="page-title"><h2>Paramètres</h2><p>Configuration générale de l'administration.</p></div>
-<div class="panel"><h3>Configuration</h3><div class="empty-state">Les paramètres seront configurés lors des prochaines étapes.</div></div>
+    <div class="page-title">
+        <h2>Paramètres</h2>
+        <p>Configuration générale du centre de contrôle.</p>
+    </div>
+    <div class="panel">
+        <h3>Connexion à l'administration</h3>
+        <p style="font-size:13px;line-height:1.8;color:#8190a5">
+            Le centre de contrôle utilise la base de données commune
+            de LEGO Ville Mobilités.
+            <br><br>
+            Les données sont partagées entre les pages ouvertes dans
+            le même navigateur et le même profil.
+        </p>
+    </div>
 </section>
+
 </div>
 </main>
 </div>
-<script>
-/* STOCKAGE COMMUN */
-const STORAGE_KEY = "legoVilleAdminLines_v1";
-let lignes = [];
-let editingId = null;
 
-function normaliserLigne(ligne) {
-    return {
-        id: String(ligne.id ?? Date.now()),
-        numero: String(ligne.numero ?? ligne.name ?? ""),
-        nom: String(ligne.nom ?? ligne.name ?? ligne.numero ?? ""),
-        depart: String(ligne.depart ?? ligne.start ?? ""),
-        arrivee: String(ligne.arrivee ?? ligne.end ?? ""),
-        couleur: /^#[0-9a-f]{6}$/i.test(ligne.couleur || ligne.color || "")
-            ? (ligne.couleur || ligne.color)
-            : "#2463a8",
-        type: ligne.type || "Bus",
-        description: ligne.description || ""
-    };
+<script>
+/* BASE DE DONNÉES COMMUNE AVEC L'ADMINISTRATION */
+const DATA_KEY = "legoVilleMobilitesData_v2";
+
+let data = {
+    version: 2,
+    lines: [],
+    stops: [],
+    routes: [],
+    schedules: [],
+    traffic: [],
+    news: []
+};
+
+const modules = {
+    arrets: "Arrêts",
+    itineraires: "Itinéraires",
+    horaires: "Horaires",
+    vehicules: "Véhicules",
+    trafic: "Trafic et perturbations",
+    actualites: "Actualités"
+};
+
+const titles = {
+    dashboard: "Tableau de bord",
+    lignes: "Lignes",
+    arrets: "Arrêts",
+    itineraires: "Itinéraires",
+    horaires: "Horaires",
+    vehicules: "Véhicules",
+    trafic: "Trafic et perturbations",
+    actualites: "Actualités",
+    sauvegardes: "Sauvegardes",
+    parametres: "Paramètres"
+};
+
+/* OUTILS */
+function liste(valeur) {
+    return Array.isArray(valeur) ? valeur : [];
 }
 
-function lireLignes() {
+function texte(valeur, defaut = "—") {
+    if (valeur === undefined || valeur === null || valeur === "") return defaut;
+    return String(valeur);
+}
+
+function creerCellule(tr, valeur) {
+    const td = document.createElement("td");
+    td.textContent = texte(valeur);
+    tr.appendChild(td);
+    return td;
+}
+
+function afficherVide(id, vide) {
+    const element = document.getElementById(id);
+    if (element) element.style.display = vide ? "block" : "none";
+}
+
+function creerPanel(titre, contenu, type = "") {
+    const panel = document.createElement("div");
+    panel.className = "panel";
+
+    const h3 = document.createElement("h3");
+    h3.textContent = titre;
+
+    const p = document.createElement("p");
+    p.style.fontSize = "13px";
+    p.style.lineHeight = "1.7";
+    p.style.color = "#65758b";
+    p.textContent = contenu;
+
+    panel.append(h3, p);
+
+    if (type) {
+        const badge = document.createElement("span");
+        badge.className = "status";
+        badge.style.marginTop = "14px";
+        badge.textContent = type;
+        panel.appendChild(badge);
+    }
+
+    return panel;
+}
+
+/* LECTURE DE LA BASE ADMINISTRATION */
+function chargerDonnees() {
     try {
-        const donnees = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        return Array.isArray(donnees) ? donnees.map(normaliserLigne) : [];
+        const brut = localStorage.getItem(DATA_KEY);
+
+        if (!brut) {
+            data = {
+                version: 2,
+                lines: [],
+                stops: [],
+                routes: [],
+                schedules: [],
+                traffic: [],
+                news: []
+            };
+
+            document.getElementById("sync-status").className = "status warning";
+            document.getElementById("sync-status").textContent = "Base en attente";
+            document.getElementById("sync-detail").textContent =
+                "Ouvre d'abord l'administration pour initialiser la base de données.";
+
+            actualiserInterface();
+            return;
+        }
+
+        const sauvegarde = JSON.parse(brut);
+
+        data = {
+            ...sauvegarde,
+            lines: liste(sauvegarde.lines),
+            stops: liste(sauvegarde.stops),
+            routes: liste(sauvegarde.routes),
+            schedules: liste(sauvegarde.schedules),
+            traffic: liste(sauvegarde.traffic),
+            news: liste(sauvegarde.news)
+        };
+
+        document.getElementById("sync-status").className = "status ok";
+        document.getElementById("sync-status").textContent = "Synchronisation locale activée";
+        document.getElementById("sync-detail").textContent =
+            "Dernière lecture : " + new Date().toLocaleTimeString("fr-FR");
+
+        actualiserInterface();
+
     } catch (error) {
-        console.error("Erreur de lecture des lignes :", error);
-        return [];
+        console.error("Erreur de lecture de la base :", error);
+
+        document.getElementById("sync-status").className = "status warning";
+        document.getElementById("sync-status").textContent = "Erreur de lecture";
+        document.getElementById("sync-detail").textContent =
+            "Impossible de lire les données de l'administration.";
     }
 }
 
-function sauvegarderLignes() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(lignes));
+/* RECHERCHE DES NOMS */
+function trouverLigne(id) {
+    return data.lines.find(l => String(l.id) === String(id));
 }
 
-function synchroniserDepuisStockage() {
-    lignes = lireLignes();
+function trouverArret(id) {
+    return data.stops.find(a => String(a.id) === String(id));
+}
+
+/* TABLEAU DE BORD */
+function afficherTableauBord() {
+    document.getElementById("dashboard-lines").textContent = data.lines.length;
+    document.getElementById("dashboard-stops").textContent = data.stops.length;
+    document.getElementById("dashboard-routes").textContent = data.routes.length;
+    document.getElementById("dashboard-traffic").textContent = data.traffic.length;
+
+    const reseau = document.getElementById("dashboard-network");
+    reseau.replaceChildren();
+
+    if (data.lines.length === 0) {
+        reseau.textContent = "Aucune ligne n'a encore été configurée.";
+    } else {
+        const p = document.createElement("p");
+        p.style.color = "#65758b";
+        p.style.fontSize = "13px";
+        p.textContent = data.lines.length + " ligne(s) configurée(s) dans le réseau.";
+        reseau.appendChild(p);
+
+        data.lines.slice(0, 5).forEach(ligne => {
+            const ligneDiv = document.createElement("p");
+            ligneDiv.style.marginTop = "12px";
+            ligneDiv.style.fontSize = "13px";
+
+            const point = document.createElement("span");
+            point.className = "color-dot";
+            point.style.backgroundColor = ligne.color || "#2463a8";
+            point.style.marginRight = "9px";
+            point.style.verticalAlign = "middle";
+
+            const nom = document.createElement("strong");
+            nom.textContent = texte(ligne.number, texte(ligne.name));
+
+            ligneDiv.append(point, nom);
+            reseau.appendChild(ligneDiv);
+        });
+    }
+
+    const newsBox = document.getElementById("dashboard-news");
+    newsBox.replaceChildren();
+
+    if (data.news.length === 0) {
+        newsBox.textContent = "Aucune actualité enregistrée.";
+    } else {
+        data.news.slice(0, 3).forEach(actualite => {
+            const item = document.createElement("p");
+            item.style.fontSize = "13px";
+            item.style.marginBottom = "12px";
+            item.textContent = "• " + texte(actualite.title);
+            newsBox.appendChild(item);
+        });
+    }
+}
+
+/* LIGNES */
+function afficherLignes() {
+    const body = document.getElementById("lines-table-body");
+    body.replaceChildren();
+
+    document.getElementById("line-count").textContent =
+        data.lines.length + (data.lines.length > 1 ? " lignes enregistrées" : " ligne enregistrée");
+
+    afficherVide("lines-empty", data.lines.length === 0);
+
+    data.lines.forEach(ligne => {
+        const tr = document.createElement("tr");
+
+        const tdNumero = document.createElement("td");
+        const conteneur = document.createElement("span");
+        conteneur.className = "line-number";
+
+        const point = document.createElement("span");
+        point.className = "color-dot";
+        point.style.backgroundColor = ligne.color || "#2463a8";
+
+        const numero = document.createElement("strong");
+        numero.textContent = texte(ligne.number, texte(ligne.name));
+
+        conteneur.append(point, numero);
+        tdNumero.appendChild(conteneur);
+        tr.appendChild(tdNumero);
+
+        creerCellule(tr, ligne.name);
+        creerCellule(tr, ligne.start);
+        creerCellule(tr, ligne.end);
+        creerCellule(tr, ligne.type);
+
+        body.appendChild(tr);
+    });
+}
+
+/* ARRÊTS */
+function afficherArrets() {
+    const body = document.getElementById("stops-table-body");
+    body.replaceChildren();
+
+    document.getElementById("stop-count").textContent =
+        data.stops.length + (data.stops.length > 1 ? " arrêts enregistrés" : " arrêt enregistré");
+
+    afficherVide("stops-empty", data.stops.length === 0);
+
+    data.stops.forEach(arret => {
+        const tr = document.createElement("tr");
+        creerCellule(tr, arret.name);
+        creerCellule(tr, arret.place);
+        creerCellule(tr, arret.description);
+        body.appendChild(tr);
+    });
+}
+
+/* ITINÉRAIRES */
+function afficherItineraires() {
+    const body = document.getElementById("routes-table-body");
+    body.replaceChildren();
+
+    document.getElementById("route-count").textContent =
+        data.routes.length + (data.routes.length > 1 ? " itinéraires enregistrés" : " itinéraire enregistré");
+
+    afficherVide("routes-empty", data.routes.length === 0);
+
+    data.routes.forEach(route => {
+        const tr = document.createElement("tr");
+        const ligne = trouverLigne(route.lineId);
+
+        creerCellule(tr, route.name);
+        creerCellule(tr, ligne ? texte(ligne.number, ligne.name) : "Ligne inconnue");
+        creerCellule(tr, route.direction);
+        creerCellule(tr, liste(route.stopIds).length);
+        body.appendChild(tr);
+    });
+}
+
+/* HORAIRES */
+function afficherHoraires() {
+    const body = document.getElementById("schedules-table-body");
+    body.replaceChildren();
+
+    document.getElementById("schedule-count").textContent =
+        data.schedules.length + (data.schedules.length > 1 ? " horaires enregistrés" : " horaire enregistré");
+
+    afficherVide("schedules-empty", data.schedules.length === 0);
+
+    data.schedules.forEach(horaire => {
+        const tr = document.createElement("tr");
+        const ligne = trouverLigne(horaire.lineId);
+        const arret = trouverArret(horaire.stopId);
+
+        creerCellule(tr, ligne ? texte(ligne.number, ligne.name) : "Ligne inconnue");
+        creerCellule(tr, arret ? arret.name : "Arrêt inconnu");
+        creerCellule(tr, horaire.time);
+        creerCellule(tr, Array.isArray(horaire.days) ? horaire.days.join(", ") : horaire.days);
+        creerCellule(tr, horaire.direction);
+        body.appendChild(tr);
+    });
+}
+
+/* TRAFIC */
+function afficherTrafic() {
+    const conteneur = document.getElementById("traffic-list");
+    conteneur.replaceChildren();
+
+    afficherVide("traffic-empty", data.traffic.length === 0);
+
+    data.traffic.forEach(info => {
+        conteneur.appendChild(
+            creerPanel(info.title || "Information trafic", info.text || "", info.type || "Information")
+        );
+    });
+}
+
+/* ACTUALITÉS */
+function afficherActualites() {
+    const conteneur = document.getElementById("news-list");
+    conteneur.replaceChildren();
+
+    afficherVide("news-empty", data.news.length === 0);
+
+    data.news.forEach(info => {
+        conteneur.appendChild(
+            creerPanel(info.title || "Actualité", info.text || "", "Information voyageurs")
+        );
+    });
+}
+
+/* ACTUALISATION GÉNÉRALE */
+function actualiserInterface() {
+    afficherTableauBord();
     afficherLignes();
+    afficherArrets();
+    afficherItineraires();
+    afficherHoraires();
+    afficherTrafic();
+    afficherActualites();
 }
 
 /* NAVIGATION */
-const modules = {
-    arrets:["Arrêts","Gestion des arrêts du réseau."],
-    itineraires:["Itinéraires","Organisation des parcours et des trajets."],
-    horaires:["Horaires","Gestion des horaires et des passages."],
-    vehicules:["Véhicules","Gestion du parc de véhicules."],
-    trafic:["Trafic et perturbations","Suivi des incidents et perturbations."],
-    actualites:["Actualités","Publication des informations voyageurs."]
-};
-
 const buttons = document.querySelectorAll(".menu button");
 const pages = document.querySelectorAll(".page");
 
@@ -255,202 +705,38 @@ function afficherPage(pageId) {
     pages.forEach(page => page.classList.remove("active"));
     buttons.forEach(button => button.classList.remove("active"));
 
-    const bouton = document.querySelector(`.menu button[data-page="${pageId}"]`);
+    const bouton = document.querySelector('.menu button[data-page="' + pageId + '"]');
     if (bouton) bouton.classList.add("active");
 
-    if (["dashboard","lignes","sauvegardes","parametres"].includes(pageId)) {
-        document.getElementById(pageId).classList.add("active");
-        const titres = {
-            dashboard:"Tableau de bord",
-            lignes:"Gestion des lignes",
-            sauvegardes:"Sauvegardes",
-            parametres:"Paramètres"
-        };
-        document.getElementById("topbar-title").textContent = titres[pageId];
-        return;
-    }
+    const page = document.getElementById(pageId);
+    if (page) page.classList.add("active");
 
-    if (modules[pageId]) {
-        document.getElementById("modules").classList.add("active");
-        const [titre,description] = modules[pageId];
-        document.getElementById("topbar-title").textContent = titre;
-        document.getElementById("module-title").textContent = titre;
-        document.getElementById("module-heading").textContent = titre;
-        document.getElementById("module-description").textContent = description;
-    }
+    document.getElementById("topbar-title").textContent =
+        titles[pageId] || "Centre de contrôle";
+
+    chargerDonnees();
 }
 
-buttons.forEach(button => button.addEventListener("click", () => afficherPage(button.dataset.page)));
-
-/* FORMULAIRE DES LIGNES */
-const lineForm = document.getElementById("line-form");
-const formPanel = document.getElementById("line-form-panel");
-const tableBody = document.getElementById("lines-table-body");
-const emptyMessage = document.getElementById("lines-empty");
-
-function ouvrirFormulaire(ligne = null) {
-    formPanel.classList.add("visible");
-    if (ligne) {
-        editingId = ligne.id;
-        document.getElementById("form-title").textContent = "Modifier la ligne";
-        document.getElementById("line-number").value = ligne.numero;
-        document.getElementById("line-name").value = ligne.nom;
-        document.getElementById("line-start").value = ligne.depart;
-        document.getElementById("line-end").value = ligne.arrivee;
-        document.getElementById("line-color").value = ligne.couleur;
-        document.getElementById("save-line-button").textContent = "Enregistrer les modifications";
-    } else {
-        editingId = null;
-        lineForm.reset();
-        document.getElementById("line-color").value = "#2463a8";
-        document.getElementById("form-title").textContent = "Créer une nouvelle ligne";
-        document.getElementById("save-line-button").textContent = "Enregistrer la ligne";
-    }
-    document.getElementById("line-number").focus();
-}
-
-function fermerFormulaire() {
-    formPanel.classList.remove("visible");
-    lineForm.reset();
-    editingId = null;
-}
-
-document.getElementById("add-line-button").addEventListener("click", () => ouvrirFormulaire());
-document.getElementById("cancel-line-button").addEventListener("click", fermerFormulaire);
-
-lineForm.addEventListener("submit", event => {
-    event.preventDefault();
-
-    // Relire le stockage avant chaque modification pour éviter d'écraser
-    // une modification faite depuis une autre page.
-    lignes = lireLignes();
-
-    const numero = document.getElementById("line-number").value.trim();
-    const nom = document.getElementById("line-name").value.trim();
-    const depart = document.getElementById("line-start").value.trim();
-    const arrivee = document.getElementById("line-end").value.trim();
-    const couleur = document.getElementById("line-color").value;
-
-    const doublon = lignes.some(ligne =>
-        ligne.numero.toLowerCase() === numero.toLowerCase() &&
-        ligne.id !== editingId
-    );
-
-    if (doublon) {
-        alert("Ce numéro de ligne existe déjà.");
-        return;
-    }
-
-    if (editingId !== null) {
-        const index = lignes.findIndex(ligne => ligne.id === editingId);
-        if (index !== -1) {
-            lignes[index] = {
-                ...lignes[index],
-                numero,nom,depart,arrivee,couleur,
-                name:numero,
-                type:lignes[index].type || "Bus",
-                start:depart,
-                end:arrivee,
-                color:couleur
-            };
-        }
-    } else {
-        lignes.push({
-            id:Date.now().toString(),
-            numero,nom,depart,arrivee,couleur,
-            name:numero,
-            type:"Bus",
-            start:depart,
-            end:arrivee,
-            color:couleur,
-            description:""
-        });
-    }
-
-    sauvegarderLignes();
-    afficherLignes();
-    fermerFormulaire();
+buttons.forEach(button => {
+    button.addEventListener("click", () => afficherPage(button.dataset.page));
 });
 
-function ajouterCellule(ligne, texte) {
-    const cellule = document.createElement("td");
-    cellule.textContent = texte;
-    ligne.appendChild(cellule);
-}
-
-function afficherLignes() {
-    tableBody.replaceChildren();
-    document.getElementById("dashboard-lines").textContent = lignes.length;
-    document.getElementById("line-count").textContent =
-        lignes.length + (lignes.length > 1 ? " lignes enregistrées" : " ligne enregistrée");
-    emptyMessage.style.display = lignes.length ? "none" : "block";
-
-    lignes.forEach(ligne => {
-        const tr = document.createElement("tr");
-        const celluleNumero = document.createElement("td");
-        const numeroContainer = document.createElement("span");
-        numeroContainer.className = "line-number";
-
-        const point = document.createElement("span");
-        point.className = "color-dot";
-        point.style.backgroundColor = ligne.couleur;
-
-        const numeroTexte = document.createElement("span");
-        numeroTexte.textContent = ligne.numero;
-        numeroContainer.append(point,numeroTexte);
-        celluleNumero.appendChild(numeroContainer);
-        tr.appendChild(celluleNumero);
-
-        ajouterCellule(tr,ligne.nom);
-        ajouterCellule(tr,ligne.depart);
-        ajouterCellule(tr,ligne.arrivee);
-
-        const actions = document.createElement("td");
-        const actionContainer = document.createElement("div");
-        actionContainer.className = "table-actions";
-
-        const editButton = document.createElement("button");
-        editButton.className = "edit-button";
-        editButton.textContent = "Modifier";
-        editButton.addEventListener("click",() => ouvrirFormulaire(ligne));
-
-        const deleteButton = document.createElement("button");
-        deleteButton.className = "delete-button";
-        deleteButton.textContent = "Supprimer";
-        deleteButton.addEventListener("click",() => supprimerLigne(ligne.id));
-
-        actionContainer.append(editButton,deleteButton);
-        actions.appendChild(actionContainer);
-        tr.appendChild(actions);
-        tableBody.appendChild(tr);
-    });
-}
-
-function supprimerLigne(id) {
-    const ligne = lignes.find(item => item.id === id);
-    if (!ligne) return;
-    if (!confirm(`Veux-tu vraiment supprimer la ligne ${ligne.numero} ?`)) return;
-
-    lignes = lireLignes().filter(item => item.id !== id);
-    sauvegarderLignes();
-    afficherLignes();
-}
-
-/* SYNCHRONISATION ENTRE LES ONGLETS */
+/* SYNCHRONISATION ENTRE LES PAGES */
 window.addEventListener("storage", event => {
-    if (event.key === STORAGE_KEY) synchroniserDepuisStockage();
+    if (event.key === DATA_KEY || event.key === null) {
+        chargerDonnees();
+    }
 });
 
-/* SYNCHRONISATION AU RETOUR SUR LA PAGE */
-window.addEventListener("focus", synchroniserDepuisStockage);
+window.addEventListener("focus", chargerDonnees);
+
 document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) synchroniserDepuisStockage();
+    if (!document.hidden) chargerDonnees();
 });
 
 /* DÉMARRAGE */
-synchroniserDepuisStockage();
+chargerDonnees();
 </script>
-<script src="arrets.js"></script>
-<script src="itineraires.js"></script>
+
 </body>
 </html>
