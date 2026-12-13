@@ -1,742 +1,217 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101d35">
+<meta name="theme-color" content="#174b91">
+<meta name="description" content="Centre de contrôle de LEGO Ville Mobilités.">
 <title>Centre de contrôle — LEGO Ville Mobilités</title>
-
 <style>
-:root {
-    --navy:#101d35;
-    --navy-light:#1b2d4b;
-    --blue:#2463a8;
-    --blue-light:#eaf2fc;
-    --yellow:#f5c542;
-    --background:#f2f5f9;
-    --white:#fff;
-    --text:#26364d;
-    --muted:#8190a5;
-    --border:#e3e9f0;
-    --red:#c74646;
-    --green:#23865b;
-}
-* {box-sizing:border-box;margin:0;padding:0}
-body {font-family:Arial,sans-serif;background:var(--background);color:var(--text)}
-.app {display:flex;min-height:100vh}
-.sidebar {width:255px;background:var(--navy);color:white;padding:25px 16px;flex-shrink:0}
-.brand {padding:5px 12px 28px;border-bottom:1px solid #34445d}
-.brand h1 {font-size:19px;line-height:1.4}
-.brand span {color:var(--yellow)}
-.brand p {margin-top:7px;color:#aab8cc;font-size:11px;letter-spacing:1.5px}
-.menu-title {color:#8292aa;font-size:10px;font-weight:bold;margin:28px 12px 12px;letter-spacing:1.5px}
-.menu button {display:block;width:100%;border:none;background:transparent;color:#c4cfde;padding:13px 14px;text-align:left;border-radius:7px;cursor:pointer;font-size:14px;margin-bottom:5px}
-.menu button:hover {background:var(--navy-light);color:white}
-.menu button.active {background:var(--blue);color:white;border-left:4px solid var(--yellow)}
-.sidebar-footer {margin-top:45px;padding:15px 12px;border-top:1px solid #34445d;color:#aab8cc;font-size:12px}
-.main {flex:1;min-width:0}
-.topbar {min-height:76px;background:white;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;padding:15px 35px}
-.topbar h2 {font-size:19px}
-.admin {display:flex;align-items:center;gap:12px;font-size:13px}
-.avatar {width:38px;height:38px;border-radius:50%;background:var(--blue-light);color:var(--blue);display:grid;place-items:center;font-weight:bold}
-.content {padding:32px}
-.page {display:none}
-.page.active {display:block}
-.welcome {margin-bottom:28px}
-.welcome h2 {font-size:25px;margin-bottom:8px}
-.welcome p,.page-title p {color:var(--muted);font-size:14px}
-.stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:28px}
-.stat-card {background:white;padding:22px;border-radius:10px;border:1px solid var(--border)}
-.stat-card p {color:var(--muted);font-size:13px;margin-bottom:14px}
-.stat-card strong {font-size:29px;color:var(--navy)}
-.stat-card small {display:block;margin-top:9px;color:var(--muted);font-size:11px}
-.panel-grid {display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
-.panel {background:white;border:1px solid var(--border);border-radius:10px;padding:23px;margin-bottom:20px}
-.panel h3 {font-size:16px;margin-bottom:20px}
-.empty-state {padding:28px 10px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
-.status {display:inline-block;padding:6px 10px;border-radius:20px;background:#edf2f7;color:#64748b;font-size:11px}
-.status.ok {background:#e8f6ef;color:var(--green)}
-.status.warning {background:#fff5df;color:#986b0c}
-.page-title {margin-bottom:25px}
-.page-title h2 {font-size:24px;margin-bottom:8px}
-.toolbar {display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
-.secondary-button {border:none;border-radius:7px;padding:11px 16px;cursor:pointer;font-size:13px;font-weight:bold;background:#eaf0f7;color:var(--text)}
-.table-wrap {overflow-x:auto}
-table {width:100%;border-collapse:collapse;min-width:600px}
-th {background:#f6f8fb;color:#65758b;font-size:11px;text-align:left;padding:14px;text-transform:uppercase}
-td {padding:15px 14px;border-bottom:1px solid var(--border);font-size:13px}
-.line-number {display:inline-flex;align-items:center;gap:9px;font-weight:bold}
-.color-dot {width:13px;height:13px;border-radius:50%;display:inline-block;flex-shrink:0}
-.module-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.module-card {background:white;border:1px solid var(--border);border-radius:10px;padding:22px}
-.module-card h3 {font-size:15px;margin-bottom:9px}
-.module-card p {color:var(--muted);font-size:12px;line-height:1.5}
-.info-banner {padding:14px 16px;border-radius:8px;background:var(--blue-light);color:#24558b;font-size:13px;line-height:1.6;margin-bottom:20px}
-@media(max-width:1050px) {
-.stats {grid-template-columns:repeat(2,1fr)}
-.panel-grid {grid-template-columns:1fr}
-.module-grid {grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:700px) {
-.app {display:block}
-.sidebar {width:100%}
-.topbar {padding:15px 18px}
-.content {padding:20px}
-.module-grid {grid-template-columns:1fr}
-}
+:root{--blue:#174b91;--blue2:#246daf;--dark:#102d50;--yellow:#ffd447;--bg:#edf3fc;--white:#fff;--text:#20344d;--muted:#718096;--line:#dce5f0;--green:#16865b;--red:#c74343;--shadow:0 8px 26px rgba(20,55,95,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}button{font:inherit;cursor:pointer}.app{min-height:100vh;display:flex}.sidebar{width:255px;background:linear-gradient(180deg,var(--dark),var(--blue));color:#fff;padding:22px 15px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 25px}.brand-mark{width:43px;height:43px;border-radius:13px;background:var(--yellow);color:var(--dark);display:grid;place-items:center;font-weight:900;font-size:19px}.brand strong{display:block;font-size:16px}.brand small{color:#c6d8ef}.nav-label{font-size:10px;letter-spacing:1.5px;color:#a9c2e0;padding:13px 12px 8px;font-weight:bold}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#dce9f8;text-align:left;padding:12px;border-radius:10px;font-weight:600;display:flex;gap:11px;align-items:center}.nav button:hover,.nav button.active{background:rgba(255,255,255,.15);color:#fff}.nav .ico{width:20px;text-align:center}.side-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.18);padding:17px 9px 4px;color:#c5d7ed;font-size:12px;line-height:1.6}.main{min-width:0;flex:1}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}.crumb{font-size:13px;color:var(--muted)}.crumb strong{color:var(--dark)}.top-right{display:flex;align-items:center;gap:12px}.live{display:flex;align-items:center;gap:7px;background:#e8f7f0;color:var(--green);padding:8px 11px;border-radius:20px;font-size:12px;font-weight:bold}.dot{width:8px;height:8px;border-radius:50%;background:#20a66d}.clock{font-variant-numeric:tabular-nums;color:var(--dark);font-weight:bold}.content{padding:28px;max-width:1500px;margin:auto}.page{display:none}.page.active{display:block}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:22px}.page-head h1{margin:0 0 7px;color:var(--dark);font-size:26px}.page-head p{margin:0;color:var(--muted);font-size:14px}.btn{border:0;border-radius:9px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:bold}.btn:hover{background:var(--blue2)}.btn.secondary{background:#e8eff8;color:var(--blue)}.btn.yellow{background:var(--yellow);color:var(--dark)}.grid{display:grid;gap:17px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:var(--shadow);min-width:0}.stat{display:flex;justify-content:space-between;align-items:center}.stat small{color:var(--muted);font-weight:600}.stat strong{display:block;font-size:30px;color:var(--dark);margin-top:8px}.stat-icon{width:43px;height:43px;border-radius:12px;background:#eaf1fb;color:var(--blue);display:grid;place-items:center;font-size:21px}.section-title{font-size:16px;color:var(--dark);margin:0 0 14px}.split{grid-template-columns:1.3fr 1fr}.muted{color:var(--muted)}.empty{padding:24px;text-align:center;color:var(--muted);background:#f7f9fc;border-radius:10px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}th{background:#f1f5fa;color:#53677f;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px}th,td{padding:12px 13px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}td strong{color:var(--dark)}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#eaf1fb;color:var(--blue);font-size:11px;font-weight:bold}.pill.green{background:#e5f6ee;color:var(--green)}.pill.yellow{background:#fff5d5;color:#8a6500}.pill.red{background:#fdeaea;color:var(--red)}.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}.field{border:1px solid #cfdbea;background:#fff;border-radius:9px;padding:10px 12px;color:var(--text);min-width:150px}.field:focus{outline:2px solid #b8d3f4;border-color:var(--blue)}.line-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.line-card{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center;background:#fff}.line-color{width:12px;height:42px;border-radius:8px;flex-shrink:0}.line-card strong{display:block;color:var(--dark)}.line-card small{color:var(--muted)}.schedule-group{margin-bottom:20px}.schedule-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}.schedule-head h3{margin:0;color:var(--dark);font-size:16px}.trip-table{min-width:560px}.trip-table th:first-child,.trip-table td:first-child{position:sticky;left:0;background:#f8fafd;z-index:1}.trip-table td:first-child{font-weight:bold;color:var(--dark)}.time-cell{font-variant-numeric:tabular-nums;font-weight:bold;color:var(--blue)}.notice{padding:13px 15px;border-radius:10px;background:#fff8df;border:1px solid #f4df9b;color:#725400;font-size:13px;line-height:1.5;margin-bottom:16px}.search-empty{padding:22px;text-align:center;color:var(--muted)}.footer-note{font-size:12px;color:var(--muted);margin-top:15px}.mobile-menu{display:none}
+@media(max-width:900px){.sidebar{width:215px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}
+@media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:12px}.brand{padding:2px 6px 12px}.nav{display:flex;overflow:auto}.nav-label,.side-foot{display:none}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.topbar{height:58px;padding:0 15px}.content{padding:18px 13px}.page-head h1{font-size:22px}.stats{gap:10px}.card{padding:14px}.stat strong{font-size:25px}.live{display:none}}
 </style>
 </head>
-
 <body>
 <div class="app">
-
 <aside class="sidebar">
-    <div class="brand">
-        <h1>LEGO Ville <span>Mobilités</span></h1>
-        <p>CENTRE DE CONTRÔLE</p>
-    </div>
-
-    <div class="menu">
-        <p class="menu-title">PILOTAGE</p>
-        <button class="active" data-page="dashboard">Tableau de bord</button>
-
-        <p class="menu-title">RÉSEAU</p>
-        <button data-page="lignes">Lignes</button>
-        <button data-page="arrets">Arrêts</button>
-        <button data-page="itineraires">Itinéraires</button>
-        <button data-page="horaires">Horaires</button>
-
-        <p class="menu-title">EXPLOITATION</p>
-        <button data-page="vehicules">Véhicules</button>
-        <button data-page="trafic">Trafic et perturbations</button>
-
-        <p class="menu-title">INFORMATION VOYAGEURS</p>
-        <button data-page="actualites">Actualités</button>
-
-        <p class="menu-title">ADMINISTRATION</p>
-        <button data-page="sauvegardes">Sauvegardes</button>
-        <button data-page="parametres">Paramètres</button>
-    </div>
-
-    <div class="sidebar-footer">
-        Version administrateur<br>
-        LEGO Ville Mobilités
-    </div>
+  <div class="brand"><div class="brand-mark">LV</div><div><strong>LEGO Ville</strong><small>Centre de contrôle</small></div></div>
+  <div class="nav-label">SUPERVISION</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Vue générale</button>
+    <button data-page="lines"><span class="ico">🚍</span>Lignes</button>
+    <button data-page="stops"><span class="ico">📍</span>Arrêts</button>
+    <button data-page="routes"><span class="ico">↔</span>Itinéraires</button>
+    <button data-page="schedules"><span class="ico">◷</span>Horaires</button>
+    <button data-page="traffic"><span class="ico">⚠</span>Information trafic</button>
+    <button data-page="news"><span class="ico">▤</span>Nouveautés</button>
+    <button data-page="backups"><span class="ico">▣</span>Sauvegardes</button>
+    <button data-page="settings"><span class="ico">⚙</span>Paramètres</button>
+  </nav>
+  <div class="side-foot">LEGO Ville Mobilités<br>Console de consultation<br><span id="syncState">Lecture des données…</span></div>
 </aside>
-
 <main class="main">
-<header class="topbar">
-    <h2 id="topbar-title">Tableau de bord</h2>
-    <div class="admin">
-        <div class="avatar">A</div>
-        <div>
-            <strong>Centre de contrôle</strong><br>
-            <span style="color:#8190a5;font-size:11px">Suivi du réseau</span>
-        </div>
-    </div>
-</header>
-
+<header class="topbar"><div class="crumb">LEGO Ville Mobilités / <strong id="crumbName">Vue générale</strong></div><div class="top-right"><span class="live"><i class="dot"></i> Données locales</span><span class="clock" id="clock">--:--:--</span></div></header>
 <div class="content">
-
-<section class="page active" id="dashboard">
-    <div class="welcome">
-        <h2>Bienvenue au Centre de contrôle</h2>
-        <p>Vue générale du réseau LEGO Ville Mobilités.</p>
-    </div>
-
-    <div class="info-banner">
-        Les données affichées proviennent de l'espace Administration.
-        Les modifications effectuées dans l'administration sont récupérées automatiquement.
-    </div>
-
-    <div class="stats">
-        <div class="stat-card">
-            <p>Lignes du réseau</p>
-            <strong id="dashboard-lines">0</strong>
-            <small>Lignes enregistrées</small>
-        </div>
-        <div class="stat-card">
-            <p>Arrêts</p>
-            <strong id="dashboard-stops">0</strong>
-            <small>Arrêts enregistrés</small>
-        </div>
-        <div class="stat-card">
-            <p>Itinéraires</p>
-            <strong id="dashboard-routes">0</strong>
-            <small>Parcours configurés</small>
-        </div>
-        <div class="stat-card">
-            <p>Perturbations</p>
-            <strong id="dashboard-traffic">0</strong>
-            <small>Informations trafic</small>
-        </div>
-    </div>
-
-    <div class="panel-grid">
-        <div class="panel">
-            <h3>État du réseau</h3>
-            <div id="dashboard-network" class="empty-state">
-                Chargement des informations du réseau...
-            </div>
-        </div>
-        <div class="panel">
-            <h3>Dernières actualités</h3>
-            <div id="dashboard-news" class="empty-state">
-                Aucune actualité enregistrée.
-            </div>
-        </div>
-    </div>
-
-    <div class="panel">
-        <h3>État du système</h3>
-        <span class="status ok" id="sync-status">Synchronisation locale activée</span>
-        <p style="font-size:12px;color:#8190a5;margin-top:12px" id="sync-detail">
-            Source de données : Administration
-        </p>
-    </div>
+<section class="page active" id="page-dashboard">
+ <div class="page-head"><div><h1>Vue générale</h1><p>Tableau de supervision du réseau LEGO Ville Mobilités.</p></div><button class="btn secondary" onclick="refreshData()">↻ Actualiser</button></div>
+ <div class="grid stats">
+  <div class="card stat"><div><small>Lignes enregistrées</small><strong id="statLines">0</strong></div><div class="stat-icon">🚍</div></div>
+  <div class="card stat"><div><small>Arrêts enregistrés</small><strong id="statStops">0</strong></div><div class="stat-icon">📍</div></div>
+  <div class="card stat"><div><small>Itinéraires</small><strong id="statRoutes">0</strong></div><div class="stat-icon">↔</div></div>
+  <div class="card stat"><div><small>Passages horaires</small><strong id="statSchedules">0</strong></div><div class="stat-icon">◷</div></div>
+ </div>
+ <div class="grid split">
+  <div class="card"><h2 class="section-title">Lignes du réseau</h2><div id="dashboardLines" class="line-list"></div></div>
+  <div class="card"><h2 class="section-title">Dernières informations trafic</h2><div id="dashboardTraffic"></div></div>
+ </div>
+ <p class="footer-note">Le centre de contrôle consulte les données de l'administration. Les modifications doivent être effectuées dans l'espace Administration.</p>
 </section>
-
-<section class="page" id="lignes">
-    <div class="page-title">
-        <h2>Lignes du réseau</h2>
-        <p>Consultation des lignes configurées dans l'administration.</p>
-    </div>
-    <div class="panel">
-        <div class="toolbar">
-            <span id="line-count">0 ligne enregistrée</span>
-            <span class="status">Lecture seule</span>
-        </div>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Ligne</th>
-                        <th>Nom</th>
-                        <th>Départ</th>
-                        <th>Arrivée</th>
-                        <th>Type</th>
-                    </tr>
-                </thead>
-                <tbody id="lines-table-body"></tbody>
-            </table>
-        </div>
-        <div class="empty-state" id="lines-empty">Aucune ligne enregistrée dans l'administration.</div>
-    </div>
+<section class="page" id="page-lines">
+ <div class="page-head"><div><h1>Lignes du réseau</h1><p>Liste des lignes configurées dans l'administration.</p></div></div>
+ <div class="card"><div id="allLines" class="line-list"></div></div>
 </section>
-
-<section class="page" id="arrets">
-    <div class="page-title">
-        <h2>Arrêts du réseau</h2>
-        <p>Consultation des arrêts enregistrés dans l'administration.</p>
-    </div>
-    <div class="panel">
-        <div class="toolbar">
-            <span id="stop-count">0 arrêt enregistré</span>
-            <span class="status">Lecture seule</span>
-        </div>
-        <div class="table-wrap">
-            <table>
-                <thead><tr><th>Nom de l'arrêt</th><th>Lieu</th><th>Description</th></tr></thead>
-                <tbody id="stops-table-body"></tbody>
-            </table>
-        </div>
-        <div class="empty-state" id="stops-empty">Aucun arrêt enregistré.</div>
-    </div>
+<section class="page" id="page-stops">
+ <div class="page-head"><div><h1>Arrêts</h1><p>Arrêts et points de desserte du réseau.</p></div></div>
+ <div class="card"><div class="toolbar"><input class="field" id="stopSearch" placeholder="Rechercher un arrêt…" oninput="renderStops()"></div><div id="stopsTable"></div></div>
 </section>
-
-<section class="page" id="itineraires">
-    <div class="page-title">
-        <h2>Itinéraires</h2>
-        <p>Suivi des parcours configurés dans l'administration.</p>
-    </div>
-    <div class="panel">
-        <div class="toolbar">
-            <span id="route-count">0 itinéraire enregistré</span>
-            <span class="status">Lecture seule</span>
-        </div>
-        <div class="table-wrap">
-            <table>
-                <thead><tr><th>Itinéraire</th><th>Ligne</th><th>Direction</th><th>Nombre d'arrêts</th></tr></thead>
-                <tbody id="routes-table-body"></tbody>
-            </table>
-        </div>
-        <div class="empty-state" id="routes-empty">Aucun itinéraire enregistré.</div>
-    </div>
+<section class="page" id="page-routes">
+ <div class="page-head"><div><h1>Itinéraires</h1><p>Parcours et directions configurés pour chaque ligne.</p></div></div>
+ <div class="card"><div id="routesTable"></div></div>
 </section>
-
-<section class="page" id="horaires">
-    <div class="page-title">
-        <h2>Horaires</h2>
-        <p>Consultation des horaires enregistrés dans l'administration.</p>
-    </div>
-    <div class="panel">
-        <div class="toolbar">
-            <span id="schedule-count">0 horaire enregistré</span>
-            <span class="status">Lecture seule</span>
-        </div>
-        <div class="table-wrap">
-            <table>
-                <thead><tr><th>Ligne</th><th>Arrêt</th><th>Heure</th><th>Jours</th><th>Direction</th></tr></thead>
-                <tbody id="schedules-table-body"></tbody>
-            </table>
-        </div>
-        <div class="empty-state" id="schedules-empty">Aucun horaire enregistré.</div>
-    </div>
+<section class="page" id="page-schedules">
+ <div class="page-head"><div><h1>Horaires et passages</h1><p>Consultation des horaires générés ou saisis dans l'administration.</p></div></div>
+ <div class="notice">Les horaires sont regroupés par ligne, calendrier et direction. Les heures de chaque arrêt sont affichées dans l'ordre du trajet lorsque les données possèdent un identifiant de voyage commun.</div>
+ <div class="card">
+  <div class="toolbar">
+   <select class="field" id="scheduleLine" onchange="renderSchedules()"><option value="">Toutes les lignes</option></select>
+   <select class="field" id="scheduleCalendar" onchange="renderSchedules()"><option value="">Tous les calendriers</option><option value="weekdays">Semaine</option><option value="saturday">Samedi</option><option value="sunday-holiday">Dimanche et jours fériés</option><option value="custom">Calendrier personnalisé / ancien</option></select>
+   <select class="field" id="scheduleDirection" onchange="renderSchedules()"><option value="">Toutes les directions</option><option value="Aller">Aller</option><option value="Retour">Retour</option></select>
+   <input class="field" id="scheduleSearch" placeholder="Rechercher un arrêt…" oninput="renderSchedules()">
+  </div>
+  <div id="scheduleResults"></div>
+ </div>
 </section>
-
-<section class="page" id="vehicules">
-    <div class="page-title">
-        <h2>Véhicules</h2>
-        <p>Suivi du parc de véhicules de LEGO Ville Mobilités.</p>
-    </div>
-    <div class="panel">
-        <h3>Gestion du parc</h3>
-        <div class="empty-state">
-            Le module véhicules n'est pas encore relié à une base de données.
-            <br>Il pourra être développé dans une prochaine étape.
-        </div>
-    </div>
+<section class="page" id="page-traffic">
+ <div class="page-head"><div><h1>Information trafic</h1><p>Messages et perturbations publiés par l'administration.</p></div></div><div class="card"><div id="trafficList"></div></div>
 </section>
-
-<section class="page" id="trafic">
-    <div class="page-title">
-        <h2>Trafic et perturbations</h2>
-        <p>Informations enregistrées dans l'administration.</p>
-    </div>
-    <div id="traffic-list"></div>
-    <div class="panel empty-state" id="traffic-empty">
-        Aucune information trafic enregistrée.
-    </div>
+<section class="page" id="page-news">
+ <div class="page-head"><div><h1>Nouveautés</h1><p>Actualités du réseau.</p></div></div><div class="card"><div id="newsList"></div></div>
 </section>
-
-<section class="page" id="actualites">
-    <div class="page-title">
-        <h2>Actualités</h2>
-        <p>Informations destinées aux voyageurs.</p>
-    </div>
-    <div id="news-list"></div>
-    <div class="panel empty-state" id="news-empty">
-        Aucune actualité enregistrée.
-    </div>
+<section class="page" id="page-backups">
+ <div class="page-head"><div><h1>Sauvegardes</h1><p>Exportation ou consultation d'une sauvegarde du réseau.</p></div></div>
+ <div class="grid split"><div class="card"><h2 class="section-title">Exporter les données</h2><p class="muted">Télécharge une copie JSON des données actuellement enregistrées dans ce navigateur.</p><button class="btn" onclick="exportData()">Télécharger une sauvegarde</button></div><div class="card"><h2 class="section-title">État de la source</h2><p id="backupInfo" class="muted">Aucune information disponible.</p></div></div>
 </section>
-
-<section class="page" id="sauvegardes">
-    <div class="page-title">
-        <h2>Sauvegardes</h2>
-        <p>Gestion des sauvegardes du réseau.</p>
-    </div>
-    <div class="panel">
-        <h3>Archives du système</h3>
-        <div class="empty-state">
-            Les sauvegardes sont actuellement gérées depuis l'espace Administration.
-        </div>
-    </div>
+<section class="page" id="page-settings">
+ <div class="page-head"><div><h1>Paramètres</h1><p>Informations techniques de la console.</p></div></div>
+ <div class="card"><h2 class="section-title">Connexion aux données</h2><p>Clé principale : <strong>legoVilleMobilitesData_v2</strong></p><p class="muted">Cette page lit les données stockées dans le même navigateur et le même profil que l'administration et l'espace voyageurs. Le stockage local ne synchronise pas automatiquement plusieurs appareils.</p><p id="dataStatus"></p><button class="btn secondary" onclick="refreshData()">Recharger les données</button></div>
 </section>
-
-<section class="page" id="parametres">
-    <div class="page-title">
-        <h2>Paramètres</h2>
-        <p>Configuration générale du centre de contrôle.</p>
-    </div>
-    <div class="panel">
-        <h3>Connexion à l'administration</h3>
-        <p style="font-size:13px;line-height:1.8;color:#8190a5">
-            Le centre de contrôle utilise la base de données commune
-            de LEGO Ville Mobilités.
-            <br><br>
-            Les données sont partagées entre les pages ouvertes dans
-            le même navigateur et le même profil.
-        </p>
-    </div>
-</section>
-
-</div>
-</main>
-</div>
-
+</div></main></div>
 <script>
-/* BASE DE DONNÉES COMMUNE AVEC L'ADMINISTRATION */
-const DATA_KEY = "legoVilleMobilitesData_v2";
-
-let data = {
-    version: 2,
-    lines: [],
-    stops: [],
-    routes: [],
-    schedules: [],
-    traffic: [],
-    news: []
-};
-
-const modules = {
-    arrets: "Arrêts",
-    itineraires: "Itinéraires",
-    horaires: "Horaires",
-    vehicules: "Véhicules",
-    trafic: "Trafic et perturbations",
-    actualites: "Actualités"
-};
-
-const titles = {
-    dashboard: "Tableau de bord",
-    lignes: "Lignes",
-    arrets: "Arrêts",
-    itineraires: "Itinéraires",
-    horaires: "Horaires",
-    vehicules: "Véhicules",
-    trafic: "Trafic et perturbations",
-    actualites: "Actualités",
-    sauvegardes: "Sauvegardes",
-    parametres: "Paramètres"
-};
-
-/* OUTILS */
-function liste(valeur) {
-    return Array.isArray(valeur) ? valeur : [];
+"use strict";
+const STORAGE_KEY="legoVilleMobilitesData_v2";
+const LEGACY_KEYS={lines:["legoVilleAdminLines_v1"],stops:["legoVilleAdminStops_v1"],routes:["legoVilleAdminRoutes_v1"],schedules:["legoVilleAdminSchedules_v1"]};
+const DAYS={Lundi:"Lundi",Mardi:"Mardi",Mercredi:"Mercredi",Jeudi:"Jeudi",Vendredi:"Vendredi",Samedi:"Samedi",Dimanche:"Dimanche"};
+const CALENDAR_LABELS={weekdays:"Semaine",saturday:"Samedi", "sunday-holiday":"Dimanche et jours fériés",custom:"Calendrier personnalisé / ancien"};
+let data={version:2,lines:[],stops:[],routes:[],schedules:[],traffic:[],news:[]};
+let lastLoaded=0;
+function safeArray(value){return Array.isArray(value)?value:[]}
+function readJSON(key){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):null}catch(e){return null}}
+function normalizeSchedule(s){
+ const days=safeArray(s.days);
+ let serviceType=s.serviceType||"";
+ if(!serviceType){
+  if(days.length===5&&days.every(d=>["Lundi","Mardi","Mercredi","Jeudi","Vendredi"].includes(d)))serviceType="weekdays";
+  else if(days.length===1&&days[0]==="Samedi")serviceType="saturday";
+  else if(days.length===1&&days[0]==="Dimanche")serviceType="sunday-holiday";
+  else serviceType="custom";
+ }
+ return {...s,days,serviceType};
 }
-
-function texte(valeur, defaut = "—") {
-    if (valeur === undefined || valeur === null || valeur === "") return defaut;
-    return String(valeur);
+function loadData(){
+ let saved=readJSON(STORAGE_KEY);
+ if(saved&&typeof saved==="object"){
+  data={version:2,lines:safeArray(saved.lines),stops:safeArray(saved.stops),routes:safeArray(saved.routes),schedules:safeArray(saved.schedules).map(normalizeSchedule),traffic:safeArray(saved.traffic),news:safeArray(saved.news)};
+ }else{
+  data={version:2,lines:[],stops:[],routes:[],schedules:[],traffic:[],news:[]};
+  for(const [kind,keys] of Object.entries(LEGACY_KEYS)){for(const key of keys){const old=readJSON(key);if(Array.isArray(old)){data[kind]=old;break}}}
+ }
+ lastLoaded=Date.now();
+ document.getElementById("syncState").textContent=saved?"Données chargées":"En attente de données";
+ document.getElementById("dataStatus").textContent=saved?"✓ Source v2 détectée.":"Aucune source v2 détectée dans ce navigateur.";
+ document.getElementById("backupInfo").textContent=saved?"Version des données : "+(saved.version||"non précisée")+" · Dernière lecture : "+new Date(lastLoaded).toLocaleString("fr-FR"):"Aucune donnée v2 trouvée.";
+ renderAll();
 }
-
-function creerCellule(tr, valeur) {
-    const td = document.createElement("td");
-    td.textContent = texte(valeur);
-    tr.appendChild(td);
-    return td;
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function lineById(id){return data.lines.find(x=>String(x.id)===String(id))}
+function stopById(id){return data.stops.find(x=>String(x.id)===String(id))}
+function lineName(line){return line?((line.number||"")+" "+(line.name||"")).trim():"Ligne inconnue"}
+function stopName(id){const s=stopById(id);return s?s.name||"Arrêt sans nom":"Arrêt supprimé"}
+function calendarLabel(s){return CALENDAR_LABELS[s.serviceType]||CALENDAR_LABELS.custom}
+function daysLabel(s){return safeArray(s.days).join(", ")||"Jours non précisés"}
+function timeMinutes(t){if(!/^\d{1,2}:\d{2}$/.test(String(t||"")))return 99999;const [h,m]=t.split(":").map(Number);return h*60+m}
+function renderLineCards(targetId){
+ const target=document.getElementById(targetId);
+ if(!data.lines.length){target.innerHTML='<div class="empty">Aucune ligne enregistrée.</div>';return}
+ target.innerHTML=data.lines.map(l=>`<div class="line-card"><span class="line-color" style="background:${esc(l.color||"#246daf")}"></span><div><strong>${esc(lineName(l))}</strong><small>${esc(l.type||"Réseau")} · ${esc(l.start||"—")} → ${esc(l.end||"—")}</small></div></div>`).join("");
 }
-
-function afficherVide(id, vide) {
-    const element = document.getElementById(id);
-    if (element) element.style.display = vide ? "block" : "none";
+function renderTraffic(targetId,limit){
+ const target=document.getElementById(targetId),items=data.traffic.slice().reverse();const list=limit?items.slice(0,limit):items;
+ if(!list.length){target.innerHTML='<div class="empty">Aucune information trafic publiée.</div>';return}
+ target.innerHTML=list.map(t=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>${esc(t.title||"Information trafic")}</strong><p class="muted" style="margin:6px 0 0;font-size:13px">${esc(t.text||"")}</p></div>`).join("");
 }
-
-function creerPanel(titre, contenu, type = "") {
-    const panel = document.createElement("div");
-    panel.className = "panel";
-
-    const h3 = document.createElement("h3");
-    h3.textContent = titre;
-
-    const p = document.createElement("p");
-    p.style.fontSize = "13px";
-    p.style.lineHeight = "1.7";
-    p.style.color = "#65758b";
-    p.textContent = contenu;
-
-    panel.append(h3, p);
-
-    if (type) {
-        const badge = document.createElement("span");
-        badge.className = "status";
-        badge.style.marginTop = "14px";
-        badge.textContent = type;
-        panel.appendChild(badge);
-    }
-
-    return panel;
+function renderDashboard(){
+ document.getElementById("statLines").textContent=data.lines.length;document.getElementById("statStops").textContent=data.stops.length;document.getElementById("statRoutes").textContent=data.routes.length;document.getElementById("statSchedules").textContent=data.schedules.length;
+ renderLineCards("dashboardLines");renderTraffic("dashboardTraffic",4);
 }
-
-/* LECTURE DE LA BASE ADMINISTRATION */
-function chargerDonnees() {
-    try {
-        const brut = localStorage.getItem(DATA_KEY);
-
-        if (!brut) {
-            data = {
-                version: 2,
-                lines: [],
-                stops: [],
-                routes: [],
-                schedules: [],
-                traffic: [],
-                news: []
-            };
-
-            document.getElementById("sync-status").className = "status warning";
-            document.getElementById("sync-status").textContent = "Base en attente";
-            document.getElementById("sync-detail").textContent =
-                "Ouvre d'abord l'administration pour initialiser la base de données.";
-
-            actualiserInterface();
-            return;
-        }
-
-        const sauvegarde = JSON.parse(brut);
-
-        data = {
-            ...sauvegarde,
-            lines: liste(sauvegarde.lines),
-            stops: liste(sauvegarde.stops),
-            routes: liste(sauvegarde.routes),
-            schedules: liste(sauvegarde.schedules),
-            traffic: liste(sauvegarde.traffic),
-            news: liste(sauvegarde.news)
-        };
-
-        document.getElementById("sync-status").className = "status ok";
-        document.getElementById("sync-status").textContent = "Synchronisation locale activée";
-        document.getElementById("sync-detail").textContent =
-            "Dernière lecture : " + new Date().toLocaleTimeString("fr-FR");
-
-        actualiserInterface();
-
-    } catch (error) {
-        console.error("Erreur de lecture de la base :", error);
-
-        document.getElementById("sync-status").className = "status warning";
-        document.getElementById("sync-status").textContent = "Erreur de lecture";
-        document.getElementById("sync-detail").textContent =
-            "Impossible de lire les données de l'administration.";
-    }
+function renderStops(){
+ const q=(document.getElementById("stopSearch")?.value||"").toLowerCase();
+ const rows=data.stops.filter(s=>(s.name||"").toLowerCase().includes(q)||(s.place||"").toLowerCase().includes(q));
+ document.getElementById("stopsTable").innerHTML=rows.length?`<div class="table-wrap"><table><thead><tr><th>Nom de l'arrêt</th><th>Secteur</th><th>Description</th></tr></thead><tbody>${rows.map(s=>`<tr><td><strong>${esc(s.name||"—")}</strong></td><td>${esc(s.place||"—")}</td><td>${esc(s.description||"—")}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">Aucun arrêt correspondant.</div>';
 }
-
-/* RECHERCHE DES NOMS */
-function trouverLigne(id) {
-    return data.lines.find(l => String(l.id) === String(id));
+function renderRoutes(){
+ const rows=data.routes;
+ document.getElementById("routesTable").innerHTML=rows.length?`<div class="table-wrap"><table><thead><tr><th>Itinéraire</th><th>Ligne</th><th>Direction</th><th>Arrêts</th><th>Description</th></tr></thead><tbody>${rows.map(r=>`<tr><td><strong>${esc(r.name||"Itinéraire")}</strong></td><td>${esc(lineName(lineById(r.lineId)))}</td><td>${esc(r.direction||"—")}</td><td>${safeArray(r.stopIds).length}</td><td>${esc(r.description||"—")}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">Aucun itinéraire enregistré.</div>';
 }
-
-function trouverArret(id) {
-    return data.stops.find(a => String(a.id) === String(id));
+function fillScheduleLines(){
+ const select=document.getElementById("scheduleLine"),old=select.value;
+ select.innerHTML='<option value="">Toutes les lignes</option>'+data.lines.map(l=>`<option value="${esc(l.id)}">${esc(lineName(l))}</option>`).join("");
+ if([...select.options].some(o=>o.value===old))select.value=old;
 }
-
-/* TABLEAU DE BORD */
-function afficherTableauBord() {
-    document.getElementById("dashboard-lines").textContent = data.lines.length;
-    document.getElementById("dashboard-stops").textContent = data.stops.length;
-    document.getElementById("dashboard-routes").textContent = data.routes.length;
-    document.getElementById("dashboard-traffic").textContent = data.traffic.length;
-
-    const reseau = document.getElementById("dashboard-network");
-    reseau.replaceChildren();
-
-    if (data.lines.length === 0) {
-        reseau.textContent = "Aucune ligne n'a encore été configurée.";
-    } else {
-        const p = document.createElement("p");
-        p.style.color = "#65758b";
-        p.style.fontSize = "13px";
-        p.textContent = data.lines.length + " ligne(s) configurée(s) dans le réseau.";
-        reseau.appendChild(p);
-
-        data.lines.slice(0, 5).forEach(ligne => {
-            const ligneDiv = document.createElement("p");
-            ligneDiv.style.marginTop = "12px";
-            ligneDiv.style.fontSize = "13px";
-
-            const point = document.createElement("span");
-            point.className = "color-dot";
-            point.style.backgroundColor = ligne.color || "#2463a8";
-            point.style.marginRight = "9px";
-            point.style.verticalAlign = "middle";
-
-            const nom = document.createElement("strong");
-            nom.textContent = texte(ligne.number, texte(ligne.name));
-
-            ligneDiv.append(point, nom);
-            reseau.appendChild(ligneDiv);
-        });
-    }
-
-    const newsBox = document.getElementById("dashboard-news");
-    newsBox.replaceChildren();
-
-    if (data.news.length === 0) {
-        newsBox.textContent = "Aucune actualité enregistrée.";
-    } else {
-        data.news.slice(0, 3).forEach(actualite => {
-            const item = document.createElement("p");
-            item.style.fontSize = "13px";
-            item.style.marginBottom = "12px";
-            item.textContent = "• " + texte(actualite.title);
-            newsBox.appendChild(item);
-        });
-    }
+function groupSchedules(records){
+ const groups=new Map();
+ records.forEach((s,i)=>{
+  const key=s.tripId?`trip:${s.tripId}`:`single:${s.id||i}`;
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(s);
+ });
+ return [...groups.values()].map(g=>g.sort((a,b)=>timeMinutes(a.time)-timeMinutes(b.time)));
 }
-
-/* LIGNES */
-function afficherLignes() {
-    const body = document.getElementById("lines-table-body");
-    body.replaceChildren();
-
-    document.getElementById("line-count").textContent =
-        data.lines.length + (data.lines.length > 1 ? " lignes enregistrées" : " ligne enregistrée");
-
-    afficherVide("lines-empty", data.lines.length === 0);
-
-    data.lines.forEach(ligne => {
-        const tr = document.createElement("tr");
-
-        const tdNumero = document.createElement("td");
-        const conteneur = document.createElement("span");
-        conteneur.className = "line-number";
-
-        const point = document.createElement("span");
-        point.className = "color-dot";
-        point.style.backgroundColor = ligne.color || "#2463a8";
-
-        const numero = document.createElement("strong");
-        numero.textContent = texte(ligne.number, texte(ligne.name));
-
-        conteneur.append(point, numero);
-        tdNumero.appendChild(conteneur);
-        tr.appendChild(tdNumero);
-
-        creerCellule(tr, ligne.name);
-        creerCellule(tr, ligne.start);
-        creerCellule(tr, ligne.end);
-        creerCellule(tr, ligne.type);
-
-        body.appendChild(tr);
-    });
+function renderSchedules(){
+ const lineFilter=document.getElementById("scheduleLine").value,calFilter=document.getElementById("scheduleCalendar").value,dirFilter=document.getElementById("scheduleDirection").value,q=document.getElementById("scheduleSearch").value.trim().toLowerCase();
+ let rows=data.schedules.map(normalizeSchedule).filter(s=>(!lineFilter||String(s.lineId)===lineFilter)&&(!calFilter||s.serviceType===calFilter)&&(!dirFilter||s.direction===dirFilter)&&(!q||stopName(s.stopId).toLowerCase().includes(q)));
+ const container=document.getElementById("scheduleResults");
+ if(!rows.length){container.innerHTML='<div class="empty">Aucun horaire ne correspond aux filtres sélectionnés.</div>';return}
+ const buckets=new Map();
+ rows.forEach(s=>{const key=[s.lineId,s.serviceType||"custom",s.direction||"Sans direction",s.routeId||""].join("|");if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(s)});
+ let html="";
+ for(const [key,items] of buckets){
+  const [lineId,cal,dir,routeId]=key.split("|"),line=lineById(lineId),route=data.routes.find(r=>String(r.id)===routeId);
+  html+=`<div class="schedule-group"><div class="schedule-head"><h3>${esc(lineName(line))} · ${esc(dir)} ${route?.name?"— "+esc(route.name):""}</h3><span class="pill yellow">${esc(CALENDAR_LABELS[cal]||CALENDAR_LABELS.custom)}</span></div>`;
+  const trips=groupSchedules(items);
+  const allStops=[];
+  if(route&&safeArray(route.stopIds).length){route.stopIds.forEach(id=>{if(!allStops.some(x=>String(x)===String(id)))allStops.push(id)})}
+  items.slice().sort((a,b)=>timeMinutes(a.time)-timeMinutes(b.time)).forEach(s=>{if(!allStops.some(x=>String(x)===String(s.stopId)))allStops.push(s.stopId)});
+  const tripColumns=trips.map((g,i)=>({records:g,index:i,first:Math.min(...g.map(x=>timeMinutes(x.time)))})).sort((a,b)=>a.first-b.first);
+  html+=`<div class="table-wrap"><table class="trip-table"><thead><tr><th>Arrêt</th>${tripColumns.map((t,i)=>`<th>Voyage ${i+1}<br><span style="font-weight:normal">${esc(t.records[0]?.time||"")}</span></th>`).join("")}</tr></thead><tbody>`;
+  allStops.forEach(stopId=>{
+   const cells=tripColumns.map(t=>{const rec=t.records.find(s=>String(s.stopId)===String(stopId));return `<td class="time-cell">${rec?esc(rec.time):"—"}</td>`}).join("");
+   html+=`<tr><td>${esc(stopName(stopId))}</td>${cells}</tr>`;
+  });
+  html+="</tbody></table></div>";
+  html+=`<p class="footer-note">${items.length} passage(s) · ${trips.length} voyage(s) regroupé(s) · Jours : ${esc([...new Set(items.flatMap(s=>s.days||[]))].join(", ")||"non précisés")}</p></div>`;
+ }
+ container.innerHTML=html;
 }
-
-/* ARRÊTS */
-function afficherArrets() {
-    const body = document.getElementById("stops-table-body");
-    body.replaceChildren();
-
-    document.getElementById("stop-count").textContent =
-        data.stops.length + (data.stops.length > 1 ? " arrêts enregistrés" : " arrêt enregistré");
-
-    afficherVide("stops-empty", data.stops.length === 0);
-
-    data.stops.forEach(arret => {
-        const tr = document.createElement("tr");
-        creerCellule(tr, arret.name);
-        creerCellule(tr, arret.place);
-        creerCellule(tr, arret.description);
-        body.appendChild(tr);
-    });
+function renderNews(){
+ const el=document.getElementById("newsList");
+ el.innerHTML=data.news.length?data.news.slice().reverse().map(n=>`<article style="padding:14px 0;border-bottom:1px solid var(--line)"><strong>${esc(n.title||"Nouveauté")}</strong><p class="muted">${esc(n.text||"")}</p></article>`).join(""):'<div class="empty">Aucune nouveauté publiée.</div>';
 }
-
-/* ITINÉRAIRES */
-function afficherItineraires() {
-    const body = document.getElementById("routes-table-body");
-    body.replaceChildren();
-
-    document.getElementById("route-count").textContent =
-        data.routes.length + (data.routes.length > 1 ? " itinéraires enregistrés" : " itinéraire enregistré");
-
-    afficherVide("routes-empty", data.routes.length === 0);
-
-    data.routes.forEach(route => {
-        const tr = document.createElement("tr");
-        const ligne = trouverLigne(route.lineId);
-
-        creerCellule(tr, route.name);
-        creerCellule(tr, ligne ? texte(ligne.number, ligne.name) : "Ligne inconnue");
-        creerCellule(tr, route.direction);
-        creerCellule(tr, liste(route.stopIds).length);
-        body.appendChild(tr);
-    });
+function renderAll(){
+ renderDashboard();renderLineCards("allLines");renderStops();renderRoutes();renderTraffic("trafficList");renderNews();fillScheduleLines();renderSchedules();
 }
-
-/* HORAIRES */
-function afficherHoraires() {
-    const body = document.getElementById("schedules-table-body");
-    body.replaceChildren();
-
-    document.getElementById("schedule-count").textContent =
-        data.schedules.length + (data.schedules.length > 1 ? " horaires enregistrés" : " horaire enregistré");
-
-    afficherVide("schedules-empty", data.schedules.length === 0);
-
-    data.schedules.forEach(horaire => {
-        const tr = document.createElement("tr");
-        const ligne = trouverLigne(horaire.lineId);
-        const arret = trouverArret(horaire.stopId);
-
-        creerCellule(tr, ligne ? texte(ligne.number, ligne.name) : "Ligne inconnue");
-        creerCellule(tr, arret ? arret.name : "Arrêt inconnu");
-        creerCellule(tr, horaire.time);
-        creerCellule(tr, Array.isArray(horaire.days) ? horaire.days.join(", ") : horaire.days);
-        creerCellule(tr, horaire.direction);
-        body.appendChild(tr);
-    });
+function refreshData(){loadData()}
+function exportData(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="lego-ville-mobilites-sauvegarde.json";a.click();URL.revokeObjectURL(url);
 }
-
-/* TRAFIC */
-function afficherTrafic() {
-    const conteneur = document.getElementById("traffic-list");
-    conteneur.replaceChildren();
-
-    afficherVide("traffic-empty", data.traffic.length === 0);
-
-    data.traffic.forEach(info => {
-        conteneur.appendChild(
-            creerPanel(info.title || "Information trafic", info.text || "", info.type || "Information")
-        );
-    });
-}
-
-/* ACTUALITÉS */
-function afficherActualites() {
-    const conteneur = document.getElementById("news-list");
-    conteneur.replaceChildren();
-
-    afficherVide("news-empty", data.news.length === 0);
-
-    data.news.forEach(info => {
-        conteneur.appendChild(
-            creerPanel(info.title || "Actualité", info.text || "", "Information voyageurs")
-        );
-    });
-}
-
-/* ACTUALISATION GÉNÉRALE */
-function actualiserInterface() {
-    afficherTableauBord();
-    afficherLignes();
-    afficherArrets();
-    afficherItineraires();
-    afficherHoraires();
-    afficherTrafic();
-    afficherActualites();
-}
-
-/* NAVIGATION */
-const buttons = document.querySelectorAll(".menu button");
-const pages = document.querySelectorAll(".page");
-
-function afficherPage(pageId) {
-    pages.forEach(page => page.classList.remove("active"));
-    buttons.forEach(button => button.classList.remove("active"));
-
-    const bouton = document.querySelector('.menu button[data-page="' + pageId + '"]');
-    if (bouton) bouton.classList.add("active");
-
-    const page = document.getElementById(pageId);
-    if (page) page.classList.add("active");
-
-    document.getElementById("topbar-title").textContent =
-        titles[pageId] || "Centre de contrôle";
-
-    chargerDonnees();
-}
-
-buttons.forEach(button => {
-    button.addEventListener("click", () => afficherPage(button.dataset.page));
-});
-
-/* SYNCHRONISATION ENTRE LES PAGES */
-window.addEventListener("storage", event => {
-    if (event.key === DATA_KEY || event.key === null) {
-        chargerDonnees();
-    }
-});
-
-window.addEventListener("focus", chargerDonnees);
-
-document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) chargerDonnees();
-});
-
-/* DÉMARRAGE */
-chargerDonnees();
+const pageNames={dashboard:"Vue générale",lines:"Lignes",stops:"Arrêts",routes:"Itinéraires",schedules:"Horaires",traffic:"Information trafic",news:"Nouveautés",backups:"Sauvegardes",settings:"Paramètres"};
+document.querySelectorAll(".nav button").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("page-"+btn.dataset.page).classList.add("active");document.getElementById("crumbName").textContent=pageNames[btn.dataset.page]}));
+function updateClock(){document.getElementById("clock").textContent=new Date().toLocaleTimeString("fr-FR")}
+window.addEventListener("storage",e=>{if(e.key===STORAGE_KEY)refreshData()});
+window.addEventListener("focus",refreshData);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshData()});
+updateClock();setInterval(updateClock,1000);loadData();
 </script>
-
 </body>
 </html>
