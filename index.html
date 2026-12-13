@@ -1,1345 +1,1046 @@
+
 <!DOCTYPE html>
-<html lang="fr" data-ecran="ordinateur"><head>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#174b91">
-  <meta name="description" content="Toutes les informations du réseau fictif LEGO Ville Mobilités : lignes, arrêts, favoris et informations trafic.">
-  <title>LEGO Ville Mobilités — Se déplacer</title>
-  <style>
-    :root {
-      --blue:#174b91; --blue-deep:#103568; --blue-mid:#2868b5;
-      --yellow:#ffd84d; --ink:#142b49; --muted:#68788d;
-      --paper:#f4f7fb; --line:#dce4ee; --white:#fff;
-    }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:var(--paper); }
-    a { color:inherit; text-decoration:none; }
-    button,input,select { font:inherit; }
-    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #78aaf0; outline-offset:3px; }
-    .header { background:#fff; border-bottom:1px solid #e7edf4; }
-    .header-inner { max-width:1320px; min-height:88px; margin:auto; padding:14px 28px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
-    .brand { display:flex; align-items:center; gap:12px; min-width:220px; }
-    .brand-mark { width:48px; height:48px; border-radius:14px; display:grid; place-items:center; color:#fff; font-weight:900; font-size:17px; background:var(--blue); box-shadow:inset 0 -5px 0 rgba(0,0,0,.12); }
-    .brand-name { font-weight:800; font-size:19px; line-height:1.1; }
-    .brand-name span { display:block; color:var(--blue); font-size:12px; letter-spacing:.11em; text-transform:uppercase; margin-top:5px; }
-    nav { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:5px; }
-    nav a { padding:12px 13px; border-radius:9px; font-size:14px; font-weight:700; color:#253c59; }
-    nav a:hover,nav a.active { background:#eaf2ff; color:var(--blue); }
-    .alert { background:#fff4c8; color:#594715; padding:12px 28px; text-align:center; font-size:14px; font-weight:700; border-bottom:1px solid #f1df9a; }
-    .hero { min-height:565px; position:relative; overflow:hidden; isolation:isolate; display:flex; align-items:center; padding:54px max(5vw,28px); background:linear-gradient(115deg,#103568 0%,#174b91 58%,#2868b5 100%); }
-    .hero::before { content:""; position:absolute; inset:0; z-index:-1; background-image:radial-gradient(rgba(255,255,255,.18) 17%,transparent 19%); background-size:31px 31px; opacity:.95; }
-    .hero::after { content:""; position:absolute; z-index:-1; width:520px; height:520px; right:-100px; bottom:-270px; border:65px solid rgba(255,216,77,.16); border-radius:50%; box-shadow:0 0 0 48px rgba(255,255,255,.05),0 0 0 105px rgba(255,255,255,.035); }
-    .hero-inner { width:100%; max-width:1320px; margin:auto; display:grid; grid-template-columns:minmax(360px,570px) minmax(280px,1fr); align-items:center; gap:clamp(35px,7vw,105px); }
-    .journey-card { background:#fff; border-radius:26px; padding:28px; box-shadow:0 22px 55px rgba(4,22,48,.28); width:100%; }
-    .tabs { display:grid; grid-template-columns:1fr 1fr; gap:12px; border-bottom:1px solid #e7edf4; margin-bottom:24px; }
-    .tab { border:0; border-radius:0; background:transparent; color:#263b57; padding:8px 4px 17px; margin:0; font-size:20px; font-weight:800; border-bottom:5px solid transparent; cursor:pointer; }
-    .tab.active { color:var(--blue); border-bottom-color:var(--blue); }
-    .field { margin:15px 0; }
-    .field label,.timetable-search-field label { display:block; font-size:13px; font-weight:700; margin:0 0 7px 3px; color:#53657b; }
-    .field select,.field input,.timetable-search-field input { width:100%; height:54px; border:1px solid #aeb8c5; border-radius:28px; background:#fff; padding:0 18px; font-size:16px; color:var(--ink); outline:none; }
-    .field select:focus,.field input:focus,.timetable-search-field input:focus { border:2px solid var(--blue-mid); }
-    .submit { width:100%; border:0; border-radius:28px; margin-top:13px; padding:17px; background:var(--yellow); color:#3b3214; font-size:16px; font-weight:800; cursor:pointer; transition:.15s; }
-    .submit:hover { background:#ffcf24; transform:translateY(-1px); }
-    .hero-copy { color:#fff; max-width:550px; }
-    .eyebrow { display:inline-block; padding:8px 13px; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.12); border-radius:30px; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; }
-    h1 { font-size:clamp(36px,4.2vw,58px); line-height:1.04; margin:20px 0 18px; letter-spacing:-.035em; }
-    h1 span { color:var(--yellow); }
-    .hero-copy p { max-width:470px; font-size:17px; line-height:1.65; color:#e0ebfa; }
-    .transport-tags { display:flex; gap:10px; flex-wrap:wrap; margin-top:25px; }
-    .transport-tags span { padding:9px 14px; border-radius:30px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.16); font-size:13px; font-weight:700; }
-    .feedback { display:none; margin-top:16px; padding:13px 15px; border-radius:12px; background:#edf5ff; color:#173d6c; font-size:14px; line-height:1.5; }
-    main { max-width:1320px; margin:0 auto; padding:35px 28px 65px; }
-    main section { scroll-margin-top:20px; }
-    .section-title { display:flex; align-items:center; justify-content:space-between; gap:15px; margin:8px 0 17px; }
-    .section-title h2 { margin:0; font-size:25px; }
-    .section-title a { color:var(--blue); font-weight:700; font-size:14px; }
-    .status { display:flex; align-items:center; gap:14px; background:#fff; padding:19px 21px; border:1px solid #e2e9f1; border-left:5px solid #2aa477; border-radius:13px; }
-    .status-mark { width:12px; height:12px; border-radius:50%; background:#2aa477; flex:0 0 12px; }
-    .status strong { display:block; margin-bottom:4px; }
-    .status p { color:var(--muted); font-size:13px; margin:0; }
-    .network-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-    .network-card { background:#fff; border:1px solid #e2e9f1; border-radius:15px; padding:19px; min-width:0; }
-    .network-card h3 { margin:0 0 13px; font-size:17px; }
-    .network-card p { color:var(--muted); font-size:13px; line-height:1.5; margin:0; }
-    .line-badge { display:inline-flex; min-width:43px; min-height:36px; padding:0 10px; align-items:center; justify-content:center; border-radius:9px; background:var(--blue); color:#fff; font-weight:800; }
-    .line-card { border:1px solid #e2e9f1; border-radius:12px; padding:16px; background:#fff; }
-    .line-card + .line-card { margin-top:12px; }
-    .line-card-top { display:flex; align-items:center; gap:12px; }
-    .line-card h3 { margin:0 0 5px; }
-    .line-card p { margin:0; }
-    .line-card .line-description { margin-top:10px; color:var(--muted); font-size:13px; line-height:1.5; }
-    .line-heading { flex:1; min-width:0; }
-    .favorite-button { flex:0 0 42px; width:42px; height:42px; border:1px solid #dce4ee; border-radius:50%; background:#f8faff; color:#7b899a; font-size:25px; line-height:1; cursor:pointer; display:grid; place-items:center; transition:.15s; }
-    .favorite-button:hover,.favorite-button.is-favorite { color:#bd8c00; background:#fff7d6; border-color:#e5bd36; }
-    .dynamic-list { display:grid; gap:12px; }
-    .empty-message { background:#f8faff; border:1px dashed #cbd5e1; border-radius:12px; padding:20px; color:var(--muted); text-align:center; line-height:1.5; }
-    .traffic-entry,.news-entry,.stop-entry { background:#fff; border:1px solid #e2e9f1; border-radius:12px; padding:15px; margin-top:10px; }
-    .traffic-entry strong,.news-entry strong,.stop-entry strong { display:block; margin-bottom:6px; }
-    .entry-meta { color:var(--muted); font-size:12px; margin-bottom:7px; }
-    .traffic-entry p,.news-entry p,.stop-entry p { color:var(--muted); font-size:13px; line-height:1.5; margin:0; }
-    .timetable-search-field { margin:18px 0 8px; }
-    .timetable-search-field[hidden],.field[hidden],.submit[hidden] { display:none !important; }
-    .timetable-examples { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin:14px 0 4px; color:var(--ink); font-size:13px; font-weight:700; }
-    .timetable-example { border:1px solid #c9d7e8; border-radius:22px; background:#edf4ff; color:var(--blue-deep); padding:8px 13px; cursor:pointer; font-weight:700; }
-    .timetable-example:hover { background:#dceaff; }
-    .timetable-results { display:none; margin-top:18px; padding:17px; border:1px solid #c8dcf7; border-radius:15px; background:#fff; }
-    .timetable-results.visible { display:block; }
-    .timetable-results h3 { font-size:16px; margin:8px 0; }
-    .timetable-result { display:flex; align-items:center; gap:13px; padding:13px 0; border-bottom:1px solid #e7edf4; }
-    .timetable-result:last-child { border-bottom:0; }
-    .timetable-result-main { flex:1; min-width:0; }
-    .timetable-result-main strong { display:block; margin-bottom:5px; }
-    .timetable-result-main p { margin:0; color:var(--muted); font-size:13px; line-height:1.45; }
-    .timetable-note { margin-top:13px; padding:12px 14px; border-radius:11px; background:#edf5ff; color:#173d6c; font-size:13px; line-height:1.5; }
-    .timetable-empty { padding:15px; border-radius:11px; background:#f8faff; color:var(--muted); line-height:1.5; }
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174b91">
+<meta name="description" content="LEGO Ville Mobilités : lignes, arrêts, horaires et carte du réseau.">
+<title>LEGO Ville Mobilités — Espace voyageurs</title>
 
-    /* Bloc horaires intégré à la carte, sans modifier le design d'origine */
-    .line-open-button { border:0; padding:0; background:transparent; color:inherit; text-align:left; cursor:pointer; }
-    .line-open-button:hover h3 { color:var(--blue); text-decoration:underline; }
-    .schedule-panel { display:none; margin-top:15px; padding:16px; border:1px solid #c8dcf7; border-radius:13px; background:#f8fbff; }
-    .schedule-panel.visible { display:block; }
-    .schedule-toolbar { display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin:12px 0; }
-    .schedule-toolbar select,.schedule-toolbar button { min-height:39px; border:1px solid #cbd7e6; border-radius:22px; background:#fff; color:var(--ink); padding:8px 12px; }
-    .schedule-toolbar button { cursor:pointer; font-weight:700; }
-    .schedule-toolbar button.active { background:var(--blue); border-color:var(--blue); color:#fff; }
-    .schedule-table-wrap {
-      display:block;
-      width:100%;
-      max-width:100%;
-      min-width:0;
-      box-sizing:border-box;
-      overflow-x:auto;
-      overflow-y:hidden;
-      background:#fff;
-      border:1px solid #e1e8f1;
-      border-radius:10px;
-      scrollbar-width:none;
-    }
-    .schedule-table-wrap::-webkit-scrollbar { display:none; }
-    .schedule-table {
-      border-collapse:collapse;
-      width:max-content;
-      min-width:max(100%, 900px);
-      font-size:13px;
-    }
-    /* Barre horizontale toujours visible, indépendante du masquage des barres du navigateur */
-    .schedule-scrollbar {
-      display:block;
-      width:100%;
-      max-width:100%;
-      height:17px;
-      margin:7px 0 2px;
-      overflow-x:scroll;
-      overflow-y:hidden;
-      border:1px solid #d5dfec;
-      border-radius:10px;
-      background:#e8eef7;
-      scrollbar-width:auto;
-      scrollbar-color:#3979b9 #e8eef7;
-      cursor:grab;
-    }
-    .schedule-scrollbar:active { cursor:grabbing; }
-    .schedule-scrollbar::-webkit-scrollbar { height:14px; }
-    .schedule-scrollbar::-webkit-scrollbar-track { background:#e8eef7; border-radius:10px; }
-    .schedule-scrollbar::-webkit-scrollbar-thumb { background:#3979b9; border:2px solid #e8eef7; border-radius:10px; }
-    .schedule-scrollbar::-webkit-scrollbar-thumb:hover { background:#174b91; }
-    .schedule-scrollbar-inner { height:1px; min-width:900px; }
-    .schedule-table th,.schedule-table td { border-bottom:1px solid #e8edf4; padding:11px 12px; text-align:left; white-space:nowrap; }
-    .schedule-table th { background:#edf4ff; color:#173d6c; }
-    .schedule-table tr:last-child td { border-bottom:0; }
-    .schedule-table .next-time { background:#fff6d8; font-weight:800; }
-    .schedule-table .selected-passage { background:#fff0b8; font-weight:800; }
-    .passage-navigation {
-      display:flex;
-      width:100%;
-      max-width:100%;
-      min-width:0;
-      box-sizing:border-box;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
-      flex-wrap:nowrap;
-      margin:12px 0;
-      padding:10px 12px;
-      border:1px solid #e1e8f1;
-      border-radius:11px;
-      background:#fff;
-    }
-    .passage-navigation button { min-height:38px; border:1px solid #cbd7e6; border-radius:22px; background:#fff; color:var(--blue); padding:8px 13px; font-weight:700; cursor:pointer; }
-    .passage-navigation button:hover:not(:disabled) { background:#edf4ff; }
-    .passage-navigation button:disabled { opacity:.4; cursor:not-allowed; }
-    .passage-current { flex:1; min-width:130px; text-align:center; font-size:13px; font-weight:800; color:var(--ink); }
-    .schedule-info { color:var(--muted); font-size:13px; line-height:1.5; margin:11px 0 0; }
-    footer { background:#0e2f5b; color:#dce8f8; padding:24px 28px; }
-    .footer-inner { max-width:1320px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap; font-size:13px; }
-    @media (max-width:950px) {
-      .header-inner { flex-wrap:wrap; }
-      .hero-inner { grid-template-columns:1fr; max-width:650px; }
-      .hero { padding-top:38px; padding-bottom:45px; }
-      .hero-copy { grid-row:1; }
-    }
-    @media (max-width:620px) {
-      .header-inner { padding:13px 16px; }
-      nav { justify-content:flex-start; }
-      nav a { padding:9px; font-size:12px; }
-      .hero { padding:28px 15px; }
-      .hero-inner { grid-template-columns:minmax(0,1fr); }
-      .journey-card { padding:20px; border-radius:20px; }
-      .tab { font-size:16px; }
-      main { padding:27px 15px 45px; }
-      .network-grid { grid-template-columns:1fr; }
-      .timetable-result { align-items:flex-start; }
-    }
-  
-    .schedule-panel, .line-timetable, .schedule-content { min-width:0; max-width:100%; }
-    .passage-navigation button { flex:0 1 auto; white-space:nowrap; }
-    .passage-current { min-width:0; overflow:hidden; text-overflow:ellipsis; }
-    @media (max-width:650px) {
-      .passage-navigation { gap:6px; padding:8px; }
-      .passage-navigation button { font-size:12px; padding:7px 9px; }
-      .passage-current { font-size:11px; }
-    }
-
-    /* Adaptation complémentaire selon la largeur réelle de la fenêtre */
-    body[data-ecran="tablette"] .header-inner {
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    body[data-ecran="tablette"] .hero-inner {
-      grid-template-columns: minmax(0, 1fr);
-      max-width: 760px;
-    }
-    body[data-ecran="tablette"] .hero-copy {
-      grid-row: 1;
-    }
-    body[data-ecran="tablette"] .network-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    body[data-ecran="mobile"] .header-inner {
-      padding: 12px 14px;
-      align-items: flex-start;
-    }
-    body[data-ecran="mobile"] .brand {
-      min-width: 0;
-    }
-    body[data-ecran="mobile"] nav {
-      width: 100%;
-      justify-content: flex-start;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      padding-bottom: 5px;
-      scrollbar-width: thin;
-    }
-    body[data-ecran="mobile"] nav a {
-      flex: 0 0 auto;
-      white-space: nowrap;
-    }
-    body[data-ecran="mobile"] .network-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    body[data-ecran="mobile"] .schedule-panel {
-      padding: 11px;
-    }
-    body[data-ecran="mobile"] .schedule-toolbar {
-      align-items: stretch;
-    }
-    body[data-ecran="mobile"] .schedule-toolbar select,
-    body[data-ecran="mobile"] .schedule-toolbar button {
-      max-width: 100%;
-    }
-/* Correction de la barre de navigation des passages */
-.schedule-panel {
-  width: 100%;
-  min-width: 0;
-  overflow: visible;
+<style>
+:root{
+  --blue:#174b91;
+  --blue-deep:#103568;
+  --blue-mid:#2868b5;
+  --yellow:#ffd84d;
+  --ink:#142b49;
+  --muted:#68788d;
+  --paper:#f4f7fb;
+  --line:#dce4ee;
+  --white:#fff;
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #78aaf0;outline-offset:3px}
 
-.passage-navigation {
-  display: grid !important;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  width: 100%;
-  min-width: 0;
-  gap: 10px;
+.header{background:#fff;border-bottom:1px solid #e7edf4}
+.header-inner{max-width:1320px;min-height:88px;margin:auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;min-width:220px}
+.brand-mark{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:17px;background:var(--blue)}
+.brand-name{font-weight:800;font-size:19px;line-height:1.1}
+.brand-name span{display:block;color:var(--blue);font-size:12px;letter-spacing:.11em;text-transform:uppercase;margin-top:5px}
+nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}
+nav a{padding:12px 13px;border-radius:9px;font-size:14px;font-weight:700;color:#253c59}
+nav a:hover,nav a.active{background:#eaf2ff;color:var(--blue)}
+
+.hero{min-height:440px;position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;padding:45px max(5vw,28px);background:linear-gradient(115deg,#103568,#174b91 58%,#2868b5)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.18) 17%,transparent 19%);background-size:31px 31px}
+.hero-inner{width:100%;max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(320px,540px) 1fr;align-items:center;gap:70px}
+.journey-card{background:#fff;border-radius:24px;padding:26px;box-shadow:0 22px 55px rgba(4,22,48,.28)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-bottom:1px solid #e7edf4;margin-bottom:24px}
+.tab{border:0;background:transparent;color:#263b57;padding:8px 4px 17px;font-size:19px;font-weight:800;border-bottom:5px solid transparent;cursor:pointer}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.field{margin:15px 0}
+.field label,.timetable-search-field label{display:block;font-size:13px;font-weight:700;margin:0 0 7px 3px;color:#53657b}
+.field select,.timetable-search-field input{width:100%;height:52px;border:1px solid #aeb8c5;border-radius:28px;background:#fff;padding:0 18px;font-size:16px;color:var(--ink)}
+.submit{width:100%;border:0;border-radius:28px;margin-top:13px;padding:16px;background:var(--yellow);color:#3b3214;font-weight:800;cursor:pointer}
+.hero-copy{color:#fff;max-width:550px}
+.eyebrow{display:inline-block;padding:8px 13px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);border-radius:30px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+h1{font-size:clamp(36px,4.2vw,58px);line-height:1.04;margin:20px 0 18px;letter-spacing:-.035em}
+h1 span{color:var(--yellow)}
+.hero-copy p{font-size:17px;line-height:1.65;color:#e0ebfa}
+.transport-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.transport-tags span{padding:9px 14px;border-radius:30px;background:rgba(255,255,255,.15);font-size:13px;font-weight:700}
+.feedback{display:none;margin-top:16px;padding:13px;border-radius:12px;background:#edf5ff;color:#173d6c;font-size:14px}
+
+main{max-width:1320px;margin:0 auto;padding:35px 28px 65px}
+main section{scroll-margin-top:20px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:8px 0 17px}
+.section-title h2{margin:0;font-size:25px}
+.section-title a{color:var(--blue);font-weight:700;font-size:14px}
+.status{display:flex;align-items:center;gap:14px;background:#fff;padding:19px 21px;border:1px solid #e2e9f1;border-left:5px solid #2aa477;border-radius:13px}
+.status-mark{width:12px;height:12px;border-radius:50%;background:#2aa477;flex:0 0 12px}
+.status strong{display:block;margin-bottom:4px}
+.status p{color:var(--muted);font-size:13px;margin:0}
+.dynamic-list{display:grid;gap:12px}
+.line-card{border:1px solid #e2e9f1;border-radius:13px;padding:16px;background:#fff;min-width:0}
+.line-card-top{display:flex;align-items:center;gap:12px}
+.line-badge{display:inline-flex;min-width:43px;min-height:36px;padding:0 10px;align-items:center;justify-content:center;border-radius:9px;background:var(--blue);color:#fff;font-weight:800}
+.line-heading{flex:1;min-width:0}
+.line-open-button{border:0;padding:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.line-open-button h3{margin:0 0 5px}
+.line-open-button p{margin:0;font-size:13px;color:var(--muted)}
+.line-open-button:hover h3{color:var(--blue);text-decoration:underline}
+.favorite-button{flex:0 0 42px;width:42px;height:42px;border:1px solid #dce4ee;border-radius:50%;background:#f8faff;color:#7b899a;font-size:25px;cursor:pointer}
+.favorite-button.is-favorite{color:#bd8c00;background:#fff7d6;border-color:#e5bd36}
+.line-description{margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.empty-message{background:#f8faff;border:1px dashed #cbd5e1;border-radius:12px;padding:20px;color:var(--muted);text-align:center;line-height:1.5}
+.traffic-entry,.news-entry,.stop-entry{background:#fff;border:1px solid #e2e9f1;border-radius:12px;padding:15px;margin-top:10px}
+.traffic-entry strong,.news-entry strong,.stop-entry strong{display:block;margin-bottom:6px}
+.traffic-entry p,.news-entry p,.stop-entry p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
+.entry-meta{color:var(--muted);font-size:12px;margin-bottom:7px}
+.network-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.network-card{background:#fff;border:1px solid #e2e9f1;border-radius:15px;padding:19px;min-width:0}
+.network-card h3{margin:0 0 13px;font-size:17px}
+.network-card p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
+
+.timetable-search-field[hidden],.field[hidden],.submit[hidden]{display:none!important}
+.timetable-examples{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:14px 0 4px;font-size:13px;font-weight:700}
+.timetable-example{border:1px solid #c9d7e8;border-radius:22px;background:#edf4ff;color:var(--blue-deep);padding:8px 13px;cursor:pointer}
+.timetable-results{display:none;margin-top:18px;padding:15px;border:1px solid #c8dcf7;border-radius:15px;background:#fff}
+.timetable-results.visible{display:block}
+.timetable-result{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid #e7edf4}
+.timetable-result:last-child{border:0}
+.timetable-result-main{flex:1;min-width:0}
+.timetable-result-main p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.timetable-empty{padding:15px;background:#f8faff;color:var(--muted);border-radius:10px}
+
+/* Horaires et carte */
+.schedule-panel{display:none;margin-top:16px;padding:16px;border:1px solid #c8dcf7;border-radius:14px;background:#f8fbff;min-width:0}
+.schedule-panel.visible{display:block}
+.schedule-toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:12px 0}
+.schedule-toolbar select,.schedule-toolbar button{min-height:39px;border:1px solid #cbd7e6;border-radius:22px;background:#fff;color:var(--ink);padding:8px 12px}
+.schedule-toolbar button{cursor:pointer;font-weight:700}
+.schedule-toolbar button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.schedule-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:16px;align-items:start}
+.schedule-side,.map-side{min-width:0;background:#fff;border:1px solid #e1e8f1;border-radius:12px;padding:14px}
+.schedule-side h4,.map-side h4{margin:0 0 12px;font-size:16px}
+.schedule-table-wrap{width:100%;overflow-x:auto;border:1px solid #e1e8f1;border-radius:10px;background:#fff}
+.schedule-table{border-collapse:collapse;width:max-content;min-width:100%;font-size:13px}
+.schedule-table th,.schedule-table td{border-bottom:1px solid #e8edf4;padding:11px 12px;text-align:left;white-space:nowrap}
+.schedule-table th{background:#edf4ff;color:#173d6c}
+.schedule-table tr:last-child td{border-bottom:0}
+.schedule-table .selected-passage{background:#fff0b8;font-weight:800}
+.passage-navigation{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin:12px 0;padding:9px;border:1px solid #e1e8f1;border-radius:11px;background:#fff}
+.passage-navigation button{min-height:38px;border:1px solid #cbd7e6;border-radius:22px;background:#fff;color:var(--blue);padding:8px 12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.passage-navigation button:disabled{opacity:.4;cursor:not-allowed}
+.passage-current{min-width:0;text-align:center;font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis}
+.schedule-info{color:var(--muted);font-size:12px;line-height:1.5;margin:10px 0 0}
+
+/* Schéma du réseau */
+.network-map{width:100%;min-height:280px;background:#f7faff;border:1px solid #e1e8f1;border-radius:10px;overflow:hidden}
+.network-map svg{display:block;width:100%;height:auto;min-height:260px}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.map-legend span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.map-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.map-empty{padding:25px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
+.map-stop-label{font-size:11px;font-weight:700;fill:#17304e}
+.map-line{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:7}
+.map-node{fill:#fff;stroke-width:4}
+.map-direction{font-size:11px;fill:#68788d}
+.schedule-note{margin-top:12px;padding:11px 13px;border-radius:10px;background:#edf5ff;color:#173d6c;font-size:12px;line-height:1.5}
+
+footer{background:#0e2f5b;color:#dce8f8;padding:24px 28px}
+.footer-inner{max-width:1320px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;font-size:13px}
+
+@media(max-width:950px){
+ .header-inner{flex-wrap:wrap}
+ .hero-inner{grid-template-columns:1fr;max-width:700px;gap:30px}
+ .hero-copy{grid-row:1}
+ .network-grid{grid-template-columns:repeat(2,1fr)}
 }
-
-.passage-navigation button {
-  position: static;
-  min-width: 0;
-  white-space: nowrap;
-  flex: initial;
-}
-
-.passage-current {
-  min-width: 0;
-  text-align: center;
-  overflow: hidden;
-  text-overflow: ellipsis;
+@media(max-width:700px){
+ .header-inner{padding:12px 14px;align-items:flex-start}
+ .brand{min-width:0}
+ nav{width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}
+ nav a{flex:0 0 auto;white-space:nowrap;padding:9px;font-size:12px}
+ .hero{padding:28px 15px}
+ .hero-inner{grid-template-columns:minmax(0,1fr)}
+ .journey-card{padding:20px}
+ main{padding:27px 15px 45px}
+ .network-grid{grid-template-columns:1fr}
+ .schedule-layout{grid-template-columns:1fr}
+ .schedule-panel{padding:10px}
+ .passage-navigation{gap:5px;padding:7px}
+ .passage-navigation button{font-size:11px;padding:7px 8px}
+ .passage-current{font-size:11px}
+ .network-map svg{min-height:220px}
 }
 </style>
 </head>
-<body data-ecran="ordinateur" data-largeur-ecran="1243">
-  <header class="header">
-    <div class="header-inner">
-      <a class="brand" href="https://nolhanbeaudoin24-creator.github.io/lego-ville-mobilites/index.html" aria-label="LEGO Ville Mobilités, accueil">
-        <span class="brand-mark">LV</span>
-        <span class="brand-name">LEGO Ville <span>Mobilités</span></span>
-      </a>
-      <nav aria-label="Navigation principale">
-        <a class="active" href="https://nolhanbeaudoin24-creator.github.io/lego-ville-mobilites/index.html">Accueil</a>
-        <a href="#lignes">Lignes</a>
-        <a href="#favoris">Mes favoris</a>
-        <a href="#arrets">Arrêts</a>
-        <a href="#itineraire">Itinéraire</a>
-        <a href="#trafic">Trafic</a>
-        <a href="#nouveautes">Nouveautés</a>
-      </nav>
+
+<body>
+<header class="header">
+ <div class="header-inner">
+  <a class="brand" href="index.html" aria-label="LEGO Ville Mobilités, accueil">
+   <span class="brand-mark">LV</span>
+   <span class="brand-name">LEGO Ville <span>Mobilités</span></span>
+  </a>
+  <nav aria-label="Navigation principale">
+   <a class="active" href="#accueil">Accueil</a>
+   <a href="#lignes">Lignes</a>
+   <a href="#carte">Carte du réseau</a>
+   <a href="#favoris">Mes favoris</a>
+   <a href="#arrets">Arrêts</a>
+   <a href="#itineraire">Itinéraire</a>
+   <a href="#trafic">Trafic</a>
+   <a href="#nouveautes">Nouveautés</a>
+  </nav>
+ </div>
+</header>
+
+<section class="hero" id="accueil">
+ <div class="hero-inner">
+  <form class="journey-card" id="journeyForm">
+   <div class="tabs">
+    <button class="tab active" id="routeTab" type="button">Itinéraire</button>
+    <button class="tab" id="timeTab" type="button">Horaires</button>
+   </div>
+   <div class="timetable-search-field" id="timetableSearchField" hidden>
+    <label for="timetableSearch">Ligne ou arrêt</label>
+    <input id="timetableSearch" type="search" placeholder="Rechercher une ligne ou un arrêt..." autocomplete="off">
+    <div class="timetable-examples">
+     <span>Exemples :</span>
+     <button class="timetable-example" type="button" data-search="T2">Ligne T2</button>
+     <button class="timetable-example" type="button" data-search="Gare">Gare</button>
     </div>
-  </header>
+    <div class="timetable-results" id="timetableResults"></div>
+   </div>
+   <div class="field" id="departureField">
+    <label for="departure">Départ</label>
+    <select id="departure" required><option value="">Choisir un arrêt...</option></select>
+   </div>
+   <div class="field" id="arrivalField">
+    <label for="arrival">Arrivée</label>
+    <select id="arrival" required><option value="">Choisir un arrêt...</option></select>
+   </div>
+   <button class="submit" id="searchButton" type="submit">Rechercher un itinéraire</button>
+   <div class="feedback" id="feedback" role="status"></div>
+  </form>
 
-  <section class="hero" id="itineraire">
-    <div class="hero-inner">
-      <form class="journey-card" id="journeyForm">
-        <div class="tabs" role="tablist" aria-label="Type de recherche">
-          <button class="tab active" id="routeTab" type="button" role="tab" aria-selected="true">Itinéraire</button>
-          <button class="tab" id="timeTab" type="button" role="tab" aria-selected="false">Horaires</button>
-        </div>
-        <div class="timetable-search-field" id="timetableSearchField" hidden="">
-          <label for="timetableSearch">Ligne ou arrêt</label>
-          <input id="timetableSearch" type="search" placeholder="Rechercher une ligne ou un arrêt..." autocomplete="off">
-          <div class="timetable-examples">
-            <span>Exemples populaires :</span>
-            <button class="timetable-example" type="button" data-search="T2">Ligne T2</button>
-            <button class="timetable-example" type="button" data-search="Gare routière">Gare routière</button>
-            <button class="timetable-example" type="button" data-search="Hôtel de Ville">Hôtel de Ville</button>
-          </div>
-          <div class="timetable-results" id="timetableResults" aria-live="polite"></div>
-        </div>
-        <div class="field" id="departureField">
-          <label for="departure">Départ</label>
-          <select id="departure" required=""><option value="" selected="selected">Choisir un arrêt...</option><option value="gare sncf">gare sncf</option><option value="Lego ville - pont sncf">Lego ville - pont sncf</option><option value="Lego ville - centre commercial">Lego ville - centre commercial</option><option value="Lego ville - aéroport">Lego ville - aéroport</option></select>
-        </div>
-        <div class="field" id="arrivalField">
-          <label for="arrival">Arrivée</label>
-          <select id="arrival" required=""><option value="" selected="selected">Choisir un arrêt...</option><option value="gare sncf">gare sncf</option><option value="Lego ville - pont sncf">Lego ville - pont sncf</option><option value="Lego ville - centre commercial">Lego ville - centre commercial</option><option value="Lego ville - aéroport">Lego ville - aéroport</option></select>
-        </div>
-        <button class="submit" id="searchButton" type="submit">Rechercher un itinéraire</button>
-        <div class="feedback" id="feedback" role="status" aria-live="polite" style="display: none;"></div>
-      </form>
-      <div class="hero-copy">
-        <span class="eyebrow">Le réseau de transport LEGO Ville</span>
-        <h1>Bougez dans <span>LEGO Ville</span>, en bus et en tram.</h1>
-        <p>Retrouvez les lignes, les arrêts, les horaires et les informations trafic du réseau LEGO Ville Mobilités au même endroit.</p>
-        <div class="transport-tags"><span>Bus</span><span>Tramway</span><span>Un réseau, tous vos trajets</span></div>
-      </div>
-    </div>
-  </section>
+  <div class="hero-copy">
+   <span class="eyebrow">Le réseau de transport LEGO Ville</span>
+   <h1>Bougez dans <span>LEGO Ville</span>, en bus et en tram.</h1>
+   <p>Retrouvez les lignes, les arrêts, les horaires et la carte du réseau LEGO Ville Mobilités au même endroit.</p>
+   <div class="transport-tags"><span>Bus</span><span>Tramway</span><span>Un réseau, tous vos trajets</span></div>
+  </div>
+ </div>
+</section>
 
-  <main>
-    <section id="trafic">
-      <div class="section-title"><h2>Info trafic</h2><a href="#trafic">Tout voir</a></div>
-      <div id="trafficContent"><div class="status"><span class="status-mark"></span><div><strong>Aucune perturbation renseignée</strong><p>Les alertes du réseau apparaîtront dans cet espace.</p></div></div></div>
-    </section>
-    <section id="favoris" style="margin-top:36px">
-      <div class="section-title"><h2>Mes lignes favorites</h2><a href="#lignes">Voir toutes les lignes</a></div>
-      <div id="favoritesContent" class="dynamic-list"><article class="line-card"><div class="line-card-top"><span class="line-badge" style="background-color: rgb(255, 0, 0);">T2</span><div class="line-heading"><button class="line-open-button" type="button" style="width: 100%;" aria-label="Afficher les horaires de T2"><h3>T2</h3><p>Tramway · Lego ville - aéroport  → Lego ville - pont sncf</p></button></div><button class="favorite-button is-favorite" type="button" aria-pressed="true" aria-label="Retirer des favoris" title="Retirer des favoris">★</button></div><p class="line-description">Lego ville - centre commercial 
+<main>
+ <section id="trafic">
+  <div class="section-title"><h2>Info trafic</h2></div>
+  <div id="trafficContent"></div>
+ </section>
 
-Lego ville - gare SNCF</p></article></div>
-    </section>
-    <section id="lignes" style="margin-top:36px">
-      <div class="section-title"><h2>Les lignes du réseau</h2><a href="#lignes">Toutes les lignes</a></div>
-      <div id="linesContent" class="dynamic-list"><article class="line-card"><div class="line-card-top"><span class="line-badge" style="background-color: rgb(255, 0, 0);">T2</span><div class="line-heading"><button class="line-open-button" type="button" style="width: 100%;" aria-label="Afficher les horaires de T2"><h3>T2</h3><p>Tramway · Lego ville - aéroport  → Lego ville - pont sncf</p></button></div><button class="favorite-button is-favorite" type="button" aria-pressed="true" aria-label="Retirer des favoris" title="Retirer des favoris">★</button></div><p class="line-description">Lego ville - centre commercial 
+ <section id="favoris" style="margin-top:36px">
+  <div class="section-title"><h2>Mes lignes favorites</h2><a href="#lignes">Voir toutes les lignes</a></div>
+  <div id="favoritesContent" class="dynamic-list"></div>
+ </section>
 
-Lego ville - gare SNCF</p></article></div>
-    </section>
-    <section id="arrets" style="margin-top:36px">
-      <div class="section-title"><h2>Le réseau LEGO Ville</h2></div>
-      <div class="network-grid">
-        <article class="network-card"><h3>Arrêts</h3><div id="stopsContent"><div class="stop-entry"><strong>gare sncf</strong><p>Lego ville</p></div><div class="stop-entry"><strong>Lego ville - pont sncf</strong><p>Lego ville</p></div><div class="stop-entry"><strong>Lego ville - centre commercial</strong><p>Lego ville</p></div><div class="stop-entry"><strong>Lego ville - aéroport</strong><p>Lego ville</p></div></div></article>
-        <article class="network-card"><h3>Horaires</h3><p>Préparez votre déplacement en consultant les horaires. Cliquez sur une ligne pour afficher ses passages.</p></article>
-        <article class="network-card" id="nouveautes"><h3>Nouveautés</h3><div id="newsContent"><p>Retrouvez ici les actualités et les évolutions du réseau.</p></div></article>
-      </div>
-    </section>
-  </main>
+ <section id="lignes" style="margin-top:36px">
+  <div class="section-title"><h2>Les lignes du réseau</h2></div>
+  <div id="linesContent" class="dynamic-list"></div>
+ </section>
 
-  <footer>
-    <div class="footer-inner">
-      <span>© <span id="year">2026</span> LEGO Ville Mobilités · Réseau fictif</span>
-      <span>Espace voyageurs</span>
-    </div>
-  </footer>
+ <section id="carte" style="margin-top:36px">
+  <div class="section-title"><h2>Carte du réseau</h2></div>
+  <div class="network-card">
+   <p>Choisis une ligne dans la liste pour afficher son parcours et ses arrêts sur le schéma.</p>
+   <div id="mainNetworkMap" class="network-map" style="margin-top:14px">
+    <div class="map-empty">Sélectionne une ligne pour afficher son parcours.</div>
+   </div>
+  </div>
+ </section>
+
+ <section id="arrets" style="margin-top:36px">
+  <div class="section-title"><h2>Le réseau LEGO Ville</h2></div>
+  <div class="network-grid">
+   <article class="network-card">
+    <h3>Arrêts</h3>
+    <div id="stopsContent"></div>
+   </article>
+   <article class="network-card">
+    <h3>Horaires</h3>
+    <p>Consulte les horaires en ouvrant une ligne du réseau.</p>
+   </article>
+   <article class="network-card" id="nouveautes">
+    <h3>Nouveautés</h3>
+    <div id="newsContent"></div>
+   </article>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="footer-inner">
+  <span>© <span id="year"></span> LEGO Ville Mobilités · Réseau fictif</span>
+  <span>Espace voyageurs</span>
+ </div>
+</footer>
 
 <script>
 "use strict";
 
-/* Source commune des trois espaces */
-const DATA_KEY = "legoVilleMobilitesData_v2";
-const FAVORITES_KEY = "legoVilleFavoriteLines_v1";
+const DATA_KEY="legoVilleMobilitesData_v2";
+const FAVORITES_KEY="legoVilleFavoriteLines_v1";
+const LEGACY_DATA_KEY="legoVilleMobilitesData_v1";
+const LEGACY_LINES_KEY="legoVilleAdminLines_v1";
+const LEGACY_STOPS_KEY="legoVilleAdminStops_v1";
 
-/* Compatibilité avec les anciennes données */
-const LEGACY_LINES_KEY = "legoVilleAdminLines_v1";
-const LEGACY_DATA_KEY = "legoVilleMobilitesData_v1";
-const LEGACY_STOPS_KEY = "legoVilleAdminStops_v1";
-
-const elements = {
-  routeTab: document.getElementById("routeTab"),
-  timeTab: document.getElementById("timeTab"),
-  departureField: document.getElementById("departureField"),
-  arrivalField: document.getElementById("arrivalField"),
-  timetableSearchField: document.getElementById("timetableSearchField"),
-  timetableSearch: document.getElementById("timetableSearch"),
-  timetableResults: document.getElementById("timetableResults"),
-  searchButton: document.getElementById("searchButton"),
-  departure: document.getElementById("departure"),
-  arrival: document.getElementById("arrival"),
-  feedback: document.getElementById("feedback"),
-  journeyForm: document.getElementById("journeyForm")
+const $=id=>document.getElementById(id);
+const elements={
+ routeTab:$("routeTab"),
+ timeTab:$("timeTab"),
+ departureField:$("departureField"),
+ arrivalField:$("arrivalField"),
+ timetableSearchField:$("timetableSearchField"),
+ timetableSearch:$("timetableSearch"),
+ timetableResults:$("timetableResults"),
+ searchButton:$("searchButton"),
+ departure:$("departure"),
+ arrival:$("arrival"),
+ feedback:$("feedback"),
+ journeyForm:$("journeyForm")
 };
 
+let searchMode="route";
+let activeDirection="Aller";
 
-/* Détection automatique : ordinateur, tablette ou mobile.
-   On utilise la largeur de la fenêtre d'affichage, pas la résolution physique
-   de l'écran, afin que le site s'adapte aussi au redimensionnement du navigateur. */
-function detectScreenSize() {
-  const width = document.documentElement.clientWidth || window.innerWidth;
-  let device = "ordinateur";
-
-  if (width <= 620) {
-    device = "mobile";
-  } else if (width <= 1024) {
-    device = "tablette";
-  }
-
-  document.body.dataset.ecran = device;
-  document.documentElement.dataset.ecran = device;
-  document.body.dataset.largeurEcran = String(width);
-}
-
-detectScreenSize();
-window.addEventListener("resize", detectScreenSize, { passive: true });
-window.addEventListener("orientationchange", detectScreenSize);
-
-let searchMode = "route";
-let activeDirection = "Aller";
-
-const defaultStops = ["Gare routière","Hôtel de Ville","Université","Fleury Collège Hawking","Grand Hameau","Sanvic Église"];
-document.getElementById("year").textContent = new Date().getFullYear();
-
-function readJSON(key, fallback) {
-  try {
-    const value = localStorage.getItem(key);
-    return value === null ? fallback : JSON.parse(value);
-  } catch (error) {
-    console.error("Erreur de lecture :", key, error);
-    return fallback;
-  }
-}
-
-function getSharedData() {
-  const current = readJSON(DATA_KEY, null);
-  if (current && typeof current === "object" && !Array.isArray(current)) return current;
-  const legacy = readJSON(LEGACY_DATA_KEY, {});
-  return legacy && typeof legacy === "object" && !Array.isArray(legacy) ? legacy : {};
-}
-
-function getLines() {
-  const data = getSharedData();
-  const lines = Array.isArray(data.lines) ? data.lines : readJSON(LEGACY_LINES_KEY, []);
-  return Array.isArray(lines) ? lines.filter(x => x && typeof x === "object") : [];
-}
-
-function getSchedules() {
-  const data = getSharedData();
-  return Array.isArray(data.schedules) ? data.schedules.filter(x => x && typeof x === "object") : [];
-}
-
-function getRoutes() {
-  const data = getSharedData();
-  return Array.isArray(data.routes) ? data.routes.filter(x => x && typeof x === "object") : [];
-}
-
-function normalizeSearch(value) {
-  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-}
-
-function normalizeStop(stop) {
-  if (!stop || typeof stop !== "object") return null;
-  const name = String(stop.name ?? stop.nom ?? "").trim();
-  if (!name) return null;
-  return {
-    id: stop.id ?? null,
-    name,
-    place: String(stop.place ?? stop.secteur ?? "").trim(),
-    description: String(stop.description || "").trim()
-  };
-}
-
-function getOtherData() {
-  const data = getSharedData();
-  const oldData = readJSON(LEGACY_DATA_KEY, {});
-  const allStops = [
-    ...(Array.isArray(readJSON(LEGACY_STOPS_KEY, [])) ? readJSON(LEGACY_STOPS_KEY, []) : []),
-    ...(Array.isArray(data.stops) ? data.stops : []),
-    ...(oldData && Array.isArray(oldData.stops) ? oldData.stops : [])
-  ].map(normalizeStop).filter(Boolean);
-
-  const uniqueStops = [];
-  const seen = new Set();
-  allStops.forEach(stop => {
-    const key = stop.id !== null ? "id:" + stop.id : "name:" + normalizeSearch(stop.name);
-    if (!seen.has(key)) { seen.add(key); uniqueStops.push(stop); }
-  });
-
-  return {
-    stops: uniqueStops,
-    traffic: Array.isArray(data.traffic) ? data.traffic : [],
-    news: Array.isArray(data.news) ? data.news : []
-  };
-}
-
-function getFavorites() {
-  const fav = readJSON(FAVORITES_KEY, []);
-  return Array.isArray(fav) ? fav.map(String) : [];
-}
-
-function saveFavorites(favorites) {
-  try { localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites)); }
-  catch (error) { console.error("Enregistrement favoris impossible", error); }
-}
-
-function getLineNumber(line) {
-  return String(line.number ?? line.numero ?? line.name ?? line.nom ?? "Ligne");
-}
-function getLineName(line) {
-  return String(line.name ?? line.nom ?? line.label ?? getLineNumber(line));
-}
-function getLineStart(line) {
-  return String(line.start ?? line.depart ?? "");
-}
-function getLineEnd(line) {
-  return String(line.end ?? line.arrivee ?? "");
-}
-function getLineColor(line) {
-  const c = String(line.color ?? line.couleur ?? "#174b91");
-  return /^#[0-9a-fA-F]{6}$/.test(c) ? c : "#174b91";
-}
-function getLineKey(line) {
-  if (line.id !== undefined && line.id !== null) return "id:" + String(line.id);
-  return "line:" + JSON.stringify([getLineNumber(line),getLineName(line),getLineStart(line),getLineEnd(line)]);
-}
-function isFavorite(line) { return getFavorites().includes(getLineKey(line)); }
-
-function toggleFavorite(line) {
-  const key = getLineKey(line);
-  const favorites = getFavorites();
-  const i = favorites.indexOf(key);
-  if (i < 0) favorites.push(key); else favorites.splice(i,1);
-  saveFavorites(favorites);
-  renderLines();
-  renderFavorites();
-}
-
-function createElement(tag, className, text) {
-  const el = document.createElement(tag);
-  if (className) el.className = className;
-  if (text !== undefined && text !== null) el.textContent = String(text);
-  return el;
-}
-
-function safeId(value) {
-  return String(value ?? "line").replace(/[^a-zA-Z0-9_-]/g, "-");
-}
-
-/* Cartes de lignes : clic sur le nom ou la ligne pour ouvrir les horaires */
-function createLineCard(line) {
-  const card = createElement("article","line-card");
-  const top = createElement("div","line-card-top");
-  const badge = createElement("span","line-badge",getLineNumber(line));
-  badge.style.backgroundColor = getLineColor(line);
-
-  const heading = createElement("div","line-heading");
-  const open = createElement("button","line-open-button");
-  open.type = "button";
-  open.style.width = "100%";
-  open.setAttribute("aria-label","Afficher les horaires de " + getLineName(line));
-  open.appendChild(createElement("h3","",getLineName(line)));
-  const type = line.type ? String(line.type) : "Transport";
-  const termini = [getLineStart(line),getLineEnd(line)].filter(Boolean).join(" → ");
-  open.appendChild(createElement("p","",termini ? type + " · " + termini : type));
-  open.addEventListener("click", () => openLineTimetable(line, card));
-  heading.appendChild(open);
-
-  const fav = isFavorite(line);
-  const favoriteButton = createElement("button","favorite-button" + (fav ? " is-favorite" : ""),fav ? "★" : "☆");
-  favoriteButton.type = "button";
-  favoriteButton.setAttribute("aria-pressed",String(fav));
-  favoriteButton.setAttribute("aria-label",fav ? "Retirer des favoris" : "Ajouter aux favoris");
-  favoriteButton.title = fav ? "Retirer des favoris" : "Ajouter aux favoris";
-  favoriteButton.addEventListener("click",() => toggleFavorite(line));
-
-  top.append(badge,heading,favoriteButton);
-  card.appendChild(top);
-  if (line.description) card.appendChild(createElement("p","line-description",line.description));
-  return card;
-}
-
-function renderLines() {
-  const container = document.getElementById("linesContent");
-  const lines = getLines();
-  container.replaceChildren();
-  if (!lines.length) {
-    container.appendChild(createElement("div","empty-message","Aucune ligne publiée pour le moment. Les lignes ajoutées dans l'Administration apparaîtront ici."));
-    return;
-  }
-  lines.forEach(line => container.appendChild(createLineCard(line)));
-}
-
-function renderFavorites() {
-  const container = document.getElementById("favoritesContent");
-  const favorites = getFavorites();
-  const lines = getLines().filter(line => favorites.includes(getLineKey(line)));
-  container.replaceChildren();
-  if (!lines.length) {
-    container.appendChild(createElement("div","empty-message","Tu n'as pas encore ajouté de ligne favorite. Clique sur l'étoile d'une ligne pour la retrouver ici."));
-    return;
-  }
-  lines.forEach(line => container.appendChild(createLineCard(line)));
-}
-
-function renderTraffic() {
-  const container = document.getElementById("trafficContent");
-  const traffic = getOtherData().traffic;
-  container.replaceChildren();
-  if (!traffic.length) {
-    const status = createElement("div","status");
-    status.appendChild(createElement("span","status-mark"));
-    const content = document.createElement("div");
-    content.appendChild(createElement("strong","","Aucune perturbation renseignée"));
-    content.appendChild(createElement("p","","Les alertes du réseau apparaîtront dans cet espace."));
-    status.appendChild(content);
-    container.appendChild(status);
-    return;
-  }
-  traffic.forEach(item => {
-    if (!item || typeof item !== "object") return;
-    const entry = createElement("article","traffic-entry");
-    entry.appendChild(createElement("strong","",item.title || "Information trafic"));
-    entry.appendChild(createElement("div","entry-meta",item.type || "Information"));
-    entry.appendChild(createElement("p","",item.text || item.description || ""));
-    container.appendChild(entry);
-  });
-}
-
-function renderStops() {
-  const container = document.getElementById("stopsContent");
-  const stops = getOtherData().stops;
-  container.replaceChildren();
-  if (!stops.length) {
-    container.appendChild(createElement("p","","Aucun arrêt n'est encore publié. Les arrêts ajoutés dans l'Administration apparaîtront ici."));
-    return;
-  }
-  stops.forEach(stop => {
-    const entry = createElement("div","stop-entry");
-    entry.appendChild(createElement("strong","",stop.name));
-    const details = [stop.place,stop.description].filter(Boolean).join(" · ");
-    if (details) entry.appendChild(createElement("p","",details));
-    container.appendChild(entry);
-  });
-}
-
-function renderNews() {
-  const container = document.getElementById("newsContent");
-  const news = getOtherData().news;
-  container.replaceChildren();
-  if (!news.length) {
-    container.appendChild(createElement("p","","Retrouvez ici les actualités et les évolutions du réseau."));
-    return;
-  }
-  news.forEach(item => {
-    if (!item || typeof item !== "object") return;
-    const entry = createElement("div","news-entry");
-    entry.appendChild(createElement("strong","",item.title || "Nouveauté"));
-    entry.appendChild(createElement("p","",item.text || item.description || ""));
-    container.appendChild(entry);
-  });
-}
-
-function renderStopOptions() {
-  const stops = getOtherData().stops;
-  const names = stops.length ? stops.map(s => s.name) : defaultStops;
-  const uniqueNames = [...new Set(names)];
-  const oldDeparture = elements.departure.value;
-  const oldArrival = elements.arrival.value;
-
-  [elements.departure,elements.arrival].forEach(select => {
-    select.replaceChildren();
-    const placeholder = document.createElement("option");
-    placeholder.value = "";
-    placeholder.textContent = "Choisir un arrêt...";
-    select.appendChild(placeholder);
-    uniqueNames.forEach(name => {
-      const option = document.createElement("option");
-      option.value = name;
-      option.textContent = name;
-      select.appendChild(option);
-    });
-  });
-  if (uniqueNames.includes(oldDeparture)) elements.departure.value = oldDeparture;
-  if (uniqueNames.includes(oldArrival)) elements.arrival.value = oldArrival;
-}
-
-function refreshPublicPage() {
-  renderLines();
-  renderFavorites();
-  renderTraffic();
-  renderStops();
-  renderNews();
-  renderStopOptions();
-}
-
-/* Gestion des onglets du formulaire */
-function setMode(mode) {
-  searchMode = mode;
-  const route = mode === "route";
-  elements.routeTab.classList.toggle("active",route);
-  elements.timeTab.classList.toggle("active",!route);
-  elements.routeTab.setAttribute("aria-selected",String(route));
-  elements.timeTab.setAttribute("aria-selected",String(!route));
-  elements.departureField.hidden = !route;
-  elements.arrivalField.hidden = !route;
-  elements.departure.required = route;
-  elements.arrival.required = route;
-  elements.timetableSearchField.hidden = route;
-  elements.searchButton.textContent = route ? "Rechercher un itinéraire" : "Rechercher les horaires";
-  elements.feedback.style.display = "none";
-  if (route) {
-    elements.timetableResults.classList.remove("visible");
-    elements.timetableResults.replaceChildren();
-  } else if (elements.timetableSearch.value.trim()) {
-    searchTimetables(elements.timetableSearch.value);
-  }
-}
-elements.routeTab.addEventListener("click",() => setMode("route"));
-elements.timeTab.addEventListener("click",() => setMode("time"));
-
-/* =========================================================
-   HORAIRES COMPLETS D'UNE LIGNE
-   Un enregistrement schedule = heure de passage à un arrêt.
-   tripId regroupe les passages d'un même véhicule.
-   ========================================================= */
-
-const CALENDAR_LABELS = {
-  weekdays:"Lundi à vendredi",
-  saturday:"Samedi",
-  "sunday-holiday":"Dimanche et jours fériés"
+const CALENDAR_LABELS={
+ weekdays:"Lundi à vendredi",
+ saturday:"Samedi",
+ "sunday-holiday":"Dimanche et jours fériés"
 };
 
-/* Détection des jours fériés nationaux en France métropolitaine */
-function easterSunday(year) {
-  const a = year % 19;
-  const b = Math.floor(year / 100);
-  const c = year % 100;
-  const d = Math.floor(b / 4);
-  const e = b % 4;
-  const f = Math.floor((b + 8) / 25);
-  const g = Math.floor((b - f + 1) / 3);
-  const h = (19 * a + b - d - g + 15) % 30;
-  const i = Math.floor(c / 4);
-  const k = c % 4;
-  const l = (32 + 2 * e + 2 * i - h - k) % 7;
-  const m = Math.floor((a + 11 * h + 22 * l) / 451);
-  const month = Math.floor((h + l - 7 * m + 114) / 31);
-  const day = ((h + l - 7 * m + 114) % 31) + 1;
-  return new Date(year, month - 1, day);
+$("year").textContent=new Date().getFullYear();
+
+function readJSON(key,fallback){
+ try{
+  const value=localStorage.getItem(key);
+  return value===null?fallback:JSON.parse(value);
+ }catch(error){
+  console.error("Erreur de lecture",key,error);
+  return fallback;
+ }
 }
 
-function dateKey(date) {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return y + "-" + m + "-" + d;
+function getSharedData(){
+ const current=readJSON(DATA_KEY,null);
+ if(current&&typeof current==="object"&&!Array.isArray(current))return current;
+ const legacy=readJSON(LEGACY_DATA_KEY,{});
+ return legacy&&typeof legacy==="object"?legacy:{};
 }
 
-function getFrenchHoliday(date = new Date()) {
-  const year = date.getFullYear();
-  const fixed = [
-    ["01-01", "Jour de l'An"],
-    ["05-01", "Fête du Travail"],
-    ["05-08", "Victoire 1945"],
-    ["07-14", "Fête nationale"],
-    ["08-15", "Assomption"],
-    ["11-01", "Toussaint"],
-    ["11-11", "Armistice 1918"],
-    ["12-25", "Noël"]
-  ];
-  const key = dateKey(date);
-  const fixedHoliday = fixed.find(([md]) => md === key.slice(5));
-  if (fixedHoliday) return fixedHoliday[1];
+function getLines(){
+ const data=getSharedData();
+ const lines=Array.isArray(data.lines)?data.lines:readJSON(LEGACY_LINES_KEY,[]);
+ return Array.isArray(lines)?lines.filter(x=>x&&typeof x==="object"):[];
+}
+function getSchedules(){
+ const a=getSharedData().schedules;
+ return Array.isArray(a)?a.filter(x=>x&&typeof x==="object"):[];
+}
+function getRoutes(){
+ const a=getSharedData().routes;
+ return Array.isArray(a)?a.filter(x=>x&&typeof x==="object"):[];
+}
+function normalizeSearch(value){
+ return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+}
+function normalizeStop(stop){
+ if(!stop||typeof stop!=="object")return null;
+ const name=String(stop.name??stop.nom??"").trim();
+ if(!name)return null;
+ return{
+  id:stop.id??null,
+  name,
+  place:String(stop.place??stop.secteur??"").trim(),
+  description:String(stop.description||"").trim(),
+  mapX:Number.isFinite(Number(stop.mapX))?Number(stop.mapX):null,
+  mapY:Number.isFinite(Number(stop.mapY))?Number(stop.mapY):null
+ };
+}
+function getOtherData(){
+ const data=getSharedData();
+ const old=readJSON(LEGACY_DATA_KEY,{});
+ const legacyStops=readJSON(LEGACY_STOPS_KEY,[]);
+ const all=[
+  ...(Array.isArray(legacyStops)?legacyStops:[]),
+  ...(Array.isArray(data.stops)?data.stops:[]),
+  ...(old&&Array.isArray(old.stops)?old.stops:[])
+ ].map(normalizeStop).filter(Boolean);
 
-  const easter = easterSunday(year);
-  const movable = [
-    ["Lundi de Pâques", 1],
-    ["Ascension", 39],
-    ["Lundi de Pentecôte", 50]
-  ];
-  for (const [name, offset] of movable) {
-    const holiday = new Date(year, easter.getMonth(), easter.getDate() + offset);
-    if (dateKey(holiday) === key) return name;
-  }
-  return "";
+ const unique=[];
+ const seen=new Set();
+ all.forEach(stop=>{
+  const key=stop.id!==null?"id:"+stop.id:"name:"+normalizeSearch(stop.name);
+  if(!seen.has(key)){seen.add(key);unique.push(stop);}
+ });
+ return{
+  stops:unique,
+  traffic:Array.isArray(data.traffic)?data.traffic:[],
+  news:Array.isArray(data.news)?data.news:[]
+ };
+}
+function getFavorites(){
+ const a=readJSON(FAVORITES_KEY,[]);
+ return Array.isArray(a)?a.map(String):[];
+}
+function saveFavorites(a){
+ try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(a));}
+ catch(e){console.error(e);}
+}
+function getLineNumber(line){return String(line.number??line.numero??line.name??line.nom??"Ligne");}
+function getLineName(line){return String(line.name??line.nom??line.label??getLineNumber(line));}
+function getLineStart(line){return String(line.start??line.depart??"");}
+function getLineEnd(line){return String(line.end??line.arrivee??"");}
+function getLineColor(line){
+ const c=String(line.color??line.couleur??"#174b91");
+ return /^#[0-9a-fA-F]{6}$/.test(c)?c:"#174b91";
+}
+function getLineKey(line){
+ if(line.id!==undefined&&line.id!==null)return "id:"+String(line.id);
+ return "line:"+JSON.stringify([getLineNumber(line),getLineName(line),getLineStart(line),getLineEnd(line)]);
+}
+function isFavorite(line){return getFavorites().includes(getLineKey(line));}
+function createElement(tag,className,text){
+ const el=document.createElement(tag);
+ if(className)el.className=className;
+ if(text!==undefined&&text!==null)el.textContent=String(text);
+ return el;
 }
 
-function detectCalendar(date = new Date()) {
-  if (getFrenchHoliday(date)) return "sunday-holiday";
-  if (date.getDay() === 0) return "sunday-holiday";
-  if (date.getDay() === 6) return "saturday";
-  return "weekdays";
+/* Favoris */
+function toggleFavorite(line){
+ const key=getLineKey(line);
+ const fav=getFavorites();
+ const i=fav.indexOf(key);
+ if(i<0)fav.push(key);else fav.splice(i,1);
+ saveFavorites(fav);
+ renderLines();
+ renderFavorites();
 }
+function createLineCard(line){
+ const card=createElement("article","line-card");
+ const top=createElement("div","line-card-top");
+ const badge=createElement("span","line-badge",getLineNumber(line));
+ badge.style.backgroundColor=getLineColor(line);
 
-function cleanDay(day) {
-  return normalizeSearch(day);
+ const heading=createElement("div","line-heading");
+ const open=createElement("button","line-open-button");
+ open.type="button";
+ open.style.width="100%";
+ open.appendChild(createElement("h3","",getLineName(line)));
+ const termini=[getLineStart(line),getLineEnd(line)].filter(Boolean).join(" → ");
+ open.appendChild(createElement("p","",(line.type||"Transport")+(termini?" · "+termini:"")));
+ open.addEventListener("click",()=>{
+  openLineTimetable(line,card);
+  $("carte").scrollIntoView({behavior:"smooth",block:"start"});
+ });
+ heading.appendChild(open);
+
+ const fav=isFavorite(line);
+ const favorite=createElement("button","favorite-button"+(fav?" is-favorite":""),fav?"★":"☆");
+ favorite.type="button";
+ favorite.setAttribute("aria-pressed",String(fav));
+ favorite.setAttribute("aria-label",fav?"Retirer des favoris":"Ajouter aux favoris");
+ favorite.addEventListener("click",()=>toggleFavorite(line));
+
+ top.append(badge,heading,favorite);
+ card.appendChild(top);
+ if(line.description)card.appendChild(createElement("p","line-description",line.description));
+ return card;
 }
-
-function dayName(date) {
-  return ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"][date.getDay()];
+function renderLines(){
+ const container=$("linesContent");
+ const lines=getLines();
+ container.replaceChildren();
+ if(!lines.length){
+  container.appendChild(createElement("div","empty-message","Aucune ligne publiée pour le moment. Les lignes ajoutées dans l'administration apparaîtront ici."));
+  return;
+ }
+ lines.forEach(line=>container.appendChild(createLineCard(line)));
 }
-
-function inferServiceType(item) {
-  if (item.serviceType && CALENDAR_LABELS[item.serviceType]) return item.serviceType;
-  const days = Array.isArray(item.days) ? item.days.map(cleanDay) : [];
-  if (days.length && days.every(d => ["lundi","mardi","mercredi","jeudi","vendredi"].includes(d))) return "weekdays";
-  if (days.length && days.every(d => d === "samedi")) return "saturday";
-  if (days.length && days.every(d => d === "dimanche")) return "sunday-holiday";
-  return "";
+function renderFavorites(){
+ const container=$("favoritesContent");
+ const fav=getFavorites();
+ const lines=getLines().filter(line=>fav.includes(getLineKey(line)));
+ container.replaceChildren();
+ if(!lines.length){
+  container.appendChild(createElement("div","empty-message","Tu n'as pas encore ajouté de ligne favorite. Clique sur l'étoile d'une ligne pour la retrouver ici."));
+  return;
+ }
+ lines.forEach(line=>container.appendChild(createLineCard(line)));
 }
-
-function scheduleRunsToday(item, date = new Date()) {
-  const day = cleanDay(dayName(date));
-  const service = inferServiceType(item);
-  const days = Array.isArray(item.days) ? item.days.map(cleanDay) : [];
-
-  if (service === "weekdays") return ["lundi","mardi","mercredi","jeudi","vendredi"].includes(day);
-  if (service === "saturday") return day === "samedi";
-  if (service === "sunday-holiday") return day === "dimanche";
-
-  return days.length ? days.includes(day) : true;
+function renderTraffic(){
+ const container=$("trafficContent");
+ const traffic=getOtherData().traffic;
+ container.replaceChildren();
+ if(!traffic.length){
+  const status=createElement("div","status");
+  status.appendChild(createElement("span","status-mark"));
+  const content=document.createElement("div");
+  content.appendChild(createElement("strong","","Aucune perturbation renseignée"));
+  content.appendChild(createElement("p","","Les alertes du réseau apparaîtront dans cet espace."));
+  status.appendChild(content);
+  container.appendChild(status);
+  return;
+ }
+ traffic.forEach(item=>{
+  const entry=createElement("article","traffic-entry");
+  entry.appendChild(createElement("strong","",item.title||"Information trafic"));
+  entry.appendChild(createElement("div","entry-meta",item.type||"Information"));
+  entry.appendChild(createElement("p","",item.text||item.description||""));
+  container.appendChild(entry);
+ });
 }
-
-function minutesToTime(totalMinutes) {
-  if (!Number.isFinite(totalMinutes)) return "—";
-  const normalized = ((totalMinutes % 1440) + 1440) % 1440;
-  const hours = Math.floor(normalized / 60);
-  const minutes = normalized % 60;
-  return String(hours).padStart(2,"0") + ":" + String(minutes).padStart(2,"0");
+function renderStops(){
+ const container=$("stopsContent");
+ const stops=getOtherData().stops;
+ container.replaceChildren();
+ if(!stops.length){
+  container.appendChild(createElement("p","","Aucun arrêt n'est encore publié."));
+  return;
+ }
+ stops.forEach(stop=>{
+  const entry=createElement("div","stop-entry");
+  entry.appendChild(createElement("strong","",stop.name));
+  const detail=[stop.place,stop.description].filter(Boolean).join(" · ");
+  if(detail)entry.appendChild(createElement("p","",detail));
+  container.appendChild(entry);
+ });
 }
-
-function timeToMinutes(value) {
-  const match = String(value || "").match(/^(\d{1,2}):(\d{2})$/);
-  if (!match) return null;
-  const h = Number(match[1]), m = Number(match[2]);
-  if (h > 23 || m > 59) return null;
-  return h * 60 + m;
+function renderNews(){
+ const container=$("newsContent");
+ const news=getOtherData().news;
+ container.replaceChildren();
+ if(!news.length){
+  container.appendChild(createElement("p","","Retrouvez ici les actualités et les évolutions du réseau."));
+  return;
+ }
+ news.forEach(item=>{
+  const entry=createElement("div","news-entry");
+  entry.appendChild(createElement("strong","",item.title||"Nouveauté"));
+  entry.appendChild(createElement("p","",item.text||item.description||""));
+  container.appendChild(entry);
+ });
 }
-
-function getStopName(stopId) {
-  const stop = getOtherData().stops.find(s => String(s.id) === String(stopId));
-  return stop ? stop.name : "Arrêt";
-}
-
-function getLineSchedules(line) {
-  const id = String(line.id ?? "").trim();
-  const number = normalizeSearch(getLineNumber(line));
-  const name = normalizeSearch(getLineName(line));
-
-  return getSchedules().filter(schedule => {
-    const scheduleLineId = String(schedule.lineId ?? schedule.line_id ?? "").trim();
-    const scheduleLineNumber = normalizeSearch(
-      schedule.lineNumber ?? schedule.line_number ?? schedule.number ?? schedule.line ?? ""
-    );
-
-    // Priorité à l'identifiant commun créé par l'administration.
-    if (id && scheduleLineId && scheduleLineId === id) return true;
-
-    // Compatibilité avec les anciennes données qui associaient les horaires au numéro.
-    if (scheduleLineId && normalizeSearch(scheduleLineId) === number) return true;
-    if (scheduleLineNumber && (scheduleLineNumber === number || scheduleLineNumber === name)) return true;
-
-    // Si la ligne n'a pas d'identifiant, on accepte le numéro comme identifiant historique.
-    return !id && scheduleLineId && normalizeSearch(scheduleLineId) === number;
+function renderStopOptions(){
+ const stops=getOtherData().stops;
+ const names=[...new Set(stops.map(s=>s.name))];
+ const oldDep=elements.departure.value;
+ const oldArr=elements.arrival.value;
+ [elements.departure,elements.arrival].forEach(select=>{
+  select.replaceChildren();
+  const placeholder=document.createElement("option");
+  placeholder.value="";
+  placeholder.textContent="Choisir un arrêt...";
+  select.appendChild(placeholder);
+  names.forEach(name=>{
+   const option=document.createElement("option");
+   option.value=name;
+   option.textContent=name;
+   select.appendChild(option);
   });
+ });
+ if(names.includes(oldDep))elements.departure.value=oldDep;
+ if(names.includes(oldArr))elements.arrival.value=oldArr;
+}
+function refreshPublicPage(){
+ renderLines();
+ renderFavorites();
+ renderTraffic();
+ renderStops();
+ renderNews();
+ renderStopOptions();
 }
 
-function getLineRoutes(line, direction) {
-  const id = String(line.id ?? "").trim();
-  const number = normalizeSearch(getLineNumber(line));
-  return getRoutes().filter(route => {
-    const routeLineId = String(route.lineId ?? route.line_id ?? "").trim();
-    const routeLineNumber = normalizeSearch(route.lineNumber ?? route.line_number ?? route.number ?? "");
-    const sameLine = (id && routeLineId === id) ||
-      (routeLineId && normalizeSearch(routeLineId) === number) ||
-      (routeLineNumber && routeLineNumber === number) ||
-      (!id && routeLineId && normalizeSearch(routeLineId) === number);
-    const routeDirection = normalizeSearch(route.direction ?? route.sens ?? "");
-    const wanted = normalizeSearch(direction);
-    return sameLine && (!routeDirection || routeDirection.includes(wanted));
+/* Recherche itinéraire / horaires */
+function setMode(mode){
+ searchMode=mode;
+ const route=mode==="route";
+ elements.routeTab.classList.toggle("active",route);
+ elements.timeTab.classList.toggle("active",!route);
+ elements.departureField.hidden=!route;
+ elements.arrivalField.hidden=!route;
+ elements.departure.required=route;
+ elements.arrival.required=route;
+ elements.timetableSearchField.hidden=route;
+ elements.searchButton.textContent=route?"Rechercher un itinéraire":"Rechercher les horaires";
+ elements.feedback.style.display="none";
+ if(route){
+  elements.timetableResults.classList.remove("visible");
+  elements.timetableResults.replaceChildren();
+ }else if(elements.timetableSearch.value.trim()){
+  searchTimetables(elements.timetableSearch.value);
+ }
+}
+elements.routeTab.addEventListener("click",()=>setMode("route"));
+elements.timeTab.addEventListener("click",()=>setMode("time"));
+
+/* Calendriers et horaires */
+function easterSunday(year){
+ const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4;
+ const f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3);
+ const h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4;
+ const l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
+ const month=Math.floor((h+l-7*m+114)/31);
+ const day=((h+l-7*m+114)%31)+1;
+ return new Date(year,month-1,day);
+}
+function dateKey(date){
+ return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+}
+function getFrenchHoliday(date=new Date()){
+ const fixed=["01-01","05-01","05-08","07-14","08-15","11-01","11-11","12-25"];
+ if(fixed.includes(dateKey(date).slice(5)))return true;
+ const easter=easterSunday(date.getFullYear());
+ return [1,39,50].some(offset=>{
+  const d=new Date(easter.getFullYear(),easter.getMonth(),easter.getDate()+offset);
+  return dateKey(d)===dateKey(date);
+ });
+}
+function detectCalendar(date=new Date()){
+ if(getFrenchHoliday(date)||date.getDay()===0)return "sunday-holiday";
+ if(date.getDay()===6)return "saturday";
+ return "weekdays";
+}
+function normalizeDay(day){return normalizeSearch(day);}
+function inferServiceType(item){
+ if(item.serviceType&&CALENDAR_LABELS[item.serviceType])return item.serviceType;
+ const days=Array.isArray(item.days)?item.days.map(normalizeDay):[];
+ if(days.length&&days.every(d=>["lundi","mardi","mercredi","jeudi","vendredi"].includes(d)))return "weekdays";
+ if(days.length&&days.every(d=>d==="samedi"))return "saturday";
+ if(days.length&&days.every(d=>d==="dimanche"))return "sunday-holiday";
+ return "";
+}
+function minutesToTime(total){
+ const n=((total%1440)+1440)%1440;
+ return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+}
+function timeToMinutes(value){
+ const m=String(value||"").match(/^(\d{1,2}):(\d{2})$/);
+ if(!m)return null;
+ const h=Number(m[1]),min=Number(m[2]);
+ if(h>23||min>59)return null;
+ return h*60+min;
+}
+function getLineSchedules(line){
+ const id=String(line.id??"").trim();
+ const number=normalizeSearch(getLineNumber(line));
+ const name=normalizeSearch(getLineName(line));
+ return getSchedules().filter(s=>{
+  const sid=String(s.lineId??s.line_id??"").trim();
+  const sn=normalizeSearch(s.lineNumber??s.line_number??s.number??s.line??"");
+  if(id&&sid&&sid===id)return true;
+  if(sid&&normalizeSearch(sid)===number)return true;
+  return !!sn&&(sn===number||sn===name);
+ });
+}
+function getLineRoutes(line,direction){
+ const id=String(line.id??"").trim();
+ const number=normalizeSearch(getLineNumber(line));
+ return getRoutes().filter(r=>{
+  const rid=String(r.lineId??r.line_id??"").trim();
+  const rn=normalizeSearch(r.lineNumber??r.line_number??r.number??"");
+  const same=(id&&rid===id)||(rid&&normalizeSearch(rid)===number)||(rn&&rn===number);
+  const dir=normalizeSearch(r.direction??r.sens??"");
+  return same&&(!dir||dir.includes(normalizeSearch(direction)));
+ });
+}
+function getAvailableCalendars(line,direction){
+ const records=getLineSchedules(line).filter(s=>{
+  const dir=normalizeSearch(s.direction??s.sens??"");
+  return !dir||dir.includes(normalizeSearch(direction));
+ });
+ const found=[...new Set(records.map(inferServiceType).filter(Boolean))];
+ return found.length?found:["weekdays","saturday","sunday-holiday"];
+}
+function getPreferredCalendar(line,direction){
+ const available=getAvailableCalendars(line,direction);
+ const today=detectCalendar();
+ return available.includes(today)?today:available[0];
+}
+function buildTrips(line,direction,calendar){
+ const records=getLineSchedules(line).filter(s=>{
+  const dir=normalizeSearch(s.direction||"");
+  const sameDirection=!dir||dir.includes(normalizeSearch(direction));
+  const service=inferServiceType(s);
+  return sameDirection&&(!service||service===calendar);
+ });
+ const groups=new Map();
+ records.forEach((record,index)=>{
+  if(timeToMinutes(record.time)===null)return;
+  const key=String(record.tripId||record.trip_id||"manual-"+index);
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(record);
+ });
+ const trips=[];
+ groups.forEach((items,key)=>{
+  const byStop=new Map();
+  items.forEach(item=>{
+   const id=String(item.stopId??item.stop_id??"");
+   if(id)byStop.set(id,String(item.time));
   });
+  const first=Math.min(...items.map(x=>timeToMinutes(x.time)).filter(x=>x!==null));
+  trips.push({id:key,byStop,first});
+ });
+ return trips.sort((a,b)=>a.first-b.first);
+}
+function getStopOrder(line,direction,trips){
+ const routes=getLineRoutes(line,direction);
+ const route=routes[0];
+ if(route&&Array.isArray(route.stopIds)&&route.stopIds.length)return route.stopIds.map(String);
+ const ids=[];
+ trips.forEach(trip=>trip.byStop.forEach((v,k)=>{if(!ids.includes(k))ids.push(k);}));
+ return ids;
+}
+function getStopName(id){
+ const stop=getOtherData().stops.find(s=>String(s.id)===String(id));
+ return stop?stop.name:"Arrêt";
 }
 
-function getOrderedStopIds(line, direction, routeId) {
-  const route = getRoutes().find(r => String(r.id) === String(routeId));
-  if (route && Array.isArray(route.stopIds) && route.stopIds.length) return route.stopIds.map(String);
+/* Schéma SVG dynamique */
+function renderLineMap(line,stopIds,container){
+ container.replaceChildren();
+ if(!stopIds.length){
+  container.appendChild(createElement("div","map-empty","Aucun arrêt n'est associé au parcours de cette ligne. Vérifie le parcours dans l'administration."));
+  return;
+ }
 
-  const routes = getLineRoutes(line,direction);
-  const chosen = routes.find(r => normalizeSearch(r.direction || "").includes(normalizeSearch(direction))) || routes[0];
-  if (chosen && Array.isArray(chosen.stopIds) && chosen.stopIds.length) return chosen.stopIds.map(String);
+ const stops=getOtherData().stops;
+ const width=560;
+ const height=Math.max(270,stopIds.length*72+55);
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ svg.setAttribute("viewBox","0 0 "+width+" "+height);
+ svg.setAttribute("role","img");
+ svg.setAttribute("aria-label","Schéma du parcours "+getLineName(line));
 
-  const records = getLineSchedules(line).filter(s =>
-    !s.direction || normalizeSearch(s.direction).includes(normalizeSearch(direction))
-  );
+ const color=getLineColor(line);
+ const points=stopIds.map((id,index)=>{
+  const stop=stops.find(s=>String(s.id)===String(id));
+  const x=stop&&stop.mapX!==null?Math.max(35,Math.min(525,stop.mapX*5.6)):105+(index%2)*75;
+  const y=stop&&stop.mapY!==null?Math.max(35,Math.min(height-35,stop.mapY*(height/100))):35+index*72;
+  return {x,y,id,name:stop?stop.name:"Arrêt"};
+ });
 
-  const ids = [];
-  records.forEach(s => {
-    const key = String(s.stopId ?? s.stop_id ?? "");
-    if (key && !ids.includes(key)) ids.push(key);
-  });
-  return ids;
+ // Trait du parcours
+ const path=document.createElementNS("http://www.w3.org/2000/svg","polyline");
+ path.setAttribute("points",points.map(p=>p.x+","+p.y).join(" "));
+ path.setAttribute("class","map-line");
+ path.setAttribute("stroke",color);
+ svg.appendChild(path);
+
+ points.forEach((p,index)=>{
+  const circle=document.createElementNS("http://www.w3.org/2000/svg","circle");
+  circle.setAttribute("cx",p.x);
+  circle.setAttribute("cy",p.y);
+  circle.setAttribute("r",index===0||index===points.length-1?10:8);
+  circle.setAttribute("class","map-node");
+  circle.setAttribute("stroke",color);
+  svg.appendChild(circle);
+
+  const label=document.createElementNS("http://www.w3.org/2000/svg","text");
+  label.setAttribute("x",p.x+18);
+  label.setAttribute("y",p.y+4);
+  label.setAttribute("class","map-stop-label");
+  label.textContent=p.name;
+  svg.appendChild(label);
+
+  const number=document.createElementNS("http://www.w3.org/2000/svg","text");
+  number.setAttribute("x",p.x-4);
+  number.setAttribute("y",p.y+4);
+  number.setAttribute("font-size","10");
+  number.setAttribute("font-weight","bold");
+  number.setAttribute("fill",color);
+  number.textContent=String(index+1);
+  svg.appendChild(number);
+ });
+ container.appendChild(svg);
+
+ const legend=createElement("div","map-legend");
+ const item=createElement("span");
+ const dot=document.createElement("i");
+ dot.style.backgroundColor=color;
+ item.append(dot,document.createTextNode(getLineNumber(line)+" · "+getLineName(line)));
+ legend.appendChild(item);
+ container.appendChild(legend);
 }
 
-function buildTrips(line, direction, serviceType) {
-  const records = getLineSchedules(line).filter(s => {
-    const dir = normalizeSearch(s.direction || "");
-    const matchesDirection = !dir || dir.includes(normalizeSearch(direction));
-    const service = inferServiceType(s);
-    const matchesService = !serviceType || !service || service === serviceType;
-    return matchesDirection && matchesService;
+/* Ouverture de la fiche horaires et carte */
+function openLineTimetable(line,card){
+ const existing=card.querySelector(".schedule-panel");
+ if(existing&&existing.classList.contains("visible")){
+  existing.classList.remove("visible");
+  existing.replaceChildren();
+  return;
+ }
+ document.querySelectorAll(".schedule-panel.visible").forEach(panel=>{
+  panel.classList.remove("visible");
+  panel.replaceChildren();
+ });
+
+ const panel=createElement("div","schedule-panel visible");
+ panel.dataset.lineKey=getLineKey(line);
+ panel.dataset.selectedTripIndex="0";
+ panel.dataset.manualPassageSelection="false";
+
+ panel.appendChild(createElement("h3","","Horaires et parcours — "+getLineName(line)));
+
+ const toolbar=createElement("div","schedule-toolbar");
+ const directionBox=createElement("div","");
+ const calendarSelect=document.createElement("select");
+ calendarSelect.setAttribute("aria-label","Type de journée");
+
+ function fillCalendars(){
+  calendarSelect.replaceChildren();
+  getAvailableCalendars(line,activeDirection).forEach(type=>{
+   const option=document.createElement("option");
+   option.value=type;
+   option.textContent=CALENDAR_LABELS[type]||type;
+   calendarSelect.appendChild(option);
   });
-
-  const groups = new Map();
-
-  records.forEach((record,index) => {
-    const time = String(record.time || "");
-    if (timeToMinutes(time) === null) return;
-    const tripKey = record.tripId || record.trip_id || (
-      record.generatedBy ? "generated-" + (record.routeId || "") + "-" + direction + "-" + index :
-      "manual-" + index
-    );
-
-    if (!groups.has(String(tripKey))) groups.set(String(tripKey),[]);
-    groups.get(String(tripKey)).push(record);
+  calendarSelect.value=getPreferredCalendar(line,activeDirection);
+ }
+ ["Aller","Retour"].forEach(direction=>{
+  const button=createElement("button",direction===activeDirection?"active":"",direction);
+  button.type="button";
+  button.addEventListener("click",()=>{
+   activeDirection=direction;
+   directionBox.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.textContent===direction));
+   panel.dataset.manualPassageSelection="false";
+   panel.dataset.selectedTripIndex="0";
+   fillCalendars();
+   renderLineTimetable(line,panel,calendarSelect.value);
   });
-
-  const trips = [];
-  groups.forEach((items,key) => {
-    const byStop = new Map();
-    items.forEach(item => {
-      const stopId = String(item.stopId ?? item.stop_id ?? "");
-      if (stopId) byStop.set(stopId,String(item.time));
-    });
-    trips.push({id:key,byStop,first:Math.min(...items.map(x => timeToMinutes(x.time)).filter(x => x !== null))});
-  });
-
-  return trips.sort((a,b) => a.first - b.first);
-}
-
-function getAvailableCalendars(line,direction) {
-  const records = getLineSchedules(line).filter(schedule => {
-    const dir = normalizeSearch(schedule.direction ?? schedule.sens ?? "");
-    return !dir || dir.includes(normalizeSearch(direction));
-  });
-
-  const found = [...new Set(records.map(inferServiceType).filter(Boolean))];
-  if (found.length) return found;
-
-  // Les anciens horaires sans calendrier explicite restent consultables.
-  // S'il n'y a aucun horaire, on laisse les trois choix disponibles.
-  return ["weekdays","saturday","sunday-holiday"];
-}
-
-function getPreferredCalendar(line,direction,date = new Date()) {
-  const available = getAvailableCalendars(line,direction);
-  const detected = detectCalendar(date);
-  return available.includes(detected) ? detected : (available[0] || detected);
-}
-
-function getStopOrder(line,direction,serviceType,trips) {
-  const routeCandidates = getLineRoutes(line,direction);
-  const route = routeCandidates.find(r => normalizeSearch(r.direction || "").includes(normalizeSearch(direction))) || routeCandidates[0];
-  let ids = route && Array.isArray(route.stopIds) ? route.stopIds.map(String) : [];
-
-  if (!ids.length) {
-    const encountered = new Set();
-    trips.forEach(trip => trip.byStop.forEach((v,k) => encountered.add(k)));
-    ids = [...encountered];
-  }
-  return ids;
-}
-
-function openLineTimetable(line,card) {
-  const existing = card.querySelector(".schedule-panel");
-  if (existing && existing.classList.contains("visible")) {
-    existing.classList.remove("visible");
-    existing.replaceChildren();
-    return;
-  }
-
-  document.querySelectorAll(".schedule-panel.visible").forEach(panel => {
-    panel.classList.remove("visible");
-    panel.replaceChildren();
-  });
-
-  const panel = createElement("div","schedule-panel visible");
-  const heading = createElement("h3","", "Horaires — " + getLineName(line));
-  panel.appendChild(heading);
-
-  const toolbar = createElement("div","schedule-toolbar");
-  const directionBox = createElement("div","schedule-direction");
-
-  ["Aller","Retour"].forEach(direction => {
-    const button = createElement("button",direction === activeDirection ? "active" : "",direction);
-    button.type = "button";
-    button.addEventListener("click",() => {
-      activeDirection = direction;
-      panel.dataset.manualPassageSelection = "false";
-      panel.removeAttribute("data-selected-trip-index");
-
-      // Le calendrier proposé est recalculé selon la direction choisie.
-      const available = getAvailableCalendars(line,direction);
-      calendarSelect.replaceChildren();
-      available.forEach(type => {
-        const option = document.createElement("option");
-        option.value = type;
-        option.textContent = CALENDAR_LABELS[type] || (type === "custom" ? "Jours configurés" : type);
-        calendarSelect.appendChild(option);
-      });
-      calendarSelect.value = getPreferredCalendar(line,direction,new Date());
-      renderLineTimetable(line,panel,calendarSelect.value);
-    });
-    directionBox.appendChild(button);
-  });
-
-  const calendarSelect = document.createElement("select");
-  calendarSelect.setAttribute("aria-label","Type de journée");
-  const options = getAvailableCalendars(line,activeDirection);
-  options.forEach(type => {
-    const option = document.createElement("option");
-    option.value = type;
-    option.textContent = CALENDAR_LABELS[type] || (type === "custom" ? "Jours configurés" : type);
-    calendarSelect.appendChild(option);
-  });
-
-  // Si le calendrier du jour n'existe pas pour cette ligne, on sélectionne
-  // automatiquement le premier calendrier réellement disponible.
-  calendarSelect.value = getPreferredCalendar(line,activeDirection,new Date());
-  calendarSelect.addEventListener("change",() => {
-    panel.dataset.autoCalendar = "false";
-    panel.dataset.manualPassageSelection = "false";
-    panel.removeAttribute("data-selected-trip-index");
-    renderLineTimetable(line,panel,calendarSelect.value);
-  });
-
-  toolbar.append(directionBox,calendarSelect);
-  panel.appendChild(toolbar);
-  panel.dataset.lineKey = getLineKey(line);
-  panel.dataset.autoCalendar = "true";
-  card.appendChild(panel);
+  directionBox.appendChild(button);
+ });
+ fillCalendars();
+ calendarSelect.addEventListener("change",()=>{
+  panel.dataset.manualPassageSelection="false";
+  panel.dataset.selectedTripIndex="0";
   renderLineTimetable(line,panel,calendarSelect.value);
+ });
+ toolbar.append(directionBox,calendarSelect);
+ panel.appendChild(toolbar);
+ card.appendChild(panel);
+ renderLineTimetable(line,panel,calendarSelect.value);
 }
 
-function renderLineTimetable(line,panel,chosenCalendar) {
-  const oldToolbar = panel.querySelector(".schedule-toolbar");
-  if (!oldToolbar) return;
+function renderLineTimetable(line,panel,calendar){
+ const old=panel.querySelector(".schedule-layout");
+ const oldNav=panel.querySelector(".passage-navigation");
+ const oldInfo=panel.querySelector(".schedule-info");
+ if(old)old.remove();
+ if(oldNav)oldNav.remove();
+ if(oldInfo)oldInfo.remove();
 
-  const select = oldToolbar.querySelector("select");
-  const calendar = chosenCalendar || (select && select.value) || getPreferredCalendar(line,activeDirection);
-  const direction = activeDirection;
+ const trips=buildTrips(line,activeDirection,calendar);
+ const stopIds=getStopOrder(line,activeDirection,trips);
+ const now=new Date();
+ const nowMinutes=now.getHours()*60+now.getMinutes();
 
-  oldToolbar.querySelectorAll(".schedule-direction button").forEach(button => {
-    button.classList.toggle("active",button.textContent === direction);
-  });
+ let selected=Number(panel.dataset.selectedTripIndex||0);
+ if(panel.dataset.manualPassageSelection!=="true"){
+  selected=trips.findIndex(t=>t.first>=nowMinutes);
+  if(selected<0)selected=Math.max(0,trips.length-1);
+ }
+ selected=Math.max(0,Math.min(selected,Math.max(0,trips.length-1)));
+ panel.dataset.selectedTripIndex=String(selected);
 
-  ["schedule-table-wrap","schedule-scrollbar","schedule-info","passage-navigation"].forEach(selector => {
-    const old = panel.querySelector("." + selector);
-    if (old) old.remove();
-  });
+ const nav=createElement("div","passage-navigation");
+ const previous=createElement("button","","← Passage précédent");
+ previous.type="button";
+ previous.disabled=!trips.length||selected===0;
+ previous.addEventListener("click",()=>{
+  panel.dataset.selectedTripIndex=String(Math.max(0,selected-1));
+  panel.dataset.manualPassageSelection="true";
+  renderLineTimetable(line,panel,calendar);
+ });
+ const label=createElement("span","passage-current",trips.length?
+  "Passage "+(selected+1)+" / "+trips.length+" · "+minutesToTime(trips[selected].first):
+  "Aucun passage disponible");
+ const next=createElement("button","","Passage suivant →");
+ next.type="button";
+ next.disabled=!trips.length||selected>=trips.length-1;
+ next.addEventListener("click",()=>{
+  panel.dataset.selectedTripIndex=String(Math.min(trips.length-1,selected+1));
+  panel.dataset.manualPassageSelection="true";
+  renderLineTimetable(line,panel,calendar);
+ });
+ nav.append(previous,label,next);
+ panel.appendChild(nav);
 
-  const trips = buildTrips(line,direction,calendar);
-  const stopIds = getStopOrder(line,direction,calendar,trips);
-  const now = new Date();
-  const currentMinutes = now.getHours() * 60 + now.getMinutes();
-  let selectedIndex = 0;
+ const layout=createElement("div","schedule-layout");
+ const scheduleSide=createElement("div","schedule-side");
+ scheduleSide.appendChild(createElement("h4","","Horaires des passages"));
+ const mapSide=createElement("div","map-side");
+ mapSide.appendChild(createElement("h4","","Schéma du parcours"));
 
-  if (trips.length) {
-    const isManual = panel.dataset.manualPassageSelection === "true";
-    selectedIndex = Number(panel.dataset.selectedTripIndex);
-
-    if (!isManual || !Number.isInteger(selectedIndex)) {
-      selectedIndex = trips.findIndex(trip => Number.isFinite(trip.first) && trip.first >= currentMinutes);
-      if (selectedIndex < 0) selectedIndex = Math.max(0,trips.length - 1);
-      panel.dataset.manualPassageSelection = "false";
-    } else {
-      selectedIndex = Math.max(0,Math.min(selectedIndex,trips.length - 1));
-    }
-    panel.dataset.selectedTripIndex = String(selectedIndex);
-  } else {
-    panel.dataset.selectedTripIndex = "0";
-  }
-
-  // La barre de navigation reste visible même si aucun horaire n'est disponible.
-  // Les boutons sont alors désactivés : aucun passage fictif n'est créé.
-  const navigation = createElement("div","passage-navigation");
-  const previousButton = createElement("button","","← Passage précédent");
-  previousButton.type = "button";
-  previousButton.disabled = !trips.length || selectedIndex <= 0;
-  previousButton.addEventListener("click",() => {
-    if (!trips.length) return;
-    panel.dataset.selectedTripIndex = String(Math.max(0,Number(panel.dataset.selectedTripIndex) - 1));
-    panel.dataset.manualPassageSelection = "true";
-    renderLineTimetable(line,panel,select.value);
-  });
-
-  const currentLabel = trips.length
-    ? createElement("span","passage-current", "Passage " + (selectedIndex + 1) + " / " + trips.length + " · " + minutesToTime(trips[selectedIndex].first))
-    : createElement("span","passage-current","Aucun passage disponible");
-
-  const nextButton = createElement("button","","Passage suivant →");
-  nextButton.type = "button";
-  nextButton.disabled = !trips.length || selectedIndex >= trips.length - 1;
-  nextButton.addEventListener("click",() => {
-    if (!trips.length) return;
-    panel.dataset.selectedTripIndex = String(Math.min(trips.length - 1,Number(panel.dataset.selectedTripIndex) + 1));
-    panel.dataset.manualPassageSelection = "true";
-    renderLineTimetable(line,panel,select.value);
-  });
-
-  navigation.append(previousButton,currentLabel,nextButton);
-  panel.appendChild(navigation);
-
-  if (!trips.length) {
-    panel.appendChild(createElement("p","schedule-info","Aucun horaire n'est enregistré pour cette direction et ce type de journée. Tu peux essayer l'autre direction ou un autre type de journée."));
-    return;
-  }
-
-  if (!stopIds.length) {
-    panel.appendChild(createElement("p","schedule-info","Les horaires existent, mais aucun arrêt n'est associé à cette ligne. Vérifie les arrêts et le parcours dans l'Administration."));
-    return;
-  }
-
-  const tableWrap = createElement("div","schedule-table-wrap");
-  const table = createElement("table","schedule-table");
-  const thead = document.createElement("thead");
-  const header = document.createElement("tr");
+ if(!trips.length){
+  scheduleSide.appendChild(createElement("div","timetable-empty","Aucun horaire n'est enregistré pour cette direction et ce type de journée."));
+ }else if(!stopIds.length){
+  scheduleSide.appendChild(createElement("div","timetable-empty","Les horaires existent, mais aucun arrêt n'est associé à cette ligne."));
+ }else{
+  const wrap=createElement("div","schedule-table-wrap");
+  const table=createElement("table","schedule-table");
+  const thead=document.createElement("thead");
+  const header=document.createElement("tr");
   header.appendChild(createElement("th","","Arrêt"));
-
-  trips.forEach((trip,index) => {
-    const heading = createElement("th","", "Départ " + (index + 1));
-    if (index === selectedIndex) heading.classList.add("selected-passage");
-    header.appendChild(heading);
+  trips.forEach((trip,index)=>{
+   const th=createElement("th","", "Départ "+(index+1));
+   if(index===selected)th.classList.add("selected-passage");
+   header.appendChild(th);
   });
-
   thead.appendChild(header);
   table.appendChild(thead);
 
-  const tbody = document.createElement("tbody");
-  stopIds.forEach(stopId => {
-    const row = document.createElement("tr");
-    row.appendChild(createElement("td","",getStopName(stopId)));
-
-    trips.forEach((trip,index) => {
-      const time = trip.byStop.get(String(stopId)) || "—";
-      const cell = createElement("td","",time);
-      if (index === selectedIndex) cell.classList.add("selected-passage");
-      row.appendChild(cell);
-    });
-
-    tbody.appendChild(row);
+  const tbody=document.createElement("tbody");
+  stopIds.forEach(stopId=>{
+   const row=document.createElement("tr");
+   row.appendChild(createElement("td","",getStopName(stopId)));
+   trips.forEach((trip,index)=>{
+    const cell=createElement("td","",trip.byStop.get(String(stopId))||"—");
+    if(index===selected)cell.classList.add("selected-passage");
+    row.appendChild(cell);
+   });
+   tbody.appendChild(row);
   });
-
   table.appendChild(tbody);
-  tableWrap.appendChild(table);
-  panel.appendChild(tableWrap);
+  wrap.appendChild(table);
+  scheduleSide.appendChild(wrap);
+ }
 
-  // Barre de défilement bleue dédiée, synchronisée avec le tableau.
-  const horizontalBar = createElement("div","schedule-scrollbar");
-  horizontalBar.setAttribute("role","scrollbar");
-  horizontalBar.setAttribute("aria-label","Faire défiler les horaires horizontalement");
-  horizontalBar.setAttribute("aria-orientation","horizontal");
-  horizontalBar.tabIndex = 0;
-  const horizontalInner = createElement("div","schedule-scrollbar-inner");
-  horizontalBar.appendChild(horizontalInner);
-  panel.appendChild(horizontalBar);
+ const map=createElement("div","network-map");
+ renderLineMap(line,stopIds,map);
+ mapSide.appendChild(map);
 
-  const updateScrollbarWidth = () => {
-    horizontalInner.style.width = Math.max(table.scrollWidth,tableWrap.clientWidth,900) + "px";
-    horizontalBar.scrollLeft = tableWrap.scrollLeft;
-  };
-  updateScrollbarWidth();
-  tableWrap.addEventListener("scroll",() => {
-    if (horizontalBar.scrollLeft !== tableWrap.scrollLeft) horizontalBar.scrollLeft = tableWrap.scrollLeft;
-  },{passive:true});
-  horizontalBar.addEventListener("scroll",() => {
-    if (tableWrap.scrollLeft !== horizontalBar.scrollLeft) tableWrap.scrollLeft = horizontalBar.scrollLeft;
-  },{passive:true});
-  if (typeof ResizeObserver !== "undefined") {
-    const resizeObserver = new ResizeObserver(updateScrollbarWidth);
-    resizeObserver.observe(tableWrap);
-  }
+ layout.append(scheduleSide,mapSide);
+ panel.appendChild(layout);
 
-  const calendarLabel = CALENDAR_LABELS[calendar] || "Jours configurés";
-  const holidayName = getFrenchHoliday(now);
-  const detectedText = holidayName
-    ? "Détection automatique : " + holidayName + "."
-    : "Détection automatique selon le jour de la semaine.";
-  panel.appendChild(createElement(
-    "p",
-    "schedule-info",
-    direction + " · " + calendarLabel + " · " + detectedText +
-    " Le passage sélectionné est surligné en jaune."
-  ));
+ panel.appendChild(createElement("p","schedule-info",
+  activeDirection+" · "+(CALENDAR_LABELS[calendar]||"Jours configurés")+
+  " · Le passage sélectionné est surligné en jaune."
+ ));
 }
 
-/* Recherche de lignes et d'arrêts dans l'onglet Horaires */
-function searchTimetables(query) {
-  const term = normalizeSearch(query);
-  const container = elements.timetableResults;
-  container.replaceChildren();
-  container.classList.add("visible");
-
-  if (!term) {
-    container.appendChild(createElement("div","timetable-empty","Saisissez un numéro de ligne ou le nom d'un arrêt pour lancer la recherche."));
-    return;
-  }
-
-  const lines = getLines();
-  const stops = getOtherData().stops;
-
-  const matchingLines = lines.filter(line => {
-    const text = [getLineNumber(line),getLineName(line),getLineStart(line),getLineEnd(line),line.type,line.description].filter(Boolean).join(" ");
-    return normalizeSearch(text).includes(term);
-  });
-
-  const matchingStops = stops.filter(stop => {
-    const text = [stop.name,stop.place,stop.description].filter(Boolean).join(" ");
-    return normalizeSearch(text).includes(term);
-  });
-
-  if (!matchingLines.length && !matchingStops.length) {
-    container.appendChild(createElement("div","timetable-empty","Aucune ligne ou aucun arrêt ne correspond à « " + query + " »."));
-    return;
-  }
-
-  if (matchingLines.length) {
-    container.appendChild(createElement("h3","","Lignes trouvées"));
-    matchingLines.forEach(line => {
-      const result = createElement("div","timetable-result");
-      const badge = createElement("span","line-badge",getLineNumber(line));
-      badge.style.backgroundColor = getLineColor(line);
-      const details = createElement("div","timetable-result-main");
-      const open = createElement("button","line-open-button",getLineName(line));
-      open.type = "button";
-      open.addEventListener("click",() => {
-        document.getElementById("lignes").scrollIntoView({behavior:"smooth"});
-        const cards = [...document.querySelectorAll("#linesContent .line-card")];
-        const target = cards.find(card => card.textContent.includes(getLineName(line)));
-        if (target) {
-          openLineTimetable(line,target);
-          setTimeout(() => target.scrollIntoView({behavior:"smooth",block:"center"}),100);
-        }
-      });
-      details.appendChild(open);
-      const route = [getLineStart(line),getLineEnd(line)].filter(Boolean).join(" → ");
-      details.appendChild(createElement("p","",route || "Ligne du réseau"));
-      result.append(badge,details);
-      container.appendChild(result);
-    });
-  }
-
-  if (matchingStops.length) {
-    container.appendChild(createElement("h3","","Arrêts trouvés"));
-    matchingStops.forEach(stop => {
-      const result = createElement("div","timetable-result");
-      const details = createElement("div","timetable-result-main");
-      details.appendChild(createElement("strong","",stop.name));
-      details.appendChild(createElement("p","",[stop.place,stop.description].filter(Boolean).join(" · ") || "Arrêt du réseau"));
-      result.appendChild(details);
-      container.appendChild(result);
-    });
-  }
-}
-
-elements.timetableSearch.addEventListener("input",() => {
-  if (searchMode === "time") searchTimetables(elements.timetableSearch.value);
-});
-
-document.querySelectorAll(".timetable-example").forEach(button => {
-  button.addEventListener("click",() => {
-    elements.timetableSearch.value = button.dataset.search || "";
-    searchTimetables(elements.timetableSearch.value);
-  });
-});
-
-elements.journeyForm.addEventListener("submit",event => {
-  event.preventDefault();
-
-  if (searchMode === "time") {
-    searchTimetables(elements.timetableSearch.value);
-    return;
-  }
-
-  const departure = elements.departure.value;
-  const destination = elements.arrival.value;
-
-  if (!departure || !destination) {
-    elements.feedback.textContent = "Sélectionnez un arrêt de départ et un arrêt d'arrivée.";
-  } else if (departure === destination) {
-    elements.feedback.textContent = "Choisissez deux arrêts différents.";
-  } else {
-    elements.feedback.textContent =
-      "Recherche demandée : " + departure + " → " + destination +
-      ". Le calcul des trajets sera connecté aux itinéraires dans une prochaine étape.";
-  }
-
-  elements.feedback.style.display = "block";
-});
-
-/* Synchronisation quand l'administration modifie les données dans le même navigateur */
-window.addEventListener("storage",event => {
-  if (event.key === DATA_KEY || event.key === LEGACY_DATA_KEY ||
-      event.key === LEGACY_LINES_KEY || event.key === LEGACY_STOPS_KEY ||
-      event.key === FAVORITES_KEY) {
-    refreshPublicPage();
-  }
-});
-
-window.addEventListener("focus",refreshPublicPage);
-document.addEventListener("visibilitychange",() => {
-  if (!document.hidden) refreshPublicPage();
-});
-
-/* Actualise l'heure et le calendrier détecté chaque minute, sans recharger la page. */
-function refreshOpenTimetables() {
-  const lines = getLines();
-  document.querySelectorAll(".schedule-panel.visible").forEach(panel => {
-    const line = lines.find(item => getLineKey(item) === panel.dataset.lineKey);
-    if (!line) return;
-    const select = panel.querySelector(".schedule-toolbar select");
-    if (!select) return;
-    if (panel.dataset.autoCalendar === "true") {
-      const preferred = getPreferredCalendar(line,activeDirection,new Date());
-      if ([...select.options].some(option => option.value === preferred)) {
-        select.value = preferred;
-      }
+/* Recherche des horaires */
+function searchTimetables(query){
+ const term=normalizeSearch(query);
+ const container=elements.timetableResults;
+ container.replaceChildren();
+ container.classList.add("visible");
+ if(!term){
+  container.appendChild(createElement("div","timetable-empty","Saisis un numéro de ligne ou un nom d'arrêt."));
+  return;
+ }
+ const lines=getLines().filter(line=>{
+  const text=[getLineNumber(line),getLineName(line),getLineStart(line),getLineEnd(line),line.type,line.description].join(" ");
+  return normalizeSearch(text).includes(term);
+ });
+ const stops=getOtherData().stops.filter(stop=>
+  normalizeSearch([stop.name,stop.place,stop.description].join(" ")).includes(term)
+ );
+ if(!lines.length&&!stops.length){
+  container.appendChild(createElement("div","timetable-empty","Aucun résultat pour « "+query+" »."));
+  return;
+ }
+ if(lines.length){
+  container.appendChild(createElement("h3","","Lignes trouvées"));
+  lines.forEach(line=>{
+   const result=createElement("div","timetable-result");
+   const badge=createElement("span","line-badge",getLineNumber(line));
+   badge.style.backgroundColor=getLineColor(line);
+   const details=createElement("div","timetable-result-main");
+   const open=createElement("button","line-open-button",getLineName(line));
+   open.type="button";
+   open.addEventListener("click",()=>{
+    const cards=[...document.querySelectorAll("#linesContent .line-card")];
+    const target=cards.find(card=>card.textContent.includes(getLineName(line)));
+    if(target){
+     openLineTimetable(line,target);
+     target.scrollIntoView({behavior:"smooth",block:"center"});
     }
-    renderLineTimetable(line,panel,select.value);
+   });
+   details.appendChild(open);
+   details.appendChild(createElement("p","",[getLineStart(line),getLineEnd(line)].filter(Boolean).join(" → ")));
+   result.append(badge,details);
+   container.appendChild(result);
   });
+ }
+ if(stops.length){
+  container.appendChild(createElement("h3","","Arrêts trouvés"));
+  stops.forEach(stop=>{
+   const result=createElement("div","timetable-result");
+   const details=createElement("div","timetable-result-main");
+   details.appendChild(createElement("strong","",stop.name));
+   details.appendChild(createElement("p","",[stop.place,stop.description].filter(Boolean).join(" · ")));
+   result.appendChild(details);
+   container.appendChild(result);
+  });
+ }
 }
-window.setInterval(refreshOpenTimetables,60000);
+elements.timetableSearch.addEventListener("input",()=>{
+ if(searchMode==="time")searchTimetables(elements.timetableSearch.value);
+});
+document.querySelectorAll(".timetable-example").forEach(button=>{
+ button.addEventListener("click",()=>{
+  elements.timetableSearch.value=button.dataset.search||"";
+  searchTimetables(elements.timetableSearch.value);
+ });
+});
+
+/* Recherche d'itinéraire */
+elements.journeyForm.addEventListener("submit",event=>{
+ event.preventDefault();
+ if(searchMode==="time"){
+  searchTimetables(elements.timetableSearch.value);
+  return;
+ }
+ const departure=elements.departure.value;
+ const arrival=elements.arrival.value;
+ if(!departure||!arrival){
+  elements.feedback.textContent="Sélectionne un arrêt de départ et un arrêt d'arrivée.";
+ }else if(departure===arrival){
+  elements.feedback.textContent="Choisis deux arrêts différents.";
+ }else{
+  elements.feedback.textContent="Recherche demandée : "+departure+" → "+arrival+". Le calcul automatique des itinéraires sera ajouté dans une prochaine étape.";
+ }
+ elements.feedback.style.display="block";
+});
+
+/* Carte générale : ouvre le parcours de la première ligne disponible */
+function renderMainMap(){
+ const container=$("mainNetworkMap");
+ const lines=getLines();
+ container.replaceChildren();
+ if(!lines.length){
+  container.appendChild(createElement("div","map-empty","Aucune ligne n'est encore publiée."));
+  return;
+ }
+ const line=lines[0];
+ const route=getLineRoutes(line,"Aller")[0];
+ const stopIds=route&&Array.isArray(route.stopIds)?route.stopIds.map(String):[];
+ renderLineMap(line,stopIds,container);
+}
+
+/* Actualisation des données de l'administration */
+function refreshPublicPage(){
+ renderLines();
+ renderFavorites();
+ renderTraffic();
+ renderStops();
+ renderNews();
+ renderStopOptions();
+ renderMainMap();
+}
+window.addEventListener("storage",event=>{
+ if([DATA_KEY,LEGACY_DATA_KEY,LEGACY_LINES_KEY,LEGACY_STOPS_KEY,FAVORITES_KEY].includes(event.key)){
+  refreshPublicPage();
+ }
+});
+window.addEventListener("focus",refreshPublicPage);
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden)refreshPublicPage();
+});
 
 refreshPublicPage();
 setMode("route");
 </script>
-
-
-</body></html>
+</body>
+</html>
