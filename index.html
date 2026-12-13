@@ -10,15 +10,9 @@
 
 <style>
 :root{
-  --blue:#174b91;
-  --blue-deep:#103568;
-  --blue-mid:#2868b5;
-  --yellow:#ffd84d;
-  --ink:#142b49;
-  --muted:#68788d;
-  --paper:#f4f7fb;
-  --line:#dce4ee;
-  --white:#fff;
+ --blue:#174b91;--blue-deep:#103568;--blue-mid:#2868b5;
+ --yellow:#ffd84d;--ink:#142b49;--muted:#68788d;
+ --paper:#f4f7fb;--line:#dce4ee;--white:#fff;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -99,7 +93,6 @@ main section{scroll-margin-top:20px}
 .timetable-result-main p{margin:5px 0 0;color:var(--muted);font-size:13px}
 .timetable-empty{padding:15px;background:#f8faff;color:var(--muted);border-radius:10px}
 
-/* Horaires et carte */
 .schedule-panel{display:none;margin-top:16px;padding:16px;border:1px solid #c8dcf7;border-radius:14px;background:#f8fbff;min-width:0}
 .schedule-panel.visible{display:block}
 .schedule-toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:12px 0}
@@ -121,18 +114,23 @@ main section{scroll-margin-top:20px}
 .passage-current{min-width:0;text-align:center;font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis}
 .schedule-info{color:var(--muted);font-size:12px;line-height:1.5;margin:10px 0 0}
 
-/* Schéma du réseau */
-.network-map{width:100%;min-height:280px;background:#f7faff;border:1px solid #e1e8f1;border-radius:10px;overflow:hidden}
+/* Plan général du réseau */
+.network-map{width:100%;min-height:280px;background:#f7faff;border:1px solid #e1e8f1;border-radius:12px;overflow:hidden}
 .network-map svg{display:block;width:100%;height:auto;min-height:260px}
-.map-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.map-legend span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
-.map-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.network-map.general-map{background:#fff;min-height:500px}
+.network-map.general-map svg{min-height:500px}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.map-legend span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:#f5f8fc;padding:7px 10px;border-radius:20px}
+.map-legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
 .map-empty{padding:25px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
-.map-stop-label{font-size:11px;font-weight:700;fill:#17304e}
-.map-line{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:7}
+.map-stop-label{font-size:13px;font-weight:700;fill:#17304e;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}
+.map-line{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:9}
 .map-node{fill:#fff;stroke-width:4}
 .map-direction{font-size:11px;fill:#68788d}
 .schedule-note{margin-top:12px;padding:11px 13px;border-radius:10px;background:#edf5ff;color:#173d6c;font-size:12px;line-height:1.5}
+.map-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.map-heading p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.map-count{font-size:12px;font-weight:700;color:var(--blue);background:#edf4ff;padding:8px 12px;border-radius:20px}
 
 footer{background:#0e2f5b;color:#dce8f8;padding:24px 28px}
 .footer-inner{max-width:1320px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;font-size:13px}
@@ -158,7 +156,8 @@ footer{background:#0e2f5b;color:#dce8f8;padding:24px 28px}
  .passage-navigation{gap:5px;padding:7px}
  .passage-navigation button{font-size:11px;padding:7px 8px}
  .passage-current{font-size:11px}
- .network-map svg{min-height:220px}
+ .network-map.general-map,.network-map.general-map svg{min-height:390px}
+ .map-stop-label{font-size:12px}
 }
 </style>
 </head>
@@ -238,12 +237,17 @@ footer{background:#0e2f5b;color:#dce8f8;padding:24px 28px}
  </section>
 
  <section id="carte" style="margin-top:36px">
-  <div class="section-title"><h2>Carte du réseau</h2></div>
+  <div class="section-title"><h2>Plan du réseau</h2></div>
   <div class="network-card">
-   <p>Choisis une ligne dans la liste pour afficher son parcours et ses arrêts sur le schéma.</p>
-   <div id="mainNetworkMap" class="network-map" style="margin-top:14px">
-    <div class="map-empty">Sélectionne une ligne pour afficher son parcours.</div>
+   <div class="map-heading">
+    <p>Toutes les lignes LEGO Ville Mobilités sur un seul plan, avec les stations de correspondance.</p>
+    <span class="map-count" id="mapLineCount">Chargement du réseau…</span>
    </div>
+   <div id="mainNetworkMap" class="network-map general-map">
+    <div class="map-empty">Chargement du plan du réseau…</div>
+   </div>
+   <div id="mainNetworkLegend" class="map-legend"></div>
+   <div class="schedule-note">Les stations communes à plusieurs lignes représentent les correspondances. Les positions peuvent être ajustées depuis l'administration lorsque les coordonnées des arrêts sont renseignées.</div>
   </div>
  </section>
 
@@ -284,18 +288,12 @@ const LEGACY_STOPS_KEY="legoVilleAdminStops_v1";
 
 const $=id=>document.getElementById(id);
 const elements={
- routeTab:$("routeTab"),
- timeTab:$("timeTab"),
- departureField:$("departureField"),
- arrivalField:$("arrivalField"),
+ routeTab:$("routeTab"),timeTab:$("timeTab"),
+ departureField:$("departureField"),arrivalField:$("arrivalField"),
  timetableSearchField:$("timetableSearchField"),
- timetableSearch:$("timetableSearch"),
- timetableResults:$("timetableResults"),
- searchButton:$("searchButton"),
- departure:$("departure"),
- arrival:$("arrival"),
- feedback:$("feedback"),
- journeyForm:$("journeyForm")
+ timetableSearch:$("timetableSearch"),timetableResults:$("timetableResults"),
+ searchButton:$("searchButton"),departure:$("departure"),
+ arrival:$("arrival"),feedback:$("feedback"),journeyForm:$("journeyForm")
 };
 
 let searchMode="route";
@@ -325,7 +323,6 @@ function getSharedData(){
  const legacy=readJSON(LEGACY_DATA_KEY,{});
  return legacy&&typeof legacy==="object"?legacy:{};
 }
-
 function getLines(){
  const data=getSharedData();
  const lines=Array.isArray(data.lines)?data.lines:readJSON(LEGACY_LINES_KEY,[]);
@@ -342,6 +339,9 @@ function getRoutes(){
 function normalizeSearch(value){
  return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 }
+function validCoordinate(value){
+ return value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value));
+}
 function normalizeStop(stop){
  if(!stop||typeof stop!=="object")return null;
  const name=String(stop.name??stop.nom??"").trim();
@@ -351,8 +351,8 @@ function normalizeStop(stop){
   name,
   place:String(stop.place??stop.secteur??"").trim(),
   description:String(stop.description||"").trim(),
-  mapX:Number.isFinite(Number(stop.mapX))?Number(stop.mapX):null,
-  mapY:Number.isFinite(Number(stop.mapY))?Number(stop.mapY):null
+  mapX:validCoordinate(stop.mapX)?Number(stop.mapX):null,
+  mapY:validCoordinate(stop.mapY)?Number(stop.mapY):null
  };
 }
 function getOtherData(){
@@ -364,7 +364,6 @@ function getOtherData(){
   ...(Array.isArray(data.stops)?data.stops:[]),
   ...(old&&Array.isArray(old.stops)?old.stops:[])
  ].map(normalizeStop).filter(Boolean);
-
  const unique=[];
  const seen=new Set();
  all.forEach(stop=>{
@@ -420,7 +419,6 @@ function createLineCard(line){
  const top=createElement("div","line-card-top");
  const badge=createElement("span","line-badge",getLineNumber(line));
  badge.style.backgroundColor=getLineColor(line);
-
  const heading=createElement("div","line-heading");
  const open=createElement("button","line-open-button");
  open.type="button";
@@ -433,14 +431,12 @@ function createLineCard(line){
   $("carte").scrollIntoView({behavior:"smooth",block:"start"});
  });
  heading.appendChild(open);
-
  const fav=isFavorite(line);
  const favorite=createElement("button","favorite-button"+(fav?" is-favorite":""),fav?"★":"☆");
  favorite.type="button";
  favorite.setAttribute("aria-pressed",String(fav));
  favorite.setAttribute("aria-label",fav?"Retirer des favoris":"Ajouter aux favoris");
  favorite.addEventListener("click",()=>toggleFavorite(line));
-
  top.append(badge,heading,favorite);
  card.appendChild(top);
  if(line.description)card.appendChild(createElement("p","line-description",line.description));
@@ -548,6 +544,7 @@ function refreshPublicPage(){
  renderStops();
  renderNews();
  renderStopOptions();
+ renderMainMap();
 }
 
 /* Recherche itinéraire / horaires */
@@ -695,14 +692,13 @@ function getStopName(id){
  return stop?stop.name:"Arrêt";
 }
 
-/* Schéma SVG dynamique */
+/* Petit schéma d'une ligne dans sa fiche horaires */
 function renderLineMap(line,stopIds,container){
  container.replaceChildren();
  if(!stopIds.length){
   container.appendChild(createElement("div","map-empty","Aucun arrêt n'est associé au parcours de cette ligne. Vérifie le parcours dans l'administration."));
   return;
  }
-
  const stops=getOtherData().stops;
  const width=560;
  const height=Math.max(270,stopIds.length*72+55);
@@ -710,7 +706,6 @@ function renderLineMap(line,stopIds,container){
  svg.setAttribute("viewBox","0 0 "+width+" "+height);
  svg.setAttribute("role","img");
  svg.setAttribute("aria-label","Schéma du parcours "+getLineName(line));
-
  const color=getLineColor(line);
  const points=stopIds.map((id,index)=>{
   const stop=stops.find(s=>String(s.id)===String(id));
@@ -718,51 +713,238 @@ function renderLineMap(line,stopIds,container){
   const y=stop&&stop.mapY!==null?Math.max(35,Math.min(height-35,stop.mapY*(height/100))):35+index*72;
   return {x,y,id,name:stop?stop.name:"Arrêt"};
  });
-
- // Trait du parcours
  const path=document.createElementNS("http://www.w3.org/2000/svg","polyline");
  path.setAttribute("points",points.map(p=>p.x+","+p.y).join(" "));
  path.setAttribute("class","map-line");
  path.setAttribute("stroke",color);
  svg.appendChild(path);
-
  points.forEach((p,index)=>{
   const circle=document.createElementNS("http://www.w3.org/2000/svg","circle");
-  circle.setAttribute("cx",p.x);
-  circle.setAttribute("cy",p.y);
+  circle.setAttribute("cx",p.x);circle.setAttribute("cy",p.y);
   circle.setAttribute("r",index===0||index===points.length-1?10:8);
-  circle.setAttribute("class","map-node");
-  circle.setAttribute("stroke",color);
+  circle.setAttribute("class","map-node");circle.setAttribute("stroke",color);
   svg.appendChild(circle);
-
   const label=document.createElementNS("http://www.w3.org/2000/svg","text");
-  label.setAttribute("x",p.x+18);
-  label.setAttribute("y",p.y+4);
-  label.setAttribute("class","map-stop-label");
-  label.textContent=p.name;
+  label.setAttribute("x",p.x+18);label.setAttribute("y",p.y+4);
+  label.setAttribute("class","map-stop-label");label.textContent=p.name;
   svg.appendChild(label);
-
-  const number=document.createElementNS("http://www.w3.org/2000/svg","text");
-  number.setAttribute("x",p.x-4);
-  number.setAttribute("y",p.y+4);
-  number.setAttribute("font-size","10");
-  number.setAttribute("font-weight","bold");
-  number.setAttribute("fill",color);
-  number.textContent=String(index+1);
-  svg.appendChild(number);
  });
  container.appendChild(svg);
-
  const legend=createElement("div","map-legend");
  const item=createElement("span");
- const dot=document.createElement("i");
- dot.style.backgroundColor=color;
+ const dot=document.createElement("i");dot.style.backgroundColor=color;
  item.append(dot,document.createTextNode(getLineNumber(line)+" · "+getLineName(line)));
- legend.appendChild(item);
- container.appendChild(legend);
+ legend.appendChild(item);container.appendChild(legend);
 }
 
-/* Ouverture de la fiche horaires et carte */
+/* Construction du plan général de toutes les lignes */
+function getNetworkRoutes(){
+ const lines=getLines();
+ const allRoutes=[];
+ const seen=new Set();
+
+ lines.forEach(line=>{
+  const routes=getLineRoutes(line,"Aller");
+  const usable=routes.length?routes:[];
+  usable.forEach(route=>{
+   if(!Array.isArray(route.stopIds)||route.stopIds.length<2)return;
+   const ids=route.stopIds.map(String);
+   const forward=ids.join("|");
+   const reverse=[...ids].reverse().join("|");
+   const key=getLineKey(line)+"|"+[forward,reverse].sort()[0];
+   if(seen.has(key))return;
+   seen.add(key);
+   allRoutes.push({line,stopIds:ids});
+  });
+ });
+ return allRoutes;
+}
+
+function calculateNetworkPositions(routes,stops){
+ const usedIds=[...new Set(routes.flatMap(route=>route.stopIds))];
+ const nodes=new Map();
+ usedIds.forEach((id,index)=>{
+  const stop=stops.find(s=>String(s.id)===id);
+  nodes.set(id,{
+   id,stop,
+   x:500+330*Math.cos(2*Math.PI*index/Math.max(usedIds.length,1)),
+   y:325+220*Math.sin(2*Math.PI*index/Math.max(usedIds.length,1)),
+   fixed:!!(stop&&stop.mapX!==null&&stop.mapY!==null)
+  });
+ });
+
+ // Les coordonnées saisies dans l'administration sont prioritaires.
+ nodes.forEach(node=>{
+  if(node.fixed){
+   node.x=70+Math.max(0,Math.min(100,node.stop.mapX))*8.6;
+   node.y=65+Math.max(0,Math.min(100,node.stop.mapY))*5.2;
+  }
+ });
+
+ // Placement automatique des stations qui n'ont pas encore de coordonnées.
+ const movable=[...nodes.values()].filter(n=>!n.fixed);
+ const edges=[];
+ routes.forEach(route=>{
+  for(let i=0;i<route.stopIds.length-1;i++){
+   const a=route.stopIds[i],b=route.stopIds[i+1];
+   if(a!==b)edges.push([a,b]);
+  }
+ });
+
+ // Répartition automatique par forces : les stations partagées restent communes.
+ for(let iteration=0;iteration<150;iteration++){
+  const forces=new Map();
+  nodes.forEach((node,id)=>forces.set(id,{x:0,y:0}));
+
+  const values=[...nodes.values()];
+  for(let i=0;i<values.length;i++){
+   for(let j=i+1;j<values.length;j++){
+    const a=values[i],b=values[j];
+    let dx=a.x-b.x,dy=a.y-b.y;
+    const distance=Math.max(1,Math.hypot(dx,dy));
+    const push=1700/(distance*distance);
+    const fx=dx/distance*push,fy=dy/distance*push;
+    forces.get(a.id).x+=fx;forces.get(a.id).y+=fy;
+    forces.get(b.id).x-=fx;forces.get(b.id).y-=fy;
+   }
+  }
+
+  edges.forEach(([aId,bId])=>{
+   const a=nodes.get(aId),b=nodes.get(bId);
+   if(!a||!b)return;
+   const dx=b.x-a.x,dy=b.y-a.y;
+   const distance=Math.max(1,Math.hypot(dx,dy));
+   const pull=(distance-145)*0.012;
+   const fx=dx/distance*pull,fy=dy/distance*pull;
+   forces.get(aId).x+=fx;forces.get(aId).y+=fy;
+   forces.get(bId).x-=fx;forces.get(bId).y-=fy;
+  });
+
+  movable.forEach(node=>{
+   const f=forces.get(node.id);
+   node.x=Math.max(90,Math.min(910,node.x+f.x*0.7));
+   node.y=Math.max(75,Math.min(575,node.y+f.y*0.7));
+  });
+ }
+
+ // Si toutes les stations sont placées manuellement, on garde leur position.
+ return nodes;
+}
+
+function createSvgElement(tag,attributes={}){
+ const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+ Object.entries(attributes).forEach(([key,value])=>el.setAttribute(key,String(value)));
+ return el;
+}
+
+function renderMainMap(){
+ const container=$("mainNetworkMap");
+ const legend=$("mainNetworkLegend");
+ const lines=getLines();
+ const stops=getOtherData().stops;
+ const routes=getNetworkRoutes();
+
+ container.replaceChildren();
+ legend.replaceChildren();
+
+ $("mapLineCount").textContent=lines.length+" ligne"+(lines.length>1?"s":"");
+
+ if(!lines.length){
+  container.appendChild(createElement("div","map-empty","Aucune ligne n'est encore publiée dans l'administration."));
+  return;
+ }
+ if(!routes.length){
+  container.appendChild(createElement("div","map-empty","Les lignes sont publiées, mais aucun parcours avec au moins deux arrêts n'est encore enregistré. Ajoute les parcours dans l'administration pour construire le plan."));
+  return;
+ }
+
+ const positions=calculateNetworkPositions(routes,stops);
+ const width=1000,height=650;
+ const svg=createSvgElement("svg",{
+  viewBox:"0 0 "+width+" "+height,
+  role:"img",
+  "aria-label":"Plan général du réseau LEGO Ville Mobilités"
+ });
+
+ // Fond discret du plan
+ svg.appendChild(createSvgElement("rect",{x:0,y:0,width,height,fill:"#fbfdff"}));
+
+ // Lignes de transport
+ routes.forEach(route=>{
+  const points=route.stopIds.map(id=>positions.get(id)).filter(Boolean);
+  if(points.length<2)return;
+  const path=createSvgElement("polyline",{
+   points:points.map(p=>p.x+","+p.y).join(" "),
+   class:"map-line",
+   stroke:getLineColor(route.line),
+   "stroke-width":9
+  });
+  svg.appendChild(path);
+ });
+
+ // Nombre de lignes desservant chaque station
+ const stationLines=new Map();
+ routes.forEach(route=>{
+  route.stopIds.forEach(id=>{
+   if(!stationLines.has(id))stationLines.set(id,new Set());
+   stationLines.get(id).add(getLineKey(route.line));
+  });
+ });
+
+ // Stations et correspondances
+ positions.forEach((point,id)=>{
+  const lineCount=stationLines.get(id)?.size||0;
+  const isInterchange=lineCount>1;
+  const color=isInterchange?"#173d6c":"#fff";
+  const radius=isInterchange?10:7;
+
+  if(isInterchange){
+   svg.appendChild(createSvgElement("circle",{
+    cx:point.x,cy:point.y,r:15,fill:"#fff",stroke:"#173d6c","stroke-width":3
+   }));
+  }
+  svg.appendChild(createSvgElement("circle",{
+   cx:point.x,cy:point.y,r:radius,
+   class:"map-node",
+   stroke:isInterchange?"#173d6c":"#fff",
+   "stroke-width":isInterchange?3:2
+  }));
+
+  const name=point.stop?point.stop.name:"Arrêt";
+  const label=createSvgElement("text",{
+   x:point.x+15,y:point.y-12,
+   class:"map-stop-label",
+   "text-anchor":"start"
+  });
+  label.textContent=name;
+  svg.appendChild(label);
+
+  if(isInterchange){
+   const marker=createSvgElement("text",{
+    x:point.x,y:point.y+4,
+    "text-anchor":"middle",
+    "font-size":9,
+    "font-weight":"900",
+    fill:"#173d6c"
+   });
+   marker.textContent=String(lineCount);
+   svg.appendChild(marker);
+  }
+ });
+
+ container.appendChild(svg);
+
+ // Légende des lignes
+ lines.forEach(line=>{
+  const item=createElement("span");
+  const dot=document.createElement("i");
+  dot.style.backgroundColor=getLineColor(line);
+  item.append(dot,document.createTextNode(getLineNumber(line)+" · "+getLineName(line)));
+  legend.appendChild(item);
+ });
+}
+
+/* Ouverture de la fiche horaires et parcours */
 function openLineTimetable(line,card){
  const existing=card.querySelector(".schedule-panel");
  if(existing&&existing.classList.contains("visible")){
@@ -771,15 +953,13 @@ function openLineTimetable(line,card){
   return;
  }
  document.querySelectorAll(".schedule-panel.visible").forEach(panel=>{
-  panel.classList.remove("visible");
-  panel.replaceChildren();
+  panel.classList.remove("visible");panel.replaceChildren();
  });
 
  const panel=createElement("div","schedule-panel visible");
  panel.dataset.lineKey=getLineKey(line);
  panel.dataset.selectedTripIndex="0";
  panel.dataset.manualPassageSelection="false";
-
  panel.appendChild(createElement("h3","","Horaires et parcours — "+getLineName(line)));
 
  const toolbar=createElement("div","schedule-toolbar");
@@ -791,8 +971,7 @@ function openLineTimetable(line,card){
   calendarSelect.replaceChildren();
   getAvailableCalendars(line,activeDirection).forEach(type=>{
    const option=document.createElement("option");
-   option.value=type;
-   option.textContent=CALENDAR_LABELS[type]||type;
+   option.value=type;option.textContent=CALENDAR_LABELS[type]||type;
    calendarSelect.appendChild(option);
   });
   calendarSelect.value=getPreferredCalendar(line,activeDirection);
@@ -826,9 +1005,7 @@ function renderLineTimetable(line,panel,calendar){
  const old=panel.querySelector(".schedule-layout");
  const oldNav=panel.querySelector(".passage-navigation");
  const oldInfo=panel.querySelector(".schedule-info");
- if(old)old.remove();
- if(oldNav)oldNav.remove();
- if(oldInfo)oldInfo.remove();
+ if(old)old.remove();if(oldNav)oldNav.remove();if(oldInfo)oldInfo.remove();
 
  const trips=buildTrips(line,activeDirection,calendar);
  const stopIds=getStopOrder(line,activeDirection,trips);
@@ -845,8 +1022,7 @@ function renderLineTimetable(line,panel,calendar){
 
  const nav=createElement("div","passage-navigation");
  const previous=createElement("button","","← Passage précédent");
- previous.type="button";
- previous.disabled=!trips.length||selected===0;
+ previous.type="button";previous.disabled=!trips.length||selected===0;
  previous.addEventListener("click",()=>{
   panel.dataset.selectedTripIndex=String(Math.max(0,selected-1));
   panel.dataset.manualPassageSelection="true";
@@ -856,15 +1032,13 @@ function renderLineTimetable(line,panel,calendar){
   "Passage "+(selected+1)+" / "+trips.length+" · "+minutesToTime(trips[selected].first):
   "Aucun passage disponible");
  const next=createElement("button","","Passage suivant →");
- next.type="button";
- next.disabled=!trips.length||selected>=trips.length-1;
+ next.type="button";next.disabled=!trips.length||selected>=trips.length-1;
  next.addEventListener("click",()=>{
   panel.dataset.selectedTripIndex=String(Math.min(trips.length-1,selected+1));
   panel.dataset.manualPassageSelection="true";
   renderLineTimetable(line,panel,calendar);
  });
- nav.append(previous,label,next);
- panel.appendChild(nav);
+ nav.append(previous,label,next);panel.appendChild(nav);
 
  const layout=createElement("div","schedule-layout");
  const scheduleSide=createElement("div","schedule-side");
@@ -883,13 +1057,11 @@ function renderLineTimetable(line,panel,calendar){
   const header=document.createElement("tr");
   header.appendChild(createElement("th","","Arrêt"));
   trips.forEach((trip,index)=>{
-   const th=createElement("th","", "Départ "+(index+1));
+   const th=createElement("th","","Départ "+(index+1));
    if(index===selected)th.classList.add("selected-passage");
    header.appendChild(th);
   });
-  thead.appendChild(header);
-  table.appendChild(thead);
-
+  thead.appendChild(header);table.appendChild(thead);
   const tbody=document.createElement("tbody");
   stopIds.forEach(stopId=>{
    const row=document.createElement("tr");
@@ -901,18 +1073,14 @@ function renderLineTimetable(line,panel,calendar){
    });
    tbody.appendChild(row);
   });
-  table.appendChild(tbody);
-  wrap.appendChild(table);
-  scheduleSide.appendChild(wrap);
+  table.appendChild(tbody);wrap.appendChild(table);scheduleSide.appendChild(wrap);
  }
 
  const map=createElement("div","network-map");
  renderLineMap(line,stopIds,map);
  mapSide.appendChild(map);
-
  layout.append(scheduleSide,mapSide);
  panel.appendChild(layout);
-
  panel.appendChild(createElement("p","schedule-info",
   activeDirection+" · "+(CALENDAR_LABELS[calendar]||"Jours configurés")+
   " · Le passage sélectionné est surligné en jaune."
@@ -923,8 +1091,7 @@ function renderLineTimetable(line,panel,calendar){
 function searchTimetables(query){
  const term=normalizeSearch(query);
  const container=elements.timetableResults;
- container.replaceChildren();
- container.classList.add("visible");
+ container.replaceChildren();container.classList.add("visible");
  if(!term){
   container.appendChild(createElement("div","timetable-empty","Saisis un numéro de ligne ou un nom d'arrêt."));
   return;
@@ -959,8 +1126,7 @@ function searchTimetables(query){
    });
    details.appendChild(open);
    details.appendChild(createElement("p","",[getLineStart(line),getLineEnd(line)].filter(Boolean).join(" → ")));
-   result.append(badge,details);
-   container.appendChild(result);
+   result.append(badge,details);container.appendChild(result);
   });
  }
  if(stops.length){
@@ -970,8 +1136,7 @@ function searchTimetables(query){
    const details=createElement("div","timetable-result-main");
    details.appendChild(createElement("strong","",stop.name));
    details.appendChild(createElement("p","",[stop.place,stop.description].filter(Boolean).join(" · ")));
-   result.appendChild(details);
-   container.appendChild(result);
+   result.appendChild(details);container.appendChild(result);
   });
  }
 }
@@ -1004,31 +1169,7 @@ elements.journeyForm.addEventListener("submit",event=>{
  elements.feedback.style.display="block";
 });
 
-/* Carte générale : ouvre le parcours de la première ligne disponible */
-function renderMainMap(){
- const container=$("mainNetworkMap");
- const lines=getLines();
- container.replaceChildren();
- if(!lines.length){
-  container.appendChild(createElement("div","map-empty","Aucune ligne n'est encore publiée."));
-  return;
- }
- const line=lines[0];
- const route=getLineRoutes(line,"Aller")[0];
- const stopIds=route&&Array.isArray(route.stopIds)?route.stopIds.map(String):[];
- renderLineMap(line,stopIds,container);
-}
-
 /* Actualisation des données de l'administration */
-function refreshPublicPage(){
- renderLines();
- renderFavorites();
- renderTraffic();
- renderStops();
- renderNews();
- renderStopOptions();
- renderMainMap();
-}
 window.addEventListener("storage",event=>{
  if([DATA_KEY,LEGACY_DATA_KEY,LEGACY_LINES_KEY,LEGACY_STOPS_KEY,FAVORITES_KEY].includes(event.key)){
   refreshPublicPage();
