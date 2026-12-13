@@ -120,6 +120,9 @@ pointer-events:none
 }
 .map-route-badge{font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;fill:white}
 .map-status{font-size:12px;color:#52708e;margin-top:10px}
+.map-save-message{display:none;font-size:12px;font-weight:bold;padding:9px 12px;border-radius:7px;margin-bottom:10px}
+.map-save-message.ok{display:block;background:#e6f6ea;border:1px solid #b9e2c3;color:#1f6b36}
+.map-save-message.error{display:block;background:#ffebed;border:1px solid #f5d2d6;color:#b42e3b}
 .network-legend{
 display:flex;gap:12px;flex-wrap:wrap;margin-top:15px;
 padding-top:12px;border-top:1px solid var(--border)
@@ -305,11 +308,14 @@ Toutes les lignes sont représentées sur un même plan, comme un réseau de mé
 
 <div class="map-toolbar">
 <button type="button" class="primary" id="mapAutoLayout">Réorganiser le plan</button>
+<button type="button" class="primary" id="mapSave">💾 Enregistrer la carte</button>
 <button type="button" class="secondary" id="mapReset">Réinitialiser les positions</button>
 <button type="button" class="secondary" id="mapZoomOut">−</button>
 <span class="map-zoom-label" id="mapZoomLabel">100 %</span>
 <button type="button" class="secondary" id="mapZoomIn">+</button>
 </div>
+
+<div id="mapSaveMessage" class="map-save-message" role="status" aria-live="polite"></div>
 
 <div class="map-help">
 <strong>Comment modifier le plan ?</strong><br>
@@ -1237,16 +1243,40 @@ if(p)group.setAttribute("transform",`translate(${p.x},${p.y})`);
 });
 }
 
+let mapMessageTimer=null;
+function showMapMessage(text,ok){
+const box=$("mapSaveMessage");
+if(!box)return;
+box.textContent=text;
+box.className="map-save-message "+(ok?"ok":"error");
+clearTimeout(mapMessageTimer);
+mapMessageTimer=setTimeout(()=>{box.className="map-save-message";box.textContent=""},ok?4000:8000);
+}
+
 function persistMapPositions(){
 try{
 data=normalizeData(data);
 localStorage.setItem(DATA_KEY,JSON.stringify(data));
-$("mapStatus").textContent="Positions du plan enregistrées.";
+return true;
 }catch(e){
 console.error(e);
-alert("Impossible d'enregistrer les positions du plan.");
+showMapMessage("❌ Erreur : impossible d'enregistrer les positions du plan.",false);
+return false;
 }
 }
+
+$("mapSave").onclick=()=>{
+data.stops.forEach(stop=>{
+const p=mapPositions[stop.id];
+if(p&&(!Number.isFinite(stop.mapX)||!Number.isFinite(stop.mapY))){
+stop.mapX=p.x;
+stop.mapY=p.y;
+}
+});
+if(persistMapPositions()){
+showMapMessage("✅ Carte enregistrée : les positions des stations ont été sauvegardées.",true);
+}
+};
 
 /* Déplacement à la souris ou au doigt. */
 $("networkEditorSvg").addEventListener("pointerdown",e=>{
