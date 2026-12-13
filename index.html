@@ -564,6 +564,68 @@ const CALENDAR_LABELS = {
   "sunday-holiday":"Dimanche et jours fériés"
 };
 
+/* Détection des jours fériés nationaux en France métropolitaine */
+function easterSunday(year) {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(year, month - 1, day);
+}
+
+function dateKey(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return y + "-" + m + "-" + d;
+}
+
+function getFrenchHoliday(date = new Date()) {
+  const year = date.getFullYear();
+  const fixed = [
+    ["01-01", "Jour de l'An"],
+    ["05-01", "Fête du Travail"],
+    ["05-08", "Victoire 1945"],
+    ["07-14", "Fête nationale"],
+    ["08-15", "Assomption"],
+    ["11-01", "Toussaint"],
+    ["11-11", "Armistice 1918"],
+    ["12-25", "Noël"]
+  ];
+  const key = dateKey(date);
+  const fixedHoliday = fixed.find(([md]) => md === key.slice(5));
+  if (fixedHoliday) return fixedHoliday[1];
+
+  const easter = easterSunday(year);
+  const movable = [
+    ["Lundi de Pâques", 1],
+    ["Ascension", 39],
+    ["Lundi de Pentecôte", 50]
+  ];
+  for (const [name, offset] of movable) {
+    const holiday = new Date(year, easter.getMonth(), easter.getDate() + offset);
+    if (dateKey(holiday) === key) return name;
+  }
+  return "";
+}
+
+function detectCalendar(date = new Date()) {
+  if (getFrenchHoliday(date)) return "sunday-holiday";
+  if (date.getDay() === 0) return "sunday-holiday";
+  if (date.getDay() === 6) return "saturday";
+  return "weekdays";
+}
+
 function cleanDay(day) {
   return normalizeSearch(day);
 }
@@ -740,8 +802,9 @@ function openLineTimetable(line,card) {
 
   const calendarSelect = document.createElement("select");
   calendarSelect.setAttribute("aria-label","Type de journée");
-  const available = getAvailableCalendars(line,activeDirection);
-  const options = available.length ? available : ["weekdays","saturday","sunday-holiday"];
+  /* Les trois calendriers restent disponibles : le détecteur choisit celui du jour. */
+  const options = ["weekdays","saturday","sunday-holiday"];
+  const detectedCalendar = detectCalendar(new Date());
   options.forEach(type => {
     const option = document.createElement("option");
     option.value = type;
@@ -749,16 +812,16 @@ function openLineTimetable(line,card) {
     calendarSelect.appendChild(option);
   });
 
-  const today = new Date();
-  const todayType = today.getDay() === 0 ? "sunday-holiday" : today.getDay() === 6 ? "saturday" : "weekdays";
-  if (options.includes(todayType)) calendarSelect.value = todayType;
-
+  calendarSelect.value = detectedCalendar;
   calendarSelect.addEventListener("change",() => {
+    panel.dataset.autoCalendar = "false";
     renderLineTimetable(line,panel,calendarSelect.value);
   });
 
   toolbar.append(directionBox,calendarSelect);
   panel.appendChild(toolbar);
+  panel.dataset.lineKey = getLineKey(line);
+  panel.dataset.autoCalendar = "true";
   card.appendChild(panel);
   renderLineTimetable(line,panel,calendarSelect.value);
 }
@@ -836,10 +899,16 @@ function renderLineTimetable(line,panel,chosenCalendar) {
   panel.appendChild(tableWrap);
 
   const calendarLabel = CALENDAR_LABELS[calendar] || "Jours configurés";
+  const nowForInfo = new Date();
+  const holidayName = getFrenchHoliday(nowForInfo);
+  const detectedText = holidayName
+    ? "Détection automatique : " + holidayName + "."
+    : "Détection automatique selon le jour de la semaine.";
   panel.appendChild(createElement(
     "p",
     "schedule-info",
-    direction + " · " + calendarLabel + " · Horaires enregistrés dans l'administration. La prochaine heure à venir est surlignée en jaune lorsqu'elle est identifiable."
+    direction + " · " + calendarLabel + " · " + detectedText +
+    " Horaires enregistrés dans l'administration. La prochaine heure à venir est surlignée en jaune lorsqu'elle est identifiable."
   ));
 }
 
@@ -960,6 +1029,22 @@ window.addEventListener("focus",refreshPublicPage);
 document.addEventListener("visibilitychange",() => {
   if (!document.hidden) refreshPublicPage();
 });
+
+/* Actualise l'heure et le calendrier détecté chaque minute, sans recharger la page. */
+function refreshOpenTimetables() {
+  const lines = getLines();
+  document.querySelectorAll(".schedule-panel.visible").forEach(panel => {
+    const line = lines.find(item => getLineKey(item) === panel.dataset.lineKey);
+    if (!line) return;
+    const select = panel.querySelector(".schedule-toolbar select");
+    if (!select) return;
+    if (panel.dataset.autoCalendar === "true") {
+      select.value = detectCalendar(new Date());
+    }
+    renderLineTimetable(line,panel,select.value);
+  });
+}
+window.setInterval(refreshOpenTimetables,60000);
 
 refreshPublicPage();
 setMode("route");
