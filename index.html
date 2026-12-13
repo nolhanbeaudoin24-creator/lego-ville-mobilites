@@ -201,6 +201,56 @@
       .passage-navigation button { font-size:12px; padding:7px 9px; }
       .passage-current { font-size:11px; }
     }
+
+    /* Adaptation complémentaire selon la largeur réelle de la fenêtre */
+    body[data-ecran="tablette"] .header-inner {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    body[data-ecran="tablette"] .hero-inner {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 760px;
+    }
+    body[data-ecran="tablette"] .hero-copy {
+      grid-row: 1;
+    }
+    body[data-ecran="tablette"] .network-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body[data-ecran="mobile"] .header-inner {
+      padding: 12px 14px;
+      align-items: flex-start;
+    }
+    body[data-ecran="mobile"] .brand {
+      min-width: 0;
+    }
+    body[data-ecran="mobile"] nav {
+      width: 100%;
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 5px;
+      scrollbar-width: thin;
+    }
+    body[data-ecran="mobile"] nav a {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+    body[data-ecran="mobile"] .network-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    body[data-ecran="mobile"] .schedule-panel {
+      padding: 11px;
+    }
+    body[data-ecran="mobile"] .schedule-toolbar {
+      align-items: stretch;
+    }
+    body[data-ecran="mobile"] .schedule-toolbar select,
+    body[data-ecran="mobile"] .schedule-toolbar button {
+      max-width: 100%;
+    }
+
 </style>
 </head>
 <body>
@@ -318,6 +368,29 @@ const elements = {
   feedback: document.getElementById("feedback"),
   journeyForm: document.getElementById("journeyForm")
 };
+
+
+/* Détection automatique : ordinateur, tablette ou mobile.
+   On utilise la largeur de la fenêtre d'affichage, pas la résolution physique
+   de l'écran, afin que le site s'adapte aussi au redimensionnement du navigateur. */
+function detectScreenSize() {
+  const width = document.documentElement.clientWidth || window.innerWidth;
+  let device = "ordinateur";
+
+  if (width <= 620) {
+    device = "mobile";
+  } else if (width <= 1024) {
+    device = "tablette";
+  }
+
+  document.body.dataset.ecran = device;
+  document.documentElement.dataset.ecran = device;
+  document.body.dataset.largeurEcran = String(width);
+}
+
+detectScreenSize();
+window.addEventListener("resize", detectScreenSize, { passive: true });
+window.addEventListener("orientationchange", detectScreenSize);
 
 let searchMode = "route";
 let activeDirection = "Aller";
