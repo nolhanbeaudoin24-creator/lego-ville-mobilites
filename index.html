@@ -289,8 +289,8 @@
         <span class="brand-name">LEGO Ville <span>Mobilités</span></span>
       </a>
       <nav aria-label="Navigation principale">
-        <a class="active" href="index.html">Accueil</a>
-        <a href="#lignes">Lignes</a>
+        <a href="index.html">Accueil</a>
+        <a class="active" href="#horaires">Horaires</a>
         <a href="#favoris">Mes favoris</a>
         <a href="#arrets">Arrêts</a>
         <a href="#itineraire">Itinéraire</a>
@@ -299,6 +299,49 @@
       </nav>
     </div>
   </header>
+
+  <section class="horaires-dashboard" id="horaires">
+    <div class="horaires-alert" id="horairesAlert" role="status"></div>
+    <div class="horaires-controls">
+      <select class="line-picker" id="publicLineSelect" aria-label="Choisir une ligne">
+        <option value="">Choisir une ligne</option>
+      </select>
+      <button type="button" id="swapDirection" aria-label="Inverser le sens" style="border:0;background:transparent;color:white;font-size:25px;cursor:pointer">⇄</button>
+      <div class="direction-switch" aria-label="Sens du trajet">
+        <button type="button" class="active" data-direction="Aller">Aller</button>
+        <button type="button" data-direction="Retour">Retour</button>
+      </div>
+      <input class="date-picker" id="publicDate" type="date" aria-label="Date des horaires">
+    </div>
+    <div class="horaires-layout">
+      <section class="stops-board" aria-label="Horaires aux arrêts">
+        <div class="stops-list" id="publicStopsList">
+          <div class="horaires-empty">Les lignes et les horaires publiés dans l’administration apparaîtront ici.</div>
+        </div>
+        <div class="stops-navigation">
+          <button type="button" id="publicPrevious">← Précédent</button>
+          <button type="button" class="primary" id="publicNext">Suivant →</button>
+        </div>
+      </section>
+      <section class="map-board" aria-label="Schéma du parcours">
+        <svg class="schematic-map" id="publicRouteMap" viewBox="0 0 900 540" role="img" aria-label="Schéma du parcours de la ligne">
+          <defs>
+            <pattern id="cityGrid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#d3e1dc" stroke-width="2"/></pattern>
+          </defs>
+          <rect width="900" height="540" fill="#eaf3f9"/>
+          <path d="M0 80 Q180 10 330 105 T650 70 T900 120 L900 0H0Z" fill="#8bd0f5"/>
+          <path d="M0 80 Q180 10 330 105 T650 70 T900 120" fill="none" stroke="#fff" stroke-width="5"/>
+          <rect y="110" width="900" height="430" fill="url(#cityGrid)"/>
+          <path d="M-20 440L220 330L410 390L620 250L930 310M70 150L270 250L500 180L730 430M330 540L420 300L560 100M780 540L690 330L820 160" fill="none" stroke="#f4ce69" stroke-width="9" opacity=".9"/>
+          <path d="M-20 440L220 330L410 390L620 250L930 310M70 150L270 250L500 180L730 430" fill="none" stroke="#fff" stroke-width="3"/>
+          <text x="70" y="280" fill="#174b91" font-size="26" font-weight="800">LEGO VILLE</text>
+          <g id="publicMapRoute"></g>
+        </svg>
+        <div class="map-legend"><span><i></i> Ligne sélectionnée</span><span>◯ &nbsp; Arrêt</span><span>▣ &nbsp; Pôle d’échange</span></div>
+      </section>
+    </div>
+    <div class="next-passage-banner"><span style="font-size:25px">ⓘ</span><strong id="publicNextPassage">Sélectionne une ligne pour consulter le prochain passage.</strong></div>
+  </section>
 
   <section class="hero" id="itineraire">
     <div class="hero-inner">
@@ -689,6 +732,150 @@ function renderStopOptions() {
   if (uniqueNames.includes(oldArrival)) elements.arrival.value = oldArrival;
 }
 
+
+/* Tableau Horaires voyageurs : arrêts, prochain passage et schéma du parcours */
+let publicSelectedLine = null;
+let publicSelectedDirection = "Aller";
+let publicSelectedTrip = 0;
+let publicSelectedDate = new Date();
+
+function dateFromInput(value) {
+  if (!value) return new Date();
+  const parts = value.split("-").map(Number);
+  return new Date(parts[0],parts[1]-1,parts[2]);
+}
+function fillPublicLineSelect() {
+  const select = document.getElementById("publicLineSelect");
+  const old = select.value;
+  select.replaceChildren(new Option("Choisir une ligne",""));
+  getLines().forEach(line => {
+    const option = new Option(getLineNumber(line) + " — " + getLineName(line),String(line.id ?? getLineKey(line)));
+    select.add(option);
+  });
+  if ([...select.options].some(o => o.value === old)) select.value = old;
+  if (!select.value && getLines().length) select.selectedIndex = 1;
+  publicSelectedLine = getLines().find(line => String(line.id ?? getLineKey(line)) === select.value) || null;
+}
+function publicTrips() {
+  if (!publicSelectedLine) return [];
+  const service = detectCalendar(publicSelectedDate);
+  const available = getAvailableCalendars(publicSelectedLine,publicSelectedDirection);
+  const chosen = available.includes(service) ? service : (available[0] || service);
+  return buildTrips(publicSelectedLine,publicSelectedDirection,chosen);
+}
+function chooseUpcomingPublicTrip(trips) {
+  if (!trips.length) return 0;
+  const today = dateKey(publicSelectedDate) === dateKey(new Date());
+  if (!today) return 0;
+  const nowMinutes = new Date().getHours()*60 + new Date().getMinutes();
+  const index = trips.findIndex(trip => Number.isFinite(trip.first) && trip.first >= nowMinutes);
+  return index < 0 ? trips.length-1 : index;
+}
+function publicStopOrder(trips) {
+  if (!publicSelectedLine) return [];
+  const routeIds = getStopOrder(publicSelectedLine,publicSelectedDirection,"",trips);
+  if (routeIds.length) return routeIds;
+  const ids = [];
+  trips.forEach(trip => trip.byStop.forEach((v,k) => { if (!ids.includes(k)) ids.push(k); }));
+  return ids;
+}
+function renderPublicRouteMap(stopIds) {
+  const group = document.getElementById("publicMapRoute");
+  group.replaceChildren();
+  if (!stopIds.length) return;
+  const count = stopIds.length;
+  const points = stopIds.map((id,i) => {
+    const t = count === 1 ? .5 : i/(count-1);
+    return {x:130+t*650,y:430-t*310+Math.sin(t*Math.PI*2)*65};
+  });
+  const path = points.map((p,i) => (i ? "L" : "M")+p.x+" "+p.y).join(" ");
+  const lineColor = getLineColor(publicSelectedLine || {});
+  const road = document.createElementNS("http://www.w3.org/2000/svg","path");
+  road.setAttribute("d",path); road.setAttribute("fill","none"); road.setAttribute("stroke",lineColor);
+  road.setAttribute("stroke-width","11"); road.setAttribute("stroke-linecap","round"); road.setAttribute("stroke-linejoin","round");
+  group.appendChild(road);
+  points.forEach((p,i) => {
+    const circle = document.createElementNS("http://www.w3.org/2000/svg","circle");
+    circle.setAttribute("cx",p.x); circle.setAttribute("cy",p.y); circle.setAttribute("r","10");
+    circle.setAttribute("fill","#fff"); circle.setAttribute("stroke",lineColor); circle.setAttribute("stroke-width","6");
+    group.appendChild(circle);
+    const label = document.createElementNS("http://www.w3.org/2000/svg","text");
+    label.setAttribute("x",p.x+(i%2===0?17:-17)); label.setAttribute("y",p.y+(i%2===0?-17:28));
+    label.setAttribute("text-anchor",i%2===0?"start":"end"); label.setAttribute("fill","#102e58");
+    label.setAttribute("font-size","17"); label.setAttribute("font-weight","800");
+    label.textContent = getStopName(stopIds[i]); group.appendChild(label);
+  });
+}
+function renderPublicTimetable() {
+  const list = document.getElementById("publicStopsList");
+  const trips = publicTrips();
+  const stopIds = publicStopOrder(trips);
+  list.replaceChildren();
+  if (!publicSelectedLine) {
+    list.appendChild(createElement("div","horaires-empty","Aucune ligne publiée. Ajoute une ligne dans l’espace Administration pour commencer."));
+    renderPublicRouteMap([]);
+    document.getElementById("publicNextPassage").textContent = "Sélectionne une ligne pour consulter le prochain passage.";
+    document.getElementById("publicPrevious").disabled = true;
+    document.getElementById("publicNext").disabled = true;
+    return;
+  }
+  if (!trips.length || !stopIds.length) {
+    list.appendChild(createElement("div","horaires-empty","Aucun horaire ou parcours disponible pour cette ligne, ce sens et cette journée. Vérifie les données dans l’administration."));
+    renderPublicRouteMap(stopIds);
+    document.getElementById("publicNextPassage").textContent = "Aucun prochain passage renseigné.";
+    document.getElementById("publicPrevious").disabled = true;
+    document.getElementById("publicNext").disabled = true;
+    return;
+  }
+  publicSelectedTrip = Math.max(0,Math.min(publicSelectedTrip,trips.length-1));
+  const trip = trips[publicSelectedTrip];
+  const firstTime = minutesToTime(trip.first);
+  stopIds.forEach((stopId,index) => {
+    const row = createElement("article","route-stop" + (index===0?" current":""));
+    row.style.setProperty("--route-color",getLineColor(publicSelectedLine));
+    const marker = createElement("div","stop-marker"); marker.appendChild(createElement("span"));
+    const details = createElement("div");
+    const name = getStopName(stopId);
+    details.appendChild(createElement("div","stop-name",name));
+    const stop = getOtherData().stops.find(item => String(item.id)===String(stopId));
+    details.appendChild(createElement("div","stop-place",stop?.place || "LEGO Ville"));
+    const connections = createElement("div","connections");
+    const chips = Array.isArray(stop?.connections) ? stop.connections : [];
+    chips.forEach(chip => connections.appendChild(createElement("span","connection-chip",chip)));
+    if (chips.length) details.appendChild(connections);
+    const time = trip.byStop.get(String(stopId)) || "—";
+    const timeBox = createElement("div","stop-time",time);
+    if (index===0) timeBox.appendChild(createElement("small","","Prochain passage"));
+    else if (timeToMinutes(time)!==null && timeToMinutes(firstTime)!==null) timeBox.appendChild(createElement("small","", "+"+(timeToMinutes(time)-timeToMinutes(firstTime))+" min"));
+    row.append(marker,details,timeBox); list.appendChild(row);
+  });
+  renderPublicRouteMap(stopIds);
+  document.getElementById("publicNextPassage").textContent = "Passage sélectionné : "+firstTime+" à "+getStopName(stopIds[0]);
+  document.getElementById("publicPrevious").disabled = publicSelectedTrip<=0;
+  document.getElementById("publicNext").disabled = publicSelectedTrip>=trips.length-1;
+}
+document.getElementById("publicLineSelect").addEventListener("change",event => {
+  publicSelectedLine = getLines().find(line => String(line.id ?? getLineKey(line))===event.target.value) || null;
+  publicSelectedTrip = chooseUpcomingPublicTrip(publicTrips()); renderPublicTimetable();
+});
+document.querySelectorAll(".direction-switch button").forEach(button => button.addEventListener("click",() => {
+  publicSelectedDirection = button.dataset.direction;
+  document.querySelectorAll(".direction-switch button").forEach(b=>b.classList.toggle("active",b===button));
+  publicSelectedTrip=chooseUpcomingPublicTrip(publicTrips()); renderPublicTimetable();
+}));
+document.getElementById("swapDirection").addEventListener("click",() => {
+  publicSelectedDirection = publicSelectedDirection==="Aller"?"Retour":"Aller";
+  document.querySelectorAll(".direction-switch button").forEach(b=>b.classList.toggle("active",b.dataset.direction===publicSelectedDirection));
+  publicSelectedTrip=chooseUpcomingPublicTrip(publicTrips()); renderPublicTimetable();
+});
+document.getElementById("publicDate").value = dateKey(new Date());
+document.getElementById("publicDate").addEventListener("change",event => {
+  publicSelectedDate = dateFromInput(event.target.value); publicSelectedTrip=chooseUpcomingPublicTrip(publicTrips()); renderPublicTimetable();
+});
+document.getElementById("publicPrevious").addEventListener("click",() => { publicSelectedTrip=Math.max(0,publicSelectedTrip-1); renderPublicTimetable(); });
+document.getElementById("publicNext").addEventListener("click",() => { publicSelectedTrip=Math.min(publicTrips().length-1,publicSelectedTrip+1); renderPublicTimetable(); });
+
+
 function refreshPublicPage() {
   renderLines();
   renderFavorites();
@@ -696,6 +883,12 @@ function refreshPublicPage() {
   renderStops();
   renderNews();
   renderStopOptions();
+  fillPublicLineSelect();
+  renderPublicTimetable();
+  const alerts = getOtherData().traffic;
+  const alertBox = document.getElementById("horairesAlert");
+  if (alerts.length) { alertBox.textContent = "⚠ Perturbation en cours : " + alerts.map(a => a.title || a.text || "information trafic").join(" · "); alertBox.classList.add("visible"); }
+  else { alertBox.classList.remove("visible"); alertBox.textContent = ""; }
 }
 
 /* Gestion des onglets du formulaire */
