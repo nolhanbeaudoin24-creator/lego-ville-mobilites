@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#174b91">
 <title>Administration - LEGO Ville Mobilités</title>
+
 <style>
 :root{
 --blue:#174b91;--blue2:#246daf;--dark:#12365f;
@@ -80,38 +81,55 @@ th{background:#edf4fc;color:var(--blue)}
 td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#f8fbff;z-index:1}
 .section-title{color:var(--blue);margin:20px 0 8px}
 
-/* NOUVEAU : SCHÉMA DU RÉSEAU */
+/* ÉDITEUR DU PLAN DU RÉSEAU */
 .network-intro{
 background:#edf5ff;border:1px solid #d3e4f7;border-radius:8px;
-padding:13px;margin-bottom:16px;font-size:12px;line-height:1.5
+padding:13px;margin-bottom:14px;font-size:12px;line-height:1.5
 }
-.network-list{display:grid;gap:18px}
-.network-route{
-border:1px solid var(--border);border-radius:10px;
-padding:15px;background:#fff;overflow:hidden
+.map-toolbar{
+display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+padding:10px;background:#f4f8fd;border:1px solid var(--border);
+border-radius:8px;margin-bottom:10px
 }
-.network-route-heading{
-display:flex;align-items:center;gap:9px;flex-wrap:wrap;
-margin-bottom:10px;color:var(--blue)
+.map-toolbar button{padding:8px 12px}
+.map-zoom-label{font-size:12px;font-weight:bold;color:var(--blue);min-width:48px;text-align:center}
+.map-help{
+font-size:12px;line-height:1.5;color:#45617e;
+background:#fff9df;border:1px solid #f1df9c;border-radius:8px;
+padding:10px 12px;margin-bottom:12px
 }
-.network-route-heading strong{font-size:14px}
-.network-route-heading small{color:var(--muted)}
-.network-scroll{overflow-x:auto;padding:5px 0 12px}
-.network-svg{display:block;max-width:none;height:auto}
+.network-editor{
+width:100%;height:650px;overflow:auto;
+border:1px solid #cbd9e9;border-radius:10px;
+background-color:#fff;
+background-image:linear-gradient(#edf2f8 1px,transparent 1px),linear-gradient(90deg,#edf2f8 1px,transparent 1px);
+background-size:25px 25px;
+touch-action:pan-x pan-y
+}
+#networkEditorSvg{display:block;min-width:100%;min-height:100%;user-select:none}
+.map-route-line{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.94}
+.map-station{cursor:grab}
+.map-station:active{cursor:grabbing}
+.map-station circle{fill:white;stroke:#174b91;stroke-width:4}
+.map-station.interchange circle{stroke:#172f4d;stroke-width:5}
+.map-station text{
+font-family:Arial,Helvetica,sans-serif;
+font-size:13px;font-weight:bold;fill:#173b69;
+paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round;
+pointer-events:none
+}
+.map-route-badge{font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;fill:white}
+.map-status{font-size:12px;color:#52708e;margin-top:10px}
 .network-legend{
 display:flex;gap:12px;flex-wrap:wrap;margin-top:15px;
 padding-top:12px;border-top:1px solid var(--border)
 }
-.network-legend-item{
-display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text)
-}
+.network-legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text)}
 .network-legend-dot{width:11px;height:11px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #b8c8d9}
 .network-empty{
 padding:25px;text-align:center;background:#f8fbff;
 border:1px dashed #cbd9e9;border-radius:8px;color:#758ba4;line-height:1.6
 }
-.network-stop-label{font-family:Arial,Helvetica,sans-serif;fill:#173b69;font-size:12px;font-weight:bold}
-.network-route-label{font-family:Arial,Helvetica,sans-serif;fill:#173b69;font-size:12px;font-weight:bold}
 @media(max-width:850px){
 .container{padding:0 14px 25px}
 .layout{grid-template-columns:1fr}
@@ -132,7 +150,7 @@ nav{grid-template-columns:repeat(2,minmax(0,1fr))}
 .login{margin:35px auto}
 .calendar-choice{grid-template-columns:1fr}
 .stats[style*="repeat(2"]{grid-template-columns:1fr}
-.network-route{padding:11px}
+.network-editor{height:520px}
 }
 </style>
 </head>
@@ -278,16 +296,34 @@ nav{grid-template-columns:repeat(2,minmax(0,1fr))}
 <div id="routeList"></div>
 </section>
 
-<!-- NOUVEL ONGLET CARTE -->
 <section class="panel" id="map">
-<h2>Schéma du réseau</h2>
+<h2>Plan général du réseau</h2>
 <div class="network-intro">
-<strong>Plan du réseau LEGO Ville Mobilités</strong><br>
-Ce schéma est généré automatiquement à partir de tes lignes et de tes itinéraires.
-Pour modifier un trajet, rends-toi dans « Itinéraires » et change l'ordre des arrêts.
+<strong>LEGO Ville Mobilités — Plan du réseau</strong><br>
+Toutes les lignes sont représentées sur un même plan, comme un réseau de métro ou de tramway. Les arrêts utilisés par plusieurs lignes deviennent des correspondances.
 </div>
-<div id="networkMap" class="network-list"></div>
+
+<div class="map-toolbar">
+<button type="button" class="primary" id="mapAutoLayout">Réorganiser le plan</button>
+<button type="button" class="secondary" id="mapReset">Réinitialiser les positions</button>
+<button type="button" class="secondary" id="mapZoomOut">−</button>
+<span class="map-zoom-label" id="mapZoomLabel">100 %</span>
+<button type="button" class="secondary" id="mapZoomIn">+</button>
+</div>
+
+<div class="map-help">
+<strong>Comment modifier le plan ?</strong><br>
+Clique sur une station et garde le bouton de la souris enfoncé pour la déplacer. Les lignes suivront automatiquement. Les arrêts partagés entre plusieurs lignes représentent des correspondances.
+</div>
+
+<div class="network-editor" id="networkEditor">
+<svg id="networkEditorSvg" viewBox="0 0 1200 760" width="1200" height="760">
+<g id="networkDrawing"></g>
+</svg>
+</div>
+
 <div id="networkLegend" class="network-legend"></div>
+<div id="mapStatus" class="map-status">Le plan sera construit à partir de tes lignes et itinéraires.</div>
 </section>
 
 <section class="panel" id="schedules">
@@ -477,12 +513,16 @@ description:String(x.description||"")
 };
 }
 
+/* Les coordonnées sont conservées dans les données des arrêts. */
 function normalizeStop(x={}){
+const validCoord=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v));
 return{
 id:String(x.id||makeId()),
 name:String(x.name??x.nom??"").trim(),
 place:String(x.place??x.secteur??""),
-description:String(x.description||"")
+description:String(x.description||""),
+mapX:validCoord(x.mapX)?Number(x.mapX):null,
+mapY:validCoord(x.mapY)?Number(x.mapY):null
 };
 }
 
@@ -570,6 +610,10 @@ return result;
 }
 
 let data=loadData(),routeStopIds=[];
+let mapZoom=1;
+let draggedStation=null;
+let mapPointerId=null;
+let mapPositions={};
 
 function saveData(){
 try{
@@ -651,11 +695,14 @@ if(saveData())resetLine();
 $("stopForm").addEventListener("submit",e=>{
 e.preventDefault();
 const id=$("stopId").value||makeId();
+const old=data.stops.find(s=>s.id===id);
 const x=normalizeStop({
 id,
 name:$("stopName").value,
 place:$("stopPlace").value,
-description:$("stopDescription").value
+description:$("stopDescription").value,
+mapX:old?.mapX??null,
+mapY:old?.mapY??null
 });
 const i=data.stops.findIndex(y=>y.id===id);
 if(i>=0)data.stops[i]=x;
@@ -1016,93 +1063,296 @@ items.map(x=>`
 :'<p class="empty">Aucun élément enregistré.</p>';
 }
 
-/* NOUVEAU : CONSTRUCTION AUTOMATIQUE DU SCHÉMA */
-function renderNetworkMap(){
-const target=$("networkMap");
-const legend=$("networkLegend");
-if(!target||!legend)return;
+/* ---------- PLAN GENERAL DU RESEAU ---------- */
 
-const validRoutes=data.routes.filter(route=>
+const MAP_WIDTH=1200;
+const MAP_HEIGHT=760;
+
+function getNetworkRoutes(){
+return data.routes.filter(route=>
 data.lines.some(line=>line.id===route.lineId)&&
 Array.isArray(route.stopIds)&&
-route.stopIds.length>=2
+route.stopIds.filter(id=>data.stops.some(s=>s.id===id)).length>=2
 );
+}
 
-if(!validRoutes.length){
-target.innerHTML=`
-<div class="network-empty">
-<strong>Ton schéma est encore vide.</strong><br>
-Commence par créer une ligne, puis ses arrêts et son itinéraire.<br>
-Le schéma apparaîtra automatiquement ici.
-</div>`;
+/* Positions automatiques utilisées si un arrêt n'a pas encore été déplacé. */
+function getNetworkPositions(){
+const usedStopIds=[];
+getNetworkRoutes().forEach(route=>{
+route.stopIds.forEach(id=>{
+if(data.stops.some(s=>s.id===id)&&!usedStopIds.includes(id))usedStopIds.push(id);
+});
+});
+
+const positions={};
+const columns=5;
+const startX=130;
+const startY=130;
+const gapX=230;
+const gapY=145;
+
+usedStopIds.forEach((id,index)=>{
+const stop=data.stops.find(s=>s.id===id);
+if(!stop)return;
+
+const col=index%columns;
+const row=Math.floor(index/columns);
+
+positions[id]={
+x:Number.isFinite(stop.mapX)?stop.mapX:startX+col*gapX,
+y:Number.isFinite(stop.mapY)?stop.mapY:startY+row*gapY
+};
+});
+return positions;
+}
+
+function getStopLineCount(stopId){
+const lineIds=new Set();
+getNetworkRoutes().forEach(route=>{
+if(route.stopIds.includes(stopId))lineIds.add(route.lineId);
+});
+return lineIds.size;
+}
+
+function routePath(route,positions){
+const points=route.stopIds
+.filter(id=>positions[id])
+.map(id=>positions[id]);
+
+if(points.length<2)return "";
+return points.map((p,i)=>(i===0?"M":"L")+p.x+" "+p.y).join(" ");
+}
+
+function renderNetworkMap(){
+const drawing=$("networkDrawing");
+const legend=$("networkLegend");
+const status=$("mapStatus");
+if(!drawing||!legend||!status)return;
+
+const routes=getNetworkRoutes();
+const positions=getNetworkPositions();
+mapPositions=positions;
+
+if(!routes.length){
+drawing.innerHTML="";
 legend.innerHTML="";
+status.textContent="Crée au moins une ligne et un itinéraire avec deux arrêts ou plus pour afficher le plan.";
 return;
 }
 
-const usedLines=[...new Set(validRoutes.map(r=>r.lineId))]
+const usedLines=[...new Set(routes.map(r=>r.lineId))]
 .map(id=>data.lines.find(l=>l.id===id))
 .filter(Boolean);
 
-target.innerHTML=validRoutes.map(route=>{
+let svg="";
+
+/* Les lignes sont dessinées d'abord, sous les stations. */
+routes.forEach(route=>{
 const line=data.lines.find(l=>l.id===route.lineId);
-if(!line)return "";
+if(!line)return;
 
-const stops=route.stopIds
-.map(id=>data.stops.find(s=>s.id===id))
-.filter(Boolean);
+const d=routePath(route,positions);
+if(!d)return;
 
-if(stops.length<2)return "";
+svg+=`<path class="map-route-line"
+data-map-route="${esc(route.id)}"
+d="${d}"
+stroke="${esc(line.color)}"/>`;
+});
 
-const spacing=145;
-const left=65;
-const width=Math.max(300,left*2+(stops.length-1)*spacing);
-const height=125;
-const y=45;
+/* Les pastilles de numéro de ligne sont ajoutées près du premier arrêt. */
+routes.forEach(route=>{
+const line=data.lines.find(l=>l.id===route.lineId);
+const firstId=route.stopIds.find(id=>positions[id]);
+if(!line||!firstId)return;
+const p=positions[firstId];
 
-const points=stops.map((stop,index)=>({
-x:left+index*spacing,
-y,
-name:stop.name
-}));
+svg+=`<g transform="translate(${p.x-22},${p.y-34})">
+<rect x="-18" y="-13" width="36" height="25" rx="7" fill="${esc(line.color)}"/>
+<text class="map-route-badge" text-anchor="middle" x="0" y="5">${esc(line.number)}</text>
+</g>`;
+});
 
-const polyline=points.map(p=>`${p.x},${p.y}`).join(" ");
+/* Chaque arrêt est dessiné une seule fois, même s'il est partagé. */
+const usedStopIds=[...new Set(routes.flatMap(r=>r.stopIds))]
+.filter(id=>positions[id]&&data.stops.some(s=>s.id===id));
 
-const circles=points.map((p,index)=>`
-<circle cx="${p.x}" cy="${p.y}" r="8"
-fill="white" stroke="${esc(line.color)}" stroke-width="5"/>
-<text x="${p.x}" y="${p.y+28}" text-anchor="middle"
-class="network-stop-label">${esc(p.name)}</text>
-<text x="${p.x}" y="${p.y-17}" text-anchor="middle"
-font-size="10" fill="#7187a0">${index+1}</text>
-`).join("");
+usedStopIds.forEach(id=>{
+const stop=data.stops.find(s=>s.id===id);
+const p=positions[id];
+const interchange=getStopLineCount(id)>1;
+const radius=interchange?11:8;
 
-return `
-<article class="network-route">
-<div class="network-route-heading">
-<span class="line-color" style="width:15px;height:15px;background:${esc(line.color)}"></span>
-<strong>${esc(line.number)} — ${esc(line.name)}</strong>
-<small>${esc(route.name)}${route.direction?" · "+esc(route.direction):""}</small>
-</div>
-<div class="network-scroll">
-<svg class="network-svg" width="${width}" height="${height}"
-viewBox="0 0 ${width} ${height}" role="img"
-aria-label="Itinéraire ${esc(route.name)}">
-<polyline points="${polyline}" fill="none"
-stroke="${esc(line.color)}" stroke-width="7"
-stroke-linecap="round" stroke-linejoin="round"/>
-${circles}
-</svg>
-</div>
-</article>`;
-}).join("");
+svg+=`<g class="map-station ${interchange?"interchange":""}"
+data-station-id="${esc(id)}"
+transform="translate(${p.x},${p.y})">
+<circle r="${radius}"/>
+<text x="0" y="25" text-anchor="middle">${esc(stop.name)}</text>
+</g>`;
+});
+
+drawing.innerHTML=svg;
+$("networkEditorSvg").style.width=(MAP_WIDTH*mapZoom)+"px";
+$("networkEditorSvg").style.height=(MAP_HEIGHT*mapZoom)+"px";
+$("mapZoomLabel").textContent=Math.round(mapZoom*100)+" %";
 
 legend.innerHTML=usedLines.map(line=>`
 <div class="network-legend-item">
 <span class="network-legend-dot" style="background:${esc(line.color)}"></span>
-<span>${esc(line.number)} — ${esc(line.name)}</span>
+<span><strong>${esc(line.number)}</strong> — ${esc(line.name)}</span>
 </div>
 `).join("");
+
+const interchangeCount=usedStopIds.filter(id=>getStopLineCount(id)>1).length;
+status.textContent=usedStopIds.length+" arrêts affichés · "+usedLines.length+" lignes · "+interchangeCount+" correspondance(s). Déplace les stations directement sur le plan.";
 }
+
+/* Coordonnées de la souris converties en coordonnées du plan SVG. */
+function pointerToSvg(event){
+const svg=$("networkEditorSvg");
+const point=svg.createSVGPoint();
+point.x=event.clientX;
+point.y=event.clientY;
+const matrix=svg.getScreenCTM();
+if(!matrix)return{x:0,y:0};
+const local=point.matrixTransform(matrix.inverse());
+return{x:local.x,y:local.y};
+}
+
+/* Mise à jour des traits sans reconstruire les éléments SVG pendant le déplacement. */
+function updateMapPaths(){
+const positions=getNetworkPositions();
+mapPositions=positions;
+
+document.querySelectorAll("[data-map-route]").forEach(path=>{
+const route=data.routes.find(r=>r.id===path.dataset.mapRoute);
+if(route)path.setAttribute("d",routePath(route,positions));
+});
+
+document.querySelectorAll(".map-station").forEach(group=>{
+const id=group.dataset.stationId;
+const p=positions[id];
+if(p)group.setAttribute("transform",`translate(${p.x},${p.y})`);
+});
+}
+
+function persistMapPositions(){
+try{
+data=normalizeData(data);
+localStorage.setItem(DATA_KEY,JSON.stringify(data));
+$("mapStatus").textContent="Positions du plan enregistrées.";
+}catch(e){
+console.error(e);
+alert("Impossible d'enregistrer les positions du plan.");
+}
+}
+
+/* Déplacement à la souris ou au doigt. */
+$("networkEditorSvg").addEventListener("pointerdown",e=>{
+const station=e.target.closest(".map-station");
+if(!station)return;
+
+const id=station.dataset.stationId;
+const p=mapPositions[id];
+if(!p)return;
+
+const pointer=pointerToSvg(e);
+draggedStation=id;
+mapPointerId=e.pointerId;
+station.classList.add("dragging");
+
+$("networkEditorSvg").setPointerCapture(e.pointerId);
+e.preventDefault();
+});
+
+$("networkEditorSvg").addEventListener("pointermove",e=>{
+if(!draggedStation||e.pointerId!==mapPointerId)return;
+
+const pointer=pointerToSvg(e);
+const stop=data.stops.find(s=>s.id===draggedStation);
+if(!stop)return;
+
+stop.mapX=Math.max(35,Math.min(MAP_WIDTH-35,pointer.x));
+stop.mapY=Math.max(35,Math.min(MAP_HEIGHT-35,pointer.y));
+
+updateMapPaths();
+
+const group=document.querySelector(`.map-station[data-station-id="${CSS.escape(draggedStation)}"]`);
+if(group){
+group.setAttribute("transform",`translate(${stop.mapX},${stop.mapY})`);
+}
+});
+
+function finishMapDrag(e){
+if(!draggedStation)return;
+if(e&&mapPointerId!==null&&e.pointerId!==mapPointerId)return;
+
+document.querySelectorAll(".map-station.dragging").forEach(x=>x.classList.remove("dragging"));
+draggedStation=null;
+mapPointerId=null;
+persistMapPositions();
+renderNetworkMap();
+}
+
+$("networkEditorSvg").addEventListener("pointerup",finishMapDrag);
+$("networkEditorSvg").addEventListener("pointercancel",finishMapDrag);
+$("networkEditorSvg").addEventListener("lostpointercapture",()=>{
+if(draggedStation){
+draggedStation=null;
+mapPointerId=null;
+persistMapPositions();
+renderNetworkMap();
+}
+});
+
+/* Réorganisation automatique des arrêts. */
+$("mapAutoLayout").onclick=()=>{
+const routes=getNetworkRoutes();
+const ids=[...new Set(routes.flatMap(r=>r.stopIds))]
+.filter(id=>data.stops.some(s=>s.id===id));
+
+if(!ids.length){
+alert("Il n'y a pas encore d'arrêts à placer sur le plan.");
+return;
+}
+
+const cols=5;
+const gapX=230;
+const gapY=145;
+const startX=130;
+const startY=130;
+
+ids.forEach((id,index)=>{
+const stop=data.stops.find(s=>s.id===id);
+stop.mapX=startX+(index%cols)*gapX;
+stop.mapY=startY+Math.floor(index/cols)*gapY;
+});
+
+persistMapPositions();
+renderNetworkMap();
+};
+
+/* Réinitialisation des positions personnalisées. */
+$("mapReset").onclick=()=>{
+if(!confirm("Réinitialiser la position de toutes les stations ?"))return;
+data.stops.forEach(stop=>{
+stop.mapX=null;
+stop.mapY=null;
+});
+persistMapPositions();
+renderNetworkMap();
+};
+
+/* Zoom du plan. */
+$("mapZoomIn").onclick=()=>{
+mapZoom=Math.min(1.6,mapZoom+0.1);
+renderNetworkMap();
+};
+$("mapZoomOut").onclick=()=>{
+mapZoom=Math.max(0.6,mapZoom-0.1);
+renderNetworkMap();
+};
 
 function renderAll(){
 $("countLines").textContent=data.lines.length;
