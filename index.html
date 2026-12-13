@@ -254,7 +254,7 @@
 .schedule-panel {
   width: 100%;
   min-width: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .passage-navigation {
@@ -848,19 +848,38 @@ function getStopName(stopId) {
 }
 
 function getLineSchedules(line) {
-  const id = String(line.id ?? "");
-  const number = getLineNumber(line);
-  return getSchedules().filter(s => {
-    const scheduleLineId = String(s.lineId ?? s.line_id ?? "");
-    return scheduleLineId === id || (!id && scheduleLineId === number);
+  const id = String(line.id ?? "").trim();
+  const number = normalizeSearch(getLineNumber(line));
+  const name = normalizeSearch(getLineName(line));
+
+  return getSchedules().filter(schedule => {
+    const scheduleLineId = String(schedule.lineId ?? schedule.line_id ?? "").trim();
+    const scheduleLineNumber = normalizeSearch(
+      schedule.lineNumber ?? schedule.line_number ?? schedule.number ?? schedule.line ?? ""
+    );
+
+    // Priorité à l'identifiant commun créé par l'administration.
+    if (id && scheduleLineId && scheduleLineId === id) return true;
+
+    // Compatibilité avec les anciennes données qui associaient les horaires au numéro.
+    if (scheduleLineId && normalizeSearch(scheduleLineId) === number) return true;
+    if (scheduleLineNumber && (scheduleLineNumber === number || scheduleLineNumber === name)) return true;
+
+    // Si la ligne n'a pas d'identifiant, on accepte le numéro comme identifiant historique.
+    return !id && scheduleLineId && normalizeSearch(scheduleLineId) === number;
   });
 }
 
 function getLineRoutes(line, direction) {
-  const id = String(line.id ?? "");
+  const id = String(line.id ?? "").trim();
+  const number = normalizeSearch(getLineNumber(line));
   return getRoutes().filter(route => {
-    const routeLineId = String(route.lineId ?? route.line_id ?? "");
-    const sameLine = routeLineId === id || (!id && routeLineId === getLineNumber(line));
+    const routeLineId = String(route.lineId ?? route.line_id ?? "").trim();
+    const routeLineNumber = normalizeSearch(route.lineNumber ?? route.line_number ?? route.number ?? "");
+    const sameLine = (id && routeLineId === id) ||
+      (routeLineId && normalizeSearch(routeLineId) === number) ||
+      (routeLineNumber && routeLineNumber === number) ||
+      (!id && routeLineId && normalizeSearch(routeLineId) === number);
     const routeDirection = normalizeSearch(route.direction ?? route.sens ?? "");
     const wanted = normalizeSearch(direction);
     return sameLine && (!routeDirection || routeDirection.includes(wanted));
@@ -924,16 +943,23 @@ function buildTrips(line, direction, serviceType) {
 }
 
 function getAvailableCalendars(line,direction) {
-  const records = getLineSchedules(line).filter(s => {
-    const dir = normalizeSearch(s.direction || "");
+  const records = getLineSchedules(line).filter(schedule => {
+    const dir = normalizeSearch(schedule.direction ?? schedule.sens ?? "");
     return !dir || dir.includes(normalizeSearch(direction));
   });
-  const found = new Set(records.map(inferServiceType).filter(Boolean));
-  if (!found.size) {
-    const anyDays = records.some(s => Array.isArray(s.days) && s.days.length);
-    if (anyDays) found.add("custom");
-  }
-  return [...found];
+
+  const found = [...new Set(records.map(inferServiceType).filter(Boolean))];
+  if (found.length) return found;
+
+  // Les anciens horaires sans calendrier explicite restent consultables.
+  // S'il n'y a aucun horaire, on laisse les trois choix disponibles.
+  return ["weekdays","saturday","sunday-holiday"];
+}
+
+function getPreferredCalendar(line,direction,date = new Date()) {
+  const available = getAvailableCalendars(line,direction);
+  const detected = detectCalendar(date);
+  return available.includes(detected) ? detected : (available[0] || detected);
 }
 
 function getStopOrder(line,direction,serviceType,trips) {
@@ -976,16 +1002,25 @@ function openLineTimetable(line,card) {
       activeDirection = direction;
       panel.dataset.manualPassageSelection = "false";
       panel.removeAttribute("data-selected-trip-index");
-      renderLineTimetable(line,panel);
+
+      // Le calendrier proposé est recalculé selon la direction choisie.
+      const available = getAvailableCalendars(line,direction);
+      calendarSelect.replaceChildren();
+      available.forEach(type => {
+        const option = document.createElement("option");
+        option.value = type;
+        option.textContent = CALENDAR_LABELS[type] || (type === "custom" ? "Jours configurés" : type);
+        calendarSelect.appendChild(option);
+      });
+      calendarSelect.value = getPreferredCalendar(line,direction,new Date());
+      renderLineTimetable(line,panel,calendarSelect.value);
     });
     directionBox.appendChild(button);
   });
 
   const calendarSelect = document.createElement("select");
   calendarSelect.setAttribute("aria-label","Type de journée");
-  /* Les trois calendriers restent disponibles : le détecteur choisit celui du jour. */
-  const options = ["weekdays","saturday","sunday-holiday"];
-  const detectedCalendar = detectCalendar(new Date());
+  const options = getAvailableCalendars(line,activeDirection);
   options.forEach(type => {
     const option = document.createElement("option");
     option.value = type;
@@ -993,7 +1028,9 @@ function openLineTimetable(line,card) {
     calendarSelect.appendChild(option);
   });
 
-  calendarSelect.value = detectedCalendar;
+  // Si le calendrier du jour n'existe pas pour cette ligne, on sélectionne
+  // automatiquement le premier calendrier réellement disponible.
+  calendarSelect.value = getPreferredCalendar(line,activeDirection,new Date());
   calendarSelect.addEventListener("change",() => {
     panel.dataset.autoCalendar = "false";
     panel.dataset.manualPassageSelection = "false";
@@ -1014,69 +1051,62 @@ function renderLineTimetable(line,panel,chosenCalendar) {
   if (!oldToolbar) return;
 
   const select = oldToolbar.querySelector("select");
-  const calendar = chosenCalendar || (select && select.value) || "weekdays";
+  const calendar = chosenCalendar || (select && select.value) || getPreferredCalendar(line,activeDirection);
   const direction = activeDirection;
 
   oldToolbar.querySelectorAll(".schedule-direction button").forEach(button => {
     button.classList.toggle("active",button.textContent === direction);
   });
 
-  ["schedule-table-wrap","schedule-info","passage-navigation"].forEach(selector => {
+  ["schedule-table-wrap","schedule-scrollbar","schedule-info","passage-navigation"].forEach(selector => {
     const old = panel.querySelector("." + selector);
     if (old) old.remove();
   });
 
   const trips = buildTrips(line,direction,calendar);
   const stopIds = getStopOrder(line,direction,calendar,trips);
-
-  if (!trips.length) {
-    panel.appendChild(createElement("p","schedule-info","Aucun horaire n'est enregistré pour cette direction et ce type de journée."));
-    return;
-  }
-
-  if (!stopIds.length) {
-    panel.appendChild(createElement("p","schedule-info","Les horaires existent, mais aucun arrêt n'est associé à cette ligne."));
-    return;
-  }
-
   const now = new Date();
   const currentMinutes = now.getHours() * 60 + now.getMinutes();
-  const isManual = panel.dataset.manualPassageSelection === "true";
-  let selectedIndex = Number(panel.dataset.selectedTripIndex);
+  let selectedIndex = 0;
 
-  if (!isManual || !Number.isInteger(selectedIndex)) {
-    selectedIndex = trips.findIndex(trip => Number.isFinite(trip.first) && trip.first >= currentMinutes);
-    if (selectedIndex < 0) selectedIndex = Math.max(0,trips.length - 1);
-    panel.dataset.manualPassageSelection = "false";
+  if (trips.length) {
+    const isManual = panel.dataset.manualPassageSelection === "true";
+    selectedIndex = Number(panel.dataset.selectedTripIndex);
+
+    if (!isManual || !Number.isInteger(selectedIndex)) {
+      selectedIndex = trips.findIndex(trip => Number.isFinite(trip.first) && trip.first >= currentMinutes);
+      if (selectedIndex < 0) selectedIndex = Math.max(0,trips.length - 1);
+      panel.dataset.manualPassageSelection = "false";
+    } else {
+      selectedIndex = Math.max(0,Math.min(selectedIndex,trips.length - 1));
+    }
+    panel.dataset.selectedTripIndex = String(selectedIndex);
   } else {
-    selectedIndex = Math.max(0,Math.min(selectedIndex,trips.length - 1));
+    panel.dataset.selectedTripIndex = "0";
   }
-  panel.dataset.selectedTripIndex = String(selectedIndex);
 
+  // La barre de navigation reste visible même si aucun horaire n'est disponible.
+  // Les boutons sont alors désactivés : aucun passage fictif n'est créé.
   const navigation = createElement("div","passage-navigation");
   const previousButton = createElement("button","","← Passage précédent");
   previousButton.type = "button";
-  previousButton.disabled = selectedIndex <= 0;
+  previousButton.disabled = !trips.length || selectedIndex <= 0;
   previousButton.addEventListener("click",() => {
+    if (!trips.length) return;
     panel.dataset.selectedTripIndex = String(Math.max(0,Number(panel.dataset.selectedTripIndex) - 1));
     panel.dataset.manualPassageSelection = "true";
     renderLineTimetable(line,panel,select.value);
   });
 
-  const currentTrip = trips[selectedIndex];
-  const departureText = Number.isFinite(currentTrip.first)
-    ? minutesToTime(currentTrip.first)
-    : "horaire non précisé";
-  const currentLabel = createElement(
-    "span",
-    "passage-current",
-    "Passage " + (selectedIndex + 1) + " / " + trips.length + " · " + departureText
-  );
+  const currentLabel = trips.length
+    ? createElement("span","passage-current", "Passage " + (selectedIndex + 1) + " / " + trips.length + " · " + minutesToTime(trips[selectedIndex].first))
+    : createElement("span","passage-current","Aucun passage disponible");
 
   const nextButton = createElement("button","","Passage suivant →");
   nextButton.type = "button";
-  nextButton.disabled = selectedIndex >= trips.length - 1;
+  nextButton.disabled = !trips.length || selectedIndex >= trips.length - 1;
   nextButton.addEventListener("click",() => {
+    if (!trips.length) return;
     panel.dataset.selectedTripIndex = String(Math.min(trips.length - 1,Number(panel.dataset.selectedTripIndex) + 1));
     panel.dataset.manualPassageSelection = "true";
     renderLineTimetable(line,panel,select.value);
@@ -1084,6 +1114,16 @@ function renderLineTimetable(line,panel,chosenCalendar) {
 
   navigation.append(previousButton,currentLabel,nextButton);
   panel.appendChild(navigation);
+
+  if (!trips.length) {
+    panel.appendChild(createElement("p","schedule-info","Aucun horaire n'est enregistré pour cette direction et ce type de journée. Tu peux essayer l'autre direction ou un autre type de journée."));
+    return;
+  }
+
+  if (!stopIds.length) {
+    panel.appendChild(createElement("p","schedule-info","Les horaires existent, mais aucun arrêt n'est associé à cette ligne. Vérifie les arrêts et le parcours dans l'Administration."));
+    return;
+  }
 
   const tableWrap = createElement("div","schedule-table-wrap");
   const table = createElement("table","schedule-table");
@@ -1130,7 +1170,7 @@ function renderLineTimetable(line,panel,chosenCalendar) {
   panel.appendChild(horizontalBar);
 
   const updateScrollbarWidth = () => {
-    horizontalInner.style.width = Math.max(table.scrollWidth, tableWrap.clientWidth, 900) + "px";
+    horizontalInner.style.width = Math.max(table.scrollWidth,tableWrap.clientWidth,900) + "px";
     horizontalBar.scrollLeft = tableWrap.scrollLeft;
   };
   updateScrollbarWidth();
@@ -1285,7 +1325,10 @@ function refreshOpenTimetables() {
     const select = panel.querySelector(".schedule-toolbar select");
     if (!select) return;
     if (panel.dataset.autoCalendar === "true") {
-      select.value = detectCalendar(new Date());
+      const preferred = getPreferredCalendar(line,activeDirection,new Date());
+      if ([...select.options].some(option => option.value === preferred)) {
+        select.value = preferred;
+      }
     }
     renderLineTimetable(line,panel,select.value);
   });
