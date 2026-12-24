@@ -151,7 +151,7 @@ footer{background:#0e2f5b;color:#dce8f8;padding:24px 28px}
    ========================================================== */
 
 const SAVED_DATA = {
-  "version": 3,
+  "version": 4,
   "lines": [
     {
       "id": "my1iq07r32c8w96b2l7",
@@ -419,9 +419,66 @@ const SAVED_DATA = {
         "my1gcdq556mf483taod",
         "my1gabe30fpesnvdmi3n"
       ]
+    },
+    {
+      "id": "my1quzt8latjhq9tpaa",
+      "name": " Presqu’île - La Plage",
+      "lineId": "my1mlmimmmtitqfr5lm",
+      "direction": "Direction La Plage",
+      "description": "",
+      "groupId": "T1",
+      "stopIds": [
+        "my1g868z19whv31qpup",
+        "my1g6vza4hnyh8b8mzt",
+        "my1g57if2ybe09g49e4",
+        "my1g3pn3310os2qu9ft",
+        "my1g1t23xfo5p6cqdv"
+      ]
     }
   ],
   "schedules": [],
+  "scheduleConfigs": [
+    {
+      "id": "my253undrfzaze4kjnn",
+      "lineId": "my1mlmimmmtitqfr5lm",
+      "routeId": "my1mozf9dv379h1sq6",
+      "start": "04:00",
+      "end": "22:00",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Presqu'île ",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my253und4njrn5wdev4",
+      "lineId": "my1mlmimmmtitqfr5lm",
+      "routeId": "my1quzt8latjhq9tpaa",
+      "start": "04:02",
+      "end": "22:02",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction La Plage",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    }
+  ],
   "traffic": [],
   "news": []
 }
