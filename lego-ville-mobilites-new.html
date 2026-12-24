@@ -174,7 +174,15 @@ function commonPrefix(rs){
  rs.forEach(r=>{const a=routeStops(r);let i=0;while(i<p.length&&i<a.length&&p[i]===a[i])i++;p=p.slice(0,i)});
  return p;
 }
-const siblings=(l,r)=>lineRoutes(l).filter(x=>String(x.direction||"")===String(r.direction||""));
+function siblings(l,r){
+ const rs=lineRoutes(l);
+ if(r.groupId){
+  const same=rs.filter(x=>String(x.groupId||"")===String(r.groupId));
+  return same.length>1?same:[r];
+ }
+ const ungrouped=rs.filter(x=>!x.groupId);
+ return ungrouped.length>1&&commonPrefix(ungrouped).length>=2?ungrouped:[r];
+}
 
 /* ---------- Source, import, export ---------- */
 function renderSource(){
@@ -325,50 +333,86 @@ function scheduleMatchesRoute(s,r){
  return rid?rid===routeKey(r):false;
 }
 function scheduleCard(l){
- const box=el("article","network-card");box.append(el("h3","",lineNo(l)+" — "+lineName(l)));
+ const box=el("article","network-card");
+ box.append(el("h3","",lineNo(l)+" — "+lineName(l)));
  const rs=lineRoutes(l),ss=lineSchedules(l);
  if(!rs.length){box.append(el("p","description","Aucun parcours enregistré pour cette ligne."));return box}
+
+ const groups=rs.map(r=>siblings(l,r)).filter(g=>g.length>1);
+ const branchRoutes=groups.length?groups[0]:[];
+ const prefix=branchRoutes.length>1?commonPrefix(branchRoutes):[];
+ const isBranched=branchRoutes.length>1&&prefix.length>=2;
  const sel=el("select",""),cal=el("select",""),bar=el("div","sched-bar");
- rs.forEach(r=>{const o=el("option","",(r.direction?r.direction+" · ":"")+routeLabel(r));o.value=routeKey(r);sel.append(o)});
+
+ if(isBranched){
+  branchRoutes.forEach(r=>{
+   const label=r.direction||r.name||"Direction";
+   const o=el("option","",label);o.value=routeKey(r);sel.append(o);
+  });
+  const trunk=el("option","","Tronc commun");trunk.value="__trunk__";sel.append(trunk);
+ }else{
+  rs.forEach(r=>{
+   const o=el("option","",(r.direction?r.direction+" · ":"")+routeLabel(r));
+   o.value=routeKey(r);sel.append(o);
+  });
+ }
  Object.entries(CAL).forEach(([k,v])=>{const o=el("option","",v);o.value=k;cal.append(o)});
  cal.value=todayCal();bar.append(sel,cal);
+
  const nav=el("div","timenav"),mk=t=>{const b=el("button","",t);b.type="button";return b};
  const bF=mk("⏮"),bP=mk("◀"),bN=mk("▶"),bL=mk("⏭"),inp=document.createElement("input");inp.type="time";
  nav.append(bF,bP,inp,bN,bL);
  const info=el("p","description","");info.style.textAlign="center";
  const tl=el("div","tl"),manual=el("div","");
  box.append(bar,nav,info,tl,manual);
- let trips=[],idx=0;
+ let trips=[],idx=0,displayStops=[];
+
  function build(goNow){
-  const r=rs.find(x=>routeKey(x)===sel.value)||rs[0],g={};
-  ss.filter(s=>s.tripId&&scheduleMatchesRoute(s,r)&&calOf(s)===cal.value).forEach(s=>(g[s.tripId]=g[s.tripId]||[]).push(s));
-  const man=ss.filter(s=>!s.tripId&&calOf(s)===cal.value);
-  trips=Object.values(g).map(recs=>({recs,start:Math.min(...recs.map(x=>toMin(x.time)))})).sort((a,b)=>a.start-b.start);
+  const trunkMode=isBranched&&sel.value==="__trunk__";
+  const chosen=trunkMode?branchRoutes:[rs.find(x=>routeKey(x)===sel.value)||rs[0]];
+  displayStops=trunkMode?prefix:routeStops(chosen[0]);
+  const grouped={};
+  ss.filter(s=>s.tripId&&chosen.some(r=>scheduleMatchesRoute(s,r))&&calOf(s)===cal.value).forEach(s=>{
+   const rid=String(s.routeId??s.route_id??"");
+   const key=rid+"::"+String(s.tripId);
+   (grouped[key]=grouped[key]||[]).push(s);
+  });
+  trips=Object.entries(grouped).map(([key,recs])=>{
+   const rid=key.split("::")[0],route=chosen.find(r=>routeKey(r)===rid)||chosen[0];
+   const startRec=recs.find(x=>String(x.stopId??x.stop_id)===String(displayStops[0]));
+   return{recs,route,start:startRec?toMin(startRec.time):Math.min(...recs.map(x=>toMin(x.time)))};
+  }).filter(t=>t.start<99999).sort((a,b)=>a.start-b.start);
+  const routeIds=chosen.map(routeKey);
+  const man=ss.filter(s=>!s.tripId&&calOf(s)===cal.value&&(!s.routeId||routeIds.includes(String(s.routeId)))&&(!trunkMode||displayStops.includes(String(s.stopId??s.stop_id))));
   if(goNow){const i=trips.findIndex(t=>t.start>=nowMin());idx=(cal.value===todayCal()&&i>=0)?i:0}
-  idx=Math.max(0,Math.min(idx,trips.length-1));
-  draw(r,man);
+  idx=Math.max(0,Math.min(idx,Math.max(0,trips.length-1)));
+  draw(chosen,trunkMode,man);
  }
- function draw(r,man){
+ function draw(chosen,trunkMode,man){
   bF.disabled=bP.disabled=!trips.length||idx<=0;
   bN.disabled=bL.disabled=!trips.length||idx>=trips.length-1;
   tl.replaceChildren();manual.replaceChildren();
   if(man.length){
    manual.append(el("h4","","Horaires saisis manuellement"));
-   const by={};man.forEach(s=>{const k=String(s.stopId??s.stop_id);(by[k]=by[k]||[]).push(s.time)});
+   const by={};
+   man.forEach(s=>{const k=String(s.stopId??s.stop_id);(by[k]=by[k]||[]).push(s.time)});
    Object.entries(by).forEach(([k,v])=>manual.append(el("p","description",stopName(k)+" : "+v.sort((a,b)=>toMin(a)-toMin(b)).join(" · "))));
   }
   if(!trips.length){inp.value="";info.textContent="Aucun voyage pour ce parcours et ce calendrier.";return}
   const t=trips[idx];inp.value=hm(t.start);
-  info.textContent="Voyage "+(idx+1)+" / "+trips.length+" · "+CAL[cal.value];
+  info.textContent="Voyage "+(idx+1)+" / "+trips.length+" · "+CAL[cal.value]+(trunkMode?" · vers "+routeLabel(t.route):"");
   tl.style.setProperty("--lc",color(l));
-  const sib=siblings(l,r),branched=sib.length>1,pre=branched?commonPrefix(sib).length:routeStops(r).length;
-  routeStops(r).forEach((id,i)=>{
-   if(branched&&i===pre)tl.append(el("div","tl-fork","⑂ Branche : "+routeLabel(r)));
-   else if(branched&&i===0)tl.append(el("div","tl-fork","Tronc commun"));
-   const rec=t.recs.find(x=>String(x.stopId??x.stop_id)===id);
+  if(trunkMode){
+   tl.append(el("div","tl-fork","Tronc commun · départs des deux branches"));
+  }else if(isBranched){
+   tl.append(el("div","tl-fork","Tronc commun"));
+  }
+  displayStops.forEach((id,i)=>{
+   if(!trunkMode&&isBranched&&i===prefix.length)tl.append(el("div","tl-fork","⑂ Branche : "+routeLabel(t.route)));
+   const rec=t.recs.find(x=>String(x.stopId??x.stop_id)===String(id));
    const it=el("div","tl-item"+(rec?"":" off")),left=el("div","");
    left.append(el("strong","",stopName(id)));
-   const others=lines().filter(o=>String(o.id)!==String(l.id)&&routes().some(x=>String(x.lineId)===String(o.id)&&routeStops(x).includes(id)));
+   const others=lines().filter(o=>String(o.id)!==String(l.id)&&routes().some(x=>String(x.lineId)===String(o.id)&&routeStops(x).includes(String(id))));
    if(others.length){const b=el("div","tl-badges");others.forEach(o=>{const p=el("span","line-badge",lineNo(o));p.style.background=color(o);b.append(p)});left.append(b)}
    it.append(left,el("div","tl-time",rec?rec.time:"—"));tl.append(it);
   });
