@@ -123,14 +123,206 @@ footer{background:#0e2f5b;color:#dce8f8;padding:24px 28px}
    ========================================================== */
 
 const SAVED_DATA = {
-  "version": 2,
-  "lines": [],
-  "stops": [],
-  "routes": [],
+  "version": 3,
+  "lines": [
+    {
+      "id": "my1iq07r32c8w96b2l7",
+      "number": "T3",
+      "name": "T3",
+      "type": "Tramway",
+      "start": "Presqu’île",
+      "end": "Office de tourisme",
+      "color": "#174b91",
+      "description": ""
+    },
+    {
+      "id": "my1m8p48hhtwvdnu31",
+      "number": "Ⓜ️",
+      "name": "Ⓜ️",
+      "type": "Métro",
+      "start": "Aéroport",
+      "end": "Hôtel de ville",
+      "color": "#8080ff",
+      "description": ""
+    },
+    {
+      "id": "my1mlmimmmtitqfr5lm",
+      "number": "T1",
+      "name": "T1",
+      "type": "Tramway",
+      "start": "la plage",
+      "end": "Presqu’île",
+      "color": "#80ff80",
+      "description": ""
+    }
+  ],
+  "stops": [
+    {
+      "id": "my1g1t23xfo5p6cqdv",
+      "name": "La Plage",
+      "place": "Lego ville",
+      "description": "desservie par la lignes T1",
+      "mapX": 1080,
+      "mapY": 293.3333282470703
+    },
+    {
+      "id": "my1g3pn3310os2qu9ft",
+      "name": "Hôtel de ville",
+      "place": "Lego ville",
+      "description": "Desservie par les lignes T1 et M",
+      "mapX": 1079.300033569336,
+      "mapY": 156
+    },
+    {
+      "id": "my1g57if2ybe09g49e4",
+      "name": "Gare SNCF – TGV",
+      "place": "Lego ville",
+      "description": "desservie par les lignes T1, T2, T3 et M",
+      "mapX": 215.6666717529297,
+      "mapY": 155.39999389648438
+    },
+    {
+      "id": "my1g6vza4hnyh8b8mzt",
+      "name": "Centre commercial",
+      "place": "Lego ville",
+      "description": "Desservie par les lignes T1 et T2",
+      "mapX": 220.3333282470703,
+      "mapY": 281.3333282470703
+    },
+    {
+      "id": "my1g868z19whv31qpup",
+      "name": "Presqu’île",
+      "place": "Lego ville",
+      "description": "desservie par les lignes T1, T3 et M",
+      "mapX": 52.333343505859375,
+      "mapY": 282.6666717529297
+    },
+    {
+      "id": "my1gabe30fpesnvdmi3n",
+      "name": "Office de tourisme",
+      "place": "Lego ville",
+      "description": "Deservie par les lignes T2 et T3",
+      "mapX": 360,
+      "mapY": 275
+    },
+    {
+      "id": "my1gcdq556mf483taod",
+      "name": "Pont SNCF",
+      "place": "Lego ville",
+      "description": "desservie par les lignes T2 et T3",
+      "mapX": 360,
+      "mapY": 200.00001525878906
+    },
+    {
+      "id": "my1gef7wyfmwgs2uxz",
+      "name": "Aéroport",
+      "place": "Lego ville",
+      "description": "desservie par les lignes T2 et M",
+      "mapX": 51,
+      "mapY": 370.6666717529297
+    },
+    {
+      "id": "my1gflnifsybrz7hdu7",
+      "name": "Gare SNCF – TER",
+      "place": "Lego ville",
+      "description": "desservie par les lignes T3 et M",
+      "mapX": 59.00001525878906,
+      "mapY": 153.39999389648438
+    },
+    {
+      "id": "my1gi4f1ubbj99l8f1",
+      "name": "Remparts de LEGO Ville",
+      "place": "Lego ville",
+      "description": "desservie par les lignes T3 et M",
+      "mapX": 609.9666595458984,
+      "mapY": 154
+    },
+    {
+      "id": "my1gj9huapu5ov9dy9",
+      "name": "Aquarium",
+      "place": "Lego ville",
+      "description": "desservie par les ligne M et T3",
+      "mapX": 613.3333129882812,
+      "mapY": 78
+    },
+    {
+      "id": "my1gk9kesvel5xu45r",
+      "name": "Aquaville",
+      "place": "Lego ville",
+      "description": "desservie par la ligne M",
+      "mapX": 790,
+      "mapY": 194.6666717529297
+    }
+  ],
+  "routes": [
+    {
+      "id": "my1iwukp7ynh091vmhd",
+      "name": "Presqu’île - Aquarium",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "direction": "Aquarium",
+      "description": "",
+      "groupId": "",
+      "stopIds": [
+        "my1g868z19whv31qpup",
+        "my1gflnifsybrz7hdu7",
+        "my1g57if2ybe09g49e4",
+        "my1gcdq556mf483taod",
+        "my1gi4f1ubbj99l8f1",
+        "my1gj9huapu5ov9dy9"
+      ]
+    },
+    {
+      "id": "my1j3g6wme5cz5tocg",
+      "name": "Presqu’île - Office de tourisme",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "direction": "Office de tourisme",
+      "description": "",
+      "groupId": "",
+      "stopIds": [
+        "my1g868z19whv31qpup",
+        "my1gflnifsybrz7hdu7",
+        "my1g57if2ybe09g49e4",
+        "my1gcdq556mf483taod",
+        "my1gabe30fpesnvdmi3n"
+      ]
+    },
+    {
+      "id": "my1meeyrrkriuim6iq",
+      "name": "Aéroport - Hôtel de ville",
+      "lineId": "my1m8p48hhtwvdnu31",
+      "direction": "direction Hôtel de ville",
+      "description": "",
+      "groupId": "Ⓜ️",
+      "stopIds": [
+        "my1gef7wyfmwgs2uxz",
+        "my1g868z19whv31qpup",
+        "my1gflnifsybrz7hdu7",
+        "my1g57if2ybe09g49e4",
+        "my1gi4f1ubbj99l8f1",
+        "my1gk9kesvel5xu45r",
+        "my1g3pn3310os2qu9ft"
+      ]
+    },
+    {
+      "id": "my1mozf9dv379h1sq6",
+      "name": "La Plage - Presqu’île",
+      "lineId": "my1mlmimmmtitqfr5lm",
+      "direction": "presqu'île ",
+      "description": "",
+      "groupId": "T1",
+      "stopIds": [
+        "my1g1t23xfo5p6cqdv",
+        "my1g3pn3310os2qu9ft",
+        "my1g57if2ybe09g49e4",
+        "my1g6vza4hnyh8b8mzt",
+        "my1g868z19whv31qpup"
+      ]
+    }
+  ],
   "schedules": [],
   "traffic": [],
   "news": []
-};
+}
 
 /* Ne pas modifier les lignes ci-dessous */
 const DATA_KEY="legoVilleMobilitesData_v2",FAV_KEY="legoVilleFavoriteLines_v1";
