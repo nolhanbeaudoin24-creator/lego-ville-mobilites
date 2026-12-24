@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -72,6 +73,11 @@ td:first-child,th:first-child{text-align:left}
 .map-station circle{fill:white;stroke:#174b91;stroke-width:4}
 .map-station text{font-size:13px;font-weight:bold;fill:#173b69;paint-order:stroke;stroke:white;stroke-width:4px;pointer-events:none}
 .simulator-badge{display:inline-block;background:#e4f1ff;color:#174b91;border:1px solid #b8d5f5;padding:4px 8px;border-radius:15px;font-size:11px;font-weight:bold}
+.bulk-tools{border:1px solid var(--border);border-radius:8px;padding:14px;margin-top:18px;background:#f8fbff}
+.bulk-tools p{margin:0 0 12px;font-weight:bold}
+.schedule-check{display:flex;align-items:center;gap:10px;min-width:0}
+.schedule-check input{width:19px;height:19px;flex-shrink:0;margin:0}
+.schedule-check>div{min-width:0}
 @media(max-width:850px){
 .layout{grid-template-columns:1fr}
 nav{display:grid;grid-template-columns:repeat(3,1fr)}
@@ -319,6 +325,20 @@ Les paramètres des itinéraires et calendriers sélectionnés seront remplacés
 <button class="secondary" type="button" id="scheduleCancel" hidden>Annuler</button>
 </div>
 </form>
+
+<div class="bulk-tools">
+<h3>Gestion groupée des horaires manuels</h3>
+<p id="selectedScheduleCount" aria-live="polite">0 horaire sélectionné</p>
+<div class="form-actions">
+<button type="button" class="secondary" id="selectAllSchedules">Tout sélectionner</button>
+<button type="button" class="secondary" id="deselectAllSchedules">Tout désélectionner</button>
+<button type="button" class="danger" id="deleteSelectedSchedules">Supprimer la sélection</button>
+</div>
+<div class="note">
+Ces actions concernent uniquement les horaires manuels cochés. Les paramètres du simulateur compact ne sont pas concernés.
+</div>
+</div>
+
 <div id="scheduleList"></div>
 </section>
 
@@ -456,7 +476,6 @@ function normalizeSchedule(x={}){
  };
 }
 
-/* Nouveau format compact : scheduleConfigs */
 function normalizeScheduleConfig(x={}){
  return{
   id:String(x.id||makeId()),
@@ -553,6 +572,9 @@ function loadData(){
 let data=loadData();
 let routeStopIds=[];
 let mapPositions={};
+
+/* Liste des identifiants des horaires manuels sélectionnés */
+let selectedScheduleIds=new Set();
 
 function esc(v){
  return String(v??"").replace(/[&<>"']/g,c=>({
@@ -755,7 +777,6 @@ $("timetableLine").onchange=()=>{
  if(one.disabled)$("timetableStopInterval").value="2";
 };
 
-/* Générateur compact : il enregistre les paramètres du simulateur. */
 $("timetableGenerator").onsubmit=e=>{
  e.preventDefault();
 
@@ -805,7 +826,6 @@ $("timetableGenerator").onsubmit=e=>{
 
  const ids=[out.id,back.id];
 
- /* Remplacement uniquement des configurations concernées. */
  data.scheduleConfigs=data.scheduleConfigs.filter(x=>!(
   x.generatedBy==="schedule-simulator"&&
   x.lineId===lineId&&
@@ -863,8 +883,6 @@ function renderTimetablePreview(lineId){
    const route=data.routes.find(r=>r.id===config.routeId);
 
    if(!route)return "";
-
-   const stops=route.stopIds.map(id=>data.stops.find(s=>s.id===id)?.name||"Arrêt inconnu");
 
    const first=mins(config.start);
    const last=mins(config.end);
@@ -1044,18 +1062,42 @@ function renderSelects(){
  updateManualRoutes();
 }
 
+function updateSelectedScheduleCount(){
+ const count=selectedScheduleIds.size;
+ $("selectedScheduleCount").textContent=
+  count+" horaire"+(count>1?"s":"")+" sélectionné"+(count>1?"s":"");
+}
+
 function renderSchedules(){
+ /* On retire de la sélection les horaires qui n'existent plus. */
+ selectedScheduleIds=new Set(
+  [...selectedScheduleIds].filter(id=>
+   data.schedules.some(x=>x.id===id)
+  )
+ );
+
+ updateSelectedScheduleCount();
+
  const manual=data.schedules.length
  ?data.schedules.map(x=>{
   const l=data.lines.find(y=>y.id===x.lineId);
   const s=data.stops.find(y=>y.id===x.stopId);
   const cal=CALENDARS[x.serviceType]?.label||"Jours personnalisés";
+  const checked=selectedScheduleIds.has(x.id)?"checked":"";
 
   return `
    <div class="entry">
-    <div>
-     <strong>${esc(x.time)} — ${esc(l?.number||"Ligne inconnue")}</strong>
-     <small>${esc(s?.name||"Arrêt inconnu")} · ${esc(x.direction||"Horaire manuel")} · ${esc(cal)} · ${esc(x.days.join(", "))}</small>
+    <div class="schedule-check">
+     <input
+      type="checkbox"
+      data-select-schedule="${esc(x.id)}"
+      ${checked}
+      aria-label="Sélectionner l'horaire ${esc(x.time)}"
+     >
+     <div>
+      <strong>${esc(x.time)} — ${esc(l?.number||"Ligne inconnue")}</strong>
+      <small>${esc(s?.name||"Arrêt inconnu")} · ${esc(x.direction||"Horaire manuel")} · ${esc(cal)} · ${esc(x.days.join(", "))}</small>
+     </div>
     </div>
     <div class="actions">
      <button class="secondary" data-edit-schedule="${esc(x.id)}">Modifier</button>
@@ -1091,10 +1133,69 @@ function renderSchedules(){
  $("scheduleList").innerHTML=`
   <h3 class="section-title">Paramètres du simulateur</h3>
   ${configs}
-  <h3 class="section-title">Horaires manuels</h3>
+  <h3 class="section-title">Horaires manuels (${data.schedules.length})</h3>
   ${manual}
  `;
+
+ updateSelectedScheduleCount();
 }
+
+/* Tout sélectionner */
+$("selectAllSchedules").onclick=()=>{
+ selectedScheduleIds=new Set(data.schedules.map(x=>x.id));
+ renderSchedules();
+};
+
+/* Tout désélectionner */
+$("deselectAllSchedules").onclick=()=>{
+ selectedScheduleIds.clear();
+ renderSchedules();
+};
+
+/* Supprimer uniquement les horaires manuels sélectionnés */
+$("deleteSelectedSchedules").onclick=()=>{
+ const count=selectedScheduleIds.size;
+
+ if(count===0){
+  alert("Aucun horaire n'est sélectionné.");
+  return;
+ }
+
+ const confirmed=confirm(
+  "Attention : tu vas supprimer définitivement "+
+  count+" horaire(s) manuel(s).\n\n"+
+  "Les paramètres du simulateur ne seront pas supprimés.\n\n"+
+  "Veux-tu continuer ?"
+ );
+
+ if(!confirmed)return;
+
+ const selected=new Set(selectedScheduleIds);
+
+ data.schedules=data.schedules.filter(x=>!selected.has(x.id));
+ selectedScheduleIds.clear();
+
+ if(saveData()){
+  alert(count+" horaire(s) manuel(s) supprimé(s).");
+ }
+};
+
+/* Mise à jour de la sélection lorsqu'une case est cochée */
+document.addEventListener("change",e=>{
+ const checkbox=e.target;
+
+ if(!checkbox.matches("[data-select-schedule]"))return;
+
+ const id=checkbox.dataset.selectSchedule;
+
+ if(checkbox.checked){
+  selectedScheduleIds.add(id);
+ }else{
+  selectedScheduleIds.delete(id);
+ }
+
+ updateSelectedScheduleCount();
+});
 
 function renderRoutes(){
  $("routeList").innerHTML=data.routes.length
@@ -1439,6 +1540,7 @@ $("import").onchange=async e=>{
   if(!confirm("Cette sauvegarde va remplacer toutes les données actuelles. Continuer ?"))return;
 
   data=d;
+  selectedScheduleIds.clear();
 
   if(saveData())alert("Sauvegarde importée.");
  }catch{
@@ -1495,6 +1597,7 @@ $("logout").onclick=()=>{
 window.addEventListener("storage",e=>{
  if(e.key===DATA_KEY){
   data=loadData();
+  selectedScheduleIds.clear();
   renderAll();
  }
 });
@@ -1502,6 +1605,7 @@ window.addEventListener("storage",e=>{
 document.addEventListener("visibilitychange",()=>{
  if(!document.hidden&&$("dashboard").style.display==="block"){
   data=loadData();
+  selectedScheduleIds.clear();
   renderAll();
  }
 });
