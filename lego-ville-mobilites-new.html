@@ -115,10 +115,24 @@ footer{background:#0e2f5b;color:#dce8f8;padding:24px 28px}
 
 <script>
 "use strict";
-/* Données de secours (facultatif) : laisse vide pour utiliser uniquement l'administration.
-   Elles ne servent QUE si le localStorage est vide. */
-const SAVED_DATA={version:2,lines:[],stops:[],routes:[],schedules:[],traffic:[],news:[]};
 
+/* ==========================================================
+   DONNÉES PARTAGÉES
+   Colle ici le JSON complet exporté depuis l'administration.
+   Les données intégrées sont prioritaires sur le localStorage.
+   ========================================================== */
+
+const SAVED_DATA = {
+  "version": 2,
+  "lines": [],
+  "stops": [],
+  "routes": [],
+  "schedules": [],
+  "traffic": [],
+  "news": []
+};
+
+/* Ne pas modifier les lignes ci-dessous */
 const DATA_KEY="legoVilleMobilitesData_v2",FAV_KEY="legoVilleFavoriteLines_v1";
 const $=id=>document.getElementById(id);
 $("year").textContent=new Date().getFullYear();
@@ -126,15 +140,38 @@ $("year").textContent=new Date().getFullYear();
 /* ---------- Données ---------- */
 let _cache=null,_source="none",_raw=null;
 const hasData=o=>!!o&&typeof o==="object"&&["lines","stops","routes","schedules"].some(k=>Array.isArray(o[k])&&o[k].length);
+
 function getData(){
  if(_cache)return _cache;
+
+ /* PRIORITÉ 1 : données JSON intégrées au fichier publié */
+ if(hasData(SAVED_DATA)){
+  _source="embedded";
+  _cache=SAVED_DATA;
+  _raw=null;
+  return _cache;
+ }
+
+ /* PRIORITÉ 2 : données locales, uniquement si le JSON intégré est vide */
  let d=null;
- try{_raw=localStorage.getItem(DATA_KEY);d=JSON.parse(_raw||"null")}catch(e){d=null}
- if(hasData(d)){_source="admin";_cache=d}
- else if(hasData(SAVED_DATA)){_source="embedded";_cache=SAVED_DATA}
- else{_source="none";_cache=(d&&typeof d==="object")?d:SAVED_DATA}
+ try{
+  _raw=localStorage.getItem(DATA_KEY);
+  d=JSON.parse(_raw||"null");
+ }catch(e){
+  d=null;
+ }
+
+ if(hasData(d)){
+  _source="admin";
+  _cache=d;
+ }else{
+  _source="none";
+  _cache=(d&&typeof d==="object")?d:SAVED_DATA;
+ }
+
  return _cache;
 }
+
 const list=k=>{const a=getData()[k];return Array.isArray(a)?a.filter(x=>x&&typeof x==="object"):[]};
 const lines=()=>list("lines"),stops=()=>list("stops"),routes=()=>list("routes"),schedules=()=>list("schedules");
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
@@ -181,32 +218,6 @@ function siblings(l,r){
  }
  const ungrouped=rs.filter(x=>!x.groupId);
  return ungrouped.length>1&&commonPrefix(ungrouped).length>=2?ungrouped:[r];
-}
-
-/* ---------- Source, import, export ---------- */
-function renderSource(){
- const n=$("sourceNote");n.replaceChildren();getData();
- const t={admin:"✅ Données réelles de l'administration · ",embedded:"📦 Données de secours intégrées · ",none:"⚠️ Aucune donnée dans ce navigateur. Ouvre l'administration sur ce même site ou importe un fichier JSON."}[_source];
- n.append(el("span","",t+(_source==="none"?"":lines().length+" lignes, "+stops().length+" arrêts")));
- const imp=el("label","btn-mini","⬆ Importer JSON"),inp=document.createElement("input");
- inp.type="file";inp.accept=".json,application/json";inp.hidden=true;inp.onchange=importJSON;imp.append(inp);
- const exp=el("button","btn-mini","⬇ Exporter JSON");exp.type="button";exp.onclick=exportJSON;
- n.append(imp,exp);
-}
-async function importJSON(e){
- const f=e.target.files[0];if(!f)return;
- try{
-  const d=JSON.parse(await f.text());
-  if(!d||!Array.isArray(d.lines)||!Array.isArray(d.stops))throw new Error("format");
-  if(!confirm("Importer "+d.lines.length+" lignes et "+d.stops.length+" arrêts ? Les données de ce navigateur seront remplacées."))return;
-  localStorage.setItem(DATA_KEY,JSON.stringify(d));reloadData();
- }catch(err){alert("Fichier JSON invalide ou stockage impossible.")}
- e.target.value="";
-}
-function exportJSON(){
- const b=new Blob([JSON.stringify(getData(),null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");
- a.href=u;a.download="lego-ville-mobilites-sauvegarde.json";document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(u),1000);
 }
 
 /* ---------- Favoris ---------- */
@@ -503,11 +514,17 @@ function render(){
  renderLines();renderFav();renderStops();renderTraffic();renderNews();renderMap();renderSchedules();fillStops();
 }
 function reloadData(){_cache=null;render()}
-function checkChange(){let r=null;try{r=localStorage.getItem(DATA_KEY)}catch(e){}if(r!==_raw)reloadData()}
+function checkChange(){
+ let r=null;
+ try{r=localStorage.getItem(DATA_KEY)}catch(e){}
+ if(r!==_raw)reloadData();
+}
 window.addEventListener("storage",e=>{if(e.key===DATA_KEY||e.key===null)reloadData()});
 window.addEventListener("focus",checkChange);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkChange()});
-render();setMode("route");
+
+render();
+setMode("route");
 </script>
 </body>
 </html>
