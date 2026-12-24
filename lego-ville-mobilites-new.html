@@ -103,7 +103,6 @@ footer{background:#0e2f5b;color:#dce8f8;padding:24px 28px}
 </div></section>
 
 <main>
-<div class="source-note" id="sourceNote"></div>
 <section id="trafic"><div class="section-title"><h2>Info trafic</h2></div><div id="trafficContent" class="dynamic-list"></div></section>
 <section id="favoris"><div class="section-title"><h2>Mes lignes favorites</h2></div><div id="favoritesContent" class="dynamic-list"></div></section>
 <section id="lignes"><div class="section-title"><h2>Les lignes du réseau</h2></div><div id="linesContent" class="dynamic-list"></div></section>
@@ -501,7 +500,7 @@ $("journeyForm").onsubmit=e=>{
 
 /* ---------- Rendu et mises à jour ---------- */
 function render(){
- renderSource();renderLines();renderFav();renderStops();renderTraffic();renderNews();renderMap();renderSchedules();fillStops();
+ renderLines();renderFav();renderStops();renderTraffic();renderNews();renderMap();renderSchedules();fillStops();
 }
 function reloadData(){_cache=null;render()}
 function checkChange(){let r=null;try{r=localStorage.getItem(DATA_KEY)}catch(e){}if(r!==_raw)reloadData()}
