@@ -6,8 +6,12 @@
 <meta name="theme-color" content="#174b91">
 <meta name="description" content="LEGO Ville Mobilités : lignes, arrêts, horaires et plan du réseau.">
 <title>LEGO Ville Mobilités — Espace voyageurs</title>
+
 <style>
-:root{--blue:#174b91;--deep:#103568;--mid:#2868b5;--yellow:#ffd84d;--ink:#142b49;--muted:#68788d;--paper:#f4f7fb;--line:#dce4ee}
+:root{
+--blue:#174b91;--deep:#103568;--mid:#2868b5;--yellow:#ffd84d;
+--ink:#142b49;--muted:#68788d;--paper:#f4f7fb;--line:#dce4ee
+}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}
 a{color:inherit;text-decoration:none}
@@ -40,8 +44,6 @@ main{max-width:1320px;margin:auto;padding:25px 28px 65px}
 section{scroll-margin-top:20px;margin-top:32px}
 .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
 .section-title h2{margin:0;font-size:25px}
-.source-note{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:10px;padding:10px 14px;font-size:13px}
-.btn-mini{border:1px solid #d4e4f6;background:#eaf3ff;color:var(--blue);border-radius:16px;padding:6px 12px;font-size:12px;font-weight:bold;cursor:pointer}
 .dynamic-list{display:grid;gap:12px}
 .line-card,.network-card,.entry,.stop-entry{background:#fff;border:1px solid #e2e9f1;border-radius:13px;padding:16px}
 .line-top{display:flex;align-items:center;gap:12px}
@@ -54,7 +56,8 @@ section{scroll-margin-top:20px;margin-top:32px}
 .empty{padding:20px;text-align:center;background:#f8faff;border:1px dashed #cbd5e1;border-radius:12px;color:var(--muted);line-height:1.5}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 .tag{display:inline-block;font-size:11px;font-weight:bold;padding:3px 9px;border-radius:20px;background:#eaf1fb;color:var(--blue);margin-bottom:6px}
-.tag.red{background:#fdeaea;color:#c74343}.tag.green{background:#e5f6ee;color:#16865b}
+.tag.red{background:#fdeaea;color:#c74343}
+.tag.green{background:#e5f6ee;color:#16865b}
 .branches{margin-top:10px;display:grid;gap:6px}
 .branch{background:#f4f8fd;border-left:4px solid var(--mid);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.5}
 .network-map{background:#fff;border:1px solid #e1e8f1;border-radius:12px;overflow:auto;touch-action:pan-x pan-y}
@@ -78,29 +81,48 @@ section{scroll-margin-top:20px;margin-top:32px}
 .tl-fork{font-size:12px;font-weight:bold;color:var(--lc,#174b91);margin:10px 0 6px}
 .tl-badges{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
 .tl-badges .line-badge{min-width:30px;padding:3px 7px;font-size:11px;border-radius:6px}
+.simulator-badge{display:inline-block;background:#e4f1ff;color:#174b91;border:1px solid #b8d5f5;padding:4px 8px;border-radius:15px;font-size:11px;font-weight:bold}
 footer{background:#0e2f5b;color:#dce8f8;padding:24px 28px}
 .footer-inner{max-width:1320px;margin:auto;display:flex;justify-content:space-between;flex-wrap:wrap;font-size:13px;gap:8px}
 @media(max-width:850px){.hero-inner{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.header-inner{padding:12px 14px}nav{overflow:auto;flex-wrap:nowrap;width:100%}nav a{white-space:nowrap;font-size:12px}.hero{padding:25px 15px}main{padding:18px 15px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
-<header class="header"><div class="header-inner">
-<a class="brand" href="#accueil"><span class="brand-mark">LV</span><span class="brand-name">LEGO Ville <span>Mobilités</span></span></a>
-<nav><a href="#accueil">Accueil</a><a href="#lignes">Lignes</a><a href="#carte">Plan</a><a href="#favoris">Favoris</a><a href="#arrets">Arrêts</a><a href="#horaires">Horaires</a><a href="#trafic">Trafic</a><a href="#nouveautes">Nouveautés</a></nav>
-</div></header>
 
-<section class="hero" id="accueil"><div class="hero-inner">
+<body>
+<header class="header">
+<div class="header-inner">
+<a class="brand" href="#accueil">
+<span class="brand-mark">LV</span>
+<span class="brand-name">LEGO Ville <span>Mobilités</span></span>
+</a>
+<nav>
+<a href="#accueil">Accueil</a><a href="#lignes">Lignes</a><a href="#carte">Plan</a><a href="#favoris">Favoris</a><a href="#arrets">Arrêts</a><a href="#horaires">Horaires</a><a href="#trafic">Trafic</a><a href="#nouveautes">Nouveautés</a>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="accueil">
+<div class="hero-inner">
 <form class="journey-card" id="journeyForm">
-<div class="tabs"><button class="tab active" id="routeTab" type="button">Itinéraire</button><button class="tab" id="timeTab" type="button">Recherche</button></div>
+<div class="tabs">
+<button class="tab active" id="routeTab" type="button">Itinéraire</button>
+<button class="tab" id="timeTab" type="button">Recherche</button>
+</div>
 <div class="field" id="depField"><label for="departure">Départ</label><select id="departure"></select></div>
 <div class="field" id="arrField"><label for="arrival">Arrivée</label><select id="arrival"></select></div>
 <div class="field" id="searchField" hidden><label for="timetableSearch">Ligne ou arrêt</label><input id="timetableSearch" placeholder="Rechercher une ligne ou un arrêt…"></div>
 <button class="submit" id="searchButton">Rechercher un itinéraire</button>
-<div class="feedback" id="feedback"></div><div id="searchResults" class="dynamic-list" style="margin-top:12px"></div>
+<div class="feedback" id="feedback"></div>
+<div id="searchResults" class="dynamic-list" style="margin-top:12px"></div>
 </form>
-<div><span class="eyebrow">Le réseau de transport LEGO Ville</span><h1>Bougez dans <span>LEGO Ville</span>, en bus, en métro et en tram.</h1><p>Retrouvez les lignes, les arrêts, les horaires et le plan du réseau au même endroit.</p></div>
-</div></section>
+<div>
+<span class="eyebrow">Le réseau de transport LEGO Ville</span>
+<h1>Bougez dans <span>LEGO Ville</span>, en bus, en métro et en tram.</h1>
+<p>Retrouvez les lignes, les arrêts, les horaires et le plan du réseau au même endroit.</p>
+</div>
+</div>
+</section>
 
 <main>
 <section id="trafic"><div class="section-title"><h2>Info trafic</h2></div><div id="trafficContent" class="dynamic-list"></div></section>
@@ -111,40 +133,48 @@ footer{background:#0e2f5b;color:#dce8f8;padding:24px 28px}
 <section id="horaires"><div class="section-title"><h2>Horaires et parcours</h2></div><div id="scheduleContent" class="dynamic-list"></div></section>
 <section id="nouveautes"><div class="section-title"><h2>Nouveautés</h2></div><div id="newsContent" class="dynamic-list"></div></section>
 </main>
-<footer><div class="footer-inner"><span>© <span id="year"></span> LEGO Ville Mobilités · Réseau fictif</span><span>Espace voyageurs</span></div></footer>
+
+<footer>
+<div class="footer-inner">
+<span>© <span id="year"></span> LEGO Ville Mobilités · Réseau fictif</span>
+<span>Espace voyageurs</span>
+</div>
+</footer>
 
 <script>
 "use strict";
 
 /* ==========================================================
-   DONNÉES PARTAGÉES
-   Colle ici le JSON complet exporté depuis l'administration.
+   JSON DU RÉSEAU
+   Colle ici le JSON exporté depuis l'administration.
    Les données intégrées sont prioritaires sur le localStorage.
    ========================================================== */
 
 const SAVED_DATA = {
-  "version": 2,
+  "version": 4,
   "lines": [],
   "stops": [],
   "routes": [],
   "schedules": [],
+  "scheduleConfigs": [],
   "traffic": [],
   "news": []
 };
 
-/* Ne pas modifier les lignes ci-dessous */
-const DATA_KEY="legoVilleMobilitesData_v2",FAV_KEY="legoVilleFavoriteLines_v1";
+/* ---------- Chargement ---------- */
+const DATA_KEY="legoVilleMobilitesData_v2";
+const FAV_KEY="legoVilleFavoriteLines_v1";
 const $=id=>document.getElementById(id);
 $("year").textContent=new Date().getFullYear();
 
-/* ---------- Données ---------- */
 let _cache=null,_source="none",_raw=null;
-const hasData=o=>!!o&&typeof o==="object"&&["lines","stops","routes","schedules"].some(k=>Array.isArray(o[k])&&o[k].length);
+
+const hasData=o=>!!o&&typeof o==="object"&&
+["lines","stops","routes","schedules","scheduleConfigs"].some(k=>Array.isArray(o[k])&&o[k].length);
 
 function getData(){
  if(_cache)return _cache;
 
- /* PRIORITÉ 1 : données JSON intégrées au fichier publié */
  if(hasData(SAVED_DATA)){
   _source="embedded";
   _cache=SAVED_DATA;
@@ -152,14 +182,11 @@ function getData(){
   return _cache;
  }
 
- /* PRIORITÉ 2 : données locales, uniquement si le JSON intégré est vide */
  let d=null;
  try{
   _raw=localStorage.getItem(DATA_KEY);
   d=JSON.parse(_raw||"null");
- }catch(e){
-  d=null;
- }
+ }catch(e){d=null}
 
  if(hasData(d)){
   _source="admin";
@@ -168,12 +195,19 @@ function getData(){
   _source="none";
   _cache=(d&&typeof d==="object")?d:SAVED_DATA;
  }
-
  return _cache;
 }
 
-const list=k=>{const a=getData()[k];return Array.isArray(a)?a.filter(x=>x&&typeof x==="object"):[]};
-const lines=()=>list("lines"),stops=()=>list("stops"),routes=()=>list("routes"),schedules=()=>list("schedules");
+const list=k=>{
+ const a=getData()[k];
+ return Array.isArray(a)?a.filter(x=>x&&typeof x==="object"):[];
+};
+const lines=()=>list("lines");
+const stops=()=>list("stops");
+const routes=()=>list("routes");
+const schedules=()=>list("schedules");
+const scheduleConfigs=()=>list("scheduleConfigs");
+
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const lineNo=l=>String(l.number??l.numero??l.name??l.nom??"Ligne");
@@ -183,13 +217,20 @@ const stopName=id=>{const s=stops().find(x=>String(x.id)===String(id));return s?
 const lineOfId=id=>lines().find(l=>String(l.id)===String(id));
 const lineRoutes=l=>routes().filter(r=>String(r.lineId??r.line_id)===String(l.id));
 const lineSchedules=l=>schedules().filter(s=>String(s.lineId??s.line_id)===String(l.id));
+const lineConfigs=l=>scheduleConfigs().filter(s=>String(s.lineId??s.line_id)===String(l.id)&&s.enabled!==false);
 const routeKey=r=>String(r.id??r.name??"");
 const routeLabel=r=>String(r.name??r.direction??"Parcours");
-const routeStops=r=>(Array.isArray(r.stopIds)?r.stopIds:[]).map(String);
+const routeStops=r=>(Array.isArray(r.stopIds)?r.stopIds:Array.isArray(r.arrets)?r.arrets:[]).map(String);
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
 
 /* ---------- Calendriers et heures ---------- */
-const CAL={weekdays:"Semaine",saturday:"Samedi","sunday-holiday":"Dimanche et jours fériés",custom:"Autres jours"};
+const CAL={
+ weekdays:"Semaine",
+ saturday:"Samedi",
+ "sunday-holiday":"Dimanche et jours fériés",
+ custom:"Autres jours"
+};
+
 function calOf(s){
  if(CAL[s.serviceType])return s.serviceType;
  const d=Array.isArray(s.days)?s.days:[];
@@ -198,18 +239,132 @@ function calOf(s){
  if(d.length===1&&d[0]==="Dimanche")return"sunday-holiday";
  return"custom";
 }
-function todayCal(){const d=new Date().getDay();return d===6?"saturday":d===0?"sunday-holiday":"weekdays"}
-const toMin=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||""));return m?+m[1]*60+ +m[2]:99999};
-const hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+
+function todayCal(){
+ const d=new Date().getDay();
+ return d===6?"saturday":d===0?"sunday-holiday":"weekdays";
+}
+
+const toMin=t=>{
+ const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||""));
+ return m?+m[1]*60+ +m[2]:99999;
+};
+const hm=m=>{
+ m=((m%1440)+1440)%1440;
+ return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+};
 const nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+
+/* ---------- Calcul du simulateur ---------- */
+function configCalendar(c){
+ return CAL[c.serviceType]?c.serviceType:calOf(c);
+}
+
+function configRoute(c){
+ return routes().find(r=>routeKey(r)===String(c.routeId??c.route_id??""));
+}
+
+function configLine(c){
+ return lineOfId(c.lineId??c.line_id);
+}
+
+function configFrequency(c){
+ return Math.max(1,Number(c.frequency)||10);
+}
+
+function configStopInterval(c){
+ return Math.max(0,Number(c.stopInterval)||2);
+}
+
+/* Génère virtuellement les départs à partir des paramètres. */
+function generatedTrips(route,config){
+ const start=toMin(config.start);
+ const end=toMin(config.end);
+ const freq=configFrequency(config);
+ const interval=configStopInterval(config);
+ const ids=routeStops(route);
+ const result=[];
+
+ if(start>=99999||end>=99999||end<start||ids.length<2)return result;
+
+ for(let dep=start;dep<=end;dep+=freq){
+  const times={};
+  ids.forEach((id,index)=>{
+   times[String(id)]=hm(dep+index*interval);
+  });
+
+  result.push({
+   routeId:routeKey(route),
+   tripId:"sim-"+config.id+"-"+dep,
+   start:dep,
+   times,
+   config,
+   route
+  });
+ }
+ return result;
+}
+
+/* Horaires disponibles pour une ligne, un parcours et un calendrier. */
+function tripsFor(line,route,calendar){
+ const result=[];
+
+ lineConfigs(line).filter(c=>
+  String(c.routeId??c.route_id)===routeKey(route)&&
+  configCalendar(c)===calendar
+ ).forEach(c=>{
+  result.push(...generatedTrips(route,c));
+ });
+
+ /* Compatibilité avec les anciens horaires générés ou saisis manuellement. */
+ const manual=lineSchedules(line).filter(s=>
+  calOf(s)===calendar&&
+  String(s.routeId??s.route_id)===routeKey(route)&&
+  s.tripId
+ );
+
+ const grouped={};
+ manual.forEach(s=>{
+  const key=String(s.tripId);
+  (grouped[key]=grouped[key]||[]).push(s);
+ });
+
+ Object.entries(grouped).forEach(([tripId,recs])=>{
+  const times={};
+  recs.forEach(s=>times[String(s.stopId??s.stop_id)]=s.time);
+  const first=Object.values(times).map(toMin).sort((a,b)=>a-b)[0];
+  if(first<99999){
+   result.push({
+    routeId:routeKey(route),
+    tripId,
+    start:first,
+    times,
+    route,
+    manual:true
+   });
+  }
+ });
+
+ return result.sort((a,b)=>a.start-b.start);
+}
+
+function routeStartStop(r){
+ const ids=routeStops(r);
+ return ids[0]||"";
+}
 
 /* ---------- Branches ---------- */
 function commonPrefix(rs){
  if(!rs.length)return[];
  let p=routeStops(rs[0]);
- rs.forEach(r=>{const a=routeStops(r);let i=0;while(i<p.length&&i<a.length&&p[i]===a[i])i++;p=p.slice(0,i)});
+ rs.forEach(r=>{
+  const a=routeStops(r);let i=0;
+  while(i<p.length&&i<a.length&&p[i]===a[i])i++;
+  p=p.slice(0,i);
+ });
  return p;
 }
+
 function siblings(l,r){
  const rs=lineRoutes(l);
  if(r.groupId){
@@ -221,7 +376,11 @@ function siblings(l,r){
 }
 
 /* ---------- Favoris ---------- */
-const favorites=()=>{try{const a=JSON.parse(localStorage.getItem(FAV_KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}};
+const favorites=()=>{
+ try{const a=JSON.parse(localStorage.getItem(FAV_KEY)||"[]");return Array.isArray(a)?a:[]}
+ catch(e){return[]}
+};
+
 function toggleFav(l){
  let a=favorites();const k=String(l.id);
  a=a.includes(k)?a.filter(x=>x!==k):[...a,k];
@@ -264,11 +423,13 @@ function lineCard(l){
  }
  return c;
 }
+
 function renderLines(){
  const c=$("linesContent");c.replaceChildren();
  if(!lines().length)c.append(el("div","empty","Aucune ligne publiée pour le moment."));
  else lines().forEach(l=>c.append(lineCard(l)));
 }
+
 function renderFav(){
  const c=$("favoritesContent");c.replaceChildren();
  const a=lines().filter(l=>favorites().includes(String(l.id)));
@@ -281,12 +442,18 @@ function renderStops(){
  const c=$("stopsContent");c.replaceChildren();
  if(!stops().length){c.append(el("div","empty","Aucun arrêt enregistré."));return}
  stops().forEach(s=>{
-  const x=el("article","stop-entry");x.append(el("strong","",s.name||"Arrêt"),el("p","description",[s.place,s.description].filter(Boolean).join(" · ")));
+  const x=el("article","stop-entry");
+  x.append(el("strong","",s.name||"Arrêt"),el("p","description",[s.place,s.description].filter(Boolean).join(" · ")));
   const ls=lines().filter(l=>lineRoutes(l).some(r=>routeStops(r).includes(String(s.id))));
-  if(ls.length){const b=el("div","tl-badges");ls.forEach(l=>{const p=el("span","line-badge",lineNo(l));p.style.background=color(l);b.append(p)});x.append(b)}
+  if(ls.length){
+   const b=el("div","tl-badges");
+   ls.forEach(l=>{const p=el("span","line-badge",lineNo(l));p.style.background=color(l);b.append(p)});
+   x.append(b);
+  }
   c.append(x);
  });
 }
+
 function renderTraffic(){
  const c=$("trafficContent");c.replaceChildren();
  if(!list("traffic").length)c.append(el("div","empty","Aucune perturbation renseignée."));
@@ -296,24 +463,37 @@ function renderTraffic(){
   c.append(x);
  });
 }
+
 function renderNews(){
  const c=$("newsContent");c.replaceChildren();
  if(!list("news").length)c.append(el("div","empty","Aucune nouveauté renseignée."));
- list("news").forEach(n=>{const x=el("article","entry");x.append(el("strong","",n.title||"Nouveauté"),el("p","",n.text||n.description||""));c.append(x)});
+ list("news").forEach(n=>{
+  const x=el("article","entry");
+  x.append(el("strong","",n.title||"Nouveauté"),el("p","",n.text||n.description||""));
+  c.append(x);
+ });
 }
 
 /* ---------- Plan du réseau ---------- */
 function renderMap(){
- const box=$("mainNetworkMap"),leg=$("mainNetworkLegend");box.replaceChildren();leg.replaceChildren();
+ const box=$("mainNetworkMap"),leg=$("mainNetworkLegend");
+ box.replaceChildren();leg.replaceChildren();
  const rs=routes().filter(r=>lineOfId(r.lineId)&&routeStops(r).filter(id=>stops().some(s=>String(s.id)===id)).length>=2);
- if(!rs.length){box.append(el("div","empty","Le plan apparaîtra dès que l'administration contient des lignes et des itinéraires avec au moins deux arrêts."));return}
- const used=[];rs.forEach(r=>routeStops(r).forEach(id=>{if(stops().some(s=>String(s.id)===id)&&!used.includes(id))used.push(id)}));
+ if(!rs.length){
+  box.append(el("div","empty","Le plan apparaîtra dès que l'administration contient des lignes et des itinéraires avec au moins deux arrêts."));
+  return;
+ }
+ const used=[];
+ rs.forEach(r=>routeStops(r).forEach(id=>{
+  if(stops().some(s=>String(s.id)===id)&&!used.includes(id))used.push(id)
+ }));
  const pos={};
  used.forEach((id,i)=>{
   const s=stops().find(x=>String(x.id)===id),ok=v=>v!==null&&v!==undefined&&v!==""&&isFinite(v);
   pos[id]={x:ok(s.mapX)?+s.mapX:130+(i%5)*230,y:ok(s.mapY)?+s.mapY:130+Math.floor(i/5)*145,name:s.name||"Arrêt"};
  });
- const count={};rs.forEach(r=>[...new Set(routeStops(r))].forEach(id=>{(count[id]=count[id]||new Set()).add(String(r.lineId))}));
+ const count={};
+ rs.forEach(r=>[...new Set(routeStops(r))].forEach(id=>{(count[id]=count[id]||new Set()).add(String(r.lineId))}));
  let svg=`<svg viewBox="0 0 1200 760" role="img" aria-label="Plan du réseau">`;
  rs.forEach(r=>{
   const pts=routeStops(r).filter(id=>pos[id]).map(id=>pos[id]);
@@ -337,21 +517,18 @@ function renderMap(){
  });
 }
 
-/* ---------- Horaires : fiche voyage ---------- */
-function scheduleMatchesRoute(s,r){
- const rid=String(s.routeId??s.route_id??"");
- return rid?rid===routeKey(r):false;
-}
+/* ---------- Fiche horaires ---------- */
 function scheduleCard(l){
  const box=el("article","network-card");
  box.append(el("h3","",lineNo(l)+" — "+lineName(l)));
- const rs=lineRoutes(l),ss=lineSchedules(l);
+ const rs=lineRoutes(l);
  if(!rs.length){box.append(el("p","description","Aucun parcours enregistré pour cette ligne."));return box}
 
  const groups=rs.map(r=>siblings(l,r)).filter(g=>g.length>1);
  const branchRoutes=groups.length?groups[0]:[];
  const prefix=branchRoutes.length>1?commonPrefix(branchRoutes):[];
  const isBranched=branchRoutes.length>1&&prefix.length>=2;
+
  const sel=el("select",""),cal=el("select",""),bar=el("div","sched-bar");
 
  if(isBranched){
@@ -366,73 +543,137 @@ function scheduleCard(l){
    o.value=routeKey(r);sel.append(o);
   });
  }
+
  Object.entries(CAL).forEach(([k,v])=>{const o=el("option","",v);o.value=k;cal.append(o)});
- cal.value=todayCal();bar.append(sel,cal);
+ cal.value=todayCal();
+ bar.append(sel,cal);
 
  const nav=el("div","timenav"),mk=t=>{const b=el("button","",t);b.type="button";return b};
- const bF=mk("⏮"),bP=mk("◀"),bN=mk("▶"),bL=mk("⏭"),inp=document.createElement("input");inp.type="time";
+ const bF=mk("⏮"),bP=mk("◀"),bN=mk("▶"),bL=mk("⏭"),inp=document.createElement("input");
+ inp.type="time";
  nav.append(bF,bP,inp,bN,bL);
+
  const info=el("p","description","");info.style.textAlign="center";
  const tl=el("div","tl"),manual=el("div","");
  box.append(bar,nav,info,tl,manual);
+
  let trips=[],idx=0,displayStops=[];
 
  function build(goNow){
   const trunkMode=isBranched&&sel.value==="__trunk__";
   const chosen=trunkMode?branchRoutes:[rs.find(x=>routeKey(x)===sel.value)||rs[0]];
   displayStops=trunkMode?prefix:routeStops(chosen[0]);
-  const grouped={};
-  ss.filter(s=>s.tripId&&chosen.some(r=>scheduleMatchesRoute(s,r))&&calOf(s)===cal.value).forEach(s=>{
-   const rid=String(s.routeId??s.route_id??"");
-   const key=rid+"::"+String(s.tripId);
-   (grouped[key]=grouped[key]||[]).push(s);
-  });
-  trips=Object.entries(grouped).map(([key,recs])=>{
-   const rid=key.split("::")[0],route=chosen.find(r=>routeKey(r)===rid)||chosen[0];
-   const startRec=recs.find(x=>String(x.stopId??x.stop_id)===String(displayStops[0]));
-   return{recs,route,start:startRec?toMin(startRec.time):Math.min(...recs.map(x=>toMin(x.time)))};
-  }).filter(t=>t.start<99999).sort((a,b)=>a.start-b.start);
+
+  /* Horaires calculés depuis le simulateur + anciens voyages manuels. */
+  trips=[];
+  chosen.forEach(r=>trips.push(...tripsFor(l,r,cal.value)));
+
+  if(trunkMode){
+   /* Les départs du tronc commun proviennent des deux branches. */
+   trips=trips.filter(t=>displayStops.some(id=>t.times[String(id)]));
+  }
+
+  /* Dédupliquer les départs identiques sur le tronc commun. */
+  if(trunkMode){
+   const seen=new Set();
+   trips=trips.filter(t=>{
+    const key=t.start+"|"+displayStops.map(id=>t.times[String(id)]||"").join("|");
+    if(seen.has(key))return false;
+    seen.add(key);
+    return true;
+   });
+  }
+
+  trips.sort((a,b)=>a.start-b.start);
+
   const routeIds=chosen.map(routeKey);
-  const man=ss.filter(s=>!s.tripId&&calOf(s)===cal.value&&(!s.routeId||routeIds.includes(String(s.routeId)))&&(!trunkMode||displayStops.includes(String(s.stopId??s.stop_id))));
-  if(goNow){const i=trips.findIndex(t=>t.start>=nowMin());idx=(cal.value===todayCal()&&i>=0)?i:0}
+  const man=lineSchedules(l).filter(s=>
+   !s.tripId&&calOf(s)===cal.value&&
+   (!s.routeId||routeIds.includes(String(s.routeId)))&&
+   (!trunkMode||displayStops.includes(String(s.stopId??s.stop_id)))
+  );
+
+  if(goNow){
+   const i=trips.findIndex(t=>t.start>=nowMin());
+   idx=(cal.value===todayCal()&&i>=0)?i:0;
+  }
+
   idx=Math.max(0,Math.min(idx,Math.max(0,trips.length-1)));
   draw(chosen,trunkMode,man);
  }
+
  function draw(chosen,trunkMode,man){
   bF.disabled=bP.disabled=!trips.length||idx<=0;
   bN.disabled=bL.disabled=!trips.length||idx>=trips.length-1;
   tl.replaceChildren();manual.replaceChildren();
+
   if(man.length){
    manual.append(el("h4","","Horaires saisis manuellement"));
    const by={};
    man.forEach(s=>{const k=String(s.stopId??s.stop_id);(by[k]=by[k]||[]).push(s.time)});
-   Object.entries(by).forEach(([k,v])=>manual.append(el("p","description",stopName(k)+" : "+v.sort((a,b)=>toMin(a)-toMin(b)).join(" · "))));
+   Object.entries(by).forEach(([k,v])=>
+    manual.append(el("p","description",stopName(k)+" : "+v.sort((a,b)=>toMin(a)-toMin(b)).join(" · ")))
+   );
   }
-  if(!trips.length){inp.value="";info.textContent="Aucun voyage pour ce parcours et ce calendrier.";return}
-  const t=trips[idx];inp.value=hm(t.start);
-  info.textContent="Voyage "+(idx+1)+" / "+trips.length+" · "+CAL[cal.value]+(trunkMode?" · vers "+routeLabel(t.route):"");
+
+  if(!trips.length){
+   inp.value="";
+   info.textContent="Aucun départ pour ce parcours et ce calendrier.";
+   tl.append(el("div","empty","Aucun horaire du simulateur n'est configuré pour ce sens et ce calendrier."));
+   return;
+  }
+
+  const t=trips[idx];
+  inp.value=hm(t.start);
+  info.textContent="Voyage "+(idx+1)+" / "+trips.length+" · "+CAL[cal.value]+(trunkMode?" · tronc commun":"");
   tl.style.setProperty("--lc",color(l));
+
   if(trunkMode){
    tl.append(el("div","tl-fork","Tronc commun · départs des deux branches"));
   }else if(isBranched){
    tl.append(el("div","tl-fork","Tronc commun"));
   }
+
   displayStops.forEach((id,i)=>{
-   if(!trunkMode&&isBranched&&i===prefix.length)tl.append(el("div","tl-fork","⑂ Branche : "+routeLabel(t.route)));
-   const rec=t.recs.find(x=>String(x.stopId??x.stop_id)===String(id));
-   const it=el("div","tl-item"+(rec?"":" off")),left=el("div","");
+   if(!trunkMode&&isBranched&&i===prefix.length)
+    tl.append(el("div","tl-fork","⑂ Branche : "+routeLabel(t.route)));
+
+   const time=t.times[String(id)];
+   const it=el("div","tl-item"+(time?"":" off")),left=el("div","");
    left.append(el("strong","",stopName(id)));
-   const others=lines().filter(o=>String(o.id)!==String(l.id)&&routes().some(x=>String(x.lineId)===String(o.id)&&routeStops(x).includes(String(id))));
-   if(others.length){const b=el("div","tl-badges");others.forEach(o=>{const p=el("span","line-badge",lineNo(o));p.style.background=color(o);b.append(p)});left.append(b)}
-   it.append(left,el("div","tl-time",rec?rec.time:"—"));tl.append(it);
+
+   const others=lines().filter(o=>
+    String(o.id)!==String(l.id)&&
+    routes().some(x=>String(x.lineId)===String(o.id)&&routeStops(x).includes(String(id)))
+   );
+
+   if(others.length){
+    const b=el("div","tl-badges");
+    others.forEach(o=>{const p=el("span","line-badge",lineNo(o));p.style.background=color(o);b.append(p)});
+    left.append(b);
+   }
+
+   it.append(left,el("div","tl-time",time||"—"));
+   tl.append(it);
   });
  }
- sel.onchange=()=>build(true);cal.onchange=()=>build(true);
- bF.onclick=()=>{idx=0;build(false)};bP.onclick=()=>{idx--;build(false)};
- bN.onclick=()=>{idx++;build(false)};bL.onclick=()=>{idx=trips.length-1;build(false)};
- inp.onchange=()=>{const m=toMin(inp.value),i=trips.findIndex(t=>t.start>=m);idx=i>=0?i:trips.length-1;build(false)};
- build(true);return box;
+
+ sel.onchange=()=>build(true);
+ cal.onchange=()=>build(true);
+ bF.onclick=()=>{idx=0;build(false)};
+ bP.onclick=()=>{idx--;build(false)};
+ bN.onclick=()=>{idx++;build(false)};
+ bL.onclick=()=>{idx=trips.length-1;build(false)};
+ inp.onchange=()=>{
+  const m=toMin(inp.value),i=trips.findIndex(t=>t.start>=m);
+  idx=i>=0?i:trips.length-1;
+  build(false);
+ };
+
+ build(true);
+ return box;
 }
+
 function renderSchedules(){
  const c=$("scheduleContent");c.replaceChildren();
  if(!lines().length){c.append(el("div","empty","Aucune ligne disponible."));return}
@@ -448,21 +689,37 @@ function fillStops(){
   if([...s.options].some(o=>o.value===old))s.value=old;
  });
 }
+
+function departuresForRoute(r,calendar){
+ const l=lineOfId(r.lineId);
+ if(!l)return[];
+ return tripsFor(l,r,calendar);
+}
+
 function renderJourney(a,b){
  const c=$("searchResults");c.replaceChildren();
- const ix=(r,id)=>routeStops(r).indexOf(id),cal=todayCal(),now=nowMin();
+ const ix=(r,id)=>routeStops(r).indexOf(id);
+ const cal=todayCal(),now=nowMin();
+
  function nextDeps(r,from,to){
-  const g={};
-  schedules().filter(s=>s.tripId&&String(s.routeId)===routeKey(r)&&calOf(s)===cal).forEach(s=>{(g[s.tripId]=g[s.tripId]||{})[String(s.stopId)]=s.time});
-  return Object.values(g).map(t=>[t[from],t[to]]).filter(x=>x[0]&&x[1]&&toMin(x[0])>=now).sort((p,q)=>toMin(p[0])-toMin(q[0])).slice(0,3);
+  return departuresForRoute(r,cal).map(t=>[t.times[String(from)],t.times[String(to)]])
+   .filter(x=>x[0]&&x[1]&&toMin(x[0])>=now)
+   .sort((p,q)=>toMin(p[0])-toMin(q[0])).slice(0,3);
  }
+
  const direct=routes().filter(r=>lineOfId(r.lineId)&&ix(r,a)>=0&&ix(r,b)>ix(r,a));
+
  direct.forEach(r=>{
   const d=nextDeps(r,a,b),box=el("div","entry");
-  box.append(el("strong","","Ligne "+lineNo(lineOfId(r.lineId))+" · "+routeLabel(r)),el("p","",d.length?"Prochains départs : "+d.map(x=>x[0]+" → "+x[1]).join(" · "):"Aucun départ restant aujourd'hui dans les horaires."));
+  box.append(
+   el("strong","","Ligne "+lineNo(lineOfId(r.lineId))+" · "+routeLabel(r)),
+   el("p","",d.length?"Prochains départs : "+d.map(x=>x[0]+" → "+x[1]).join(" · "):"Aucun départ restant aujourd'hui dans les horaires.")
+  );
   c.append(box);
  });
+
  if(direct.length)return;
+
  const found=[],seen=new Set();
  routes().forEach(r1=>{
   const i1=ix(r1,a);if(i1<0||!lineOfId(r1.lineId))return;
@@ -475,53 +732,94 @@ function renderJourney(a,b){
    });
   });
  });
+
  found.sort((p,q)=>p.n-q.n).slice(0,3).forEach(f=>{
   const box=el("div","entry");
   box.append(el("strong","","Ligne "+lineNo(lineOfId(f.r1.lineId))+" puis ligne "+lineNo(lineOfId(f.r2.lineId))),el("p","","Correspondance à "+stopName(f.x)));
   c.append(box);
  });
+
  if(!found.length)c.append(el("div","empty","Aucun trajet trouvé entre ces deux arrêts avec les parcours enregistrés."));
 }
+
 function renderSearch(q){
  const c=$("searchResults");c.replaceChildren();const t=norm(q);if(!t)return;
- lines().filter(l=>norm(lineNo(l)+" "+lineName(l)+" "+(l.start||"")+" "+(l.end||"")).includes(t)).forEach(l=>{const b=el("div","entry");b.append(el("strong","","Ligne "+lineNo(l)+" · "+lineName(l)));c.append(b)});
- stops().filter(s=>norm((s.name||"")+" "+(s.place||"")).includes(t)).forEach(s=>{const b=el("div","entry");b.append(el("strong","",s.name||"Arrêt"),el("p","",s.place||""));c.append(b)});
+ lines().filter(l=>norm(lineNo(l)+" "+lineName(l)+" "+(l.start||"")+" "+(l.end||"")).includes(t)).forEach(l=>{
+  const b=el("div","entry");b.append(el("strong","","Ligne "+lineNo(l)+" · "+lineName(l)));c.append(b)
+ });
+ stops().filter(s=>norm((s.name||"")+" "+(s.place||"")).includes(t)).forEach(s=>{
+  const b=el("div","entry");b.append(el("strong","",s.name||"Arrêt"),el("p","",s.place||""));c.append(b)
+ });
  if(!c.children.length)c.append(el("div","empty","Aucun résultat."));
 }
+
 let mode="route";
 function setMode(m){
  mode=m;
- $("routeTab").classList.toggle("active",m==="route");$("timeTab").classList.toggle("active",m==="time");
- $("depField").hidden=m!=="route";$("arrField").hidden=m!=="route";$("searchField").hidden=m!=="time";
+ $("routeTab").classList.toggle("active",m==="route");
+ $("timeTab").classList.toggle("active",m==="time");
+ $("depField").hidden=m!=="route";
+ $("arrField").hidden=m!=="route";
+ $("searchField").hidden=m!=="time";
  $("searchButton").textContent=m==="route"?"Rechercher un itinéraire":"Rechercher";
- $("searchResults").replaceChildren();$("feedback").style.display="none";
+ $("searchResults").replaceChildren();
+ $("feedback").style.display="none";
 }
+
 $("routeTab").onclick=()=>setMode("route");
 $("timeTab").onclick=()=>setMode("time");
 $("timetableSearch").oninput=e=>renderSearch(e.target.value);
+
 $("journeyForm").onsubmit=e=>{
- e.preventDefault();const f=$("feedback");$("searchResults").replaceChildren();
- if(mode==="time"){renderSearch($("timetableSearch").value);f.textContent="Résultats affichés ci-dessous.";f.style.display="block";return}
+ e.preventDefault();
+ const f=$("feedback");$("searchResults").replaceChildren();
+
+ if(mode==="time"){
+  renderSearch($("timetableSearch").value);
+  f.textContent="Résultats affichés ci-dessous.";
+  f.style.display="block";
+  return;
+ }
+
  const a=$("departure").value,b=$("arrival").value;
+
  if(!a||!b)f.textContent="Choisis un départ et une arrivée.";
  else if(a===b)f.textContent="Choisis deux arrêts différents.";
- else{f.textContent="Trajet : "+stopName(a)+" → "+stopName(b);renderJourney(a,b)}
+ else{
+  f.textContent="Trajet : "+stopName(a)+" → "+stopName(b);
+  renderJourney(a,b);
+ }
+
  f.style.display="block";
 };
 
 /* ---------- Rendu et mises à jour ---------- */
 function render(){
- renderLines();renderFav();renderStops();renderTraffic();renderNews();renderMap();renderSchedules();fillStops();
+ renderLines();
+ renderFav();
+ renderStops();
+ renderTraffic();
+ renderNews();
+ renderMap();
+ renderSchedules();
+ fillStops();
 }
+
 function reloadData(){_cache=null;render()}
+
 function checkChange(){
  let r=null;
  try{r=localStorage.getItem(DATA_KEY)}catch(e){}
  if(r!==_raw)reloadData();
 }
-window.addEventListener("storage",e=>{if(e.key===DATA_KEY||e.key===null)reloadData()});
+
+window.addEventListener("storage",e=>{
+ if(e.key===DATA_KEY||e.key===null)reloadData();
+});
 window.addEventListener("focus",checkChange);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkChange()});
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden)checkChange();
+});
 
 render();
 setMode("route");
