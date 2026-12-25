@@ -1,330 +1,332 @@
-
 {
   "version": 4,
   "lines": [
     {
-      "id": "metro1",
-      "number": "M1",
-      "name": "Métro 1",
-      "type": "Metro",
-      "subcategory": "urbain",
-      "start": "Gare SNCF",
-      "end": "Centre commercial",
-      "color": "#174b91",
-      "description": "Ligne de métro reliant la gare au centre commercial."
-    },
-    {
-      "id": "t1",
-      "number": "T1",
-      "name": "Tramway 1",
-      "type": "Tramway",
-      "subcategory": "urbain",
-      "start": "Presqu’île",
-      "end": "Aéroport",
-      "color": "#16865b",
-      "description": "Ligne de tramway verte."
-    },
-    {
-      "id": "t2",
-      "number": "T2",
-      "name": "Tramway 2",
-      "type": "Tramway",
-      "subcategory": "urbain",
-      "start": "Gare SNCF",
-      "end": "Centre commercial",
-      "color": "#c74343",
-      "description": "Ligne de tramway rouge."
-    },
-    {
-      "id": "t3",
+      "id": "my1iq07r32c8w96b2l7",
       "number": "T3",
-      "name": "Tramway 3",
+      "name": "T3",
       "type": "Tramway",
-      "subcategory": "urbain",
       "start": "Presqu’île",
       "end": "Office de tourisme",
-      "color": "#2868b5",
-      "description": "Ligne de tramway bleue."
+      "color": "#174b91",
+      "description": ""
     },
     {
-      "id": "b1",
-      "number": "1",
-      "name": "Bus urbain 1",
-      "type": "Bus",
-      "subcategory": "urbain",
-      "start": "Gare SNCF",
-      "end": "Lycée",
-      "color": "#e18b22",
-      "description": "Ligne de bus urbain."
-    },
-    {
-      "id": "b2",
-      "number": "2",
-      "name": "Bus express 2",
-      "type": "Bus",
-      "subcategory": "express",
+      "id": "my1m8p48hhtwvdnu31",
+      "number": "M",
+      "name": "M",
+      "type": "Métro",
       "start": "Aéroport",
-      "end": "Gare SNCF",
-      "color": "#8754b8",
-      "description": "Ligne express reliant l'aéroport à la gare."
+      "end": "Hôtel de ville",
+      "color": "#8080ff",
+      "description": ""
     },
     {
-      "id": "flex1",
-      "number": "F",
-      "name": "LEGO Ville Flexi",
-      "type": "Bus",
-      "subcategory": "flex",
-      "start": "Centre-ville",
-      "end": "Quartier étroit",
-      "color": "#d94343",
-      "description": "Minibus pour desservir les rues étroites."
+      "id": "my1mlmimmmtitqfr5lm",
+      "number": "T1",
+      "name": "T1",
+      "type": "Tramway",
+      "start": "La Plage",
+      "end": "Presqu’île",
+      "color": "#80ff80",
+      "description": ""
+    },
+    {
+      "id": "my1pnt912gmmcdtxwwc",
+      "number": "T2",
+      "name": "T2",
+      "type": "Tramway",
+      "start": "Office de tourisme",
+      "end": "Aéroport",
+      "color": "#ff0080",
+      "description": ""
     }
   ],
   "stops": [
     {
-      "id": "presquile",
-      "name": "Presqu’île",
-      "place": "Centre-ville",
-      "mapX": 100,
-      "mapY": 200
+      "id": "my1g1t23xfo5p6cqdv",
+      "name": "La Plage",
+      "place": "Lego ville",
+      "description": "desservie par la ligne T1",
+      "mapX": 833.25,
+      "mapY": 456
     },
     {
-      "id": "gare",
-      "name": "Gare SNCF",
-      "place": "Quartier de la gare",
-      "mapX": 300,
-      "mapY": 200
-    },
-    {
-      "id": "pont",
-      "name": "Pont SNCF",
-      "place": "Pont ferroviaire",
-      "mapX": 400,
-      "mapY": 120
-    },
-    {
-      "id": "centre",
-      "name": "Centre commercial",
-      "place": "Zone commerciale",
-      "mapX": 600,
-      "mapY": 200
-    },
-    {
-      "id": "aeroport",
-      "name": "Aéroport",
-      "place": "Zone aéroportuaire",
-      "mapX": 700,
-      "mapY": 350
-    },
-    {
-      "id": "tourisme",
-      "name": "Office de tourisme",
-      "place": "Centre-ville",
-      "mapX": 100,
-      "mapY": 350
-    },
-    {
-      "id": "lycee",
-      "name": "Lycée",
-      "place": "Quartier scolaire",
-      "mapX": 400,
-      "mapY": 300
-    },
-    {
-      "id": "hotelville",
+      "id": "my1g3pn3310os2qu9ft",
       "name": "Hôtel de ville",
-      "place": "Centre-ville",
-      "mapX": 200,
-      "mapY": 350
+      "place": "Lego ville",
+      "description": "Desservie par les lignes T1 et M",
+      "mapX": 615.25,
+      "mapY": 450.67
     },
     {
-      "id": "quartier",
-      "name": "Quartier étroit",
-      "place": "Zone résidentielle",
-      "mapX": 500,
-      "mapY": 350
+      "id": "my1g57if2ybe09g49e4",
+      "name": "Gare SNCF – TGV",
+      "place": "Lego ville",
+      "description": "desservie par les lignes T1, T2, T3 et M",
+      "mapX": 463.67,
+      "mapY": 447.67
+    },
+    {
+      "id": "my1g6vza4hnyh8b8mzt",
+      "name": "Centre commercial",
+      "place": "Lego ville",
+      "description": "Desservie par les lignes T1 et T2",
+      "mapX": 331.45,
+      "mapY": 405.33
+    },
+    {
+      "id": "my1g868z19whv31qpup",
+      "name": "Presqu’île",
+      "place": "Lego ville",
+      "description": "desservie par les lignes T1, T3 et M",
+      "mapX": 354.12,
+      "mapY": 333.33
+    },
+    {
+      "id": "my1gabe30fpesnvdmi3n",
+      "name": "Office de tourisme",
+      "place": "Lego ville",
+      "description": "desservie par les lignes T2 et T3",
+      "mapX": 81.45,
+      "mapY": 440.67
+    },
+    {
+      "id": "my1gcdq556mf483taod",
+      "name": "Pont SNCF",
+      "place": "Lego ville",
+      "description": "desservie par les lignes T2 et T3",
+      "mapX": 167.45,
+      "mapY": 442
+    },
+    {
+      "id": "my1gef7wyfmwgs2uxz",
+      "name": "Aéroport",
+      "place": "Lego ville",
+      "description": "desservie par les lignes T2 et M",
+      "mapX": 240.78,
+      "mapY": 326.67
+    },
+    {
+      "id": "my1gflnifsybrz7hdu7",
+      "name": "Gare SNCF – TER",
+      "place": "Lego ville",
+      "description": "desservie par les lignes T3 et M",
+      "mapX": 462.78,
+      "mapY": 356
+    },
+    {
+      "id": "my1gi4f1ubbj99l8f1",
+      "name": "Remparts de LEGO Ville",
+      "place": "Lego ville",
+      "description": "desservie par les lignes T3 et M",
+      "mapX": 464.78,
+      "mapY": 583.33
+    },
+    {
+      "id": "my1gj9huapu5ov9dy9",
+      "name": "Aquarium",
+      "place": "Lego ville",
+      "description": "desservie par les lignes M et T3",
+      "mapX": 609.45,
+      "mapY": 584.67
+    },
+    {
+      "id": "my1gk9kesvel5xu45r",
+      "name": "Aquaville",
+      "place": "Lego ville",
+      "description": "desservie par la ligne M",
+      "mapX": 714.78,
+      "mapY": 584
     }
   ],
   "routes": [
     {
-      "id": "route-m1",
-      "lineId": "metro1",
-      "direction": "Aller",
-      "stopIds": ["gare", "pont", "centre"]
+      "id": "my1iwukp7ynh091vmhd",
+      "name": "Presqu’île - Aquarium",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "direction": "Direction Aquarium",
+      "description": "",
+      "groupId": "T3",
+      "stopIds": [
+        "my1g868z19whv31qpup",
+        "my1gflnifsybrz7hdu7",
+        "my1g57if2ybe09g49e4",
+        "my1gcdq556mf483taod",
+        "my1gi4f1ubbj99l8f1",
+        "my1gj9huapu5ov9dy9"
+      ]
     },
     {
-      "id": "route-m1-retour",
-      "lineId": "metro1",
-      "direction": "Retour",
-      "stopIds": ["centre", "pont", "gare"]
+      "id": "my1j3g6wme5cz5tocg",
+      "name": "Presqu’île - Office de tourisme",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "direction": "Direction Office de tourisme",
+      "description": "",
+      "groupId": "T3",
+      "stopIds": [
+        "my1g868z19whv31qpup",
+        "my1gflnifsybrz7hdu7",
+        "my1g57if2ybe09g49e4",
+        "my1gcdq556mf483taod",
+        "my1gabe30fpesnvdmi3n"
+      ]
     },
     {
-      "id": "route-t1",
-      "lineId": "t1",
-      "direction": "Aller",
-      "stopIds": ["presquile", "gare", "pont", "centre", "aeroport"]
+      "id": "my1meeyrrkriuim6iq",
+      "name": "Aéroport - Hôtel de ville",
+      "lineId": "my1m8p48hhtwvdnu31",
+      "direction": "Direction Hôtel de ville",
+      "description": "",
+      "groupId": "M",
+      "stopIds": [
+        "my1gef7wyfmwgs2uxz",
+        "my1g868z19whv31qpup",
+        "my1gflnifsybrz7hdu7",
+        "my1g57if2ybe09g49e4",
+        "my1gi4f1ubbj99l8f1",
+        "my1gj9huapu5ov9dy9",
+        "my1gk9kesvel5xu45r",
+        "my1g3pn3310os2qu9ft"
+      ]
     },
     {
-      "id": "route-t1-retour",
-      "lineId": "t1",
-      "direction": "Retour",
-      "stopIds": ["aeroport", "centre", "pont", "gare", "presquile"]
+      "id": "my1mozf9dv379h1sq6",
+      "name": "La Plage - Presqu’île",
+      "lineId": "my1mlmimmmtitqfr5lm",
+      "direction": "Direction Presqu'île",
+      "description": "",
+      "groupId": "T1",
+      "stopIds": [
+        "my1g1t23xfo5p6cqdv",
+        "my1g3pn3310os2qu9ft",
+        "my1g57if2ybe09g49e4",
+        "my1g6vza4hnyh8b8mzt",
+        "my1g868z19whv31qpup"
+      ]
     },
     {
-      "id": "route-t2",
-      "lineId": "t2",
-      "direction": "Aller",
-      "stopIds": ["gare", "pont", "centre"]
+      "id": "my1oqvphvycc4htlph",
+      "name": "Office de tourisme - Presqu’île",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "direction": "Direction Presqu'île",
+      "description": "",
+      "groupId": "T3",
+      "stopIds": [
+        "my1gabe30fpesnvdmi3n",
+        "my1gcdq556mf483taod",
+        "my1g57if2ybe09g49e4",
+        "my1gflnifsybrz7hdu7",
+        "my1g868z19whv31qpup"
+      ]
     },
     {
-      "id": "route-t2-retour",
-      "lineId": "t2",
-      "direction": "Retour",
-      "stopIds": ["centre", "pont", "gare"]
+      "id": "my1out43jjqkke5vhgs",
+      "name": "Hôtel de ville - Aéroport",
+      "lineId": "my1m8p48hhtwvdnu31",
+      "direction": "Direction Aéroport",
+      "description": "",
+      "groupId": "M",
+      "stopIds": [
+        "my1g3pn3310os2qu9ft",
+        "my1gk9kesvel5xu45r",
+        "my1gj9huapu5ov9dy9",
+        "my1gi4f1ubbj99l8f1",
+        "my1g57if2ybe09g49e4",
+        "my1gflnifsybrz7hdu7",
+        "my1g868z19whv31qpup",
+        "my1gef7wyfmwgs2uxz"
+      ]
     },
     {
-      "id": "route-t3",
-      "lineId": "t3",
-      "direction": "Aller",
-      "stopIds": ["presquile", "hotelville", "tourisme"]
+      "id": "my1psjhp4zqorpk1p8c",
+      "name": "Office de tourisme - Aéroport",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "direction": "Direction Aéroport",
+      "description": "",
+      "groupId": "T2",
+      "stopIds": [
+        "my1gabe30fpesnvdmi3n",
+        "my1gcdq556mf483taod",
+        "my1g57if2ybe09g49e4",
+        "my1g6vza4hnyh8b8mzt",
+        "my1gef7wyfmwgs2uxz"
+      ]
     },
     {
-      "id": "route-t3-retour",
-      "lineId": "t3",
-      "direction": "Retour",
-      "stopIds": ["tourisme", "hotelville", "presquile"]
+      "id": "my1pv1h8knwmayb1mo9",
+      "name": "Aéroport - Office de tourisme",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "direction": "Direction Office de tourisme",
+      "description": "",
+      "groupId": "T2",
+      "stopIds": [
+        "my1gef7wyfmwgs2uxz",
+        "my1g6vza4hnyh8b8mzt",
+        "my1g57if2ybe09g49e4",
+        "my1gcdq556mf483taod",
+        "my1gabe30fpesnvdmi3n"
+      ]
     },
     {
-      "id": "route-b1",
-      "lineId": "b1",
-      "direction": "Aller",
-      "stopIds": ["gare", "pont", "lycee"]
-    },
-    {
-      "id": "route-b1-retour",
-      "lineId": "b1",
-      "direction": "Retour",
-      "stopIds": ["lycee", "pont", "gare"]
-    },
-    {
-      "id": "route-b2",
-      "lineId": "b2",
-      "direction": "Aller",
-      "stopIds": ["aeroport", "centre", "gare"]
-    },
-    {
-      "id": "route-b2-retour",
-      "lineId": "b2",
-      "direction": "Retour",
-      "stopIds": ["gare", "centre", "aeroport"]
-    },
-    {
-      "id": "route-flex",
-      "lineId": "flex1",
-      "direction": "Aller",
-      "stopIds": ["hotelville", "quartier", "tourisme"]
-    },
-    {
-      "id": "route-flex-retour",
-      "lineId": "flex1",
-      "direction": "Retour",
-      "stopIds": ["tourisme", "quartier", "hotelville"]
+      "id": "my1quzt8latjhq9tpaa",
+      "name": "Presqu’île - La Plage",
+      "lineId": "my1mlmimmmtitqfr5lm",
+      "direction": "Direction La Plage",
+      "description": "",
+      "groupId": "T1",
+      "stopIds": [
+        "my1g868z19whv31qpup",
+        "my1g6vza4hnyh8b8mzt",
+        "my1g57if2ybe09g49e4",
+        "my1g3pn3310os2qu9ft",
+        "my1g1t23xfo5p6cqdv"
+      ]
     }
   ],
-  "schedules": [
+  "schedules": [],
+  "scheduleConfigs": [
     {
-      "lineId": "t1",
-      "direction": "Aller",
-      "days": "semaine",
-      "tripId": "07:00",
-      "stopId": "presquile",
-      "time": "07:00"
+      "id": "my25ac2d0epv5mg0tj7j",
+      "lineId": "my1mlmimmmtitqfr5lm",
+      "routeId": "my1mozf9dv379h1sq6",
+      "start": "04:00",
+      "end": "23:30",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Presqu'île",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
     },
     {
-      "lineId": "t1",
-      "direction": "Aller",
-      "days": "semaine",
-      "tripId": "07:00",
-      "stopId": "gare",
-      "time": "07:08"
-    },
-    {
-      "lineId": "t1",
-      "direction": "Aller",
-      "days": "semaine",
-      "tripId": "07:00",
-      "stopId": "pont",
-      "time": "07:12"
-    },
-    {
-      "lineId": "t1",
-      "direction": "Aller",
-      "days": "semaine",
-      "tripId": "07:00",
-      "stopId": "centre",
-      "time": "07:20"
-    },
-    {
-      "lineId": "t1",
-      "direction": "Aller",
-      "days": "semaine",
-      "tripId": "07:00",
-      "stopId": "aeroport",
-      "time": "07:30"
-    },
-    {
-      "lineId": "t1",
-      "direction": "Aller",
-      "days": "semaine",
-      "tripId": "07:30",
-      "stopId": "presquile",
-      "time": "07:30"
-    },
-    {
-      "lineId": "t1",
-      "direction": "Aller",
-      "days": "semaine",
-      "tripId": "07:30",
-      "stopId": "gare",
-      "time": "07:38"
-    },
-    {
-      "lineId": "t1",
-      "direction": "Aller",
-      "days": "semaine",
-      "tripId": "07:30",
-      "stopId": "pont",
-      "time": "07:42"
-    },
-    {
-      "lineId": "t1",
-      "direction": "Aller",
-      "days": "semaine",
-      "tripId": "07:30",
-      "stopId": "centre",
-      "time": "07:50"
-    },
-    {
-      "lineId": "t1",
-      "direction": "Aller",
-      "days": "semaine",
-      "tripId": "07:30",
-      "stopId": "aeroport",
-      "time": "08:00"
+      "id": "my25ac2d8j8hm9f5wot",
+      "lineId": "my1mlmimmmtitqfr5lm",
+      "routeId": "my1quzt8latjhq9tpaa",
+      "start": "04:02",
+      "end": "23:32",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction La Plage",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
     }
   ],
-  "traffic": [
-    {
-      "title": "Réseau en service",
-      "description": "Aucune perturbation majeure signalée.",
-      "status": "Normal"
-    }
-  ],
-  "news": [
-    {
-      "title": "Bienvenue sur LEGO Ville Mobilités",
-      "description": "Découvrez les lignes, les arrêts et les services de votre réseau fictif.",
-      "date": "25 décembre 2026"
-    }
-  ]
+  "traffic": [],
+  "news": []
 }
