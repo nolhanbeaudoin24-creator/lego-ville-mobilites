@@ -159,6 +159,79 @@ footer{background:#0e2f5b;color:#dce8f8;padding:24px 28px}
  .schematic-stop{min-width:120px}
 }
 @media(min-width:651px){.mobile-nav{display:none!important}}
+ .line-diagram-panel{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px;
+}
+.diagram-controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:12px 0;
+}
+.diagram-controls button{
+  border:1px solid #cbd8e8;
+  background:#fff;
+  color:var(--blue);
+  padding:10px 15px;
+  border-radius:20px;
+  font-weight:bold;
+}
+.diagram-controls button.active{
+  background:var(--blue);
+  color:#fff;
+}
+.diagram-stops{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  margin-top:18px;
+}
+.diagram-stop{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:58px;
+  padding:8px 12px;
+  border-left:5px solid var(--lc,#174b91);
+  margin-left:12px;
+  background:#f5f8fc;
+}
+.diagram-stop::before{
+  content:"";
+  position:absolute;
+  left:-11px;
+  width:17px;
+  height:17px;
+  border-radius:50%;
+  background:#fff;
+  border:4px solid var(--lc,#174b91);
+}
+.diagram-stop button{
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  text-align:left;
+  font-weight:bold;
+  padding:8px 4px;
+  flex:1;
+}
+.diagram-stop small{
+  color:var(--muted);
+  font-size:12px;
+}
+.diagram-correspondences{
+  padding:12px;
+  margin:5px 0 10px 25px;
+  background:#eaf2ff;
+  border-radius:10px;
+}
+.diagram-correspondences .line-badge{
+  margin:4px;
+}
 </style>
 </head>
 
