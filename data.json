@@ -13,8 +13,8 @@
     },
     {
       "id": "my1m8p48hhtwvdnu31",
-      "number": "M",
-      "name": "M",
+      "number": "Ⓜ️",
+      "name": "Ⓜ️",
       "type": "Métro",
       "start": "Aéroport",
       "end": "Hôtel de ville",
@@ -37,8 +37,18 @@
       "name": "T2",
       "type": "Tramway",
       "start": "Office de tourisme",
-      "end": "Aéroport",
+      "end": "Aéroport ",
       "color": "#ff0080",
+      "description": ""
+    },
+    {
+      "id": "my3f1rkhjpe11ms1mdr",
+      "number": "F1",
+      "name": "F1",
+      "type": "Bus",
+      "start": "les Remparts de LEGO Ville",
+      "end": "les Remparts de LEGO Ville",
+      "color": "#ffff00",
       "description": ""
     }
   ],
@@ -47,8 +57,8 @@
       "id": "my1g1t23xfo5p6cqdv",
       "name": "La Plage",
       "place": "Lego ville",
-      "description": "desservie par la ligne T1",
-      "mapX": 833.25,
+      "description": "desservie par la lignes T1",
+      "mapX": 833.2500152587891,
       "mapY": 456
     },
     {
@@ -56,88 +66,88 @@
       "name": "Hôtel de ville",
       "place": "Lego ville",
       "description": "Desservie par les lignes T1 et M",
-      "mapX": 615.25,
-      "mapY": 450.67
+      "mapX": 615.2500152587891,
+      "mapY": 450.6666717529297
     },
     {
       "id": "my1g57if2ybe09g49e4",
       "name": "Gare SNCF – TGV",
       "place": "Lego ville",
       "description": "desservie par les lignes T1, T2, T3 et M",
-      "mapX": 463.67,
-      "mapY": 447.67
+      "mapX": 463.6666717529297,
+      "mapY": 447.6666717529297
     },
     {
       "id": "my1g6vza4hnyh8b8mzt",
       "name": "Centre commercial",
       "place": "Lego ville",
       "description": "Desservie par les lignes T1 et T2",
-      "mapX": 331.45,
-      "mapY": 405.33
+      "mapX": 331.4499816894531,
+      "mapY": 405.3333282470703
     },
     {
       "id": "my1g868z19whv31qpup",
       "name": "Presqu’île",
       "place": "Lego ville",
       "description": "desservie par les lignes T1, T3 et M",
-      "mapX": 354.12,
-      "mapY": 333.33
+      "mapX": 354.1166687011719,
+      "mapY": 333.3333282470703
     },
     {
       "id": "my1gabe30fpesnvdmi3n",
       "name": "Office de tourisme",
       "place": "Lego ville",
-      "description": "desservie par les lignes T2 et T3",
-      "mapX": 81.45,
-      "mapY": 440.67
+      "description": "Deservie par les lignes T2 et T3",
+      "mapX": 81.45001220703125,
+      "mapY": 440.6666717529297
     },
     {
       "id": "my1gcdq556mf483taod",
       "name": "Pont SNCF",
       "place": "Lego ville",
       "description": "desservie par les lignes T2 et T3",
-      "mapX": 167.45,
-      "mapY": 442
+      "mapX": 167.45001220703125,
+      "mapY": 442.00001525878906
     },
     {
       "id": "my1gef7wyfmwgs2uxz",
       "name": "Aéroport",
       "place": "Lego ville",
       "description": "desservie par les lignes T2 et M",
-      "mapX": 240.78,
-      "mapY": 326.67
+      "mapX": 240.7833251953125,
+      "mapY": 326.6666717529297
     },
     {
       "id": "my1gflnifsybrz7hdu7",
       "name": "Gare SNCF – TER",
       "place": "Lego ville",
       "description": "desservie par les lignes T3 et M",
-      "mapX": 462.78,
-      "mapY": 356
+      "mapX": 462.7833557128906,
+      "mapY": 356.00001525878906
     },
     {
       "id": "my1gi4f1ubbj99l8f1",
-      "name": "Remparts de LEGO Ville",
+      "name": "les Remparts de LEGO Ville",
       "place": "Lego ville",
       "description": "desservie par les lignes T3 et M",
-      "mapX": 464.78,
-      "mapY": 583.33
+      "mapX": 464.7833557128906,
+      "mapY": 583.3333282470703
     },
     {
       "id": "my1gj9huapu5ov9dy9",
       "name": "Aquarium",
       "place": "Lego ville",
-      "description": "desservie par les lignes M et T3",
-      "mapX": 609.45,
-      "mapY": 584.67
+      "description": "desservie par les ligne M et T3",
+      "mapX": 609.4499816894531,
+      "mapY": 584.6666717529297
     },
     {
       "id": "my1gk9kesvel5xu45r",
       "name": "Aquaville",
       "place": "Lego ville",
       "description": "desservie par la ligne M",
-      "mapX": 714.78,
-      "mapY": 584
+      "mapX": 714.7833557128906,
+      "mapY": 584.0000152587891
     }
   ],
   "routes": [
@@ -178,7 +188,7 @@
       "lineId": "my1m8p48hhtwvdnu31",
       "direction": "Direction Hôtel de ville",
       "description": "",
-      "groupId": "M",
+      "groupId": "Ⓜ️",
       "stopIds": [
         "my1gef7wyfmwgs2uxz",
         "my1g868z19whv31qpup",
@@ -194,7 +204,7 @@
       "id": "my1mozf9dv379h1sq6",
       "name": "La Plage - Presqu’île",
       "lineId": "my1mlmimmmtitqfr5lm",
-      "direction": "Direction Presqu'île",
+      "direction": "Direction Presqu'île ",
       "description": "",
       "groupId": "T1",
       "stopIds": [
@@ -207,10 +217,10 @@
     },
     {
       "id": "my1oqvphvycc4htlph",
-      "name": "Office de tourisme - Presqu’île",
+      "name": "Aquarium - presqu'île ",
       "lineId": "my1iq07r32c8w96b2l7",
       "direction": "Direction Presqu'île",
-      "description": "",
+      "description": "T3",
       "groupId": "T3",
       "stopIds": [
         "my1gabe30fpesnvdmi3n",
@@ -226,7 +236,7 @@
       "lineId": "my1m8p48hhtwvdnu31",
       "direction": "Direction Aéroport",
       "description": "",
-      "groupId": "M",
+      "groupId": "Ⓜ️",
       "stopIds": [
         "my1g3pn3310os2qu9ft",
         "my1gk9kesvel5xu45r",
@@ -240,9 +250,9 @@
     },
     {
       "id": "my1psjhp4zqorpk1p8c",
-      "name": "Office de tourisme - Aéroport",
+      "name": "Office de tourisme - Aéroport ",
       "lineId": "my1pnt912gmmcdtxwwc",
-      "direction": "Direction Aéroport",
+      "direction": "Direction Aéroport ",
       "description": "",
       "groupId": "T2",
       "stopIds": [
@@ -270,7 +280,7 @@
     },
     {
       "id": "my1quzt8latjhq9tpaa",
-      "name": "Presqu’île - La Plage",
+      "name": " Presqu’île - La Plage",
       "lineId": "my1mlmimmmtitqfr5lm",
       "direction": "Direction La Plage",
       "description": "",
@@ -302,7 +312,7 @@
         "Jeudi",
         "Vendredi"
       ],
-      "direction": "Direction Presqu'île",
+      "direction": "Direction Presqu'île ",
       "generatedBy": "schedule-simulator",
       "enabled": true
     },
