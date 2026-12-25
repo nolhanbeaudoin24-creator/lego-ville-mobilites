@@ -7,252 +7,33 @@
 <meta name="theme-color" content="#174b91">
 <meta name="description" content="LEGO Ville Mobilités : itinéraires, horaires, plan et services du réseau.">
 <title>LEGO Ville Mobilités — Espace voyageurs</title>
-
 <style>
-:root{
- --blue:#174b91;--deep:#103568;--mid:#2868b5;
- --yellow:#ffd84d;--ink:#142b49;--muted:#68788d;
- --paper:#f4f7fb;--line:#dce4ee;--white:#fff;
- --green:#16865b;--red:#c74343;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}
-button,input,select{font:inherit}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8bbcff;outline-offset:2px}
-a{color:inherit;text-decoration:none}
-[hidden]{display:none!important}
-
-.header{background:#fff;border-bottom:1px solid #e7edf4;position:sticky;top:0;z-index:20}
-.header-inner{max-width:1400px;margin:auto;padding:13px 25px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
-.brand-mark{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:900;background:var(--blue)}
-.brand-name{font-weight:800;font-size:19px}
-.brand-name span{display:block;color:var(--blue);font-size:12px;letter-spacing:.11em;text-transform:uppercase;margin-top:5px}
-.desktop-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.nav-button{border:0;background:transparent;padding:11px 13px;border-radius:10px;color:var(--ink);font-weight:700;font-size:14px}
-.nav-button:hover,.nav-button.active{background:#eaf2ff;color:var(--blue)}
-.mobile-nav{display:none}
-.mobile-nav-button{border:0;background:transparent;color:#60718a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;font-size:10px;font-weight:700;padding:7px 2px}
-.mobile-nav-button .nav-icon{width:23px;height:23px;display:grid;place-items:center}
-.mobile-nav-button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mobile-nav-button.active{color:var(--blue)}
-.mobile-nav-button.active .nav-icon{background:#eaf2ff;border-radius:8px}
-
-.hero{padding:45px 5%;background:linear-gradient(115deg,#103568,#174b91 58%,#2868b5);color:#fff}
-.hero-inner{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(300px,500px) 1fr;gap:45px;align-items:center}
-.journey-card{background:#fff;color:var(--ink);border-radius:24px;padding:24px;box-shadow:0 22px 55px #04163045}
-.tabs{display:grid;grid-template-columns:1fr 1fr;margin-bottom:20px}
-.tab{border:0;background:#fff;padding:12px;font-weight:bold;border-bottom:4px solid transparent}
-.tab.active{color:var(--blue);border-color:var(--blue)}
-.field{margin:14px 0}
-.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
-.field select,.field input{width:100%;height:48px;border:1px solid #aeb8c5;border-radius:25px;padding:0 15px;background:#fff}
-.submit{width:100%;border:0;border-radius:25px;margin-top:12px;padding:15px;background:var(--yellow);font-weight:bold}
-.feedback{display:none;margin-top:14px;padding:12px;background:#edf5ff;border-radius:10px;color:#173d6c}
-.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.1em}
-.hero h1{font-size:clamp(34px,4vw,56px);line-height:1.05}
-.hero h1 span{color:var(--yellow)}
-.hero p{line-height:1.6;color:#e0ebfa}
-
-main{max-width:1400px;margin:auto;padding:25px 28px 65px}
-.page{display:none}
-.page.active{display:block}
-.section{margin-top:30px}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;gap:10px}
-.section-title h2{margin:0;font-size:25px}
-.section-title p{color:var(--muted);font-size:14px}
-.dynamic-list{display:grid;gap:12px}
-.line-card,.network-card,.entry,.stop-entry,.service-card{background:#fff;border:1px solid #e2e9f1;border-radius:15px;padding:18px}
-.line-top{display:flex;align-items:center;gap:12px}
-.line-badge{display:inline-flex;min-width:44px;padding:9px;border-radius:9px;color:#fff;font-weight:bold;justify-content:center;flex-shrink:0}
-.line-heading{flex:1}
-.line-heading h3{margin:0 0 5px}
-.line-heading p,.description,.entry p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
-.favorite{border:1px solid #dce4ee;border-radius:50%;width:40px;height:40px;background:#f8faff;font-size:23px}
-.favorite.on{color:#bd8c00;background:#fff7d6}
-.empty{padding:20px;text-align:center;background:#f8faff;border:1px dashed #cbd5e1;border-radius:12px;color:var(--muted);line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.tag{display:inline-block;font-size:11px;font-weight:bold;padding:3px 9px;border-radius:20px;background:#eaf1fb;color:var(--blue);margin-bottom:6px}
-.tag.red{background:#fdeaea;color:#c74343}
-.tag.green{background:#e5f6ee;color:#16865b}
-.branches{margin-top:10px;display:grid;gap:6px}
-.branch{background:#f4f8fd;border-left:4px solid var(--mid);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.5}
-.network-map{background:#fff;border:1px solid #e1e8f1;border-radius:12px;overflow:auto;touch-action:pan-x pan-y}
-.network-map svg{display:block;width:100%;min-width:700px;height:auto}
-.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.legend span{font-size:12px;color:var(--muted);padding:7px 10px;background:#f5f8fc;border-radius:20px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
-.sched-bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.sched-bar select,.sched-bar input{padding:10px 14px;border-radius:18px;border:1px solid #ccd7e5;background:#fff}
-.timenav{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0}
-.timenav button{width:46px;height:42px;border-radius:12px;border:0;background:#eaf3ff;color:var(--blue);font-size:17px}
-.timenav button:disabled{opacity:.4;cursor:not-allowed}
-.timenav input{height:42px;border:1px solid #cbd9e9;border-radius:21px;padding:0 14px;font-size:17px;font-weight:bold;text-align:center}
-.tl{position:relative;padding-left:34px;margin-top:8px}
-.tl::before{content:"";position:absolute;left:8px;top:18px;bottom:18px;width:6px;border-radius:3px;background:var(--lc,#174b91)}
-.tl-item{position:relative;display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:10px;margin-bottom:6px}
-.tl-item:nth-child(odd){background:#f1f6fc}
-.tl-item::before{content:"";position:absolute;left:-30px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;border:3px solid var(--lc,#174b91)}
-.tl-item.off{opacity:.5}
-.tl-time{font-size:17px;font-weight:bold;color:var(--blue);white-space:nowrap}
-.search-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
-.search-row{display:flex;gap:10px;flex-wrap:wrap}
-.search-row input,.search-row select{flex:1;min-width:170px;height:46px;border:1px solid #b8c5d5;border-radius:12px;padding:0 13px}
-.primary{border:0;background:var(--blue);color:#fff;padding:12px 20px;border-radius:12px;font-weight:bold}
-.secondary{border:1px solid #cbd8e8;background:#fff;color:var(--blue);padding:11px 17px;border-radius:12px;font-weight:bold}
-.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.service-card h3{margin-top:0}
-.service-card p{color:var(--muted);font-size:14px;line-height:1.5}
-.service-card button{margin-top:8px}
-.notice{background:#eaf2ff;border:1px solid #c9ddf8;color:#174b91;padding:15px;border-radius:12px;line-height:1.5}
-.category-buttons,.subcategories{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
-.category-button,.subcategory-button{border:1px solid #cbd8e8;background:#fff;color:var(--blue);padding:11px 18px;border-radius:22px;font-weight:bold}
-.category-button.active,.subcategory-button.active{background:var(--blue);border-color:var(--blue);color:#fff}
-.transport-panel{margin-top:15px}
-.line-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:14px}
-.line-choice{display:flex;align-items:center;gap:10px;padding:13px;border:1px solid #dce4ee;border-radius:12px;background:#fff;text-align:left;font-weight:bold}
-.line-choice.active{border:2px solid var(--blue);background:#edf4ff}
-.line-choice .line-badge{min-width:38px}
-.schematic{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;margin-top:15px}
-.schematic-stops{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;overflow-x:auto;padding:12px 0}
-.schematic-stop{min-width:125px;max-width:180px;flex:1;position:relative;border:0;background:transparent;padding:22px 8px 10px;text-align:center;color:var(--ink);font-size:13px;font-weight:bold}
-.schematic-stop:before{content:"";position:absolute;left:0;right:0;top:10px;height:5px;background:var(--line-color,#174b91)}
-.schematic-stop:first-child:before{left:50%}
-.schematic-stop:last-child:before{right:50%}
-.schematic-stop:after{content:"";position:absolute;top:4px;left:calc(50% - 8px);width:12px;height:12px;border-radius:50%;background:#fff;border:4px solid var(--line-color,#174b91);z-index:1}
-.schematic-stop:hover .stop-dot-label{color:var(--blue);text-decoration:underline}
-.stop-interchanges{margin-top:15px;padding:15px;border-radius:12px;background:#f4f8fd}
-.stop-interchanges h4{margin:0 0 10px}
-.interchange-list{display:flex;flex-wrap:wrap;gap:8px}
-.interchange-button{display:flex;align-items:center;gap:7px;border:1px solid #d5dfec;background:#fff;border-radius:9px;padding:8px 11px;font-weight:bold}
-.interchange-button .line-badge{min-width:30px;padding:5px;font-size:12px}
-.icon-illustration{width:100%;max-width:105px;height:78px;margin:0 auto 12px;display:block}
-.service-card{text-align:left}
-.service-card .icon-illustration{margin-left:0}
-footer{background:#0e2f5b;color:#dce8f8;padding:24px 28px}
-.footer-inner{max-width:1400px;margin:auto;display:flex;justify-content:space-between;flex-wrap:wrap;font-size:13px;gap:8px}
-
-@media(max-width:950px){
- .header-inner{flex-wrap:wrap}
- .desktop-nav{width:100%;justify-content:flex-start}
- .hero-inner{grid-template-columns:1fr}
- .grid,.service-grid{grid-template-columns:1fr 1fr}
-}
-@media(max-width:650px){
- .header-inner{padding:10px 14px}
- .desktop-nav{display:none}
- .brand-mark{width:40px;height:40px;border-radius:12px}
- .brand-name{font-size:17px}
- .mobile-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:#fff;border-top:1px solid #dce4ee;box-shadow:0 -5px 20px #16375b14;padding:5px 3px calc(5px + env(safe-area-inset-bottom))}
- body{padding-bottom:75px}
- .hero{padding:25px 15px}
- .hero-inner{gap:22px}
- .hero h1{font-size:35px}
- main{padding:18px 15px 25px}
- .grid,.service-grid{grid-template-columns:1fr}
- .journey-card{padding:18px}
- .section-title h2{font-size:21px}
- .network-map svg{min-width:650px}
- footer{padding-bottom:95px}
- .schematic-stop{min-width:120px}
-}
+:root{--blue:#174b91;--deep:#103568;--mid:#2868b5;--yellow:#ffd84d;--ink:#142b49;--muted:#68788d;--paper:#f4f7fb;--line:#dce4ee;--white:#fff;--green:#16865b;--red:#c74343}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8bbcff;outline-offset:2px}a{color:inherit;text-decoration:none}[hidden]{display:none!important}
+.header{background:#fff;border-bottom:1px solid #e7edf4;position:sticky;top:0;z-index:20}.header-inner{max-width:1400px;margin:auto;padding:13px 25px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}.brand-mark{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:900;background:var(--blue)}.brand-name{font-weight:800;font-size:19px}.brand-name span{display:block;color:var(--blue);font-size:12px;letter-spacing:.11em;text-transform:uppercase;margin-top:5px}
+.desktop-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.nav-button{border:0;background:transparent;padding:11px 13px;border-radius:10px;color:var(--ink);font-weight:700;font-size:14px}.nav-button:hover,.nav-button.active{background:#eaf2ff;color:var(--blue)}
+.mobile-nav{display:none}.mobile-nav-button{border:0;background:transparent;color:#60718a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;font-size:10px;font-weight:700;padding:7px 2px}.mobile-nav-button .nav-icon{width:23px;height:23px;display:grid;place-items:center}.mobile-nav-button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mobile-nav-button.active{color:var(--blue)}.mobile-nav-button.active .nav-icon{background:#eaf2ff;border-radius:8px}
+.hero{padding:45px 5%;background:linear-gradient(115deg,#103568,#174b91 58%,#2868b5);color:#fff}.hero-inner{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(300px,500px) 1fr;gap:45px;align-items:center}.journey-card{background:#fff;color:var(--ink);border-radius:24px;padding:24px;box-shadow:0 22px 55px #04163045}.tabs{display:grid;grid-template-columns:1fr 1fr;margin-bottom:20px}.tab{border:0;background:#fff;padding:12px;font-weight:bold;border-bottom:4px solid transparent}.tab.active{color:var(--blue);border-color:var(--blue)}.field{margin:14px 0}.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}.field select,.field input{width:100%;height:48px;border:1px solid #aeb8c5;border-radius:25px;padding:0 15px;background:#fff}.submit{width:100%;border:0;border-radius:25px;margin-top:12px;padding:15px;background:var(--yellow);font-weight:bold}.feedback{display:none;margin-top:14px;padding:12px;background:#edf5ff;border-radius:10px;color:#173d6c}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.1em}.hero h1{font-size:clamp(34px,4vw,56px);line-height:1.05}.hero h1 span{color:var(--yellow)}.hero p{line-height:1.6;color:#e0ebfa}
+main{max-width:1400px;margin:auto;padding:25px 28px 65px}.page{display:none}.page.active{display:block}.section{margin-top:30px}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;gap:10px}.section-title h2{margin:0;font-size:25px}.section-title p{color:var(--muted);font-size:14px}.dynamic-list{display:grid;gap:12px}
+.line-card,.network-card,.entry,.stop-entry,.service-card{background:#fff;border:1px solid #e2e9f1;border-radius:15px;padding:18px}.line-top{display:flex;align-items:center;gap:12px}.line-badge{display:inline-flex;min-width:44px;padding:9px;border-radius:9px;color:#fff;font-weight:bold;justify-content:center;flex-shrink:0}.line-heading{flex:1}.line-heading h3{margin:0 0 5px}.line-heading p,.description,.entry p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.favorite{border:1px solid #dce4ee;border-radius:50%;width:40px;height:40px;background:#f8faff;font-size:23px}.favorite.on{color:#bd8c00;background:#fff7d6}.empty{padding:20px;text-align:center;background:#f8faff;border:1px dashed #cbd5e1;border-radius:12px;color:var(--muted);line-height:1.5}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tag{display:inline-block;font-size:11px;font-weight:bold;padding:3px 9px;border-radius:20px;background:#eaf1fb;color:var(--blue);margin-bottom:6px}.tag.red{background:#fdeaea;color:#c74343}.tag.green{background:#e5f6ee;color:#16865b}.branches{margin-top:10px;display:grid;gap:6px}.branch{background:#f4f8fd;border-left:4px solid var(--mid);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.5}
+.network-map{background:#fff;border:1px solid #e1e8f1;border-radius:12px;overflow:auto;touch-action:pan-x pan-y}.network-map svg{display:block;width:100%;min-width:700px;height:auto}.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.legend span{font-size:12px;color:var(--muted);padding:7px 10px;background:#f5f8fc;border-radius:20px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.sched-bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}.sched-bar select,.sched-bar input{padding:10px 14px;border-radius:18px;border:1px solid #ccd7e5;background:#fff}.timenav{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0}.timenav button{width:46px;height:42px;border-radius:12px;border:0;background:#eaf3ff;color:var(--blue);font-size:17px}.timenav button:disabled{opacity:.4;cursor:not-allowed}.timenav input{height:42px;border:1px solid #cbd9e9;border-radius:21px;padding:0 14px;font-size:17px;font-weight:bold;text-align:center}.tl{position:relative;padding-left:34px;margin-top:8px}.tl::before{content:"";position:absolute;left:8px;top:18px;bottom:18px;width:6px;border-radius:3px;background:var(--lc,#174b91)}.tl-item{position:relative;display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:10px;margin-bottom:6px}.tl-item:nth-child(odd){background:#f1f6fc}.tl-item::before{content:"";position:absolute;left:-30px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;border:3px solid var(--lc,#174b91)}.tl-item.off{opacity:.5}.tl-time{font-size:17px;font-weight:bold;color:var(--blue);white-space:nowrap}
+.search-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}.search-row{display:flex;gap:10px;flex-wrap:wrap}.search-row input,.search-row select{flex:1;min-width:170px;height:46px;border:1px solid #b8c5d5;border-radius:12px;padding:0 13px}.primary{border:0;background:var(--blue);color:#fff;padding:12px 20px;border-radius:12px;font-weight:bold}.secondary{border:1px solid #cbd8e8;background:#fff;color:var(--blue);padding:11px 17px;border-radius:12px;font-weight:bold}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service-card h3{margin-top:0}.service-card p{color:var(--muted);font-size:14px;line-height:1.5}.service-card button{margin-top:8px}.notice{background:#eaf2ff;border:1px solid #c9ddf8;color:#174b91;padding:15px;border-radius:12px;line-height:1.5}
+.category-buttons,.subcategories{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.category-button,.subcategory-button{border:1px solid #cbd8e8;background:#fff;color:var(--blue);padding:11px 18px;border-radius:22px;font-weight:bold}.category-button.active,.subcategory-button.active{background:var(--blue);border-color:var(--blue);color:#fff}.transport-panel{margin-top:15px}.line-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:14px}.line-choice{display:flex;align-items:center;gap:10px;padding:13px;border:1px solid #dce4ee;border-radius:12px;background:#fff;text-align:left;font-weight:bold}.line-choice.active{border:2px solid var(--blue);background:#edf4ff}.line-choice .line-badge{min-width:38px}
+.schematic,.line-diagram-panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;margin-top:15px}.schematic-stops{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;overflow-x:auto;padding:12px 0}.schematic-stop{min-width:125px;max-width:180px;flex:1;position:relative;border:0;background:transparent;padding:22px 8px 10px;text-align:center;color:var(--ink);font-size:13px;font-weight:bold}.schematic-stop:before{content:"";position:absolute;left:0;right:0;top:10px;height:5px;background:var(--line-color,#174b91)}.schematic-stop:first-child:before{left:50%}.schematic-stop:last-child:before{right:50%}.schematic-stop:after{content:"";position:absolute;top:4px;left:calc(50% - 8px);width:12px;height:12px;border-radius:50%;background:#fff;border:4px solid var(--line-color,#174b91);z-index:1}.schematic-stop:hover .stop-dot-label{color:var(--blue);text-decoration:underline}.stop-interchanges{margin-top:15px;padding:15px;border-radius:12px;background:#f4f8fd}.stop-interchanges h4{margin:0 0 10px}.interchange-list{display:flex;flex-wrap:wrap;gap:8px}.interchange-button{display:flex;align-items:center;gap:7px;border:1px solid #d5dfec;background:#fff;border-radius:9px;padding:8px 11px;font-weight:bold}.interchange-button .line-badge{min-width:30px;padding:5px;font-size:12px}
+.diagram-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.diagram-controls button{border:1px solid #cbd8e8;background:#fff;color:var(--blue);padding:10px 15px;border-radius:20px;font-weight:bold}.diagram-controls button.active{background:var(--blue);color:#fff}.diagram-stops{display:flex;flex-direction:column;gap:0;margin-top:18px}.diagram-stop{position:relative;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 12px;border-left:5px solid var(--lc,#174b91);margin-left:12px;background:#f5f8fc}.diagram-stop:before{content:"";position:absolute;left:-11px;width:17px;height:17px;border-radius:50%;background:#fff;border:4px solid var(--lc,#174b91)}.diagram-stop button{border:0;background:transparent;color:var(--ink);text-align:left;font-weight:bold;padding:8px 4px;flex:1}.diagram-stop small{color:var(--muted);font-size:12px}.diagram-correspondences{padding:12px;margin:5px 0 10px 25px;background:#eaf2ff;border-radius:10px}.diagram-correspondences .line-badge{margin:4px}
+.icon-illustration{width:100%;max-width:105px;height:78px;margin:0 auto 12px;display:block}.service-card{text-align:left}.service-card .icon-illustration{margin-left:0}footer{background:#0e2f5b;color:#dce8f8;padding:24px 28px}.footer-inner{max-width:1400px;margin:auto;display:flex;justify-content:space-between;flex-wrap:wrap;font-size:13px;gap:8px}
+@media(max-width:950px){.header-inner{flex-wrap:wrap}.desktop-nav{width:100%;justify-content:flex-start}.hero-inner{grid-template-columns:1fr}.grid,.service-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.header-inner{padding:10px 14px}.desktop-nav{display:none}.brand-mark{width:40px;height:40px;border-radius:12px}.brand-name{font-size:17px}.mobile-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:#fff;border-top:1px solid #dce4ee;box-shadow:0 -5px 20px #16375b14;padding:5px 3px calc(5px + env(safe-area-inset-bottom))}body{padding-bottom:75px}.hero{padding:25px 15px}.hero-inner{gap:22px}.hero h1{font-size:35px}main{padding:18px 15px 25px}.grid,.service-grid{grid-template-columns:1fr}.journey-card{padding:18px}.section-title h2{font-size:21px}.network-map svg{min-width:650px}footer{padding-bottom:95px}.schematic-stop{min-width:120px}}
 @media(min-width:651px){.mobile-nav{display:none!important}}
- .line-diagram-panel{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:18px;
-}
-.diagram-controls{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:12px 0;
-}
-.diagram-controls button{
-  border:1px solid #cbd8e8;
-  background:#fff;
-  color:var(--blue);
-  padding:10px 15px;
-  border-radius:20px;
-  font-weight:bold;
-}
-.diagram-controls button.active{
-  background:var(--blue);
-  color:#fff;
-}
-.diagram-stops{
-  display:flex;
-  flex-direction:column;
-  gap:0;
-  margin-top:18px;
-}
-.diagram-stop{
-  position:relative;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  min-height:58px;
-  padding:8px 12px;
-  border-left:5px solid var(--lc,#174b91);
-  margin-left:12px;
-  background:#f5f8fc;
-}
-.diagram-stop::before{
-  content:"";
-  position:absolute;
-  left:-11px;
-  width:17px;
-  height:17px;
-  border-radius:50%;
-  background:#fff;
-  border:4px solid var(--lc,#174b91);
-}
-.diagram-stop button{
-  border:0;
-  background:transparent;
-  color:var(--ink);
-  text-align:left;
-  font-weight:bold;
-  padding:8px 4px;
-  flex:1;
-}
-.diagram-stop small{
-  color:var(--muted);
-  font-size:12px;
-}
-.diagram-correspondences{
-  padding:12px;
-  margin:5px 0 10px 25px;
-  background:#eaf2ff;
-  border-radius:10px;
-}
-.diagram-correspondences .line-badge{
-  margin:4px;
-}
 </style>
 </head>
-
 <body>
-<header class="header">
-<div class="header-inner">
-<a class="brand" href="#" id="brandLink">
-<span class="brand-mark">LV</span>
-<span class="brand-name">LEGO Ville <span>Mobilités</span></span>
-</a>
+<header class="header"><div class="header-inner">
+<a class="brand" href="#" id="brandLink"><span class="brand-mark">LV</span><span class="brand-name">LEGO Ville <span>Mobilités</span></span></a>
 <nav class="desktop-nav">
-<button class="nav-button active" data-page="home">Accueil</button>
-<button class="nav-button" data-page="move">Se déplacer</button>
-<button class="nav-button" data-page="tickets">Titres et tarifs</button>
-<button class="nav-button" data-page="services">Services</button>
-<button class="nav-button" data-page="favorites">Favoris</button>
-<button class="nav-button" data-page="news">Nouveautés</button>
-</nav>
-</div>
-</header>
-
+<button class="nav-button active" data-page="home">Accueil</button><button class="nav-button" data-page="move">Se déplacer</button><button class="nav-button" data-page="tickets">Titres et tarifs</button><button class="nav-button" data-page="services">Services</button><button class="nav-button" data-page="favorites">Favoris</button><button class="nav-button" data-page="news">Nouveautés</button>
+</nav></div></header>
 <nav class="mobile-nav" aria-label="Navigation principale mobile">
 <button class="mobile-nav-button active" data-page="home"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span><span>Accueil</span></button>
 <button class="mobile-nav-button" data-page="move"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 18c4-1 2-7 6-8s3-3 4-4"/></svg></span><span>Se déplacer</span></button>
@@ -261,208 +42,65 @@ footer{background:#0e2f5b;color:#dce8f8;padding:24px 28px}
 <button class="mobile-nav-button" data-page="favorites"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M20.8 4.8a5 5 0 0 0-7.1 0L12 6.5l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 20l8.8-8.1a5 5 0 0 0 0-7.1z"/></svg></span><span>Favoris</span></button>
 <button class="mobile-nav-button" data-page="news"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></span><span>Infos</span></button>
 </nav>
-
-<section class="hero" id="hero">
-<div class="hero-inner">
+<section class="hero" id="hero"><div class="hero-inner">
 <form class="journey-card" id="journeyForm">
-<div class="tabs">
-<button class="tab active" id="routeTab" type="button">Itinéraire</button>
-<button class="tab" id="timeTab" type="button">Horaires</button>
-</div>
+<div class="tabs"><button class="tab active" id="routeTab" type="button">Itinéraire</button><button class="tab" id="timeTab" type="button">Horaires</button></div>
 <div class="field" id="depField"><label for="departure">Départ</label><select id="departure"></select></div>
 <div class="field" id="arrField"><label for="arrival">Arrivée</label><select id="arrival"></select></div>
-<div class="field" id="searchField" hidden>
-<label for="timetableSearch">Numéro de ligne</label>
-<input id="timetableSearch" placeholder="Exemple : T1, T2, T3 ou M">
-</div>
-<button class="submit" id="searchButton" type="submit">Rechercher un itinéraire</button>
-<div class="feedback" id="feedback"></div>
-<div id="searchResults" class="dynamic-list" style="margin-top:12px"></div>
+<div class="field" id="searchField" hidden><label for="timetableSearch">Numéro de ligne</label><input id="timetableSearch" placeholder="Exemple : T1, T2, T3 ou M"></div>
+<button class="submit" id="searchButton" type="submit">Rechercher un itinéraire</button><div class="feedback" id="feedback"></div><div id="searchResults" class="dynamic-list" style="margin-top:12px"></div>
 </form>
-<div>
-<span class="eyebrow">Le réseau de transport LEGO Ville</span>
-<h1>Bougez dans <span>LEGO Ville</span>, en bus, en métro et en tram.</h1>
-<p>Retrouvez les itinéraires, les horaires, le plan du réseau et les services au même endroit.</p>
-</div>
-</div>
-</section>
-
+<div><span class="eyebrow">Le réseau de transport LEGO Ville</span><h1>Bougez dans <span>LEGO Ville</span>, en bus, en métro et en tram.</h1><p>Retrouvez les itinéraires, les horaires, le plan du réseau et les services au même endroit.</p></div>
+</div></section>
 <main>
 <div class="page active" id="page-home">
-<section class="section">
-<div class="section-title"><h2>Info trafic</h2></div>
-<div id="trafficHome" class="dynamic-list"></div>
-</section>
-<section class="section">
-<div class="section-title"><h2>Les lignes du réseau</h2><button class="secondary" data-action="go-move">Voir les horaires</button></div>
-<div id="linesHome" class="dynamic-list"></div>
-</section>
-<section class="section">
-<div class="section-title"><h2>Plan du réseau</h2></div>
-<div class="network-card"><div id="mapHome" class="network-map"></div><div id="legendHome" class="legend"></div></div>
-</section>
+<section class="section"><div class="section-title"><h2>Info trafic</h2></div><div id="trafficHome" class="dynamic-list"></div></section>
+<section class="section"><div class="section-title"><h2>Les lignes du réseau</h2><button class="secondary" data-action="go-move">Voir les horaires</button></div><div id="linesHome" class="dynamic-list"></div></section>
+<section class="section"><div class="section-title"><h2>Plan du réseau</h2></div><div class="network-card"><div id="mapHome" class="network-map"></div><div id="legendHome" class="legend"></div></div></section>
 </div>
-
 <div class="page" id="page-move">
-<section class="section">
-<div class="section-title"><h2>Se déplacer</h2></div>
-<div class="service-grid">
-<div class="service-card">
-<svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration itinéraire">
-<circle cx="23" cy="67" r="10" fill="#16865b"/><circle cx="96" cy="20" r="10" fill="#c74343"/>
-<path d="M31 62 Q55 8 87 24" fill="none" stroke="#2868b5" stroke-width="6" stroke-dasharray="7 6"/>
-<path d="M78 14 L91 23 L77 31" fill="none" stroke="#2868b5" stroke-width="5"/>
-</svg>
-<h3>Itinéraire</h3><p>Choisissez un arrêt de départ et un arrêt d'arrivée pour rechercher un trajet.</p>
-<button class="primary" data-action="journey">Calculer un itinéraire</button>
-</div>
-<div class="service-card">
-<svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration horaires">
-<rect x="22" y="12" width="76" height="66" rx="10" fill="#eaf2ff" stroke="#174b91" stroke-width="4"/>
-<path d="M22 31h76M42 6v14M78 6v14" stroke="#174b91" stroke-width="4" stroke-linecap="round"/>
-<path d="M60 40v15l12 7" fill="none" stroke="#2868b5" stroke-width="5" stroke-linecap="round"/>
-</svg>
-<h3>Horaires</h3><p>Choisissez une catégorie de transport, puis une ligne pour consulter ses horaires.</p>
-<button class="primary" data-action="open-schedules">Consulter les horaires</button>
-</div>
-<div class="service-card">
-<svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration plan">
-<path d="M12 20 42 10 77 22 108 12v60L77 83 42 70 12 80z" fill="#eaf2ff" stroke="#174b91" stroke-width="3"/>
-<path d="M42 10v60M77 22v61" stroke="#174b91" stroke-width="2"/>
-<path d="M20 60 39 48 59 55 81 37 101 45" fill="none" stroke="#c74343" stroke-width="5" stroke-linecap="round"/>
-<circle cx="20" cy="60" r="5" fill="#16865b"/><circle cx="101" cy="45" r="5" fill="#16865b"/>
-</svg>
-<h3>Plan du réseau</h3><p>Visualisez les lignes du réseau et leurs arrêts.</p>
-<button class="secondary" data-action="map">Afficher le plan</button>
-</div>
-<div class="service-card">
-<svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration ligne scolaire">
-<rect x="12" y="24" width="96" height="48" rx="10" fill="#ffd84d" stroke="#174b91" stroke-width="4"/>
-<rect x="23" y="32" width="24" height="18" rx="3" fill="#eaf2ff"/><rect x="52" y="32" width="24" height="18" rx="3" fill="#eaf2ff"/>
-<path d="M83 33h14v18H83z" fill="#eaf2ff"/>
-<circle cx="34" cy="73" r="8" fill="#17365f"/><circle cx="88" cy="73" r="8" fill="#17365f"/>
-<path d="M18 18h84" stroke="#174b91" stroke-width="4" stroke-linecap="round"/>
-</svg>
-<h3>Lignes scolaires</h3><p>Retrouvez les informations sur les services de transport scolaire.</p>
-<button class="secondary" data-feature="Lignes scolaires">Consulter</button>
-</div>
-<div class="service-card">
-<svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration alerte trafic">
-<path d="M60 8 111 78H9z" fill="#fff1d2" stroke="#c74343" stroke-width="5" stroke-linejoin="round"/>
-<path d="M60 31v23" stroke="#c74343" stroke-width="7" stroke-linecap="round"/>
-<circle cx="60" cy="65" r="4" fill="#c74343"/>
-</svg>
-<h3>Infos trafic</h3><p>Retrouvez les perturbations et les informations du réseau.</p>
-<button class="secondary" data-action="traffic">Consulter le trafic</button>
-</div>
-</div>
-</section>
-
-<section class="section" id="moveJourney">
-<div class="section-title"><h2>Recherche d'itinéraire</h2></div>
-<div class="search-panel">
-<div class="search-row"><select id="moveDeparture"></select><select id="moveArrival"></select><button class="primary" id="moveSearchButton">Rechercher</button></div>
-<div id="moveResults" class="dynamic-list" style="margin-top:15px"></div>
-</div>
-</section>
-
-<section class="section" id="moveSchedules">
-<div class="section-title"><h2>Horaires par catégorie</h2></div>
-<div class="search-panel">
+<section class="section"><div class="section-title"><h2>Se déplacer</h2></div><div class="service-grid">
+<div class="service-card"><svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration itinéraire"><circle cx="23" cy="67" r="10" fill="#16865b"/><circle cx="96" cy="20" r="10" fill="#c74343"/><path d="M31 62 Q55 8 87 24" fill="none" stroke="#2868b5" stroke-width="6" stroke-dasharray="7 6"/><path d="M78 14 L91 23 L77 31" fill="none" stroke="#2868b5" stroke-width="5"/></svg><h3>Itinéraire</h3><p>Choisissez un arrêt de départ et un arrêt d'arrivée pour rechercher un trajet.</p><button class="primary" data-action="journey">Calculer un itinéraire</button></div>
+<div class="service-card"><svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration horaires"><rect x="22" y="12" width="76" height="66" rx="10" fill="#eaf2ff" stroke="#174b91" stroke-width="4"/><path d="M22 31h76M42 6v14M78 6v14" stroke="#174b91" stroke-width="4" stroke-linecap="round"/><path d="M60 40v15l12 7" fill="none" stroke="#2868b5" stroke-width="5" stroke-linecap="round"/></svg><h3>Horaires</h3><p>Choisissez une catégorie de transport, puis une ligne pour consulter ses horaires.</p><button class="primary" data-action="open-schedules">Consulter les horaires</button></div>
+<div class="service-card"><svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration plan"><path d="M12 20 42 10 77 22 108 12v60L77 83 42 70 12 80z" fill="#eaf2ff" stroke="#174b91" stroke-width="3"/><path d="M42 10v60M77 22v61" stroke="#174b91" stroke-width="2"/><path d="M20 60 39 48 59 55 81 37 101 45" fill="none" stroke="#c74343" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="60" r="5" fill="#16865b"/><circle cx="101" cy="45" r="5" fill="#16865b"/></svg><h3>Plan du réseau</h3><p>Visualisez les lignes du réseau et leurs arrêts.</p><button class="secondary" data-action="map">Afficher le plan</button></div>
+<div class="service-card"><svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration ligne scolaire"><rect x="12" y="24" width="96" height="48" rx="10" fill="#ffd84d" stroke="#174b91" stroke-width="4"/><rect x="23" y="32" width="24" height="18" rx="3" fill="#eaf2ff"/><rect x="52" y="32" width="24" height="18" rx="3" fill="#eaf2ff"/><path d="M83 33h14v18H83z" fill="#eaf2ff"/><circle cx="34" cy="73" r="8" fill="#17365f"/><circle cx="88" cy="73" r="8" fill="#17365f"/><path d="M18 18h84" stroke="#174b91" stroke-width="4" stroke-linecap="round"/></svg><h3>Lignes scolaires</h3><p>Retrouvez les informations sur les services de transport scolaire.</p><button class="secondary" data-feature="Lignes scolaires">Consulter</button></div>
+<div class="service-card"><svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration alerte trafic"><path d="M60 8 111 78H9z" fill="#fff1d2" stroke="#c74343" stroke-width="5" stroke-linejoin="round"/><path d="M60 31v23" stroke="#c74343" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="65" r="4" fill="#c74343"/></svg><h3>Infos trafic</h3><p>Retrouvez les perturbations et les informations du réseau.</p><button class="secondary" data-action="traffic">Consulter le trafic</button></div>
+</div></section>
+<section class="section" id="moveJourney"><div class="section-title"><h2>Recherche d'itinéraire</h2></div><div class="search-panel"><div class="search-row"><select id="moveDeparture"></select><select id="moveArrival"></select><button class="primary" id="moveSearchButton">Rechercher</button></div><div id="moveResults" class="dynamic-list" style="margin-top:15px"></div></div></section>
+<section class="section" id="moveSchedules"><div class="section-title"><h2>Horaires par catégorie</h2></div><div class="search-panel">
 <p class="description">Commence par choisir ton moyen de transport.</p>
-<div class="category-buttons" id="categoryButtons">
-<button class="category-button" data-category="Métro">Métro</button>
-<button class="category-button" data-category="Tramway">Tramway</button>
-<button class="category-button" data-category="Bus">Bus</button>
+<div class="category-buttons" id="categoryButtons"><button class="category-button" data-category="Métro">Métro</button><button class="category-button" data-category="Tramway">Tramway</button><button class="category-button" data-category="Bus">Bus</button></div>
+<div id="busSubcategories" class="subcategories" hidden><button class="subcategory-button" data-subcategory="Flex">Flex</button><button class="subcategory-button" data-subcategory="Régulier">Régulier</button><button class="subcategory-button" data-subcategory="Urbain">Urbain</button></div>
+<div id="flexNotice" class="notice" hidden><strong>LEGO Ville Flexi — Service F</strong><br>Le minibus compact pour les rues étroites et les secteurs moins accessibles. Ce service est prévu pour le transport à la demande.<p class="description" style="margin-top:8px">Aucun parcours ni horaire n'est encore publié dans les données du réseau.</p></div>
+<div id="categoryPrompt" class="empty">Sélectionne Métro, Tramway ou Bus pour afficher les lignes disponibles.</div><div id="categoryLines" class="line-picker"></div>
 </div>
-<div id="busSubcategories" class="subcategories" hidden>
-<button class="subcategory-button" data-subcategory="Flex">Flex</button>
-<button class="subcategory-button" data-subcategory="Régulier">Régulier</button>
-<button class="subcategory-button" data-subcategory="Urbain">Urbain</button>
-</div>
-<div id="flexNotice" class="notice" hidden>
-<strong>LEGO Ville Flexi — Service F</strong><br>
-Le minibus compact pour les rues étroites et les secteurs moins accessibles. Ce service est prévu pour le transport à la demande.
-<p class="description" style="margin-top:8px">Aucun parcours ni horaire n'est encore publié dans les données du réseau.</p>
-</div>
-<div id="categoryPrompt" class="empty">Sélectionne Métro, Tramway ou Bus pour afficher les lignes disponibles.</div>
-<div id="categoryLines" class="line-picker"></div>
-</div>
+<div class="section" id="selectedLineArea" hidden><div class="section-title"><h2 id="selectedLineTitle">Ligne sélectionnée</h2></div><div class="network-card"><div class="sched-bar"><label for="selectedCalendar">Calendrier :</label><select id="selectedCalendar"><option value="weekdays">Semaine</option><option value="saturday">Samedi</option><option value="sunday-holiday">Dimanche et jours fériés</option><option value="custom">Autres jours</option></select></div><div id="selectedSchedule"></div></div>
+<div class="schematic"><h3>Schéma de la ligne</h3><p class="description">Clique sur un arrêt pour découvrir les correspondances disponibles.</p><div id="lineSchematic" class="schematic-stops"></div><div id="stopInterchanges" class="stop-interchanges"></div></div></div>
+</section>
 
-<div class="section" id="selectedLineArea" hidden>
-<div class="section-title"><h2 id="selectedLineTitle">Ligne sélectionnée</h2></div>
-<div class="network-card">
-<div class="sched-bar">
-<label for="selectedCalendar">Calendrier :</label>
-<select id="selectedCalendar">
-<option value="weekdays">Semaine</option>
-<option value="saturday">Samedi</option>
-<option value="sunday-holiday">Dimanche et jours fériés</option>
-<option value="custom">Autres jours</option>
-</select>
-</div>
-<div id="selectedSchedule"></div>
-</div>
-<div class="schematic">
-<h3>Schéma de la ligne</h3>
-<p class="description">Clique sur un arrêt pour découvrir les correspondances disponibles.</p>
-<div id="lineSchematic" class="schematic-stops"></div>
-<div id="stopInterchanges"></div>
-</div>
+<!-- SCHÉMA INDÉPENDANT DES LIGNES -->
+<section class="section" id="independentDiagram">
+<div class="section-title"><div><h2>Schéma des lignes</h2><p class="description">Choisis une ligne pour afficher son parcours et ses correspondances.</p></div></div>
+<div class="line-diagram-panel">
+<label for="diagramLine"><strong>Choisir une ligne</strong></label>
+<select id="diagramLine" style="width:100%;max-width:380px;padding:12px;border:1px solid #cbd8e8;border-radius:12px;background:#fff;margin-top:8px"></select>
+<div id="diagramControls" class="diagram-controls"></div>
+<div id="diagramStops" class="diagram-stops"></div>
 </div>
 </section>
 
-<section class="section" id="moveMap">
-<div class="section-title"><h2>Plan général du réseau</h2></div>
-<div class="network-card"><div id="mapMove" class="network-map"></div><div id="legendMove" class="legend"></div></div>
-</section>
-
-<section class="section" id="moveTraffic">
-<div class="section-title"><h2>Info trafic</h2></div>
-<div id="trafficMove" class="dynamic-list"></div>
-</section>
+<section class="section" id="moveMap"><div class="section-title"><h2>Plan général du réseau</h2></div><div class="network-card"><div id="mapMove" class="network-map"></div><div id="legendMove" class="legend"></div></div></section>
+<section class="section" id="moveTraffic"><div class="section-title"><h2>Info trafic</h2></div><div id="trafficMove" class="dynamic-list"></div></section>
 </div>
-
-<div class="page" id="page-tickets">
-<section class="section">
-<div class="section-title"><h2>Titres et tarifs</h2></div>
-<div class="notice">Bienvenue dans l'espace titres et tarifs de LEGO Ville Mobilités.</div>
-<div class="service-grid" style="margin-top:18px">
-<div class="service-card"><h3>Titres et abonnements</h3><p>Découvrez les titres de transport et les abonnements du réseau.</p><button class="primary" data-feature="Titres et abonnements">Consulter</button></div>
-<div class="service-card"><h3>Acheter un titre</h3><p>Préparez votre achat de titre de transport.</p><button class="primary" data-feature="Achat de titres">Acheter</button></div>
-<div class="service-card"><h3>Payer mon amende</h3><p>Accédez à l'espace de règlement des amendes du réseau fictif.</p><button class="secondary" data-feature="Paiement des amendes">Accéder</button></div>
-</div>
-<div id="ticketFeedback" class="feedback"></div>
-</section>
-</div>
-
-<div class="page" id="page-services">
-<section class="section">
-<div class="section-title"><h2>Services</h2></div>
-<div class="service-grid">
-<div class="service-card"><h3>Transport scolaire</h3><p>Retrouvez les informations sur les services de transport scolaire.</p><button class="primary" data-feature="Transport scolaire">Découvrir</button></div>
-<div class="service-card"><h3>Accessibilité</h3><p>Informations sur l'accessibilité des véhicules et des arrêts du réseau.</p><button class="primary" data-feature="Accessibilité">Découvrir</button></div>
-<div class="service-card"><h3>Transport à la demande</h3><p>Le service LEGO Ville Flexi est présenté dans la catégorie Bus, sous-catégorie Flex.</p><button class="secondary" data-action="open-flex">Découvrir LEGO Ville Flexi</button></div>
-</div>
-<div id="serviceFeedback" class="feedback"></div>
-</section>
-</div>
-
-<div class="page" id="page-favorites">
-<section class="section"><div class="section-title"><h2>Mes lignes favorites</h2></div><div id="favoritesContent" class="dynamic-list"></div></section>
-</div>
-
-<div class="page" id="page-news">
-<section class="section"><div class="section-title"><h2>Nouveautés</h2></div><div id="newsContent" class="dynamic-list"></div></section>
-</div>
+<div class="page" id="page-tickets"><section class="section"><div class="section-title"><h2>Titres et tarifs</h2></div><div class="notice">Bienvenue dans l'espace titres et tarifs de LEGO Ville Mobilités.</div><div class="service-grid" style="margin-top:18px"><div class="service-card"><h3>Titres et abonnements</h3><p>Découvrez les titres de transport et les abonnements du réseau.</p><button class="primary" data-feature="Titres et abonnements">Consulter</button></div><div class="service-card"><h3>Acheter un titre</h3><p>Préparez votre achat de titre de transport.</p><button class="primary" data-feature="Achat de titres">Acheter</button></div><div class="service-card"><h3>Payer mon amende</h3><p>Accédez à l'espace de règlement des amendes du réseau fictif.</p><button class="secondary" data-feature="Paiement des amendes">Accéder</button></div></div><div id="ticketFeedback" class="feedback"></div></section></div>
+<div class="page" id="page-services"><section class="section"><div class="section-title"><h2>Services</h2></div><div class="service-grid"><div class="service-card"><h3>Transport scolaire</h3><p>Retrouvez les informations sur les services de transport scolaire.</p><button class="primary" data-feature="Transport scolaire">Découvrir</button></div><div class="service-card"><h3>Accessibilité</h3><p>Informations sur l'accessibilité des véhicules et des arrêts du réseau.</p><button class="primary" data-feature="Accessibilité">Découvrir</button></div><div class="service-card"><h3>Transport à la demande</h3><p>Le service LEGO Ville Flexi est présenté dans la catégorie Bus, sous-catégorie Flex.</p><button class="secondary" data-action="open-flex">Découvrir LEGO Ville Flexi</button></div></div><div id="serviceFeedback" class="feedback"></div></section></div>
+<div class="page" id="page-favorites"><section class="section"><div class="section-title"><h2>Mes lignes favorites</h2></div><div id="favoritesContent" class="dynamic-list"></div></section></div>
+<div class="page" id="page-news"><section class="section"><div class="section-title"><h2>Nouveautés</h2></div><div id="newsContent" class="dynamic-list"></div></section></div>
 </main>
-
 <footer><div class="footer-inner"><span>© <span id="year"></span> LEGO Ville Mobilités · Réseau fictif</span><span>Espace voyageurs</span></div></footer>
 
 <script>
 "use strict";
-
-/* DONNÉES DU RÉSEAU — identifiants conservés */
 const SAVED_DATA={
 version:4,
 lines:[
@@ -477,7 +115,7 @@ stops:[
 {id:"my1g57if2ybe09g49e4",name:"Gare SNCF – TGV",place:"Lego ville",description:"desservie par les lignes T1, T2, T3 et M",mapX:463.67,mapY:447.67},
 {id:"my1g6vza4hnyh8b8mzt",name:"Centre commercial",place:"Lego ville",description:"Desservie par les lignes T1 et T2",mapX:331.45,mapY:405.33},
 {id:"my1g868z19whv31qpup",name:"Presqu’île",place:"Lego ville",description:"desservie par les lignes T1, T3 et M",mapX:354.12,mapY:333.33},
-{id:"my1gabe30fpesnvdmi3n",name:"Office de tourisme",place:"Lego ville",description:"Desservie par les lignes T2 et T3",mapX:81.45,mapY:440.67},
+{id:"my1gabe30fpesnvdmi3n",name:"Office de tourisme",place:"Lego ville",description:"desservie par les lignes T2 et T3",mapX:81.45,mapY:440.67},
 {id:"my1gcdq556mf483taod",name:"Pont SNCF",place:"Lego ville",description:"desservie par les lignes T2 et T3",mapX:167.45,mapY:442},
 {id:"my1gef7wyfmwgs2uxz",name:"Aéroport",place:"Lego ville",description:"desservie par les lignes T2 et M",mapX:240.78,mapY:326.67},
 {id:"my1gflnifsybrz7hdu7",name:"Gare SNCF – TER",place:"Lego ville",description:"desservie par les lignes T3 et M",mapX:462.78,mapY:356},
@@ -500,22 +138,17 @@ schedules:[],
 scheduleConfigs:[
 {id:"my25ac2d0epv5mg0tj7j",lineId:"my1mlmimmmtitqfr5lm",routeId:"my1mozf9dv379h1sq6",start:"04:00",end:"23:30",frequency:10,stopInterval:2,serviceType:"weekdays",days:["Lundi","Mardi","Mercredi","Jeudi","Vendredi"],direction:"Direction Presqu'île",generatedBy:"schedule-simulator",enabled:true},
 {id:"my25ac2d8j8hm9f5wot",lineId:"my1mlmimmmtitqfr5lm",routeId:"my1quzt8latjhq9tpaa",start:"04:02",end:"23:32",frequency:10,stopInterval:2,serviceType:"weekdays",days:["Lundi","Mardi","Mercredi","Jeudi","Vendredi"],direction:"Direction La Plage",generatedBy:"schedule-simulator",enabled:true}
-],
-traffic:[],
-news:[]
+],traffic:[],news:[]
 };
 
-/* OUTILS */
 const $=id=>document.getElementById(id);
 $("year").textContent=new Date().getFullYear();
 let data=SAVED_DATA;
 const list=k=>Array.isArray(data[k])?data[k]:[];
-const lines=()=>list("lines"),stops=()=>list("stops"),routes=()=>list("routes");
-const schedules=()=>list("schedules"),configs=()=>list("scheduleConfigs");
+const lines=()=>list("lines"),stops=()=>list("stops"),routes=()=>list("routes"),schedules=()=>list("schedules"),configs=()=>list("scheduleConfigs");
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const lineNo=l=>String(l.number??l.name??"Ligne");
-const lineName=l=>String(l.name??lineNo(l));
+const lineNo=l=>String(l.number??l.name??"Ligne"),lineName=l=>String(l.name??lineNo(l));
 const color=l=>/^#[0-9a-f]{6}$/i.test(l?.color||"")?l.color:"#174b91";
 const stopName=id=>stops().find(s=>String(s.id)===String(id))?.name||"Arrêt supprimé";
 const lineOfId=id=>lines().find(l=>String(l.id)===String(id));
@@ -525,14 +158,7 @@ const routeLabel=r=>r.direction||r.name||"Parcours";
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
 
 const CAL={weekdays:"Semaine",saturday:"Samedi","sunday-holiday":"Dimanche et jours fériés",custom:"Autres jours"};
-function calOf(s){
- if(CAL[s.serviceType])return s.serviceType;
- const d=s.days||[];
- if(d.length&&d.every(x=>["Lundi","Mardi","Mercredi","Jeudi","Vendredi"].includes(x)))return"weekdays";
- if(d.length===1&&d[0]==="Samedi")return"saturday";
- if(d.length===1&&d[0]==="Dimanche")return"sunday-holiday";
- return"custom";
-}
+function calOf(s){if(CAL[s.serviceType])return s.serviceType;const d=s.days||[];if(d.length&&d.every(x=>["Lundi","Mardi","Mercredi","Jeudi","Vendredi"].includes(x)))return"weekdays";if(d.length===1&&d[0]==="Samedi")return"saturday";if(d.length===1&&d[0]==="Dimanche")return"sunday-holiday";return"custom"}
 function todayCal(){const d=new Date().getDay();return d===6?"saturday":d===0?"sunday-holiday":"weekdays"}
 const toMin=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||""));return m?+m[1]*60+ +m[2]:99999};
 const hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
@@ -541,23 +167,15 @@ const nowMin=()=>new Date().getHours()*60+new Date().getMinutes();
 function generatedTrips(route,c){
  const start=toMin(c.start),end=toMin(c.end),freq=Math.max(1,+c.frequency||10),interval=Math.max(0,+c.stopInterval||2),ids=routeStops(route),out=[];
  if(start>=99999||end<start||ids.length<2)return out;
- for(let dep=start;dep<=end;dep+=freq){
-  const times={};ids.forEach((id,i)=>times[id]=hm(dep+i*interval));
-  out.push({start:dep,times,route,config:c});
- }
+ for(let dep=start;dep<=end;dep+=freq){const times={};ids.forEach((id,i)=>times[id]=hm(dep+i*interval));out.push({start:dep,times,route,config:c})}
  return out;
 }
 function tripsFor(line,route,calendar){
  let out=[];
  configs().filter(c=>String(c.lineId)===String(line.id)&&String(c.routeId)===String(route.id)&&c.enabled!==false&&calOf(c)===calendar).forEach(c=>out.push(...generatedTrips(route,c)));
  const manual=schedules().filter(s=>String(s.lineId)===String(line.id)&&String(s.routeId)===String(route.id)&&calOf(s)===calendar&&s.tripId);
- const groups={};
- manual.forEach(s=>(groups[s.tripId]=groups[s.tripId]||[]).push(s));
- Object.entries(groups).forEach(([tripId,recs])=>{
-  const times={};recs.forEach(s=>times[s.stopId]=s.time);
-  const first=Object.values(times).map(toMin).sort((a,b)=>a-b)[0];
-  if(first<99999)out.push({start:first,times,route,manual:true});
- });
+ const groups={};manual.forEach(s=>(groups[s.tripId]=groups[s.tripId]||[]).push(s));
+ Object.entries(groups).forEach(([tripId,recs])=>{const times={};recs.forEach(s=>times[s.stopId]=s.time);const first=Object.values(times).map(toMin).sort((a,b)=>a-b)[0];if(first<99999)out.push({start:first,times,route,manual:true})});
  return out.sort((a,b)=>a.start-b.start);
 }
 
@@ -575,47 +193,22 @@ document.querySelectorAll(".nav-button,.mobile-nav-button").forEach(b=>b.addEven
 /* FAVORIS */
 const FAV_KEY="legoVilleFavoriteLines_v1";
 function favorites(){try{const a=JSON.parse(localStorage.getItem(FAV_KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
-function toggleFav(l){
- let a=favorites(),id=String(l.id);
- a=a.includes(id)?a.filter(x=>x!==id):[...a,id];
- try{localStorage.setItem(FAV_KEY,JSON.stringify(a))}catch(e){}
- renderLines();renderFav();
-}
+function toggleFav(l){let a=favorites(),id=String(l.id);a=a.includes(id)?a.filter(x=>x!==id):[...a,id];try{localStorage.setItem(FAV_KEY,JSON.stringify(a))}catch(e){}renderLines();renderFav()}
 function lineCard(l){
- const c=el("article","line-card"),top=el("div","line-top"),b=el("span","line-badge",lineNo(l));
- b.style.background=color(l);
- const h=el("div","line-heading");
- h.append(el("h3","",lineName(l)),el("p","",(l.type||"Transport")+" · "+[l.start,l.end].filter(Boolean).join(" → ")));
- const on=favorites().includes(String(l.id)),f=el("button","favorite"+(on?" on":""),on?"★":"☆");
- f.type="button";f.title="Ajouter ou retirer des favoris";f.addEventListener("click",()=>toggleFav(l));
+ const c=el("article","line-card"),top=el("div","line-top"),b=el("span","line-badge",lineNo(l));b.style.background=color(l);
+ const h=el("div","line-heading");h.append(el("h3","",lineName(l)),el("p","",(l.type||"Transport")+" · "+[l.start,l.end].filter(Boolean).join(" → ")));
+ const on=favorites().includes(String(l.id)),f=el("button","favorite"+(on?" on":""),on?"★":"☆");f.type="button";f.title="Ajouter ou retirer des favoris";f.addEventListener("click",()=>toggleFav(l));
  top.append(b,h,f);c.append(top);
- const rs=lineRoutes(l);
- if(rs.length){
-  const wrap=el("div","branches");
-  rs.forEach(r=>{const d=el("div","branch");d.style.borderColor=color(l);d.append(el("strong","",routeLabel(r)),el("div","",routeStops(r).map(stopName).join(" → ")));wrap.append(d)});
-  c.append(wrap);
- }
- const btn=el("button","secondary","Voir les horaires");
- btn.addEventListener("click",()=>selectLine(l));
- c.append(btn);return c;
+ const rs=lineRoutes(l);if(rs.length){const wrap=el("div","branches");rs.forEach(r=>{const d=el("div","branch");d.style.borderColor=color(l);d.append(el("strong","",routeLabel(r)),el("div","",routeStops(r).map(stopName).join(" → ")));wrap.append(d)});c.append(wrap)}
+ const btn=el("button","secondary","Voir les horaires");btn.addEventListener("click",()=>selectLine(l));c.append(btn);return c;
 }
-function renderLines(){
- const c=$("linesHome");c.replaceChildren();
- if(!lines().length)c.append(el("div","empty","Aucune ligne publiée."));
- else lines().forEach(l=>c.append(lineCard(l)));
-}
-function renderFav(){
- const c=$("favoritesContent");c.replaceChildren();
- const a=lines().filter(l=>favorites().includes(String(l.id)));
- if(!a.length)c.append(el("div","empty","Clique sur l'étoile d'une ligne pour l'ajouter ici."));
- else a.forEach(l=>c.append(lineCard(l)));
-}
+function renderLines(){const c=$("linesHome");c.replaceChildren();if(!lines().length)c.append(el("div","empty","Aucune ligne publiée."));else lines().forEach(l=>c.append(lineCard(l)))}
+function renderFav(){const c=$("favoritesContent");c.replaceChildren();const a=lines().filter(l=>favorites().includes(String(l.id)));if(!a.length)c.append(el("div","empty","Clique sur l'étoile d'une ligne pour l'ajouter ici."));else a.forEach(l=>c.append(lineCard(l)))}
 
 /* ARRÊTS */
 function fillStops(){
  ["departure","arrival","moveDeparture","moveArrival"].forEach(id=>{
-  const s=$(id),old=s.value;s.replaceChildren();
-  const o=el("option","","Choisir un arrêt…");o.value="";s.append(o);
+  const s=$(id),old=s.value;s.replaceChildren();const o=el("option","","Choisir un arrêt…");o.value="";s.append(o);
   stops().forEach(x=>{const a=el("option","",x.name);a.value=String(x.id);s.append(a)});
   if([...s.options].some(o=>o.value===old))s.value=old;
  });
@@ -623,151 +216,75 @@ function fillStops(){
 
 /* TRAFIC ET NOUVEAUTÉS */
 function renderTraffic(id){
- const c=$(id);c.replaceChildren();
- if(!list("traffic").length){c.append(el("div","empty","Aucune perturbation renseignée."));return}
- list("traffic").forEach(t=>{
-  const x=el("article","entry"),type=t.type||"Information";
-  x.append(el("span","tag"+(type==="Perturbation"?" red":type==="Retour à la normale"?" green":""),type),el("br"),el("strong","",t.title||"Information trafic"),el("p","",t.text||t.description||""));c.append(x);
- });
+ const c=$(id);c.replaceChildren();if(!list("traffic").length){c.append(el("div","empty","Aucune perturbation renseignée."));return}
+ list("traffic").forEach(t=>{const x=el("article","entry"),type=t.type||"Information";x.append(el("span","tag"+(type==="Perturbation"?" red":type==="Retour à la normale"?" green":""),type),el("br"),el("strong","",t.title||"Information trafic"),el("p","",t.text||t.description||""));c.append(x)});
 }
-function renderNews(){
- const c=$("newsContent");c.replaceChildren();
- if(!list("news").length)c.append(el("div","empty","Aucune nouveauté renseignée."));
- list("news").forEach(n=>{const x=el("article","entry");x.append(el("strong","",n.title||"Nouveauté"),el("p","",n.text||n.description||""));c.append(x)});
-}
+function renderNews(){const c=$("newsContent");c.replaceChildren();if(!list("news").length)c.append(el("div","empty","Aucune nouveauté renseignée."));list("news").forEach(n=>{const x=el("article","entry");x.append(el("strong","",n.title||"Nouveauté"),el("p","",n.text||n.description||""));c.append(x)})}
 
 /* PLAN GÉNÉRAL */
 function renderMap(boxId,legendId){
  const box=$(boxId),leg=$(legendId);box.replaceChildren();leg.replaceChildren();
  const rs=routes().filter(r=>lineOfId(r.lineId)&&routeStops(r).length>=2);
  if(!rs.length){box.append(el("div","empty","Le plan apparaîtra avec les lignes enregistrées."));return}
- const used=[];
- rs.forEach(r=>routeStops(r).forEach(id=>{if(stops().some(s=>String(s.id)===id)&&!used.includes(id))used.push(id)}));
- const pos={};
- used.forEach((id,i)=>{
-  const s=stops().find(x=>String(x.id)===id);
-  pos[id]={x:Number.isFinite(+s.mapX)?+s.mapX:130+(i%5)*230,y:Number.isFinite(+s.mapY)?+s.mapY:130+Math.floor(i/5)*145,name:s.name};
- });
- const count={};
- rs.forEach(r=>routeStops(r).forEach(id=>{(count[id]=count[id]||new Set()).add(String(r.lineId))}));
+ const used=[];rs.forEach(r=>routeStops(r).forEach(id=>{if(stops().some(s=>String(s.id)===id)&&!used.includes(id))used.push(id)}));
+ const pos={};used.forEach((id,i)=>{const s=stops().find(x=>String(x.id)===id);pos[id]={x:Number.isFinite(+s.mapX)?+s.mapX:130+(i%5)*230,y:Number.isFinite(+s.mapY)?+s.mapY:130+Math.floor(i/5)*145,name:s.name}});
+ const count={};rs.forEach(r=>routeStops(r).forEach(id=>{(count[id]=count[id]||new Set()).add(String(r.lineId))}));
  let svg='<svg viewBox="0 0 1200 760" role="img" aria-label="Plan du réseau">';
- rs.forEach(r=>{
-  const pts=routeStops(r).filter(id=>pos[id]).map(id=>pos[id]),l=lineOfId(r.lineId);
-  svg+='<path d="'+pts.map((p,i)=>(i?"L":"M")+p.x+" "+p.y).join(" ")+'" fill="none" stroke="'+esc(color(l))+'" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>';
- });
- Object.entries(pos).forEach(([id,p])=>{
-  const inter=count[id]&&count[id].size>1,stopLines=count[id]?[...count[id]]:[];
-  const stopColor=stopLines.length?color(lineOfId(stopLines[0])):"#174b91";
-  svg+='<g transform="translate('+p.x+','+p.y+')"><circle r="'+(inter?13:8)+'" fill="#fff" stroke="'+(inter?"#17365f":esc(stopColor))+'" stroke-width="'+(inter?5:3)+'"/>'+(inter?'<circle r="5" fill="#ffd84d"/>':'')+'<text y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#173b69" stroke="#fff" stroke-width="4" paint-order="stroke">'+esc(p.name)+'</text></g>';
- });
+ rs.forEach(r=>{const pts=routeStops(r).filter(id=>pos[id]).map(id=>pos[id]),l=lineOfId(r.lineId);svg+='<path d="'+pts.map((p,i)=>(i?"L":"M")+p.x+" "+p.y).join(" ")+'" fill="none" stroke="'+esc(color(l))+'" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'});
+ Object.entries(pos).forEach(([id,p])=>{const inter=count[id]&&count[id].size>1,stopLines=count[id]?[...count[id]]:[],stopColor=stopLines.length?color(lineOfId(stopLines[0])):"#174b91";svg+='<g transform="translate('+p.x+','+p.y+')"><circle r="'+(inter?13:8)+'" fill="#fff" stroke="'+(inter?"#17365f":esc(stopColor))+'" stroke-width="'+(inter?5:3)+'"/>'+(inter?'<circle r="5" fill="#ffd84d"/>':'')+'<text y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#173b69" stroke="#fff" stroke-width="4" paint-order="stroke">'+esc(p.name)+'</text></g>'});
  box.innerHTML=svg+"</svg>";
- [...new Set(rs.map(r=>String(r.lineId)))].map(lineOfId).filter(Boolean).forEach(l=>{
-  const s=el("span",""),i=document.createElement("i");i.style.background=color(l);
-  s.append(i,document.createTextNode(lineNo(l)+" · "+lineName(l)));leg.append(s);
- });
+ [...new Set(rs.map(r=>String(r.lineId)))].map(lineOfId).filter(Boolean).forEach(l=>{const s=el("span",""),i=document.createElement("i");i.style.background=color(l);s.append(i,document.createTextNode(lineNo(l)+" · "+lineName(l)));leg.append(s)});
 }
 
-/* HORAIRES : CATÉGORIES ET LIGNES */
+/* HORAIRES : CATÉGORIES */
 let selectedCategory=null,selectedSubcategory=null,selectedLine=null;
 function lineCategory(l){return norm(l.type)}
 function linesForCategory(){
  if(!selectedCategory)return[];
  if(selectedCategory==="Métro")return lines().filter(l=>lineCategory(l)==="metro");
  if(selectedCategory==="Tramway")return lines().filter(l=>lineCategory(l)==="tramway");
- if(selectedCategory==="Bus"){
-  return lines().filter(l=>lineCategory(l)==="bus"&&norm(l.subtype||l.busType||l.category)===norm(selectedSubcategory));
- }
+ if(selectedCategory==="Bus")return lines().filter(l=>lineCategory(l)==="bus"&&norm(l.subtype||l.busType||l.category)===norm(selectedSubcategory));
  return[];
 }
 function chooseCategory(category){
  selectedCategory=category;selectedSubcategory=null;selectedLine=null;
  document.querySelectorAll("[data-category]").forEach(b=>b.classList.toggle("active",b.dataset.category===category));
- $("busSubcategories").hidden=category!=="Bus";
- document.querySelectorAll("[data-subcategory]").forEach(b=>b.classList.remove("active"));
- $("flexNotice").hidden=true;$("selectedLineArea").hidden=true;
- $("categoryPrompt").hidden=false;$("categoryLines").replaceChildren();
- if(category==="Bus"){
-  $("categoryPrompt").textContent="Choisis une catégorie de bus.";
- }else{
-  $("categoryPrompt").textContent="";
-  renderCategoryLines();
- }
+ $("busSubcategories").hidden=category!=="Bus";document.querySelectorAll("[data-subcategory]").forEach(b=>b.classList.remove("active"));
+ $("flexNotice").hidden=true;$("selectedLineArea").hidden=true;$("categoryPrompt").hidden=false;$("categoryLines").replaceChildren();
+ if(category==="Bus")$("categoryPrompt").textContent="Choisis une catégorie de bus.";else{ $("categoryPrompt").textContent="";renderCategoryLines()}
 }
 function chooseSubcategory(sub){
- selectedSubcategory=sub;selectedLine=null;
- document.querySelectorAll("[data-subcategory]").forEach(b=>b.classList.toggle("active",b.dataset.subcategory===sub));
- $("flexNotice").hidden=!(sub==="Flex");
- $("selectedLineArea").hidden=true;
- if(sub==="Flex"){
-  $("categoryPrompt").hidden=true;$("categoryLines").replaceChildren();
- }else{
-  $("categoryPrompt").textContent="";
-  renderCategoryLines();
- }
+ selectedSubcategory=sub;selectedLine=null;document.querySelectorAll("[data-subcategory]").forEach(b=>b.classList.toggle("active",b.dataset.subcategory===sub));
+ $("flexNotice").hidden=sub!=="Flex";$("selectedLineArea").hidden=true;
+ if(sub==="Flex"){$("categoryPrompt").hidden=true;$("categoryLines").replaceChildren()}else{$("categoryPrompt").textContent="";renderCategoryLines()}
 }
 function renderCategoryLines(){
- const c=$("categoryLines");c.replaceChildren();
- const a=linesForCategory();
- $("categoryPrompt").hidden=a.length>0;
- if(!a.length){
-  $("categoryPrompt").textContent="Aucune ligne n'est actuellement enregistrée dans cette catégorie.";
-  return;
- }
- a.forEach(l=>{
-  const b=el("button","line-choice"+(selectedLine&&selectedLine.id===l.id?" active":""));
-  b.type="button";
-  const badge=el("span","line-badge",lineNo(l));badge.style.background=color(l);
-  b.append(badge,el("span","",lineName(l)));
-  b.addEventListener("click",()=>selectLine(l));
-  c.append(b);
- });
+ const c=$("categoryLines");c.replaceChildren();const a=linesForCategory();$("categoryPrompt").hidden=a.length>0;
+ if(!a.length){$("categoryPrompt").textContent="Aucune ligne n'est actuellement enregistrée dans cette catégorie.";return}
+ a.forEach(l=>{const b=el("button","line-choice"+(selectedLine&&selectedLine.id===l.id?" active":""));b.type="button";const badge=el("span","line-badge",lineNo(l));badge.style.background=color(l);b.append(badge,el("span","",lineName(l)));b.addEventListener("click",()=>selectLine(l));c.append(b)});
 }
 function selectLine(l){
- showPage("move");
- selectedCategory=l.type;
- selectedSubcategory=null;
+ showPage("move");selectedCategory=l.type;selectedSubcategory=null;
  if(norm(l.type)==="bus")selectedSubcategory=l.subtype||l.busType||l.category||"Urbain";
- selectedLine=l;
- document.querySelectorAll("[data-category]").forEach(b=>b.classList.toggle("active",b.dataset.category===selectedCategory));
- $("busSubcategories").hidden=selectedCategory!=="Bus";
- document.querySelectorAll("[data-subcategory]").forEach(b=>b.classList.toggle("active",b.dataset.subcategory===selectedSubcategory));
- $("flexNotice").hidden=true;
- $("categoryPrompt").hidden=true;
- renderCategoryLines();
- $("selectedLineArea").hidden=false;
- $("selectedLineTitle").textContent="Ligne "+lineNo(l)+" — "+lineName(l);
- $("selectedCalendar").value=todayCal();
- renderSelectedSchedule();
- renderSchematic();
- $("moveSchedules").scrollIntoView({behavior:"smooth"});
+ selectedLine=l;document.querySelectorAll("[data-category]").forEach(b=>b.classList.toggle("active",b.dataset.category===selectedCategory));
+ $("busSubcategories").hidden=selectedCategory!=="Bus";document.querySelectorAll("[data-subcategory]").forEach(b=>b.classList.toggle("active",b.dataset.subcategory===selectedSubcategory));
+ $("flexNotice").hidden=true;$("categoryPrompt").hidden=true;renderCategoryLines();$("selectedLineArea").hidden=false;
+ $("selectedLineTitle").textContent="Ligne "+lineNo(l)+" — "+lineName(l);$("selectedCalendar").value=todayCal();
+ renderSelectedSchedule();renderSchematic();$("moveSchedules").scrollIntoView({behavior:"smooth"});
 }
 function renderSelectedSchedule(){
- const c=$("selectedSchedule");c.replaceChildren();
- if(!selectedLine)return;
- const rs=lineRoutes(selectedLine);
+ const c=$("selectedSchedule");c.replaceChildren();if(!selectedLine)return;const rs=lineRoutes(selectedLine);
  if(!rs.length){c.append(el("div","empty","Aucun parcours enregistré pour cette ligne."));return}
  rs.forEach(r=>{
-  const box=el("article","entry");
-  box.append(el("strong","",routeLabel(r)));
+  const box=el("article","entry");box.append(el("strong","",routeLabel(r)));
   const trips=tripsFor(selectedLine,r,$("selectedCalendar").value);
-  if(!trips.length){
-   box.append(el("p","","Aucun horaire configuré pour ce parcours et ce calendrier."));
-  }else{
+  if(!trips.length)box.append(el("p","","Aucun horaire configuré pour ce parcours et ce calendrier."));
+  else{
    box.append(el("p","",trips.length+" départs générés · Premier départ "+hm(trips[0].start)+" · Dernier départ "+hm(trips[trips.length-1].start)));
-   const nav=el("div","timenav"),first=el("button","","|◀"),prev=el("button","","◀"),next=el("button","","▶"),last=el("button","","▶|"),time=el("input","");
-   time.type="time";let idx=0;
-   const timeline=el("div","tl");timeline.style.setProperty("--lc",color(selectedLine));
-   function draw(){
-    const t=trips[idx];time.value=hm(t.start);timeline.replaceChildren();
-    r.stopIds.forEach(id=>{
-     const v=t.times[String(id)],item=el("div","tl-item"+(v?"":" off"));
-     item.append(el("strong","",stopName(id)),el("div","tl-time",v||"—"));timeline.append(item);
-    });
-    first.disabled=prev.disabled=idx===0;next.disabled=last.disabled=idx===trips.length-1;
-   }
-   first.onclick=()=>{idx=0;draw()};prev.onclick=()=>{idx=Math.max(0,idx-1);draw()};
-   next.onclick=()=>{idx=Math.min(trips.length-1,idx+1);draw()};
-   last.onclick=()=>{idx=trips.length-1;draw()};
+   const nav=el("div","timenav"),first=el("button","","|◀"),prev=el("button","","◀"),next=el("button","","▶"),last=el("button","","▶|"),time=el("input","");time.type="time";
+   let idx=0;const timeline=el("div","tl");timeline.style.setProperty("--lc",color(selectedLine));
+   function draw(){const t=trips[idx];time.value=hm(t.start);timeline.replaceChildren();r.stopIds.forEach(id=>{const v=t.times[String(id)],item=el("div","tl-item"+(v?"":" off"));item.append(el("strong","",stopName(id)),el("div","tl-time",v||"—"));timeline.append(item)});first.disabled=prev.disabled=idx===0;next.disabled=last.disabled=idx===trips.length-1}
+   first.onclick=()=>{idx=0;draw()};prev.onclick=()=>{idx=Math.max(0,idx-1);draw()};next.onclick=()=>{idx=Math.min(trips.length-1,idx+1);draw()};last.onclick=()=>{idx=trips.length-1;draw()};
    time.onchange=()=>{const m=toMin(time.value),i=trips.findIndex(t=>t.start>=m);idx=i<0?trips.length-1:i;draw()};
    nav.append(first,prev,time,next,last);box.append(nav,timeline);draw();
   }
@@ -775,86 +292,79 @@ function renderSelectedSchedule(){
  });
 }
 function renderSchematic(){
- const c=$("lineSchematic"),inter=$("stopInterchanges");c.replaceChildren();inter.replaceChildren();
- if(!selectedLine)return;
- const rs=lineRoutes(selectedLine);
- if(!rs.length){c.append(el("div","empty","Aucun parcours à afficher."));return}
- const routeSelect=el("select","sched-bar");
- rs.forEach(r=>{const o=el("option","",routeLabel(r));o.value=String(r.id);routeSelect.append(o)});
+ const c=$("lineSchematic"),inter=$("stopInterchanges");c.replaceChildren();inter.replaceChildren();if(!selectedLine)return;
+ const rs=lineRoutes(selectedLine);if(!rs.length){c.append(el("div","empty","Aucun parcours à afficher."));return}
+ const routeSelect=el("select","sched-bar");rs.forEach(r=>{const o=el("option","",routeLabel(r));o.value=String(r.id);routeSelect.append(o)});
  const routeBox=el("div","");routeBox.append(routeSelect);c.append(routeBox);
- function draw(){
-  c.querySelectorAll(".schematic-stop").forEach(x=>x.remove());
-  const r=rs.find(x=>String(x.id)===routeSelect.value)||rs[0];
-  routeStops(r).forEach(id=>{
-   const b=el("button","schematic-stop");
-   b.style.setProperty("--line-color",color(selectedLine));
-   b.append(el("span","stop-dot-label",stopName(id)));
-   b.addEventListener("click",()=>showInterchanges(id));
-   c.append(b);
-  });
-  inter.replaceChildren();
-  inter.append(el("p","description","Sélectionne un arrêt sur le schéma pour afficher ses correspondances."));
- }
- routeSelect.addEventListener("change",draw);
- draw();
+ function draw(){c.querySelectorAll(".schematic-stop").forEach(x=>x.remove());const r=rs.find(x=>String(x.id)===routeSelect.value)||rs[0];routeStops(r).forEach(id=>{const b=el("button","schematic-stop");b.style.setProperty("--line-color",color(selectedLine));b.append(el("span","stop-dot-label",stopName(id)));b.addEventListener("click",()=>showInterchanges(id));c.append(b)});inter.replaceChildren();inter.append(el("p","description","Sélectionne un arrêt sur le schéma pour afficher ses correspondances."))}
+ routeSelect.addEventListener("change",draw);draw();
 }
-function linesAtStop(stopId){
- return lines().filter(l=>lineRoutes(l).some(r=>routeStops(r).includes(String(stopId))));
-}
+function linesAtStop(stopId){return lines().filter(l=>lineRoutes(l).some(r=>routeStops(r).includes(String(stopId))))}
 function showInterchanges(stopId){
- const box=$("stopInterchanges");box.replaceChildren();
- box.append(el("h4","", "Correspondances à "+stopName(stopId)));
+ const box=$("stopInterchanges");box.replaceChildren();box.append(el("h4","", "Correspondances à "+stopName(stopId)));
  const others=linesAtStop(stopId).filter(l=>!selectedLine||String(l.id)!==String(selectedLine.id));
  if(!others.length){box.append(el("p","description","Aucune autre ligne enregistrée à cet arrêt."));return}
- const wrap=el("div","interchange-list");
- others.forEach(l=>{
-  const b=el("button","interchange-button");
-  const badge=el("span","line-badge",lineNo(l));badge.style.background=color(l);
-  b.append(badge,el("span","",lineName(l)));
-  b.addEventListener("click",()=>selectLine(l));
-  wrap.append(b);
- });
- box.append(wrap);
+ const wrap=el("div","interchange-list");others.forEach(l=>{const b=el("button","interchange-button"),badge=el("span","line-badge",lineNo(l));badge.style.background=color(l);b.append(badge,el("span","",lineName(l)));b.addEventListener("click",()=>selectLine(l));wrap.append(b)});box.append(wrap);
 }
 document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>chooseCategory(b.dataset.category)));
 document.querySelectorAll("[data-subcategory]").forEach(b=>b.addEventListener("click",()=>chooseSubcategory(b.dataset.subcategory)));
 $("selectedCalendar").addEventListener("change",renderSelectedSchedule);
 
+/* SCHÉMA INDÉPENDANT DES LIGNES */
+let diagramRouteMode="common";
+function getCommonStops(line){
+ const rs=lineRoutes(line),unique=[],signatures=new Set();
+ rs.forEach(r=>{const ids=routeStops(r),signature=[...ids].sort().join("|");if(!signatures.has(signature)){signatures.add(signature);unique.push(r)}});
+ if(unique.length<2)return[];
+ return routeStops(unique[0]).filter(id=>unique.every(r=>routeStops(r).includes(id)));
+}
+function renderDiagram(){
+ const select=$("diagramLine"),controls=$("diagramControls"),container=$("diagramStops");
+ if(!select||!controls||!container)return;
+ const line=lines().find(l=>String(l.id)===select.value);controls.replaceChildren();container.replaceChildren();
+ if(!line){container.append(el("div","empty","Choisis une ligne pour afficher son schéma."));return}
+ const rs=lineRoutes(line);if(!rs.length){container.append(el("div","empty","Aucun parcours enregistré pour cette ligne."));return}
+ const isT3=lineNo(line).toUpperCase()==="T3";
+ function addControl(label,mode){const b=el("button",diagramRouteMode===mode?"active":"",label);b.type="button";b.addEventListener("click",()=>{diagramRouteMode=mode;renderDiagram()});controls.append(b)}
+ if(isT3)addControl("Tronc commun","common");
+ rs.forEach((r,i)=>addControl(r.direction||r.name||"Parcours "+(i+1),String(r.id)));
+ let displayedStops=[];
+ if(isT3&&diagramRouteMode==="common")displayedStops=getCommonStops(line);
+ else{const chosen=rs.find(r=>String(r.id)===diagramRouteMode)||rs[0];displayedStops=routeStops(chosen)}
+ if(!displayedStops.length){container.append(el("div","empty","Aucun arrêt commun trouvé."));return}
+ container.style.setProperty("--lc",color(line));
+ displayedStops.forEach(id=>{
+  const stop=stops().find(s=>String(s.id)===String(id));if(!stop)return;
+  const item=el("div","diagram-stop"),button=el("button","",stop.name),detail=el("small","","Voir les correspondances");
+  button.addEventListener("click",()=>{
+   const existing=[...container.querySelectorAll(".diagram-correspondences")].find(p=>p.dataset.stopId===String(id));
+   if(existing){existing.remove();return}
+   const serving=linesAtStop(id),panel=el("div","diagram-correspondences");panel.dataset.stopId=String(id);
+   panel.append(el("strong","","Lignes desservant cet arrêt"));
+   if(!serving.length)panel.append(el("p","description","Aucune correspondance enregistrée."));
+   else{const badges=el("div","");serving.forEach(other=>{const badge=el("span","line-badge",lineNo(other));badge.style.background=color(other);badges.append(badge)});panel.append(badges)}
+   item.after(panel);
+  });
+  item.append(button,detail);container.append(item);
+ });
+ if(isT3&&diagramRouteMode==="common")container.prepend(el("p","description","Tronc commun : arrêts présents sur les différentes branches de la T3."));
+}
+function initDiagram(){
+ const select=$("diagramLine");if(!select)return;select.replaceChildren();
+ lines().forEach(l=>{const o=el("option","",lineNo(l)+" — "+lineName(l));o.value=String(l.id);select.append(o)});
+ const t3=lines().find(l=>lineNo(l).toUpperCase()==="T3");if(t3)select.value=String(t3.id);
+ select.addEventListener("change",()=>{diagramRouteMode="common";renderDiagram()});renderDiagram();
+}
+
 /* RECHERCHE D'ITINÉRAIRE */
 function renderJourney(a,b,targetId){
  const c=$(targetId);c.replaceChildren();
- const direct=routes().filter(r=>{
-  const ids=routeStops(r);
-  return lineOfId(r.lineId)&&ids.indexOf(String(a))>=0&&ids.indexOf(String(b))>ids.indexOf(String(a));
- });
- direct.forEach(r=>{
-  const l=lineOfId(r.lineId),box=el("article","entry");
-  const trips=tripsFor(l,r,todayCal()).filter(t=>t.times[String(a)]&&t.times[String(b)]&&toMin(t.times[String(a)])>=nowMin());
-  box.append(el("strong","","Ligne "+lineNo(l)+" · "+routeLabel(r)));
-  box.append(el("p","",trips.length?"Prochains départs : "+trips.slice(0,3).map(t=>t.times[String(a)]+" → "+t.times[String(b)]).join(" · "):"Parcours trouvé. Aucun départ restant aujourd'hui dans les horaires."));
-  c.append(box);
- });
+ const direct=routes().filter(r=>{const ids=routeStops(r);return lineOfId(r.lineId)&&ids.indexOf(String(a))>=0&&ids.indexOf(String(b))>ids.indexOf(String(a))});
+ direct.forEach(r=>{const l=lineOfId(r.lineId),box=el("article","entry"),trips=tripsFor(l,r,todayCal()).filter(t=>t.times[String(a)]&&t.times[String(b)]&&toMin(t.times[String(a)])>=nowMin());box.append(el("strong","","Ligne "+lineNo(l)+" · "+routeLabel(r)));box.append(el("p","",trips.length?"Prochains départs : "+trips.slice(0,3).map(t=>t.times[String(a)]+" → "+t.times[String(b)]).join(" · "):"Parcours trouvé. Aucun départ restant aujourd'hui dans les horaires."));c.append(box)});
  if(direct.length)return;
  const found=[],seen=new Set();
- routes().forEach(r1=>{
-  const ids1=routeStops(r1),i1=ids1.indexOf(String(a));
-  if(i1<0||!lineOfId(r1.lineId))return;
-  routes().forEach(r2=>{
-   if(r1===r2||!lineOfId(r2.lineId))return;
-   const ids2=routeStops(r2),j=ids2.indexOf(String(b));
-   if(j<0)return;
-   ids1.forEach((x,k)=>{
-    const m=ids2.indexOf(x),key=r1.id+"|"+r2.id;
-    if(k>i1&&m>=0&&m<j&&!seen.has(key)){seen.add(key);found.push({r1,r2,x})}
-   });
-  });
- });
- found.slice(0,3).forEach(f=>{
-  const box=el("article","entry");
-  box.append(el("strong","","Ligne "+lineNo(lineOfId(f.r1.lineId))+" puis ligne "+lineNo(lineOfId(f.r2.lineId))));
-  box.append(el("p","","Correspondance à "+stopName(f.x)));
-  c.append(box);
- });
+ routes().forEach(r1=>{const ids1=routeStops(r1),i1=ids1.indexOf(String(a));if(i1<0||!lineOfId(r1.lineId))return;routes().forEach(r2=>{if(r1===r2||!lineOfId(r2.lineId))return;const ids2=routeStops(r2),j=ids2.indexOf(String(b));if(j<0)return;ids1.forEach((x,k)=>{const m=ids2.indexOf(x),key=r1.id+"|"+r2.id;if(k>i1&&m>=0&&m<j&&!seen.has(key)){seen.add(key);found.push({r1,r2,x})}})})});
+ found.slice(0,3).forEach(f=>{const box=el("article","entry");box.append(el("strong","","Ligne "+lineNo(lineOfId(f.r1.lineId))+" puis ligne "+lineNo(lineOfId(f.r2.lineId))),el("p","","Correspondance à "+stopName(f.x)));c.append(box)});
  if(!found.length)c.append(el("div","empty","Aucun trajet trouvé entre ces deux arrêts avec les parcours enregistrés."));
 }
 
@@ -863,251 +373,31 @@ function showJourney(){showPage("move");$("moveJourney").scrollIntoView({behavio
 function showMap(){showPage("move");$("moveMap").scrollIntoView({behavior:"smooth"})}
 function showTraffic(){showPage("move");$("moveTraffic").scrollIntoView({behavior:"smooth"})}
 function openLineSchedules(){showPage("move");$("moveSchedules").scrollIntoView({behavior:"smooth"})}
-function featureMessage(name){
- const target=$("page-tickets").classList.contains("active")?"ticketFeedback":"serviceFeedback";
- const f=$(target);f.textContent=name+" : cette fonctionnalité sera disponible dans une prochaine version de LEGO Ville Mobilités.";f.style.display="block";
-}
-document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>{
- switch(b.dataset.action){
-  case"go-move":showPage("move");break;
-  case"journey":showJourney();break;
-  case"open-schedules":openLineSchedules();break;
-  case"map":showMap();break;
-  case"traffic":showTraffic();break;
-  case"open-flex":showPage("move");chooseCategory("Bus");chooseSubcategory("Flex");$("moveSchedules").scrollIntoView({behavior:"smooth"});break;
- }
-}));
+function featureMessage(name){const target=$("page-tickets").classList.contains("active")?"ticketFeedback":"serviceFeedback",f=$(target);f.textContent=name+" : cette fonctionnalité sera disponible dans une prochaine version de LEGO Ville Mobilités.";f.style.display="block"}
+document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>{switch(b.dataset.action){case"go-move":showPage("move");break;case"journey":showJourney();break;case"open-schedules":openLineSchedules();break;case"map":showMap();break;case"traffic":showTraffic();break;case"open-flex":showPage("move");chooseCategory("Bus");chooseSubcategory("Flex");$("moveSchedules").scrollIntoView({behavior:"smooth"});break}}));
 document.querySelectorAll("[data-feature]").forEach(b=>b.addEventListener("click",()=>featureMessage(b.dataset.feature)));
 
 /* FORMULAIRE ACCUEIL */
 let mode="route";
-function setMode(m){
- mode=m;$("routeTab").classList.toggle("active",m==="route");$("timeTab").classList.toggle("active",m==="time");
- $("depField").hidden=m!=="route";$("arrField").hidden=m!=="route";$("searchField").hidden=m!=="time";
- $("searchButton").textContent=m==="route"?"Rechercher un itinéraire":"Afficher les horaires";
- $("searchResults").replaceChildren();$("feedback").style.display="none";
-}
-$("routeTab").addEventListener("click",()=>setMode("route"));
-$("timeTab").addEventListener("click",()=>setMode("time"));
+function setMode(m){mode=m;$("routeTab").classList.toggle("active",m==="route");$("timeTab").classList.toggle("active",m==="time");$("depField").hidden=m!=="route";$("arrField").hidden=m!=="route";$("searchField").hidden=m!=="time";$("searchButton").textContent=m==="route"?"Rechercher un itinéraire":"Afficher les horaires";$("searchResults").replaceChildren();$("feedback").style.display="none"}
+$("routeTab").addEventListener("click",()=>setMode("route"));$("timeTab").addEventListener("click",()=>setMode("time"));
 $("journeyForm").addEventListener("submit",e=>{
  e.preventDefault();const f=$("feedback");$("searchResults").replaceChildren();
- if(mode==="time"){
-  const q=norm($("timetableSearch").value);
-  const l=lines().find(x=>norm(lineNo(x))===q||norm(lineName(x))===q);
-  if(l)selectLine(l);
-  else{f.textContent="Aucune ligne trouvée. Vérifie le numéro saisi.";f.style.display="block"}
-  return;
- }
+ if(mode==="time"){const q=norm($("timetableSearch").value),l=lines().find(x=>norm(lineNo(x))===q||norm(lineName(x))===q);if(l)selectLine(l);else{f.textContent="Aucune ligne trouvée. Vérifie le numéro saisi.";f.style.display="block"}return}
  const a=$("departure").value,b=$("arrival").value;
- if(!a||!b)f.textContent="Choisis un départ et une arrivée.";
- else if(a===b)f.textContent="Choisis deux arrêts différents.";
- else{f.textContent="Trajet : "+stopName(a)+" → "+stopName(b);renderJourney(a,b,"searchResults")}
+ if(!a||!b)f.textContent="Choisis un départ et une arrivée.";else if(a===b)f.textContent="Choisis deux arrêts différents.";else{f.textContent="Trajet : "+stopName(a)+" → "+stopName(b);renderJourney(a,b,"searchResults")}
  f.style.display="block";
 });
-$("moveSearchButton").addEventListener("click",()=>{
- const a=$("moveDeparture").value,b=$("moveArrival").value,c=$("moveResults");c.replaceChildren();
- if(!a||!b)c.append(el("div","empty","Choisis un départ et une arrivée."));
- else if(a===b)c.append(el("div","empty","Choisis deux arrêts différents."));
- else renderJourney(a,b,"moveResults");
-});
+$("moveSearchButton").addEventListener("click",()=>{const a=$("moveDeparture").value,b=$("moveArrival").value,c=$("moveResults");c.replaceChildren();if(!a||!b)c.append(el("div","empty","Choisis un départ et une arrivée."));else if(a===b)c.append(el("div","empty","Choisis deux arrêts différents."));else renderJourney(a,b,"moveResults")});
 
- /* SCHÉMA INTERACTIF DES LIGNES */
-
-let diagramRouteMode="common";
-
-function getCommonStops(line){
-  const rs=lineRoutes(line);
-
-  // Évite de compter deux fois un même parcours enregistré
-  // dans les deux sens.
-  const unique=[];
-  const signatures=new Set();
-
-  rs.forEach(r=>{
-    const ids=routeStops(r);
-    const signature=[...ids].sort().join("|");
-
-    if(!signatures.has(signature)){
-      signatures.add(signature);
-      unique.push(r);
-    }
-  });
-
-  if(unique.length<2)return [];
-
-  const commonIds=routeStops(unique[0]).filter(id=>
-    unique.every(r=>routeStops(r).includes(id))
-  );
-
-  return commonIds;
-}
-
-function renderDiagram(){
-  const select=$("diagramLine");
-  const controls=$("diagramControls");
-  const container=$("diagramStops");
-
-  if(!select||!controls||!container)return;
-
-  const line=lines().find(l=>String(l.id)===select.value);
-
-  controls.replaceChildren();
-  container.replaceChildren();
-
-  if(!line){
-    container.append(el("div","empty","Choisis une ligne pour afficher son schéma."));
-    return;
-  }
-
-  const rs=lineRoutes(line);
-
-  if(!rs.length){
-    container.append(el("div","empty","Aucun parcours enregistré pour cette ligne."));
-    return;
-  }
-
-  const isT3=lineNo(line).toUpperCase()==="T3";
-
-  function addControl(label,mode){
-    const button=el("button",
-      diagramRouteMode===mode?"active":"",
-      label
-    );
-
-    button.type="button";
-    button.addEventListener("click",()=>{
-      diagramRouteMode=mode;
-      renderDiagram();
-    });
-
-    controls.append(button);
-  }
-
-  if(isT3){
-    addControl("Tronc commun","common");
-  }
-
-  rs.forEach((r,i)=>{
-    addControl(
-      r.direction||r.name||"Parcours "+(i+1),
-      String(r.id)
-    );
-  });
-
-  let displayedStops=[];
-
-  if(isT3&&diagramRouteMode==="common"){
-    displayedStops=getCommonStops(line);
-  }else{
-    const selected=rs.find(r=>String(r.id)===diagramRouteMode)||rs[0];
-    displayedStops=routeStops(selected);
-  }
-
-  if(!displayedStops.length){
-    container.append(el("div","empty","Aucun arrêt commun trouvé."));
-    return;
-  }
-
-  container.style.setProperty("--lc",color(line));
-
-  displayedStops.forEach(id=>{
-    const stop=stops().find(s=>String(s.id)===String(id));
-    if(!stop)return;
-
-    const item=el("div","diagram-stop");
-    const button=el("button","",stop.name);
-    const detail=el("small","","Voir les correspondances");
-
-    button.addEventListener("click",()=>{
-      const serving=lines().filter(other=>
-        lineRoutes(other).some(r=>routeStops(r).includes(String(id)))
-      );
-
-      const old=container.querySelector(
-        '[data-correspondence="'+CSS.escape(String(id))+'"]'
-      );
-
-      if(old){
-        old.remove();
-        return;
-      }
-
-      const panel=el("div","diagram-correspondences");
-      panel.dataset.correspondence=String(id);
-
-      panel.append(el("strong","","Lignes desservant cet arrêt"));
-
-      const badges=el("div","tl-badges");
-
-      serving.forEach(other=>{
-        const badge=el("span","line-badge",lineNo(other));
-        badge.style.background=color(other);
-        badges.append(badge);
-      });
-
-      if(!serving.length){
-        panel.append(el("p","description","Aucune correspondance enregistrée."));
-      }else{
-        panel.append(badges);
-      }
-
-      item.after(panel);
-    });
-
-    item.append(button,detail);
-    container.append(item);
-  });
-
-  if(isT3&&diagramRouteMode==="common"){
-    container.prepend(
-      el("p","description",
-        "Tronc commun : arrêts présents sur les différentes branches de la T3."
-      )
-    );
-  }
-}
-
-function initDiagram(){
-  const select=$("diagramLine");
-  if(!select)return;
-
-  select.replaceChildren();
-
-  lines().forEach(l=>{
-    const option=el("option","",lineNo(l)+" — "+lineName(l));
-    option.value=String(l.id);
-    select.append(option);
-  });
-
-  const t3=lines().find(l=>lineNo(l).toUpperCase()==="T3");
-  if(t3)select.value=String(t3.id);
-
-  select.addEventListener("change",()=>{
-    diagramRouteMode="common";
-    renderDiagram();
-  });
-
-  renderDiagram();
-}
-
-/* RENDU INITIAL */
+/* RENDU INITIAL — une seule fonction render() */
 function render(){
  renderLines();renderFav();renderTraffic("trafficHome");renderTraffic("trafficMove");renderNews();
- renderMap("mapHome","legendHome");renderMap("mapMove","legendMove");fillStops();
+ renderMap("mapHome","legendHome");renderMap("mapMove","legendMove");
+ fillStops();initDiagram();
 }
-render();setMode("route");
- function render(){
-  renderLines();
-  renderFav();
-  renderTraffic("trafficHome");
-  renderTraffic("trafficMove");
-  renderNews();
-  renderMap("mapHome","legendHome");
-  renderMap("mapMove","legendMove");
-  renderSchedules();
-  fillStops();
-  initDiagram();
-}
+render();
+setMode("route");
 </script>
 </body>
 </html>
