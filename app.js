@@ -1,4 +1,4 @@
-```javascript
+
 "use strict";
 
 /* =========================================================
@@ -48,7 +48,8 @@ let journeyMode = "route";
    2. OUTILS GÉNÉRAUX
    ========================================================= */
 
-const list = value => Array.isArray(value) ? value : [];
+const list = value =>
+  Array.isArray(value) ? value : [];
 
 const lines = () => list(data.lines);
 const stops = () => list(data.stops);
@@ -101,7 +102,10 @@ const routeStops = route =>
 const routeLabel = route =>
   route?.direction || route?.name || "Itinéraire";
 
-const el = (tag, className = "", content = "") => {
+const unique = values =>
+  [...new Set(values)];
+
+function el(tag, className = "", content = "") {
   const node = document.createElement(tag);
 
   if (className) {
@@ -111,7 +115,7 @@ const el = (tag, className = "", content = "") => {
   node.innerHTML = content;
 
   return node;
-};
+}
 
 function notify(message, type = "info") {
   const area = $("notifications");
@@ -150,8 +154,8 @@ function scrollToElement(id) {
   });
 }
 
-function unique(values) {
-  return [...new Set(values)];
+function isValidArray(value) {
+  return Array.isArray(value);
 }
 
 
@@ -160,22 +164,29 @@ function unique(values) {
    ========================================================= */
 
 async function loadNetworkData() {
+  setFeedback(
+    "feedback",
+    "Chargement des données du réseau..."
+  );
+
   try {
     const response = await fetch("./data.json", {
       cache: "no-store"
     });
 
     if (!response.ok) {
-      throw new Error(`Erreur HTTP ${response.status}`);
+      throw new Error(
+        `Erreur HTTP ${response.status}`
+      );
     }
 
     const json = await response.json();
 
     if (
       !json ||
-      !Array.isArray(json.lines) ||
-      !Array.isArray(json.stops) ||
-      !Array.isArray(json.routes)
+      !isValidArray(json.lines) ||
+      !isValidArray(json.stops) ||
+      !isValidArray(json.routes)
     ) {
       throw new Error(
         "La structure de data.json est incorrecte."
@@ -196,6 +207,12 @@ async function loadNetworkData() {
     validateNetwork();
     initializeApplication();
 
+    setFeedback(
+      "feedback",
+      "Les données du réseau ont été chargées.",
+      "success"
+    );
+
   } catch (error) {
     console.error(
       "Chargement du réseau impossible :",
@@ -204,12 +221,12 @@ async function loadNetworkData() {
 
     setFeedback(
       "feedback",
-      "Impossible de charger data.json. Vérifie que le fichier est dans le même dossier que app.js et que le site est ouvert depuis un serveur web.",
+      "Impossible de charger data.json. Vérifie que le fichier est présent dans le dépôt et que son contenu est un JSON valide.",
       "error"
     );
 
     notify(
-      "Erreur lors du chargement des données du réseau.",
+      "Erreur lors du chargement des données.",
       "error"
     );
   }
@@ -231,7 +248,7 @@ function validateNetwork() {
 
   if (invalidRoutes.length) {
     console.warn(
-      `${invalidRoutes.length} itinéraire(s) contiennent des références inconnues.`,
+      "Certains itinéraires contiennent des références inconnues.",
       invalidRoutes
     );
   }
@@ -245,6 +262,18 @@ function validateNetwork() {
     console.warn(
       "Des identifiants de lignes sont en double.",
       duplicateLineIds
+    );
+  }
+
+  const duplicateStopIds = stops().filter(
+    (stop, index, array) =>
+      array.findIndex(item => item.id === stop.id) !== index
+  );
+
+  if (duplicateStopIds.length) {
+    console.warn(
+      "Des identifiants d'arrêts sont en double.",
+      duplicateStopIds
     );
   }
 }
@@ -263,6 +292,8 @@ function showPage(name) {
 
   if (page) {
     page.classList.add("active");
+  } else {
+    console.warn(`Page introuvable : page-${name}`);
   }
 
   document.querySelectorAll(
@@ -277,7 +308,8 @@ function showPage(name) {
   const hero = $("hero");
 
   if (hero) {
-    hero.style.display = name === "home" ? "" : "none";
+    hero.style.display =
+      name === "home" ? "" : "none";
   }
 
   window.scrollTo({
@@ -312,7 +344,12 @@ function loadFavorites() {
 
     return Array.isArray(saved) ? saved : [];
 
-  } catch {
+  } catch (error) {
+    console.warn(
+      "Impossible de lire les favoris.",
+      error
+    );
+
     return [];
   }
 }
@@ -323,19 +360,37 @@ function saveFavorites() {
       FAV_KEY,
       JSON.stringify(favorites)
     );
+
   } catch (error) {
     console.warn(
       "Impossible d'enregistrer les favoris.",
       error
     );
+
+    notify(
+      "Les favoris n'ont pas pu être enregistrés.",
+      "error"
+    );
   }
 }
 
 function toggleFavorite(id) {
+  if (!lineOfId(id)) return;
+
   if (favorites.includes(id)) {
     favorites = favorites.filter(item => item !== id);
+
+    notify(
+      "Ligne retirée des favoris."
+    );
+
   } else {
     favorites.push(id);
+
+    notify(
+      "Ligne ajoutée aux favoris.",
+      "success"
+    );
   }
 
   saveFavorites();
@@ -409,13 +464,15 @@ function bindLineCards(area) {
 
   area.querySelectorAll("[data-open-line]").forEach(button => {
     button.addEventListener("click", () => {
-      const line = lineOfId(button.dataset.openLine);
+      const line = lineOfId(
+        button.dataset.openLine
+      );
 
-      if (line) {
-        showPage("move");
-        selectLine(line);
-        scrollToElement("selectedLineArea");
-      }
+      if (!line) return;
+
+      showPage("move");
+      selectLine(line);
+      scrollToElement("selectedLineArea");
     });
   });
 }
@@ -522,6 +579,13 @@ function toMin(time) {
     .split(":")
     .map(Number);
 
+  if (
+    !Number.isFinite(hours) ||
+    !Number.isFinite(minutes)
+  ) {
+    return 0;
+  }
+
   return hours * 60 + minutes;
 }
 
@@ -590,7 +654,11 @@ function generatedTrips(config, route) {
   return result;
 }
 
-function tripsFor(line, route, calendar = todayCal()) {
+function tripsFor(
+  line,
+  route,
+  calendar = todayCal()
+) {
   const manual = schedules().filter(schedule =>
     schedule.lineId === line.id &&
     schedule.routeId === route.id &&
@@ -697,7 +765,10 @@ function lineCategory(line) {
     return "tramway";
   }
 
-  if (type.includes("bus")) {
+  if (
+    type.includes("bus") ||
+    type.includes("flex")
+  ) {
     return "bus";
   }
 
@@ -720,6 +791,7 @@ function linesForCategory(category) {
     const subtype = norm(
       line.subcategory ||
       line.serviceType ||
+      line.type ||
       ""
     );
 
@@ -732,6 +804,7 @@ function linesForCategory(category) {
 function chooseCategory(category) {
   selectedCategory = category;
   selectedLine = null;
+  diagramRouteMode = "common";
 
   document.querySelectorAll("[data-category]").forEach(button => {
     button.classList.toggle(
@@ -764,6 +837,12 @@ function chooseCategory(category) {
     flexNotice.hidden = true;
   }
 
+  const diagramSelect = $("diagramLine");
+
+  if (diagramSelect) {
+    diagramSelect.value = "";
+  }
+
   renderCategoryLines();
 }
 
@@ -790,6 +869,13 @@ function renderCategoryLines() {
   const area = $("categoryLines");
 
   if (!area) return;
+
+  if (!selectedCategory) {
+    area.innerHTML =
+      "<p>Choisis une catégorie de transport.</p>";
+
+    return;
+  }
 
   const available = linesForCategory(
     selectedCategory
@@ -840,7 +926,10 @@ function renderCategoryLines() {
    ========================================================= */
 
 function selectLine(line) {
+  if (!line) return;
+
   selectedLine = line;
+  diagramRouteMode = "common";
 
   const area = $("selectedLineArea");
 
@@ -857,22 +946,31 @@ function selectLine(line) {
 
   const calendar = $("selectedCalendar");
 
-  if (calendar && !calendar.value) {
+  if (
+    calendar &&
+    !CAL[calendar.value]
+  ) {
     calendar.value = todayCal();
   }
 
-  diagramRouteMode = "common";
-
-  renderSelectedSchedule();
-  renderSchematic();
-  renderInterchanges();
-  renderDiagram();
+  document.querySelectorAll("[data-select-line]").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.selectLine === line.id
+    );
+  });
 
   const diagramSelect = $("diagramLine");
 
   if (diagramSelect) {
     diagramSelect.value = line.id;
   }
+
+  renderSelectedSchedule();
+  renderSchematic();
+  renderInterchanges();
+  renderDiagramControls();
+  renderDiagram();
 }
 
 
@@ -1033,26 +1131,7 @@ function initializeDiagramLineSelect() {
 
     if (!line) return;
 
-    selectedLine = line;
-    diagramRouteMode = "common";
-
-    const selectedArea = $("selectedLineArea");
-
-    if (selectedArea) {
-      selectedArea.hidden = false;
-    }
-
-    const title = $("selectedLineTitle");
-
-    if (title) {
-      title.textContent =
-        `${lineNo(line)} — ${lineName(line)}`;
-    }
-
-    renderSelectedSchedule();
-    renderSchematic();
-    renderInterchanges();
-    renderDiagram();
+    selectLine(line);
   });
 }
 
@@ -1160,12 +1239,11 @@ function renderDiagram() {
     "--lc",
     color(selectedLine)
   );
-
-  renderDiagramControls();
 }
 
 function initDiagram() {
   initializeDiagramLineSelect();
+  renderDiagramControls();
 }
 
 
@@ -1443,7 +1521,8 @@ function searchLines(query) {
   return lines().filter(line =>
     norm(lineNo(line)).includes(value) ||
     norm(lineName(line)).includes(value) ||
-    norm(line.type).includes(value)
+    norm(line.type).includes(value) ||
+    norm(line.subcategory).includes(value)
   );
 }
 
@@ -1534,11 +1613,19 @@ function renderNews() {
    ========================================================= */
 
 function coordinate(value) {
+  if (
+    value === null ||
+    value === undefined ||
+    value === ""
+  ) {
+    return null;
+  }
+
   const number = Number(value);
 
   return Number.isFinite(number)
     ? number
-    : 0;
+    : null;
 }
 
 function renderMap(boxId, legendId) {
@@ -1562,10 +1649,14 @@ function renderMap(boxId, legendId) {
 
         if (!stop) return null;
 
-        return (
-          `${coordinate(stop.mapX)},` +
-          `${coordinate(stop.mapY)}`
-        );
+        const x = coordinate(stop.mapX);
+        const y = coordinate(stop.mapY);
+
+        if (x === null || y === null) {
+          return null;
+        }
+
+        return `${x},${y}`;
       })
       .filter(Boolean);
 
@@ -1589,6 +1680,10 @@ function renderMap(boxId, legendId) {
   const stationPoints = stops().map(stop => {
     const x = coordinate(stop.mapX);
     const y = coordinate(stop.mapY);
+
+    if (x === null || y === null) {
+      return "";
+    }
 
     return `
       <g>
@@ -1615,18 +1710,29 @@ function renderMap(boxId, legendId) {
     `;
   }).join("");
 
-  area.innerHTML = `
-    <svg
-      viewBox="0 0 1200 760"
-      role="img"
-      aria-label="Plan du réseau LEGO Ville Mobilités"
-    >
+  if (!paths.trim() && !stationPoints.trim()) {
+    area.innerHTML = `
+      <p>
+        Le plan n'est pas encore disponible.
+        Vérifie les coordonnées mapX et mapY
+        des arrêts dans data.json.
+      </p>
+    `;
 
-      ${paths}
-      ${stationPoints}
+  } else {
+    area.innerHTML = `
+      <svg
+        viewBox="0 0 1200 760"
+        role="img"
+        aria-label="Plan du réseau LEGO Ville Mobilités"
+      >
 
-    </svg>
-  `;
+        ${paths}
+        ${stationPoints}
+
+      </svg>
+    `;
+  }
 
   if (legend) {
     legend.innerHTML = lines().map(line => `
@@ -1682,9 +1788,8 @@ function showDiagram() {
 
   if (diagram) {
     diagram.hidden = false;
+    scrollToElement("independentDiagram");
   }
-
-  scrollToElement("independentDiagram");
 }
 
 
@@ -1965,7 +2070,14 @@ function initializeApplication() {
   const diagram = $("independentDiagram");
 
   if (diagram) {
-    diagram.hidden = false;
+    diagram.hidden = true;
+  }
+
+  const diagramStops = $("diagramStops");
+
+  if (diagramStops) {
+    diagramStops.innerHTML =
+      "<p>Choisis une ligne pour afficher son schéma.</p>";
   }
 
   setMode("route");
@@ -1976,7 +2088,10 @@ function initializeApplication() {
       version: data.version,
       lignes: lines().length,
       arrêts: stops().length,
-      itinéraires: routes().length
+      itinéraires: routes().length,
+      horaires: schedules().length,
+      configurationsHoraires: configs().length,
+      favoris: favorites.length
     }
   );
 }
@@ -1990,4 +2105,3 @@ document.addEventListener(
   "DOMContentLoaded",
   loadNetworkData
 );
-```
