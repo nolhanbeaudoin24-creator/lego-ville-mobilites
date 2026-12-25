@@ -37,7 +37,13 @@ a{color:inherit;text-decoration:none}
 .brand-name span{display:block;color:var(--blue);font-size:12px;letter-spacing:.11em;text-transform:uppercase;margin-top:5px}
 .desktop-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .nav-button{border:0;background:transparent;padding:11px 13px;border-radius:10px;color:var(--ink);font-weight:700;font-size:14px}
-.nav-button:hover,.nav-button.active{background:#eaf2ff;color:var(--blue)}
+ .nav-button:hover,.nav-button.active{background:#eaf2ff;color:var(--blue)}
+.mobile-nav{display:none}
+.mobile-nav-button{border:0;background:transparent;color:#60718a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;font-size:10px;font-weight:700;padding:7px 2px}
+.mobile-nav-button .nav-icon{width:23px;height:23px;display:grid;place-items:center}
+.mobile-nav-button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mobile-nav-button.active{color:var(--blue)}
+.mobile-nav-button.active .nav-icon{background:#eaf2ff;border-radius:8px}
 
 .hero{padding:45px 5%;background:linear-gradient(115deg,#103568,#174b91 58%,#2868b5);color:#fff}
 .hero-inner{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(300px,500px) 1fr;gap:45px;align-items:center}
@@ -120,15 +126,24 @@ footer{background:#0e2f5b;color:#dce8f8;padding:24px 28px}
  .grid,.service-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:650px){
- .header-inner{padding:12px 14px}
- .desktop-nav{overflow:auto;flex-wrap:nowrap}
- .nav-button{white-space:nowrap;font-size:12px;padding:10px}
+ .header-inner{padding:10px 14px}
+ .desktop-nav{display:none}
+ .brand-mark{width:40px;height:40px;border-radius:12px}
+ .brand-name{font-size:17px}
+ .mobile-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:#fff;border-top:1px solid #dce4ee;box-shadow:0 -5px 20px #16375b14;padding:5px 3px calc(5px + env(safe-area-inset-bottom))}
+ body{padding-bottom:75px}
  .hero{padding:25px 15px}
- main{padding:18px 15px}
+ .hero-inner{gap:22px}
+ .hero h1{font-size:35px}
+ main{padding:18px 15px 25px}
  .grid,.service-grid{grid-template-columns:1fr}
  .journey-card{padding:18px}
  .section-title h2{font-size:21px}
+ .network-map svg{min-width:650px}
+ footer{padding-bottom:95px}
 }
+@media(min-width:651px){.mobile-nav{display:none!important}}
+
 </style>
 </head>
 
@@ -149,6 +164,15 @@ footer{background:#0e2f5b;color:#dce8f8;padding:24px 28px}
 </nav>
 </div>
 </header>
+
+<nav class="mobile-nav" aria-label="Navigation principale mobile">
+<button class="mobile-nav-button active" data-page="home"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span><span>Accueil</span></button>
+<button class="mobile-nav-button" data-page="move"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 18c4-1 2-7 6-8s3-3 4-4"/></svg></span><span>Se déplacer</span></button>
+<button class="mobile-nav-button" data-page="tickets"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 0 0 4v6h18v-6a2 2 0 0 1 0-4V5H3z"/><path d="M12 5v12" stroke-dasharray="2 2"/></svg></span><span>Titres et tarifs</span></button>
+<button class="mobile-nav-button" data-page="services"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Services</span></button>
+<button class="mobile-nav-button" data-page="favorites"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 4.8a5 5 0 0 0-7.1 0L12 6.5l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 20l8.8-8.1a5 5 0 0 0 0-7.1z"/></svg></span><span>Favoris</span></button>
+<button class="mobile-nav-button" data-page="news"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></span><span>Nouveautés</span></button>
+</nav>
 
 <section class="hero" id="hero">
 <div class="hero-inner">
@@ -254,7 +278,7 @@ footer{background:#0e2f5b;color:#dce8f8;padding:24px 28px}
 <section class="section">
 <div class="section-title"><h2>Services</h2></div>
 <div class="service-grid">
-<div class="service-card"><h3>Transport à la demande</h3><p>Un service de transport sur réservation pour les secteurs moins desservis.</p><button class="primary" data-feature="Transport à la demande">Découvrir</button></div>
+<div class="service-card"><h3>LEGO Ville Flexi</h3><p>Le minibus compact pour les rues étroites et les secteurs moins accessibles. Un service de transport sur réservation.</p><button class="primary" data-feature="Transport à la demande">Découvrir</button></div>
 <div class="service-card"><h3>Transport scolaire</h3><p>Retrouvez les informations sur les services de transport scolaire.</p><button class="primary" data-feature="Transport scolaire">Découvrir</button></div>
 <div class="service-card"><h3>Bus multifonctions</h3><p>Un véhicule polyvalent pour les déplacements et les services de LEGO Ville.</p><button class="primary" data-feature="Bus multifonctions">Découvrir</button></div>
 </div>
@@ -384,7 +408,7 @@ function showPage(name){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  const page=$("page-"+name);
  if(page)page.classList.add("active");
- document.querySelectorAll(".nav-button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ document.querySelectorAll(".nav-button,.mobile-nav-button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
  $("hero").style.display=name==="home"?"block":"none";
  window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -479,11 +503,17 @@ function renderMap(boxId,legendId){
  let svg='<svg viewBox="0 0 1200 760" role="img" aria-label="Plan du réseau">';
  rs.forEach(r=>{
   const pts=routeStops(r).filter(id=>pos[id]).map(id=>pos[id]);
-  svg+='<path d="'+pts.map((p,i)=>(i?"L":"M")+p.x+" "+p.y).join(" ")+'" fill="none" stroke="'+esc(color(lineOfId(r.lineId)))+'" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>';
+  const l=lineOfId(r.lineId);
+  const freqs=configs().filter(c=>String(c.lineId)===String(l?.id)&&String(c.routeId)===String(r.id)&&c.enabled!==false).map(c=>Math.max(1,+c.frequency||10));
+  const headway=freqs.length?Math.min(...freqs):null;
+  const width=headway!==null&&headway<=5?13:headway!==null&&headway<=10?10:7;
+  svg+='<path d="'+pts.map((p,i)=>(i?"L":"M")+p.x+" "+p.y).join(" ")+'" fill="none" stroke="'+esc(color(l))+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>';
  });
  Object.entries(pos).forEach(([id,p])=>{
   const inter=count[id]&&count[id].size>1;
-  svg+='<g transform="translate('+p.x+','+p.y+')"><circle r="'+(inter?11:8)+'" fill="#fff" stroke="'+(inter?"#172f4d":"#174b91")+'" stroke-width="4"/><text y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#173b69" stroke="#fff" stroke-width="4" paint-order="stroke">'+esc(p.name)+'</text></g>';
+  const stopLines=count[id]?[...count[id]]:[];
+  const stopColor=stopLines.length?color(lineOfId(stopLines[0])):"#174b91";
+  svg+='<g transform="translate('+p.x+','+p.y+')"><circle r="'+(inter?13:8)+'" fill="#fff" stroke="'+(inter?"#17365f":esc(stopColor))+'" stroke-width="'+(inter?5:3)+'"/>'+(inter?'<circle r="5" fill="#ffd84d"/>':'')+'<text y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#173b69" stroke="#fff" stroke-width="4" paint-order="stroke">'+esc(p.name)+'</text></g>';
  });
  box.innerHTML=svg+"</svg>";
  [...new Set(rs.map(r=>String(r.lineId)))].map(lineOfId).filter(Boolean).forEach(l=>{
