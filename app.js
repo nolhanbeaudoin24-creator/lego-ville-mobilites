@@ -11,10 +11,14 @@
    - App.js
    - data.json
 
-   RECONNAISSANCE AUTOMATIQUE :
+   CATÉGORIES AUTOMATIQUES :
    F = BUS FLEX
    T = TRAMWAY
    M = MÉTRO
+
+   DONNÉES :
+   1. legoVilleMobilitesData_v2 (localStorage)
+   2. data.json (secours)
 
    Les lignes peuvent fonctionner en boucle,
    indépendamment de leur catégorie.
@@ -47,6 +51,9 @@ if ($("year")) {
 
 let data = {};
 
+const DATA_KEY = "legoVilleMobilitesData_v2";
+const LEGACY_DATA_KEY = "legoVilleMobilitesData_v1";
+
 const list = k => Array.isArray(data[k]) ? data[k] : [];
 
 const lines = () => list("lines");
@@ -59,7 +66,8 @@ const norm = s => String(s || "")
  .normalize("NFD")
  .replace(/[\u0300-\u036f]/g, "")
  .toLowerCase()
- .trim();
+ .trim()
+ .replace(/\s+/g, " ");
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
  "&": "&amp;",
@@ -87,7 +95,7 @@ const lineRoutes = l =>
  routes().filter(r => String(r.lineId) === String(l.id));
 
 const routeStops = r =>
- Array.isArray(r.stopIds) ? r.stopIds.map(String) : [];
+ Array.isArray(r?.stopIds) ? r.stopIds.map(String) : [];
 
 const routeLabel = r =>
  r.direction || r.name || "Parcours";
@@ -216,9 +224,14 @@ function tripsFor(line, route, calendar) {
 
  Object.entries(groups).forEach(([tripId, recs]) => {
   const times = {};
+  const timesByIndex = [];
 
   recs.forEach(s => {
    times[String(s.stopId)] = s.time;
+
+   if (Number.isInteger(+s.stopIndex)) {
+    timesByIndex[+s.stopIndex] = s.time;
+   }
   });
 
   const first = Object.values(times)
@@ -229,6 +242,7 @@ function tripsFor(line, route, calendar) {
    out.push({
     start: first,
     times,
+    timesByIndex,
     route,
     manual: true
    });
@@ -247,7 +261,10 @@ function tripTimeAt(trip, route, index) {
 
  if (id === undefined) return null;
 
- if (trip.timesByIndex && trip.timesByIndex[index]) {
+ if (
+  trip.timesByIndex &&
+  trip.timesByIndex[index]
+ ) {
   return trip.timesByIndex[index];
  }
 
@@ -266,7 +283,7 @@ function tripTimeAt(trip, route, index) {
    T1, T2, T3... = Tramway
    M1, M2, M3... = Métro
 
-   Les autres lignes utilisent leur type dans data.json.
+   Les autres lignes utilisent leur type dans les données.
 */
 
 function lineCategory(l) {
@@ -282,7 +299,6 @@ function lineCategory(l) {
 
  const text = type + " " + norm(sub);
 
- /* F = Bus Flex */
  if (/^f/.test(number)) {
   return {
    category: "Bus",
@@ -290,7 +306,6 @@ function lineCategory(l) {
   };
  }
 
- /* T = Tramway */
  if (/^t/.test(number)) {
   return {
    category: "Tramway",
@@ -298,7 +313,6 @@ function lineCategory(l) {
   };
  }
 
- /* M = Métro */
  if (/^m/.test(number)) {
   return {
    category: "Métro",
@@ -306,7 +320,6 @@ function lineCategory(l) {
   };
  }
 
- /* Autres lignes Flex */
  if (/flex|transport a la demande|demande/.test(text)) {
   return {
    category: "Bus",
@@ -314,7 +327,6 @@ function lineCategory(l) {
   };
  }
 
- /* Navettes */
  if (/navette/.test(text)) {
   return {
    category: "Navette",
@@ -322,7 +334,6 @@ function lineCategory(l) {
   };
  }
 
- /* Métro */
  if (/metro/.test(type)) {
   return {
    category: "Métro",
@@ -330,7 +341,6 @@ function lineCategory(l) {
   };
  }
 
- /* Tramway */
  if (/tramway|tram/.test(type)) {
   return {
    category: "Tramway",
@@ -338,7 +348,6 @@ function lineCategory(l) {
   };
  }
 
- /* Bus */
  if (type.includes("bus")) {
   if (/regulier/.test(text)) {
    return {
@@ -367,8 +376,6 @@ function lineCategory(l) {
 }
 
 
-/* Identification des catégories */
-
 const isShuttle = l =>
  lineCategory(l).category === "Navette";
 
@@ -376,8 +383,6 @@ const isFlex = l =>
  lineCategory(l).category === "Bus" &&
  lineCategory(l).sub === "Flex";
 
-
-/* Nom du type de transport */
 
 function typeLabel(l) {
  if (isFlex(l)) return "Bus Flex";
@@ -397,50 +402,47 @@ function typeLabel(l) {
    4. DÉTECTION DES LIGNES EN BOUCLE
    ========================================================= */
 
-/*
-   Une ligne peut être une boucle si :
-
-   - isLoop = true dans data.json ;
-   - loop = true dans data.json ;
-   - circular = true dans data.json ;
-   - le départ et l'arrivée sont identiques ;
-   - le premier et le dernier arrêt sont identiques.
-
-   La catégorie de transport n'a aucune importance.
-*/
-
 const flagEnabled = value =>
  value === true ||
  ["true", "oui", "1", "yes"].includes(norm(value));
 
 
-const isLoop = r => {
- const l = lineOfId(r.lineId);
-
- if (!l) return false;
+function lineIsLoop(line) {
+ if (!line) return false;
 
  const declared = [
-  r.isLoop,
-  r.loop,
-  r.circular,
-  l.isLoop,
-  l.loop,
-  l.circular
+  line.isLoop,
+  line.loop,
+  line.circular
  ].some(flagEnabled);
 
  if (declared) return true;
 
- const sameTerminus =
-  !!norm(l.start) &&
-  norm(l.start) === norm(l.end);
+ return !!norm(line.start) &&
+  norm(line.start) === norm(line.end);
+}
 
- if (sameTerminus) return true;
+
+function isLoop(r) {
+ if (!r) return false;
+
+ const l = lineOfId(r.lineId);
+
+ const declared = [
+  r.isLoop,
+  r.loop,
+  r.circular
+ ].some(flagEnabled);
+
+ if (declared) return true;
+
+ if (lineIsLoop(l)) return true;
 
  const ids = routeStops(r);
 
  return ids.length > 2 &&
   ids[0] === ids[ids.length - 1];
-};
+}
 
 
 /* Affichage des arrêts */
@@ -460,8 +462,13 @@ function displayStops(r) {
 }
 
 
-const rotate = (ids, k) =>
- [...ids.slice(k), ...ids.slice(0, k)];
+const rotate = (ids, k) => {
+ if (!ids.length) return [];
+
+ const start = ((k % ids.length) + ids.length) % ids.length;
+
+ return [...ids.slice(start), ...ids.slice(0, start)];
+};
 
 
 /* =========================================================
@@ -551,13 +558,22 @@ function lineCard(l) {
 
  const h = el("div", "line-heading");
 
+ const terminus = [l.start, l.end]
+  .filter(Boolean)
+  .join(" → ");
+
+ const loopText = lineRoutes(l).some(isLoop)
+  ? " · Ligne circulaire"
+  : "";
+
  h.append(
   el("h3", "", lineName(l)),
   el(
    "p",
    "",
-   typeLabel(l) + " · " +
-   [l.start, l.end].filter(Boolean).join(" → ")
+   typeLabel(l) +
+   (terminus ? " · " + terminus : "") +
+   loopText
   )
  );
 
@@ -589,7 +605,11 @@ function lineCard(l) {
    d.style.borderColor = color(l);
 
    d.append(
-    el("strong", "", routeLabel(r)),
+    el(
+     "strong",
+     "",
+     routeLabel(r) + (isLoop(r) ? " · Boucle" : "")
+    ),
     el(
      "div",
      "",
@@ -784,7 +804,7 @@ function renderMap(boxId, legendId) {
  const used = [];
 
  rs.forEach(r => {
-  routeStops(r).forEach(id => {
+  displayStops(r).forEach(id => {
    if (
     stops().some(s => String(s.id) === id) &&
     !used.includes(id)
@@ -819,7 +839,7 @@ function renderMap(boxId, legendId) {
   const near = [];
 
   rs.forEach(r => {
-   const ids = routeStops(r);
+   const ids = displayStops(r);
    const k = ids.indexOf(id);
 
    if (k < 0) return;
@@ -865,6 +885,7 @@ function renderMap(boxId, legendId) {
    ).join(" ") +
    '" fill="none" stroke="' + esc(color(l)) +
    '" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>';
+
  });
 
  Object.entries(pos).forEach(([id, p]) => {
@@ -1191,7 +1212,13 @@ function renderSelectedSchedule() {
  rs.forEach(r => {
   const box = el("article", "entry");
 
-  box.append(el("strong", "", routeLabel(r)));
+  box.append(
+   el(
+    "strong",
+    "",
+    routeLabel(r) + (isLoop(r) ? " · Ligne circulaire" : "")
+   )
+  );
 
   const trips = tripsFor(
    selectedLine,
@@ -1242,19 +1269,19 @@ function renderSelectedSchedule() {
     time.value = hm(t.start);
     timeline.replaceChildren();
 
-    displayStops(r).forEach((id, i) => {
-     const ids = routeStops(r);
+    const shownIds = displayStops(r);
+    const originalIds = routeStops(r);
 
+    shownIds.forEach((id, i) => {
      let v = tripTimeAt(t, r, i);
 
-     /* Arrêt de retour sur une boucle */
      if (
       isLoop(r) &&
-      i === ids.length &&
-      t.timesByIndex
+      i === originalIds.length &&
+      originalIds.length > 1
      ) {
       const interval = +t.config?.stopInterval || 2;
-      v = hm(t.start + ids.length * interval);
+      v = hm(t.start + originalIds.length * interval);
      }
 
      const item = el("div", "tl-item" + (v ? "" : " off"));
@@ -1338,7 +1365,12 @@ function renderSchematic() {
  const routeSelect = el("select", "sched-bar");
 
  rs.forEach(r => {
-  const o = el("option", "", routeLabel(r));
+  const o = el(
+   "option",
+   "",
+   routeLabel(r) + (isLoop(r) ? " · Boucle" : "")
+  );
+
   o.value = String(r.id);
   routeSelect.append(o);
  });
@@ -1486,7 +1518,7 @@ function getCommonStops(line) {
  });
 
  if (!unique.length) return [];
- if (unique.length === 1) return routeStops(unique[0]);
+ if (unique.length === 1) return displayStops(unique[0]);
 
  return routeStops(unique[0]).filter(id =>
   unique.every(r => routeStops(r).includes(id))
@@ -1549,7 +1581,8 @@ function renderDiagram() {
 
  rs.forEach((r, i) => {
   addControl(
-   r.direction || r.name || "Parcours " + (i + 1),
+   (r.direction || r.name || "Parcours " + (i + 1)) +
+    (isLoop(r) ? " · Boucle" : ""),
    String(r.id)
   );
  });
@@ -1690,25 +1723,77 @@ function initDiagram() {
    16. RECHERCHE D'ITINÉRAIRE
    ========================================================= */
 
+function routePathFrom(startId, route) {
+ const ids = routeStops(route);
+ const index = ids.indexOf(String(startId));
+
+ if (index < 0) return [];
+
+ if (!isLoop(route)) {
+  return ids.slice(index);
+ }
+
+ return [
+  ...ids.slice(index),
+  ...ids.slice(0, index),
+  ids[index]
+ ];
+}
+
+
+function routeCanReach(a, b, route) {
+ const path = routePathFrom(a, route);
+
+ if (!path.length) return false;
+
+ return path.slice(1).includes(String(b));
+}
+
+
+function routeSegment(a, b, route) {
+ const path = routePathFrom(a, route);
+ const index = path.indexOf(String(b));
+
+ if (index < 0) return [];
+
+ return path.slice(0, index + 1);
+}
+
+
+function getRouteTimeAtPosition(trip, route, position) {
+ const ids = routeStops(route);
+ const count = ids.length;
+
+ if (!count) return null;
+
+ const lap = Math.floor(position / count);
+ const index = position % count;
+
+ const original = tripTimeAt(trip, route, index);
+
+ if (!original) return null;
+
+ if (lap === 0) return original;
+
+ const interval = +trip.config?.stopInterval || 2;
+
+ return hm(toMin(original) + lap * count * interval);
+}
+
+
 function renderJourney(a, b, targetId) {
  const container = $(targetId);
  if (!container) return;
 
  container.replaceChildren();
 
- const direct = routes().filter(r => {
-  const ids = routeStops(r);
+ const startId = String(a);
+ const endId = String(b);
 
-  return (
-   lineOfId(r.lineId) &&
-   ids.indexOf(String(a)) >= 0 &&
-   (
-    isLoop(r)
-     ? ids.indexOf(String(b)) >= 0 && String(a) !== String(b)
-     : ids.indexOf(String(b)) > ids.indexOf(String(a))
-   )
-  );
- });
+ const direct = routes().filter(r =>
+  lineOfId(r.lineId) &&
+  routeCanReach(startId, endId, r)
+ );
 
  let directCount = 0;
 
@@ -1718,45 +1803,43 @@ function renderJourney(a, b, targetId) {
 
   const box = el("article", "entry");
 
-  const ids = routeStops(r);
-  const startIndex = ids.indexOf(String(a));
-  const arrivalIndex = ids.indexOf(String(b));
-
-  const nextLap =
-   isLoop(r) &&
-   arrivalIndex < startIndex;
+  const segment = routeSegment(startId, endId, r);
+  const startPosition = 0;
+  const arrivalPosition = segment.length - 1;
 
   const trips = tripsFor(line, r, todayCal())
    .map(t => {
-    const times = { ...t.times };
+    const departure = getRouteTimeAtPosition(
+     t,
+     r,
+     startPosition
+    );
 
-    if (nextLap) {
-     const interval = +t.config?.stopInterval || 2;
-     const lap = ids.length * interval;
-
-     const original = tripTimeAt(t, r, arrivalIndex);
-
-     if (original) {
-      times[String(b)] = hm(toMin(original) + lap);
-     }
-    }
+    const arrival = getRouteTimeAtPosition(
+     t,
+     r,
+     arrivalPosition
+    );
 
     return {
-     ...t,
-     times
+     trip: t,
+     departure,
+     arrival
     };
    })
    .filter(t =>
-    t.times[String(a)] &&
-    t.times[String(b)] &&
-    toMin(t.times[String(a)]) >= nowMin()
+    t.departure &&
+    t.arrival &&
+    toMin(t.departure) >= nowMin()
    );
 
   box.append(
    el(
     "strong",
     "",
-    "Ligne " + lineNo(line) + " · " + routeLabel(r)
+    "Ligne " + lineNo(line) +
+    " · " + routeLabel(r) +
+    (isLoop(r) ? " · Boucle" : "")
    )
   );
 
@@ -1767,7 +1850,7 @@ function renderJourney(a, b, targetId) {
     trips.length
      ? "Prochains départs : " +
        trips.slice(0, 3).map(t =>
-        t.times[String(a)] + " → " + t.times[String(b)]
+        t.departure + " → " + t.arrival
        ).join(" · ")
      : "Parcours direct trouvé, mais aucun départ restant aujourd'hui dans les horaires."
    )
@@ -1778,10 +1861,18 @@ function renderJourney(a, b, targetId) {
     el(
      "p",
      "description",
-     "Ligne en boucle : le parcours peut continuer après le dernier arrêt affiché."
+     "Le trajet suit la boucle jusqu'à l'arrêt demandé."
     )
    );
   }
+
+  box.append(
+   el(
+    "p",
+    "description",
+    segment.map(stopName).join(" → ")
+   )
+  );
 
   container.append(box);
   directCount++;
@@ -1797,41 +1888,28 @@ function renderJourney(a, b, targetId) {
   const line1 = lineOfId(r1.lineId);
   if (!line1) return;
 
-  let ids1 = routeStops(r1);
-  let startIndex = ids1.indexOf(String(a));
+  const firstPath = routePathFrom(startId, r1);
 
-  if (startIndex < 0) return;
-
-  if (isLoop(r1)) {
-   ids1 = rotate(ids1, startIndex);
-   startIndex = 0;
-  }
+  if (!firstPath.length) return;
 
   routes().forEach(r2 => {
    const line2 = lineOfId(r2.lineId);
 
-   if (!line2 || r1 === r2) return;
+   if (!line2 || String(r1.id) === String(r2.id)) return;
 
-   let ids2 = routeStops(r2);
-   let arrivalIndex = ids2.indexOf(String(b));
+   const secondPath = routePathFrom(endId, r2);
 
-   if (arrivalIndex < 0) return;
+   if (!secondPath.length) return;
 
-   if (isLoop(r2)) {
-    ids2 = rotate(ids2, arrivalIndex + 1);
-    arrivalIndex = ids2.length - 1;
-   }
+   const possibleTransfers = firstPath.slice(1);
 
-   ids1.forEach((stopId, index) => {
-    const transferIndex = ids2.indexOf(stopId);
+   possibleTransfers.forEach(stopId => {
+    if (!secondPath.includes(String(stopId))) return;
 
-    if (
-     index <= startIndex ||
-     transferIndex < 0 ||
-     transferIndex >= arrivalIndex
-    ) return;
-
-    const key = String(r1.id) + "|" + String(r2.id);
+    const key =
+     String(r1.id) + "|" +
+     String(r2.id) + "|" +
+     String(stopId);
 
     if (seen.has(key)) return;
 
@@ -1849,7 +1927,7 @@ function renderJourney(a, b, targetId) {
  });
 
 
- if (directCount) {
+ if (directCount && found.length) {
   container.append(
    el(
     "p",
@@ -2199,54 +2277,114 @@ setMode("route");
 
 
 /* =========================================================
-   21. CHARGEMENT DE DATA.JSON
+   21. CHARGEMENT DES DONNÉES
    ========================================================= */
 
-async function loadNetworkData() {
+/*
+   Priorité :
+   1. Données communes de l'administration
+   2. Anciennes données locales
+   3. Fichier data.json
+
+   Important :
+   localStorage est propre au navigateur et à l'origine du site.
+   Il ne synchronise pas automatiquement les appareils.
+*/
+
+function validNetworkData(json) {
+ return !!(
+  json &&
+  typeof json === "object" &&
+  !Array.isArray(json) &&
+  Array.isArray(json.lines)
+ );
+}
+
+
+function readLocalNetworkData() {
+ const keys = [
+  DATA_KEY,
+  LEGACY_DATA_KEY
+ ];
+
+ for (const key of keys) {
+  try {
+   const raw = localStorage.getItem(key);
+
+   if (!raw) continue;
+
+   const json = JSON.parse(raw);
+
+   if (validNetworkData(json)) {
+    console.info("Données locales chargées depuis :", key);
+
+    return json;
+   }
+  } catch (err) {
+   console.warn(
+    "Données locales illisibles pour " + key,
+    err
+   );
+  }
+ }
+
+ return null;
+}
+
+
+async function readJsonNetworkData() {
  const dataUrl = new URL("./data.json", document.baseURI);
 
+ console.info("Chargement de secours :", dataUrl.href);
+
+ const response = await fetch(dataUrl.href, {
+  cache: "no-store"
+ });
+
+ if (!response.ok) {
+  throw new Error(
+   "Le serveur a répondu avec le code HTTP " +
+   response.status +
+   ". Vérifie que data.json est bien publié."
+  );
+ }
+
+ const json = await response.json();
+
+ if (!validNetworkData(json)) {
+  throw new Error(
+   "Le fichier data.json ne contient pas un tableau lines valide."
+  );
+ }
+
+ return json;
+}
+
+
+async function loadNetworkData() {
  try {
-  console.info("Chargement des données :", dataUrl.href);
+  /* 1. Tentative avec les données communes */
+  const localData = readLocalNetworkData();
 
-  const response = await fetch(dataUrl.href, {
-   cache: "no-store"
-  });
+  if (localData) {
+   data = localData;
 
-  if (!response.ok) {
-   throw new Error(
-    "Le serveur a répondu avec le code HTTP " +
-    response.status +
-    ". Vérifie que data.json est bien publié."
-   );
+   console.info("Source utilisée : administration locale.");
+
+   render();
+   return;
   }
 
-  const json = await response.json();
+  /* 2. Secours avec data.json */
+  data = await readJsonNetworkData();
 
-  if (
-   !json ||
-   typeof json !== "object" ||
-   Array.isArray(json)
-  ) {
-   throw new Error(
-    "Le contenu de data.json n'est pas un objet JSON valide."
-   );
-  }
-
-  if (!Array.isArray(json.lines)) {
-   throw new Error(
-    "Le fichier data.json ne contient pas de tableau lines."
-   );
-  }
-
-  data = json;
-
-  console.info("Données chargées avec succès.");
+  console.info("Source utilisée : data.json.");
 
   render();
 
  } catch (err) {
   console.error(
-   "Chargement de data.json impossible :",
+   "Chargement du réseau impossible :",
    err
   );
 
@@ -2256,7 +2394,7 @@ async function loadNetworkData() {
    const notice = el(
     "div",
     "notice",
-    "Impossible de charger data.json : " + err.message
+    "Impossible de charger les données du réseau : " + err.message
    );
 
    main.prepend(notice);
@@ -2269,7 +2407,49 @@ loadNetworkData();
 
 
 /* =========================================================
-   22. SCHÉMAS RELIÉS EN SERPENTIN
+   22. ACTUALISATION DES DONNÉES
+   ========================================================= */
+
+/*
+   Si l'administration modifie les données dans le même navigateur,
+   l'espace voyageurs peut les recharger après un événement storage.
+*/
+
+window.addEventListener("storage", event => {
+ if (
+  event.key === DATA_KEY ||
+  event.key === LEGACY_DATA_KEY ||
+  event.key === null
+ ) {
+  loadNetworkData();
+ }
+});
+
+
+window.addEventListener("focus", () => {
+ const localData = readLocalNetworkData();
+
+ if (localData) {
+  data = localData;
+  render();
+ }
+});
+
+
+document.addEventListener("visibilitychange", () => {
+ if (document.visibilityState === "visible") {
+  const localData = readLocalNetworkData();
+
+  if (localData) {
+   data = localData;
+   render();
+  }
+ }
+});
+
+
+/* =========================================================
+   23. SCHÉMAS RELIÉS EN SERPENTIN
    ========================================================= */
 
 function relierSchema(id, selector) {
