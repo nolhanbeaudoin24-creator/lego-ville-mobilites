@@ -238,10 +238,7 @@ function tripsFor(line, route, calendar) {
        - Flex
    - Navette
 
-   IMPORTANT :
    F1 est automatiquement classée en BUS FLEX.
-   Cette règle fonctionne même si data.json indique seulement :
-   "type": "Bus"
 */
 
 function lineCategory(l) {
@@ -721,7 +718,6 @@ function renderMap(boxId, legendId) {
   }
  });
 
- /* Positionnement automatique des arrêts sans coordonnées */
  used.forEach((id, i) => {
   if (pos[id]) return;
 
@@ -841,7 +837,6 @@ function linesForCategory() {
 }
 
 
-/* Création automatique des catégories et sous-catégories */
 function syncCategoryButtons() {
  const add = (boxId, cls, key, value, action) => {
   const box = $(boxId);
@@ -2082,26 +2077,60 @@ setMode("route");
    20. CHARGEMENT DE DATA.JSON
    ========================================================= */
 
-fetch("data.json", {
- cache: "no-cache"
-})
- .then(res => {
-  if (!res.ok) {
-   throw new Error("HTTP " + res.status);
+/*
+   IMPORTANT :
+   Le chemin ./data.json est relatif à la page web.
+
+   Sur GitHub Pages, le fichier doit être publié dans
+   le même dossier que index.html.
+
+   Exemple :
+   /lego-ville-mobilites/index.html
+   /lego-ville-mobilites/data.json
+*/
+
+async function loadNetworkData() {
+ const dataUrl = new URL("./data.json", document.baseURI);
+
+ try {
+  console.info("Chargement des données :", dataUrl.href);
+
+  const response = await fetch(dataUrl.href, {
+   cache: "no-store"
+  });
+
+  if (!response.ok) {
+   throw new Error(
+    "Le serveur a répondu avec le code HTTP " +
+    response.status +
+    ". Vérifie que data.json est bien publié."
+   );
   }
 
-  return res.json();
- })
- .then(json => {
-  if (!json || typeof json !== "object") {
-   throw new Error("Le contenu de data.json est invalide.");
+  const json = await response.json();
+
+  if (
+   !json ||
+   typeof json !== "object" ||
+   Array.isArray(json)
+  ) {
+   throw new Error(
+    "Le contenu de data.json n'est pas un objet JSON valide."
+   );
+  }
+
+  if (!Array.isArray(json.lines)) {
+   throw new Error(
+    "Le fichier data.json ne contient pas de tableau lines."
+   );
   }
 
   data = json;
 
+  console.info("Données chargées avec succès.");
   render();
- })
- .catch(err => {
+
+ } catch (err) {
   console.error(
    "Chargement de data.json impossible :",
    err
@@ -2110,15 +2139,19 @@ fetch("data.json", {
   const main = document.querySelector("main");
 
   if (main) {
-   main.prepend(
-    el(
-     "div",
-     "notice",
-     "Impossible de charger data.json. Vérifie le fichier et son emplacement."
-    )
+   const notice = el(
+    "div",
+    "notice",
+    "Impossible de charger data.json : " + err.message
    );
+
+   main.prepend(notice);
   }
- });
+ }
+
+}
+
+loadNetworkData();
 
 
 /* =========================================================
@@ -2163,7 +2196,6 @@ function relierSchema(id, selector) {
   box.style.gridTemplateColumns =
    "repeat(" + cols + ",minmax(0,1fr))";
 
-  /* Les titres et menus occupent les premières rangées */
   const others = [
    ...box.children
   ].filter(n =>
@@ -2224,11 +2256,17 @@ function relierSchema(id, selector) {
    "#174b91";
  }
 
- new ResizeObserver(draw).observe(box);
+ if (typeof ResizeObserver !== "undefined") {
+  new ResizeObserver(draw).observe(box);
+ }
 
- new MutationObserver(draw).observe(box, {
-  childList: true
- });
+ if (typeof MutationObserver !== "undefined") {
+  new MutationObserver(draw).observe(box, {
+   childList: true
+  });
+ }
+
+ draw();
 }
 
 
