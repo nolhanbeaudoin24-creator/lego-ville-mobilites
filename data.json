@@ -414,6 +414,78 @@
       "direction": "Direction les Remparts de LEGO Ville",
       "generatedBy": "schedule-simulator",
       "enabled": true
+    },
+    {
+      "id": "my3kflbykbjwdk3neqc",
+      "lineId": "my1m8p48hhtwvdnu31",
+      "routeId": "my1meeyrrkriuim6iq",
+      "start": "04:00",
+      "end": "23:30",
+      "frequency": 5,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Hôtel de ville",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my3kflbyk17zr07sn5k",
+      "lineId": "my1m8p48hhtwvdnu31",
+      "routeId": "my1out43jjqkke5vhgs",
+      "start": "04:00",
+      "end": "23:30",
+      "frequency": 5,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Aéroport",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my3kflbyrgxh0nnt7z",
+      "lineId": "my1m8p48hhtwvdnu31",
+      "routeId": "my1meeyrrkriuim6iq",
+      "start": "04:00",
+      "end": "23:30",
+      "frequency": 5,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Hôtel de ville",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my3kflby1qmnho376h8",
+      "lineId": "my1m8p48hhtwvdnu31",
+      "routeId": "my1out43jjqkke5vhgs",
+      "start": "04:00",
+      "end": "23:30",
+      "frequency": 5,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Aéroport",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
     }
   ],
   "traffic": [],
