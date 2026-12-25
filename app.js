@@ -5,14 +5,19 @@
    LEGO VILLE MOBILITÉS
    APP.JS — ESPACE VOYAGEUR
 
-   Fichiers utilisés :
+   Fichiers :
    - index.html
    - style.css
-   - app.js
+   - App.js
    - data.json
 
-   F1 = BUS FLEX
-   Les données du réseau proviennent de data.json.
+   RECONNAISSANCE AUTOMATIQUE :
+   F = BUS FLEX
+   T = TRAMWAY
+   M = MÉTRO
+
+   Les lignes peuvent fonctionner en boucle,
+   indépendamment de leur catégorie.
    ========================================================= */
 
 
@@ -142,6 +147,8 @@ const nowMin = () =>
  new Date().getHours() * 60 + new Date().getMinutes();
 
 
+/* Génération des horaires */
+
 function generatedTrips(route, c) {
  const start = toMin(c.start);
  const end = toMin(c.end);
@@ -150,18 +157,25 @@ function generatedTrips(route, c) {
  const ids = routeStops(route);
  const out = [];
 
- if (start >= 99999 || end < start || ids.length < 2) return out;
+ if (start >= 99999 || end < start || ids.length < 2) {
+  return out;
+ }
 
  for (let dep = start; dep <= end; dep += freq) {
   const times = {};
+  const timesByIndex = [];
 
   ids.forEach((id, i) => {
-   times[id] = hm(dep + i * interval);
+   const time = hm(dep + i * interval);
+
+   times[id] = time;
+   timesByIndex[i] = time;
   });
 
   out.push({
    start: dep,
    times,
+   timesByIndex,
    route,
    config: c
   });
@@ -170,6 +184,8 @@ function generatedTrips(route, c) {
  return out;
 }
 
+
+/* Récupération des horaires d'un parcours */
 
 function tripsFor(line, route, calendar) {
  let out = [];
@@ -202,7 +218,7 @@ function tripsFor(line, route, calendar) {
   const times = {};
 
   recs.forEach(s => {
-   times[s.stopId] = s.time;
+   times[String(s.stopId)] = s.time;
   });
 
   const first = Object.values(times)
@@ -223,27 +239,40 @@ function tripsFor(line, route, calendar) {
 }
 
 
+/* Heure d'un arrêt dans un trajet */
+
+function tripTimeAt(trip, route, index) {
+ const ids = routeStops(route);
+ const id = ids[index];
+
+ if (id === undefined) return null;
+
+ if (trip.timesByIndex && trip.timesByIndex[index]) {
+  return trip.timesByIndex[index];
+ }
+
+ return trip.times?.[String(id)] || null;
+}
+
+
 /* =========================================================
    3. CATÉGORIES DE TRANSPORT
    ========================================================= */
 
 /*
-   Règles de classement :
+   RÈGLES AUTOMATIQUES :
 
-   - Métro
-   - Tramway
-   - Bus
-       - Régulier
-       - Urbain
-       - Flex
-   - Navette
+   F1, F2, F3... = Bus Flex
+   T1, T2, T3... = Tramway
+   M1, M2, M3... = Métro
 
-   F1 est automatiquement classée en BUS FLEX.
+   Les autres lignes utilisent leur type dans data.json.
 */
 
 function lineCategory(l) {
  const number = norm(l.number || l.name || "");
  const type = norm(l.type);
+
  const sub = String(
   l.subtype ||
   l.busType ||
@@ -253,11 +282,27 @@ function lineCategory(l) {
 
  const text = type + " " + norm(sub);
 
- /* Règle particulière de la ligne F1 */
- if (number === "f1") {
+ /* F = Bus Flex */
+ if (/^f/.test(number)) {
   return {
    category: "Bus",
    sub: "Flex"
+  };
+ }
+
+ /* T = Tramway */
+ if (/^t/.test(number)) {
+  return {
+   category: "Tramway",
+   sub: ""
+  };
+ }
+
+ /* M = Métro */
+ if (/^m/.test(number)) {
+  return {
+   category: "Métro",
+   sub: ""
   };
  }
 
@@ -278,7 +323,7 @@ function lineCategory(l) {
  }
 
  /* Métro */
- if (type === "metro" || type === "métro") {
+ if (/metro/.test(type)) {
   return {
    category: "Métro",
    sub: ""
@@ -286,7 +331,7 @@ function lineCategory(l) {
  }
 
  /* Tramway */
- if (type === "tramway" || type === "tram") {
+ if (/tramway|tram/.test(type)) {
   return {
    category: "Tramway",
    sub: ""
@@ -322,46 +367,96 @@ function lineCategory(l) {
 }
 
 
-/* Identification des navettes uniquement */
+/* Identification des catégories */
+
 const isShuttle = l =>
  lineCategory(l).category === "Navette";
 
-
-/* Identification des bus Flex */
 const isFlex = l =>
  lineCategory(l).category === "Bus" &&
  lineCategory(l).sub === "Flex";
 
 
 /* Nom du type de transport */
+
 function typeLabel(l) {
  if (isFlex(l)) return "Bus Flex";
  if (isShuttle(l)) return "Navette urbaine";
+
+ const category = lineCategory(l).category;
+
+ if (category === "Métro") return "Métro";
+ if (category === "Tramway") return "Tramway";
+ if (category === "Bus") return "Bus";
 
  return l.type || "Transport";
 }
 
 
-/* Une navette peut fonctionner en boucle */
+/* =========================================================
+   4. DÉTECTION DES LIGNES EN BOUCLE
+   ========================================================= */
+
+/*
+   Une ligne peut être une boucle si :
+
+   - isLoop = true dans data.json ;
+   - loop = true dans data.json ;
+   - circular = true dans data.json ;
+   - le départ et l'arrivée sont identiques ;
+   - le premier et le dernier arrêt sont identiques.
+
+   La catégorie de transport n'a aucune importance.
+*/
+
+const flagEnabled = value =>
+ value === true ||
+ ["true", "oui", "1", "yes"].includes(norm(value));
+
+
 const isLoop = r => {
  const l = lineOfId(r.lineId);
 
- return !!l &&
-  isShuttle(l) &&
+ if (!l) return false;
+
+ const declared = [
+  r.isLoop,
+  r.loop,
+  r.circular,
+  l.isLoop,
+  l.loop,
+  l.circular
+ ].some(flagEnabled);
+
+ if (declared) return true;
+
+ const sameTerminus =
   !!norm(l.start) &&
   norm(l.start) === norm(l.end);
+
+ if (sameTerminus) return true;
+
+ const ids = routeStops(r);
+
+ return ids.length > 2 &&
+  ids[0] === ids[ids.length - 1];
 };
 
 
-/* Affichage des arrêts d'un parcours */
+/* Affichage des arrêts */
+
 function displayStops(r) {
  const ids = routeStops(r);
 
- return isLoop(r) &&
+ if (
+  isLoop(r) &&
   ids.length > 1 &&
   ids[0] !== ids[ids.length - 1]
-   ? [...ids, ids[0]]
-   : ids;
+ ) {
+  return [...ids, ids[0]];
+ }
+
+ return ids;
 }
 
 
@@ -370,7 +465,7 @@ const rotate = (ids, k) =>
 
 
 /* =========================================================
-   4. NAVIGATION
+   5. NAVIGATION
    ========================================================= */
 
 function showPage(name) {
@@ -413,7 +508,7 @@ document.querySelectorAll(
 
 
 /* =========================================================
-   5. FAVORIS
+   6. FAVORIS
    ========================================================= */
 
 const FAV_KEY = "legoVilleFavoriteLines_v1";
@@ -559,7 +654,7 @@ function renderFav() {
 
 
 /* =========================================================
-   6. ARRÊTS
+   7. ARRÊTS
    ========================================================= */
 
 function fillStops() {
@@ -594,7 +689,7 @@ function fillStops() {
 
 
 /* =========================================================
-   7. TRAFIC ET NOUVEAUTÉS
+   8. TRAFIC ET NOUVEAUTÉS
    ========================================================= */
 
 function renderTraffic(id) {
@@ -659,7 +754,7 @@ function renderNews() {
 
 
 /* =========================================================
-   8. PLAN GÉNÉRAL
+   9. PLAN GÉNÉRAL
    ========================================================= */
 
 function renderMap(boxId, legendId) {
@@ -816,7 +911,7 @@ function renderMap(boxId, legendId) {
 
 
 /* =========================================================
-   9. HORAIRES : CATÉGORIES
+   10. HORAIRES : CATÉGORIES
    ========================================================= */
 
 let selectedCategory = null;
@@ -1007,7 +1102,7 @@ function renderCategoryLines() {
 
 
 /* =========================================================
-   10. SÉLECTION D'UNE LIGNE
+   11. SÉLECTION D'UNE LIGNE
    ========================================================= */
 
 function selectLine(l) {
@@ -1073,7 +1168,7 @@ function selectLine(l) {
 
 
 /* =========================================================
-   11. HORAIRES DE LA LIGNE SÉLECTIONNÉE
+   12. HORAIRES DE LA LIGNE SÉLECTIONNÉE
    ========================================================= */
 
 function renderSelectedSchedule() {
@@ -1149,12 +1244,17 @@ function renderSelectedSchedule() {
 
     displayStops(r).forEach((id, i) => {
      const ids = routeStops(r);
-     let v = t.times[String(id)];
 
-     if (i === ids.length) {
-      v = t.config
-       ? hm(t.start + i * (+t.config.stopInterval || 2))
-       : null;
+     let v = tripTimeAt(t, r, i);
+
+     /* Arrêt de retour sur une boucle */
+     if (
+      isLoop(r) &&
+      i === ids.length &&
+      t.timesByIndex
+     ) {
+      const interval = +t.config?.stopInterval || 2;
+      v = hm(t.start + ids.length * interval);
      }
 
      const item = el("div", "tl-item" + (v ? "" : " off"));
@@ -1212,7 +1312,7 @@ function renderSelectedSchedule() {
 
 
 /* =========================================================
-   12. SCHÉMA DE LA LIGNE
+   13. SCHÉMA DE LA LIGNE
    ========================================================= */
 
 function renderSchematic() {
@@ -1345,7 +1445,7 @@ function showInterchanges(stopId) {
 
 
 /* =========================================================
-   13. ÉVÉNEMENTS DES CATÉGORIES
+   14. ÉVÉNEMENTS DES CATÉGORIES
    ========================================================= */
 
 document.querySelectorAll("[data-category]").forEach(b => {
@@ -1360,12 +1460,11 @@ document.querySelectorAll("[data-subcategory]").forEach(b => {
  });
 });
 
-
 listen("selectedCalendar", "change", renderSelectedSchedule);
 
 
 /* =========================================================
-   14. SCHÉMA INDÉPENDANT DES LIGNES
+   15. SCHÉMA INDÉPENDANT DES LIGNES
    ========================================================= */
 
 let diagramRouteMode = "common";
@@ -1588,7 +1687,7 @@ function initDiagram() {
 
 
 /* =========================================================
-   15. RECHERCHE D'ITINÉRAIRE
+   16. RECHERCHE D'ITINÉRAIRE
    ========================================================= */
 
 function renderJourney(a, b, targetId) {
@@ -1620,25 +1719,31 @@ function renderJourney(a, b, targetId) {
   const box = el("article", "entry");
 
   const ids = routeStops(r);
+  const startIndex = ids.indexOf(String(a));
+  const arrivalIndex = ids.indexOf(String(b));
 
   const nextLap =
    isLoop(r) &&
-   ids.indexOf(String(b)) < ids.indexOf(String(a));
+   arrivalIndex < startIndex;
 
   const trips = tripsFor(line, r, todayCal())
    .map(t => {
-    if (!nextLap || !t.config || !t.times[String(b)]) return t;
+    const times = { ...t.times };
 
-    const lap = ids.length * (+t.config.stopInterval || 2);
+    if (nextLap) {
+     const interval = +t.config?.stopInterval || 2;
+     const lap = ids.length * interval;
+
+     const original = tripTimeAt(t, r, arrivalIndex);
+
+     if (original) {
+      times[String(b)] = hm(toMin(original) + lap);
+     }
+    }
 
     return {
      ...t,
-     times: {
-      ...t.times,
-      [String(b)]: hm(
-       toMin(t.times[String(b)]) + lap
-      )
-     }
+     times
     };
    })
    .filter(t =>
@@ -1667,6 +1772,16 @@ function renderJourney(a, b, targetId) {
      : "Parcours direct trouvé, mais aucun départ restant aujourd'hui dans les horaires."
    )
   );
+
+  if (isLoop(r)) {
+   box.append(
+    el(
+     "p",
+     "description",
+     "Ligne en boucle : le parcours peut continuer après le dernier arrêt affiché."
+    )
+   );
+  }
 
   container.append(box);
   directCount++;
@@ -1790,7 +1905,7 @@ function renderJourney(a, b, targetId) {
 
 
 /* =========================================================
-   16. ACTIONS ET RACCOURCIS
+   17. ACTIONS ET RACCOURCIS
    ========================================================= */
 
 function showJourney() {
@@ -1857,6 +1972,7 @@ function featureMessage(name) {
 
 
 /* Boutons d'action */
+
 document.querySelectorAll("[data-action]").forEach(button => {
  button.addEventListener("click", () => {
   switch (button.dataset.action) {
@@ -1906,7 +2022,7 @@ document.querySelectorAll("[data-feature]").forEach(button => {
 
 
 /* =========================================================
-   17. FORMULAIRE DE RECHERCHE DE L'ACCUEIL
+   18. FORMULAIRE DE RECHERCHE DE L'ACCUEIL
    ========================================================= */
 
 let mode = "route";
@@ -2007,7 +2123,7 @@ listen("journeyForm", "submit", e => {
 
 
 /* =========================================================
-   18. RECHERCHE DEPUIS LA PAGE DÉPLACEMENTS
+   19. RECHERCHE DEPUIS LA PAGE DÉPLACEMENTS
    ========================================================= */
 
 listen("moveSearchButton", "click", () => {
@@ -2034,7 +2150,7 @@ listen("moveSearchButton", "click", () => {
 
 
 /* =========================================================
-   19. RENDU INITIAL
+   20. RENDU INITIAL
    ========================================================= */
 
 function render() {
@@ -2054,7 +2170,6 @@ function render() {
  fillStops();
  initDiagram();
 
- /* Vérification de la présence de F1 */
  const flexLines = lines().filter(isFlex);
 
  console.info(
@@ -2067,6 +2182,16 @@ function render() {
   "Bus Flex détectés :",
   flexLines.map(l => lineNo(l))
  );
+
+ console.table(
+  lines().map(l => ({
+   ligne: lineNo(l),
+   nom: lineName(l),
+   catégorie: lineCategory(l).category,
+   sousCategorie: lineCategory(l).sub,
+   boucles: lineRoutes(l).filter(isLoop).length
+  }))
+ );
 }
 
 
@@ -2074,20 +2199,8 @@ setMode("route");
 
 
 /* =========================================================
-   20. CHARGEMENT DE DATA.JSON
+   21. CHARGEMENT DE DATA.JSON
    ========================================================= */
-
-/*
-   IMPORTANT :
-   Le chemin ./data.json est relatif à la page web.
-
-   Sur GitHub Pages, le fichier doit être publié dans
-   le même dossier que index.html.
-
-   Exemple :
-   /lego-ville-mobilites/index.html
-   /lego-ville-mobilites/data.json
-*/
 
 async function loadNetworkData() {
  const dataUrl = new URL("./data.json", document.baseURI);
@@ -2128,6 +2241,7 @@ async function loadNetworkData() {
   data = json;
 
   console.info("Données chargées avec succès.");
+
   render();
 
  } catch (err) {
@@ -2148,14 +2262,14 @@ async function loadNetworkData() {
    main.prepend(notice);
   }
  }
-
 }
+
 
 loadNetworkData();
 
 
 /* =========================================================
-   21. SCHÉMAS RELIÉS EN SERPENTIN
+   22. SCHÉMAS RELIÉS EN SERPENTIN
    ========================================================= */
 
 function relierSchema(id, selector) {
@@ -2271,10 +2385,12 @@ function relierSchema(id, selector) {
 
 
 /* Activation des schémas */
+
 relierSchema("diagramStops", ".diagram-stop");
 relierSchema("lineSchematic", ".schematic-stop");
 
 
 /* =========================================================
    FIN DE APP.JS
+   LEGO VILLE MOBILITÉS
    ========================================================= */
