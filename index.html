@@ -1,200 +1,474 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#174b91">
-  <meta name="description" content="LEGO Ville Mobilités : lignes, arrêts, horaires, itinéraires et services.">
-  <title>LEGO Ville Mobilités</title>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./app.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174b91">
+<meta name="description" content="LEGO Ville Mobilités : itinéraires, horaires, plan et services du réseau.">
+<title>LEGO Ville Mobilités — Espace voyageurs</title>
+
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
 <header class="header">
-  <a class="brand" href="#accueil">
-    <span class="brand-logo">LVM</span>
-    <span>LEGO Ville Mobilités<small>Le réseau de votre ville</small></span>
-  </a>
-  <nav class="desktop-nav">
-    <button data-page="accueil">Accueil</button>
-    <button data-page="deplacements">Déplacements</button>
-    <button data-page="services">Services</button>
-    <button data-page="billets">Billets</button>
-  </nav>
+<div class="header-inner">
+
+<a class="brand" href="#" id="brandLink">
+ <span class="brand-mark">LV</span>
+ <span class="brand-name">LEGO Ville <span>Mobilités</span></span>
+</a>
+
+<nav class="desktop-nav">
+ <button class="nav-button active" data-page="home">Accueil</button>
+ <button class="nav-button" data-page="move">Se déplacer</button>
+ <button class="nav-button" data-page="tickets">Titres et tarifs</button>
+ <button class="nav-button" data-page="services">Services</button>
+ <button class="nav-button" data-page="favorites">Favoris</button>
+ <button class="nav-button" data-page="news">Nouveautés</button>
+</nav>
+
+</div>
 </header>
 
+<nav class="mobile-nav" aria-label="Navigation principale mobile">
+
+<button class="mobile-nav-button active" data-page="home">
+ <span class="nav-icon">
+  <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+ </span>
+ <span>Accueil</span>
+</button>
+
+<button class="mobile-nav-button" data-page="move">
+ <span class="nav-icon">
+  <svg viewBox="0 0 24 24"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 18c4-1 2-7 6-8s3-3 4-4"/></svg>
+ </span>
+ <span>Se déplacer</span>
+</button>
+
+<button class="mobile-nav-button" data-page="tickets">
+ <span class="nav-icon">
+  <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 0 0 4v6h18v-6a2 2 0 0 1 0-4V5H3z"/><path d="M12 5v12" stroke-dasharray="2 2"/></svg>
+ </span>
+ <span>Tarifs</span>
+</button>
+
+<button class="mobile-nav-button" data-page="services">
+ <span class="nav-icon">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+ </span>
+ <span>Services</span>
+</button>
+
+<button class="mobile-nav-button" data-page="favorites">
+ <span class="nav-icon">
+  <svg viewBox="0 0 24 24"><path d="M20.8 4.8a5 5 0 0 0-7.1 0L12 6.5l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 20l8.8-8.1a5 5 0 0 0 0-7.1z"/></svg>
+ </span>
+ <span>Favoris</span>
+</button>
+
+<button class="mobile-nav-button" data-page="news">
+ <span class="nav-icon">
+  <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>
+ </span>
+ <span>Infos</span>
+</button>
+
+</nav>
+
+<section class="hero" id="hero">
+<div class="hero-inner">
+
+<form class="journey-card" id="journeyForm">
+
+<div class="tabs">
+ <button class="tab active" id="routeTab" type="button">Itinéraire</button>
+ <button class="tab" id="timeTab" type="button">Horaires</button>
+</div>
+
+<div class="field" id="depField">
+ <label for="departure">Départ</label>
+ <select id="departure"></select>
+</div>
+
+<div class="field" id="arrField">
+ <label for="arrival">Arrivée</label>
+ <select id="arrival"></select>
+</div>
+
+<div class="field" id="searchField" hidden>
+ <label for="timetableSearch">Numéro de ligne</label>
+ <input id="timetableSearch" placeholder="Exemple : T1, T2, T3 ou M">
+</div>
+
+<button class="submit" id="searchButton" type="submit">
+ Rechercher un itinéraire
+</button>
+
+<div class="feedback" id="feedback"></div>
+
+<div id="searchResults" class="dynamic-list" style="margin-top:12px"></div>
+
+</form>
+
+<div>
+ <span class="eyebrow">Le réseau de transport LEGO Ville</span>
+ <h1>Bougez dans <span>LEGO Ville</span>, en bus, en métro et en tram.</h1>
+ <p>Retrouvez les itinéraires, les horaires, le plan du réseau et les services au même endroit.</p>
+</div>
+
+</div>
+</section>
+
 <main>
-<section id="accueil" class="page active">
-  <div class="hero">
-    <div>
-      <span class="eyebrow">RÉSEAU LEGO VILLE</span>
-      <h1>Vos déplacements<br>en toute simplicité.</h1>
-      <p>Consultez les lignes, les horaires et les informations du réseau.</p>
-    </div>
-    <form id="journeyForm" class="journey-box">
-      <h2>Préparer un trajet</h2>
-      <label for="depField">Départ</label>
-      <input id="depField" list="stopsList" placeholder="Arrêt ou lieu de départ" required>
-      <label for="arrField">Arrivée</label>
-      <input id="arrField" list="stopsList" placeholder="Arrêt ou lieu d'arrivée" required>
-      <datalist id="stopsList"></datalist>
-      <button class="primary" type="submit">Rechercher un itinéraire</button>
-      <div id="searchResults" class="results"></div>
-    </form>
-  </div>
 
-  <div class="section">
-    <h2>Les lignes du réseau</h2>
-    <p>Retrouvez les lignes de métro, tramway et bus.</p>
-    <div id="linesHome" class="grid"></div>
-  </div>
+<!-- ACCUEIL -->
 
-  <div class="section">
-    <h2>Mes favoris</h2>
-    <div id="favoritesContent" class="grid"></div>
-  </div>
+<div class="page active" id="page-home">
 
-  <div class="section">
-    <h2>Plan du réseau</h2>
-    <div id="mapHome" class="map"></div>
-    <div id="legendHome" class="legend"></div>
-  </div>
-
-  <div class="section">
-    <h2>Informations trafic</h2>
-    <div id="trafficHome" class="grid"></div>
-  </div>
-
-  <div class="section">
-    <h2>Actualités</h2>
-    <div id="newsContent" class="grid"></div>
-  </div>
+<section class="section">
+ <div class="section-title"><h2>Info trafic</h2></div>
+ <div id="trafficHome" class="dynamic-list"></div>
 </section>
 
-<section id="deplacements" class="page">
-  <div class="page-heading">
-    <span class="eyebrow">VOYAGEURS</span>
-    <h1>Déplacements</h1>
-    <p>Choisissez votre ligne et consultez ses horaires.</p>
-  </div>
-
-  <div class="section">
-    <h2>Recherche d'itinéraire</h2>
-    <div class="journey-box">
-      <label for="moveDeparture">Départ</label>
-      <input id="moveDeparture" list="stopsList" placeholder="Arrêt de départ">
-      <label for="moveArrival">Arrivée</label>
-      <input id="moveArrival" list="stopsList" placeholder="Arrêt d'arrivée">
-      <button id="moveSearchButton" class="primary">Rechercher</button>
-      <div id="moveResults" class="results"></div>
-    </div>
-  </div>
-
-  <div class="section">
-    <h2>Choisir un mode de transport</h2>
-    <div class="category-buttons">
-      <button data-category="metro">Métro</button>
-      <button data-category="tramway">Tramway</button>
-      <button data-category="bus">Bus</button>
-    </div>
-    <div id="categoryPrompt" class="notice">Sélectionnez un mode de transport.</div>
-
-    <div id="busSubcategories" class="category-buttons hidden">
-      <button data-subcategory="urbain">Bus urbains</button>
-      <button data-subcategory="express">Bus express</button>
-      <button data-subcategory="flex">LEGO Ville Flexi</button>
-    </div>
-
-    <div id="flexNotice" class="notice hidden">
-      LEGO Ville Flexi : service de minibus adapté aux rues étroites.
-    </div>
-
-    <div id="categoryLines" class="grid"></div>
-  </div>
-
-  <div class="section">
-    <h2>Horaires et fiche de ligne</h2>
-    <div id="selectedLineArea" class="line-details">
-      <p>Choisissez une ligne pour consulter ses informations.</p>
-    </div>
-  </div>
-
-  <div class="section">
-    <h2>Schéma indépendant</h2>
-    <label for="diagramLine">Choisir une ligne</label>
-    <select id="diagramLine"></select>
-    <div id="independentDiagram" class="diagram"></div>
-  </div>
-
-  <div class="section">
-    <h2>Plan et trafic</h2>
-    <div id="mapMove" class="map"></div>
-    <div id="legendMove" class="legend"></div>
-    <div id="trafficMove" class="grid"></div>
-  </div>
+<section class="section">
+ <div class="section-title">
+  <h2>Les lignes du réseau</h2>
+  <button class="secondary" data-action="go-move">Voir les horaires</button>
+ </div>
+ <div id="linesHome" class="dynamic-list"></div>
 </section>
 
-<section id="services" class="page">
-  <div class="page-heading">
-    <span class="eyebrow">À VOTRE SERVICE</span>
-    <h1>Services</h1>
-    <p>Retrouvez les informations utiles aux voyageurs.</p>
-  </div>
-  <div class="grid service-grid">
-    <article class="card">
-      <h2>Accessibilité</h2>
-      <p>Informations sur l'accès aux véhicules et aux arrêts.</p>
-      <button class="secondary" data-service="accessibilite">Consulter</button>
-    </article>
-    <article class="card">
-      <h2>Objets trouvés</h2>
-      <p>Vous avez perdu un objet pendant votre trajet ?</p>
-      <button class="secondary" data-service="objets">Consulter</button>
-    </article>
-    <article class="card">
-      <h2>Contact</h2>
-      <p>Une question ou une remarque sur le réseau ?</p>
-      <button class="secondary" data-service="contact">Consulter</button>
-    </article>
-  </div>
-  <div id="serviceFeedback" class="notice"></div>
+<section class="section">
+ <div class="section-title"><h2>Plan du réseau</h2></div>
+ <div class="network-card">
+  <div id="mapHome" class="network-map"></div>
+  <div id="legendHome" class="legend"></div>
+ </div>
 </section>
 
-<section id="billets" class="page">
-  <div class="page-heading">
-    <span class="eyebrow">TITRES DE TRANSPORT</span>
-    <h1>Billets</h1>
-    <p>Découvrez les titres et abonnements du réseau fictif.</p>
-  </div>
-  <div class="grid service-grid">
-    <article class="card">
-      <h2>Billets</h2>
-      <p>Informations sur les titres de transport occasionnels.</p>
-      <button class="secondary" data-ticket="billet">Consulter</button>
-    </article>
-    <article class="card">
-      <h2>Abonnements</h2>
-      <p>Informations sur les abonnements du réseau.</p>
-      <button class="secondary" data-ticket="abonnements">Consulter</button>
-    </article>
-  </div>
-  <div id="ticketFeedback" class="notice"></div>
+</div>
+
+<!-- SE DÉPLACER -->
+
+<div class="page" id="page-move">
+
+<section class="section">
+ <div class="section-title"><h2>Se déplacer</h2></div>
 </section>
+
+<section class="section">
+ <div class="section-title"><h2>Les services de déplacement</h2></div>
+
+ <div class="service-grid">
+
+  <div class="service-card">
+   <svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration itinéraire">
+    <circle cx="23" cy="67" r="10" fill="#16865b"/>
+    <circle cx="96" cy="20" r="10" fill="#c74343"/>
+    <path d="M31 62 Q55 8 87 24" fill="none" stroke="#2868b5" stroke-width="6" stroke-dasharray="7 6"/>
+    <path d="M78 14 L91 23 L77 31" fill="none" stroke="#2868b5" stroke-width="5"/>
+   </svg>
+   <h3>Itinéraire</h3>
+   <p>Choisissez un arrêt de départ et un arrêt d'arrivée pour rechercher un trajet.</p>
+   <button class="primary" data-action="journey">Calculer un itinéraire</button>
+  </div>
+
+  <div class="service-card">
+   <svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration horaires">
+    <rect x="22" y="12" width="76" height="66" rx="10" fill="#eaf2ff" stroke="#174b91" stroke-width="4"/>
+    <path d="M22 31h76M42 6v14M78 6v14" stroke="#174b91" stroke-width="4" stroke-linecap="round"/>
+    <path d="M60 40v15l12 7" fill="none" stroke="#2868b5" stroke-width="5" stroke-linecap="round"/>
+   </svg>
+   <h3>Horaires</h3>
+   <p>Choisissez une catégorie de transport, puis une ligne pour consulter ses horaires.</p>
+   <button class="primary" data-action="open-schedules">Consulter les horaires</button>
+  </div>
+
+  <div class="service-card">
+   <svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration plan">
+    <path d="M12 20 42 10 77 22 108 12v60L77 83 42 70 12 80z" fill="#eaf2ff" stroke="#174b91" stroke-width="3"/>
+    <path d="M42 10v60M77 22v61" stroke="#174b91" stroke-width="2"/>
+    <path d="M20 60 39 48 59 55 81 37 101 45" fill="none" stroke="#c74343" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="20" cy="60" r="5" fill="#16865b"/>
+    <circle cx="101" cy="45" r="5" fill="#16865b"/>
+   </svg>
+   <h3>Plan du réseau</h3>
+   <p>Visualisez les lignes du réseau et leurs arrêts.</p>
+   <button class="secondary" data-action="map">Afficher le plan</button>
+  </div>
+
+  <div class="service-card">
+   <svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration ligne scolaire">
+    <rect x="12" y="24" width="96" height="48" rx="10" fill="#ffd84d" stroke="#174b91" stroke-width="4"/>
+    <rect x="23" y="32" width="24" height="18" rx="3" fill="#eaf2ff"/>
+    <rect x="52" y="32" width="24" height="18" rx="3" fill="#eaf2ff"/>
+    <path d="M83 33h14v18H83z" fill="#eaf2ff"/>
+    <circle cx="34" cy="73" r="8" fill="#17365f"/>
+    <circle cx="88" cy="73" r="8" fill="#17365f"/>
+    <path d="M18 18h84" stroke="#174b91" stroke-width="4" stroke-linecap="round"/>
+   </svg>
+   <h3>Lignes scolaires</h3>
+   <p>Retrouvez les informations sur les services de transport scolaire.</p>
+   <button class="secondary" data-feature="Lignes scolaires">Consulter</button>
+  </div>
+
+  <div class="service-card">
+   <svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration alerte trafic">
+    <path d="M60 8 111 78H9z" fill="#fff1d2" stroke="#c74343" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M60 31v23" stroke="#c74343" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="60" cy="65" r="4" fill="#c74343"/>
+   </svg>
+   <h3>Infos trafic</h3>
+   <p>Retrouvez les perturbations et les informations du réseau.</p>
+   <button class="secondary" data-action="traffic">Consulter le trafic</button>
+  </div>
+
+  <div class="service-card">
+   <svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration schéma des lignes">
+    <path d="M15 20 H105 M15 45 H105 M15 70 H105" fill="none" stroke="#174b91" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="30" cy="20" r="7" fill="#fff" stroke="#174b91" stroke-width="4"/>
+    <circle cx="75" cy="20" r="7" fill="#fff" stroke="#174b91" stroke-width="4"/>
+    <circle cx="45" cy="45" r="7" fill="#fff" stroke="#c74343" stroke-width="4"/>
+    <circle cx="90" cy="45" r="7" fill="#fff" stroke="#c74343" stroke-width="4"/>
+    <circle cx="30" cy="70" r="7" fill="#fff" stroke="#16865b" stroke-width="4"/>
+    <circle cx="75" cy="70" r="7" fill="#fff" stroke="#16865b" stroke-width="4"/>
+   </svg>
+   <h3>Schéma des lignes</h3>
+   <p>Visualisez le parcours de chaque ligne, ses arrêts et les correspondances avec les autres lignes.</p>
+   <button class="secondary" data-action="diagram">Afficher les schémas</button>
+  </div>
+
+ </div>
+</section>
+
+<!-- SCHÉMA INDÉPENDANT -->
+
+<section class="section" id="independentDiagram" hidden>
+
+ <div class="section-title">
+  <div>
+   <h2>Schéma des lignes</h2>
+   <p class="description">Choisis une ligne pour afficher son parcours et ses correspondances.</p>
+  </div>
+ </div>
+
+ <div class="line-diagram-panel">
+  <label for="diagramLine"><strong>Choisir une ligne</strong></label>
+  <select id="diagramLine" style="width:100%;max-width:380px;padding:12px;border:1px solid #cbd8e8;border-radius:12px;background:#fff;margin-top:8px"></select>
+  <div id="diagramControls" class="diagram-controls"></div>
+  <div id="diagramStops" class="diagram-stops"></div>
+ </div>
+
+</section>
+
+<!-- RECHERCHE D'ITINÉRAIRE -->
+
+<section class="section" id="moveJourney">
+ <div class="section-title"><h2>Recherche d'itinéraire</h2></div>
+ <div class="search-panel">
+  <div class="search-row">
+   <select id="moveDeparture"></select>
+   <select id="moveArrival"></select>
+   <button class="primary" id="moveSearchButton">Rechercher</button>
+  </div>
+  <div id="moveResults" class="dynamic-list" style="margin-top:15px"></div>
+ </div>
+</section>
+
+<!-- HORAIRES PAR CATÉGORIE -->
+
+<section class="section" id="moveSchedules">
+
+ <div class="section-title"><h2>Horaires par catégorie</h2></div>
+
+ <div class="search-panel">
+
+  <p class="description">Commence par choisir ton moyen de transport.</p>
+
+  <div class="category-buttons" id="categoryButtons">
+   <button class="category-button" data-category="Métro">Métro</button>
+   <button class="category-button" data-category="Tramway">Tramway</button>
+   <button class="category-button" data-category="Bus">Bus</button>
+  </div>
+
+  <div id="busSubcategories" class="subcategories" hidden>
+   <button class="subcategory-button" data-subcategory="Flex">Flex</button>
+   <button class="subcategory-button" data-subcategory="Régulier">Régulier</button>
+   <button class="subcategory-button" data-subcategory="Urbain">Urbain</button>
+  </div>
+
+  <div id="flexNotice" class="notice" hidden>
+   <strong>LEGO Ville Flexi — Service F</strong><br>
+   Le minibus compact pour les rues étroites et les secteurs moins accessibles. Ce service est prévu pour le transport à la demande.
+   <p class="description" style="margin-top:8px">Aucun parcours ni horaire n'est encore publié dans les données du réseau.</p>
+  </div>
+
+  <div id="categoryPrompt" class="empty">
+   Sélectionne Métro, Tramway ou Bus pour afficher les lignes disponibles.
+  </div>
+
+  <div id="categoryLines" class="line-picker"></div>
+
+ </div>
+
+ <div class="section" id="selectedLineArea" hidden>
+
+  <div class="section-title">
+   <h2 id="selectedLineTitle">Ligne sélectionnée</h2>
+  </div>
+
+  <div class="network-card">
+
+   <div class="sched-bar">
+    <label for="selectedCalendar">Calendrier :</label>
+    <select id="selectedCalendar">
+     <option value="weekdays">Semaine</option>
+     <option value="saturday">Samedi</option>
+     <option value="sunday-holiday">Dimanche et jours fériés</option>
+     <option value="custom">Autres jours</option>
+    </select>
+   </div>
+
+   <div id="selectedSchedule"></div>
+
+  </div>
+
+  <div class="schematic">
+   <h3>Schéma de la ligne</h3>
+   <p class="description">Clique sur un arrêt pour découvrir les correspondances disponibles.</p>
+   <div id="lineSchematic" class="schematic-stops"></div>
+   <div id="stopInterchanges" class="stop-interchanges"></div>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- PLAN GÉNÉRAL -->
+
+<section class="section" id="moveMap">
+ <div class="section-title"><h2>Plan général du réseau</h2></div>
+ <div class="network-card">
+  <div id="mapMove" class="network-map"></div>
+  <div id="legendMove" class="legend"></div>
+ </div>
+</section>
+
+<!-- INFO TRAFIC -->
+
+<section class="section" id="moveTraffic">
+ <div class="section-title"><h2>Info trafic</h2></div>
+ <div id="trafficMove" class="dynamic-list"></div>
+</section>
+
+</div>
+
+<!-- TITRES ET TARIFS -->
+
+<div class="page" id="page-tickets">
+
+<section class="section">
+
+ <div class="section-title"><h2>Titres et tarifs</h2></div>
+
+ <div class="notice">
+  Bienvenue dans l'espace titres et tarifs de LEGO Ville Mobilités.
+ </div>
+
+ <div class="service-grid" style="margin-top:18px">
+
+  <div class="service-card">
+   <h3>Titres et abonnements</h3>
+   <p>Découvrez les titres de transport et les abonnements du réseau.</p>
+   <button class="primary" data-feature="Titres et abonnements">Consulter</button>
+  </div>
+
+  <div class="service-card">
+   <h3>Acheter un titre</h3>
+   <p>Préparez votre achat de titre de transport.</p>
+   <button class="primary" data-feature="Achat de titres">Acheter</button>
+  </div>
+
+  <div class="service-card">
+   <h3>Payer mon amende</h3>
+   <p>Accédez à l'espace de règlement des amendes du réseau fictif.</p>
+   <button class="secondary" data-feature="Paiement des amendes">Accéder</button>
+  </div>
+
+ </div>
+
+ <div id="ticketFeedback" class="feedback"></div>
+
+</section>
+
+</div>
+
+<!-- SERVICES -->
+
+<div class="page" id="page-services">
+
+<section class="section">
+
+ <div class="section-title"><h2>Services</h2></div>
+
+ <div class="service-grid">
+
+  <div class="service-card">
+   <h3>Transport scolaire</h3>
+   <p>Retrouvez les informations sur les services de transport scolaire.</p>
+   <button class="primary" data-feature="Transport scolaire">Découvrir</button>
+  </div>
+
+  <div class="service-card">
+   <h3>Accessibilité</h3>
+   <p>Informations sur l'accessibilité des véhicules et des arrêts du réseau.</p>
+   <button class="primary" data-feature="Accessibilité">Découvrir</button>
+  </div>
+
+  <div class="service-card">
+   <h3>Transport à la demande</h3>
+   <p>Le service LEGO Ville Flexi est présenté dans la catégorie Bus, sous-catégorie Flex.</p>
+   <button class="secondary" data-action="open-flex">Découvrir LEGO Ville Flexi</button>
+  </div>
+
+ </div>
+
+ <div id="serviceFeedback" class="feedback"></div>
+
+</section>
+
+</div>
+
+<!-- FAVORIS -->
+
+<div class="page" id="page-favorites">
+ <section class="section">
+  <div class="section-title"><h2>Mes lignes favorites</h2></div>
+  <div id="favoritesContent" class="dynamic-list"></div>
+ </section>
+</div>
+
+<!-- NOUVEAUTÉS -->
+
+<div class="page" id="page-news">
+ <section class="section">
+  <div class="section-title"><h2>Nouveautés</h2></div>
+  <div id="newsContent" class="dynamic-list"></div>
+ </section>
+</div>
+
 </main>
 
 <footer>
-  <strong>LEGO Ville Mobilités</strong>
-  <span>Réseau fictif de transport</span>
-  <span>© <span id="year"></span></span>
+<div class="footer-inner">
+ <span>© <span id="year"></span> LEGO Ville Mobilités · Réseau fictif</span>
+ <span>Espace voyageurs</span>
+</div>
 </footer>
 
-<nav class="mobile-nav">
-  <button data-page="accueil">Accueil</button>
-  <button data-page="deplacements">Lignes</button>
-  <button data-action="map">Plan</button>
-  <button data-action="traffic">Trafic</button>
-  <button data-page="services">Services</button>
-</nav>
+<script src="app.js"></script>
 </body>
 </html>
