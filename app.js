@@ -260,7 +260,7 @@ function lineCard(l){
   el(
    "p",
    "",
-   (l.type||"Transport")+" · "+[l.start,l.end].filter(Boolean).join(" → ")
+   typeLabel(l)+" · "+[l.start,l.end].filter(Boolean).join(" → ")
   )
  );
 
@@ -290,7 +290,7 @@ function lineCard(l){
 
    d.append(
     el("strong","",routeLabel(r)),
-    el("div","",routeStops(r).map(stopName).join(" → "))
+    el("div","",displayStops(r).map(stopName).join(" → "))
    );
 
    wrap.append(d);
@@ -452,13 +452,39 @@ function renderMap(boxId,legendId){
 
  const pos={};
 
- used.forEach((id,i)=>{
+ const known=v=>v!==null&&v!==""&&Number.isFinite(+v);
+
+ used.forEach(id=>{
   const s=stops().find(x=>String(x.id)===id);
 
+  if(known(s.mapX)&&known(s.mapY)){
+   pos[id]={x:+s.mapX,y:+s.mapY,name:s.name};
+  }
+ });
+
+ /* Arrêt sans coordonnées : placé entre ses voisins sur le parcours */
+ used.forEach((id,i)=>{
+  if(pos[id])return;
+
+  const near=[];
+
+  rs.forEach(r=>{
+   const ids=routeStops(r);
+   const k=ids.indexOf(id);
+
+   if(k<0)return;
+
+   [ids[k-1],ids[k+1]].forEach(n=>{
+    if(pos[n])near.push(pos[n]);
+   });
+  });
+
+  const avg=key=>near.reduce((t,p)=>t+p[key],0)/near.length;
+
   pos[id]={
-   x:Number.isFinite(+s.mapX)?+s.mapX:130+(i%5)*230,
-   y:Number.isFinite(+s.mapY)?+s.mapY:130+Math.floor(i/5)*145,
-   name:s.name
+   x:near.length?avg("x"):130+(i%5)*230,
+   y:near.length?avg("y"):130+Math.floor(i/5)*145,
+   name:stops().find(x=>String(x.id)===id).name
   };
  });
 
@@ -473,7 +499,7 @@ function renderMap(boxId,legendId){
  let svg='<svg viewBox="0 0 1200 760" role="img" aria-label="Plan du réseau">';
 
  rs.forEach(r=>{
-  const pts=routeStops(r)
+  const pts=displayStops(r)
    .filter(id=>pos[id])
    .map(id=>pos[id]);
 
@@ -528,29 +554,79 @@ let selectedCategory=null;
 let selectedSubcategory=null;
 let selectedLine=null;
 
+/* Catégorie et sous-catégorie déduites des données de chaque ligne */
 function lineCategory(l){
- return norm(l.type);
+ const type=norm(l.type);
+ const sub=String(l.subtype||l.busType||l.category||"").trim();
+ const text=type+" "+norm(sub);
+
+ if(/navette/.test(text))return{category:"Navette",sub:""};
+
+ if(type==="metro")return{category:"Métro",sub:""};
+ if(type==="tramway"||type==="tram")return{category:"Tramway",sub:""};
+
+ if(/flex|demande/.test(text))return{category:"Bus",sub:"Flex"};
+
+ if(/bus/.test(type)){
+  if(/regulier/.test(text))return{category:"Bus",sub:"Régulier"};
+  if(/urbain/.test(text))return{category:"Bus",sub:"Urbain"};
+  return{category:"Bus",sub};
+ }
+
+ return{category:String(l.type||"").trim()||"Autres",sub:""};
 }
 
+/* Navette urbaine : type affiché et parcours en boucle */
+const isShuttle=l=>lineCategory(l).category==="Navette";
+const typeLabel=l=>isShuttle(l)?"Navette urbaine":(l.type||"Transport");
+const isLoop=r=>{
+ const l=lineOfId(r.lineId);
+ return !!l&&isShuttle(l)&&!!norm(l.start)&&norm(l.start)===norm(l.end);
+};
+
+/* Arrêts à dessiner : une boucle revient à son premier arrêt */
+function displayStops(r){
+ const ids=routeStops(r);
+
+ return isLoop(r)&&ids.length>1&&ids[0]!==ids[ids.length-1]
+  ?[...ids,ids[0]]
+  :ids;
+}
+
+const rotate=(ids,k)=>[...ids.slice(k),...ids.slice(0,k)];
+
 function linesForCategory(){
- if(!selectedCategory)return[];
+ return lines().filter(l=>{
+  const c=lineCategory(l);
 
- if(selectedCategory==="Métro"){
-  return lines().filter(l=>lineCategory(l)==="metro");
- }
+  return c.category===selectedCategory&&
+   (!selectedSubcategory||norm(c.sub)===norm(selectedSubcategory));
+ });
+}
 
- if(selectedCategory==="Tramway"){
-  return lines().filter(l=>lineCategory(l)==="tramway");
- }
+/* Ajoute les boutons manquants pour les types présents dans data.json */
+function syncCategoryButtons(){
+ const add=(boxId,cls,key,value,action)=>{
+  const box=$(boxId);
 
- if(selectedCategory==="Bus"){
-  return lines().filter(l=>
-   lineCategory(l)==="bus"&&
-   norm(l.subtype||l.busType||l.category)===norm(selectedSubcategory)
-  );
- }
+  if([...box.children].some(b=>norm(b.dataset[key])===norm(value)))return;
 
- return[];
+  const b=el("button",cls,value);
+  b.type="button";
+  b.dataset[key]=value;
+  b.addEventListener("click",()=>action(value));
+  box.append(b);
+ };
+
+ lines().forEach(l=>{
+  const c=lineCategory(l);
+
+  add("categoryButtons","category-button","category",c.category,chooseCategory);
+
+  if(c.category==="Bus"&&c.sub){
+   add("busSubcategories","subcategory-button","subcategory",c.sub,chooseSubcategory);
+  }
+ });
 }
 
 function chooseCategory(category){
@@ -574,12 +650,17 @@ function chooseCategory(category){
  $("categoryPrompt").hidden=false;
  $("categoryLines").replaceChildren();
 
- if(category==="Bus"){
-  $("categoryPrompt").textContent="Choisis une catégorie de bus.";
- }else{
-  $("categoryPrompt").textContent="";
-  renderCategoryLines();
- }
+ renderCategoryLines();
+}
+
+function updateFlexNotice(){
+ const flex=selectedSubcategory==="Flex";
+
+ $("flexNotice").hidden=!flex;
+
+ /* Le message "aucun parcours" ne vaut que sans ligne Flex */
+ $("flexNotice").querySelector(".description").hidden=
+  lines().some(l=>lineCategory(l).sub==="Flex");
 }
 
 function chooseSubcategory(sub){
@@ -590,16 +671,9 @@ function chooseSubcategory(sub){
   b.classList.toggle("active",b.dataset.subcategory===sub);
  });
 
- $("flexNotice").hidden=sub!=="Flex";
  $("selectedLineArea").hidden=true;
-
- if(sub==="Flex"){
-  $("categoryPrompt").hidden=true;
-  $("categoryLines").replaceChildren();
- }else{
-  $("categoryPrompt").textContent="";
-  renderCategoryLines();
- }
+ updateFlexNotice();
+ renderCategoryLines();
 }
 
 function renderCategoryLines(){
@@ -642,12 +716,10 @@ function renderCategoryLines(){
 function selectLine(l){
  showPage("move");
 
- selectedCategory=l.type;
- selectedSubcategory=null;
+ const found=lineCategory(l);
 
- if(norm(l.type)==="bus"){
-  selectedSubcategory=l.subtype||l.busType||l.category||"Urbain";
- }
+ selectedCategory=found.category;
+ selectedSubcategory=found.sub||null;
 
  selectedLine=l;
 
@@ -658,12 +730,10 @@ function selectLine(l){
  $("busSubcategories").hidden=selectedCategory!=="Bus";
 
  document.querySelectorAll("[data-subcategory]").forEach(b=>{
-  b.classList.toggle("active",b.dataset.subcategory===selectedSubcategory);
+  b.classList.toggle("active",norm(b.dataset.subcategory)===norm(selectedSubcategory));
  });
 
- $("flexNotice").hidden=true;
- $("categoryPrompt").hidden=true;
-
+ updateFlexNotice();
  renderCategoryLines();
 
  $("selectedLineArea").hidden=false;
@@ -748,8 +818,14 @@ function renderSelectedSchedule(){
     time.value=hm(t.start);
     timeline.replaceChildren();
 
-    routeStops(r).forEach(id=>{
-     const v=t.times[String(id)];
+    displayStops(r).forEach((id,i)=>{
+     const ids=routeStops(r);
+     let v=t.times[String(id)];
+
+     /* Retour au départ en fin de boucle */
+     if(i===ids.length){
+      v=t.config?hm(t.start+i*(+t.config.stopInterval||2)):null;
+     }
      const item=el("div","tl-item"+(v?"":" off"));
 
      item.append(
@@ -838,7 +914,7 @@ function renderSchematic(){
 
   const r=rs.find(x=>String(x.id)===routeSelect.value)||rs[0];
 
-  routeStops(r).forEach(id=>{
+  displayStops(r).forEach(id=>{
    const b=el("button","schematic-stop");
 
    b.style.setProperty("--line-color",color(selectedLine));
@@ -1019,7 +1095,7 @@ function renderDiagram() {
   displayedStops = getCommonStops(line);
  } else {
   const chosen = rs.find(r => String(r.id) === diagramRouteMode) || rs[0];
-  displayedStops = routeStops(chosen);
+  displayedStops = displayStops(chosen);
  }
 
  if (!displayedStops.length) {
@@ -1051,8 +1127,8 @@ function renderDiagram() {
 
   button.addEventListener("click", () => {
    const existing = [
-    ...container.querySelectorAll(".diagram-correspondences")
-   ].find(p => p.dataset.stopId === String(id));
+    ...item.querySelectorAll(".diagram-correspondences")
+   ].find(p => p.parentElement === item);
 
    if (existing) {
     existing.remove();
@@ -1099,7 +1175,7 @@ function initDiagram() {
   const option = el(
    "option",
    "",
-   lineNo(l) + " — " + lineName(l)
+   lineNo(l) + " — " + (isShuttle(l) ? "Navette urbaine" : lineName(l))
   );
 
   option.value = String(l.id);
@@ -1141,7 +1217,9 @@ function renderJourney(a, b, targetId) {
   return (
    lineOfId(r.lineId) &&
    ids.indexOf(String(a)) >= 0 &&
-   ids.indexOf(String(b)) > ids.indexOf(String(a))
+   (isLoop(r)
+    ? ids.indexOf(String(b)) >= 0 && String(a) !== String(b)
+    : ids.indexOf(String(b)) > ids.indexOf(String(a)))
   );
  });
 
@@ -1153,7 +1231,15 @@ function renderJourney(a, b, targetId) {
 
   const box = el("article", "entry");
 
-  const trips = tripsFor(line, r, todayCal()).filter(t =>
+  /* Boucle : une arrivée "avant" le départ a lieu au tour suivant */
+  const ids = routeStops(r);
+  const nextLap = ids.indexOf(String(b)) < ids.indexOf(String(a));
+
+  const trips = tripsFor(line, r, todayCal()).map(t => {
+   if (!nextLap || !t.config || !t.times[String(b)]) return t;
+   const lap = ids.length * (+t.config.stopInterval || 2);
+   return {...t, times: {...t.times, [String(b)]: hm(toMin(t.times[String(b)]) + lap)}};
+  }).filter(t =>
    t.times[String(a)] &&
    t.times[String(b)] &&
    toMin(t.times[String(a)]) >= nowMin()
@@ -1188,19 +1274,29 @@ function renderJourney(a, b, targetId) {
   const line1 = lineOfId(r1.lineId);
   if (!line1) return;
 
-  const ids1 = routeStops(r1);
-  const startIndex = ids1.indexOf(String(a));
+  let ids1 = routeStops(r1);
+  let startIndex = ids1.indexOf(String(a));
 
   if (startIndex < 0) return;
+
+  if (isLoop(r1)) {
+   ids1 = rotate(ids1, startIndex);
+   startIndex = 0;
+  }
 
   routes().forEach(r2 => {
    const line2 = lineOfId(r2.lineId);
    if (!line2 || r1 === r2) return;
 
-   const ids2 = routeStops(r2);
-   const arrivalIndex = ids2.indexOf(String(b));
+   let ids2 = routeStops(r2);
+   let arrivalIndex = ids2.indexOf(String(b));
 
    if (arrivalIndex < 0) return;
+
+   if (isLoop(r2)) {
+    ids2 = rotate(ids2, arrivalIndex + 1);
+    arrivalIndex = ids2.length - 1;
+   }
 
    ids1.forEach((stopId, index) => {
     const transferIndex = ids2.indexOf(stopId);
@@ -1451,6 +1547,7 @@ $("moveSearchButton").addEventListener("click", () => {
 
 /* RENDU INITIAL */
 function render() {
+ syncCategoryButtons();
  renderLines();
  renderFav();
 
@@ -1469,7 +1566,7 @@ function render() {
 setMode("route");
 
 /* CHARGEMENT DES DONNÉES */
-fetch("data.json")
+fetch("data.json",{cache:"no-cache"})
  .then(res=>{
   if(!res.ok)throw new Error("HTTP "+res.status);
   return res.json();
