@@ -43,6 +43,8 @@ let selectedLine = null;
 let diagramRouteMode = "common";
 let journeyMode = "route";
 
+let applicationInitialized = false;
+
 
 /* =========================================================
    2. OUTILS GÉNÉRAUX
@@ -133,7 +135,7 @@ function notify(message, type = "info") {
 
   area.appendChild(item);
 
-  setTimeout(() => {
+  window.setTimeout(() => {
     item.remove();
   }, 4500);
 }
@@ -158,6 +160,12 @@ function isValidArray(value) {
   return Array.isArray(value);
 }
 
+function safeText(value, fallback = "") {
+  return value === null || value === undefined
+    ? fallback
+    : String(value);
+}
+
 
 /* =========================================================
    3. CHARGEMENT DE DATA.JSON
@@ -175,9 +183,7 @@ async function loadNetworkData() {
     });
 
     if (!response.ok) {
-      throw new Error(
-        `Erreur HTTP ${response.status}`
-      );
+      throw new Error(`Erreur HTTP ${response.status}`);
     }
 
     const json = await response.json();
@@ -221,7 +227,7 @@ async function loadNetworkData() {
 
     setFeedback(
       "feedback",
-      "Impossible de charger data.json. Vérifie que le fichier est présent dans le dépôt et que son contenu est un JSON valide.",
+      "Impossible de charger data.json. Vérifie que le fichier existe et que son contenu est un JSON valide.",
       "error"
     );
 
@@ -274,6 +280,21 @@ function validateNetwork() {
     console.warn(
       "Des identifiants d'arrêts sont en double.",
       duplicateStopIds
+    );
+  }
+
+  const invalidSchedules = schedules().filter(schedule =>
+    !lineIds.has(schedule.lineId) ||
+    !routes().some(route =>
+      route.id === schedule.routeId &&
+      route.lineId === schedule.lineId
+    )
+  );
+
+  if (invalidSchedules.length) {
+    console.warn(
+      "Certains horaires font référence à une ligne ou un itinéraire inconnu.",
+      invalidSchedules
     );
   }
 }
@@ -342,7 +363,9 @@ function loadFavorites() {
       localStorage.getItem(FAV_KEY) || "[]"
     );
 
-    return Array.isArray(saved) ? saved : [];
+    return Array.isArray(saved)
+      ? saved.filter(id => typeof id === "string")
+      : [];
 
   } catch (error) {
     console.warn(
@@ -374,15 +397,19 @@ function saveFavorites() {
   }
 }
 
+function cleanFavorites() {
+  favorites = unique(
+    favorites.filter(id => Boolean(lineOfId(id)))
+  );
+}
+
 function toggleFavorite(id) {
   if (!lineOfId(id)) return;
 
   if (favorites.includes(id)) {
     favorites = favorites.filter(item => item !== id);
 
-    notify(
-      "Ligne retirée des favoris."
-    );
+    notify("Ligne retirée des favoris.");
 
   } else {
     favorites.push(id);
@@ -581,7 +608,11 @@ function toMin(time) {
 
   if (
     !Number.isFinite(hours) ||
-    !Number.isFinite(minutes)
+    !Number.isFinite(minutes) ||
+    hours < 0 ||
+    hours > 47 ||
+    minutes < 0 ||
+    minutes > 59
   ) {
     return 0;
   }
@@ -630,6 +661,10 @@ function generatedTrips(config, route) {
     Number(config.stopInterval) || 0
   );
 
+  if (end < start) {
+    return [];
+  }
+
   const result = [];
 
   for (
@@ -676,7 +711,9 @@ function tripsFor(
       generatedTrips(config, route)
     );
 
-  return [...manual, ...generated].sort((a, b) =>
+  const combined = [...manual, ...generated];
+
+  return combined.sort((a, b) =>
     toMin(a.time) - toMin(b.time)
   );
 }
@@ -844,6 +881,8 @@ function chooseCategory(category) {
   }
 
   renderCategoryLines();
+  renderDiagramControls();
+  renderDiagram();
 }
 
 function chooseSubcategory(subcategory) {
@@ -895,7 +934,9 @@ function renderCategoryLines() {
   area.innerHTML = available.map(line => `
     <button
       type="button"
-      class="category-line"
+      class="category-line ${
+        selectedLine?.id === line.id ? "active" : ""
+      }"
       data-select-line="${esc(line.id)}"
       style="--line-color:${esc(color(line))}"
     >
@@ -971,6 +1012,7 @@ function selectLine(line) {
   renderInterchanges();
   renderDiagramControls();
   renderDiagram();
+  renderCategoryLines();
 }
 
 
@@ -1129,7 +1171,12 @@ function initializeDiagramLineSelect() {
   select.addEventListener("change", () => {
     const line = lineOfId(select.value);
 
-    if (!line) return;
+    if (!line) {
+      selectedLine = null;
+      renderDiagramControls();
+      renderDiagram();
+      return;
+    }
 
     selectLine(line);
   });
@@ -1285,6 +1332,7 @@ function directJourneys(departureId, arrivalId) {
 
 function transferJourneys(departureId, arrivalId) {
   const results = [];
+  const seen = new Set();
 
   const departureRoutes = routes().filter(route =>
     routeContains(route, departureId)
@@ -1339,6 +1387,16 @@ function transferJourneys(departureId, arrivalId) {
 
           const firstEndIndex =
             firstIds.indexOf(transferId);
+
+          const key = [
+            firstRoute.id,
+            secondRoute.id,
+            transferId
+          ].join("|");
+
+          if (seen.has(key)) return;
+
+          seen.add(key);
 
           results.push({
             type: "transfer",
@@ -1522,7 +1580,10 @@ function searchLines(query) {
     norm(lineNo(line)).includes(value) ||
     norm(lineName(line)).includes(value) ||
     norm(line.type).includes(value) ||
-    norm(line.subcategory).includes(value)
+    norm(line.subcategory).includes(value) ||
+    norm(line.serviceType).includes(value) ||
+    norm(line.start).includes(value) ||
+    norm(line.end).includes(value)
   );
 }
 
@@ -1755,19 +1816,16 @@ function renderMap(boxId, legendId) {
 
 function showJourney() {
   showPage("home");
-
   scrollToElement("journeyForm");
 }
 
 function showMap() {
   showPage("move");
-
   scrollToElement("moveMap");
 }
 
 function showTraffic() {
   showPage("move");
-
   scrollToElement("moveTraffic");
 }
 
@@ -2021,6 +2079,15 @@ function initializeYear() {
    ========================================================= */
 
 function initializeApplication() {
+  if (applicationInitialized) {
+    console.warn(
+      "L'application est déjà initialisée."
+    );
+    return;
+  }
+
+  applicationInitialized = true;
+
   initializeYear();
 
   initializeNavigation();
@@ -2029,6 +2096,9 @@ function initializeApplication() {
   initializeCategories();
 
   fillStops();
+
+  cleanFavorites();
+  saveFavorites();
 
   renderLines();
   renderFavorites();
@@ -2042,6 +2112,8 @@ function initializeApplication() {
   renderMap("mapMove", "legendMove");
 
   initDiagram();
+
+  renderCategoryLines();
 
   const prompt = $("categoryPrompt");
 
@@ -2103,5 +2175,6 @@ function initializeApplication() {
 
 document.addEventListener(
   "DOMContentLoaded",
-  loadNetworkData
+  loadNetworkData,
+  { once: true }
 );
