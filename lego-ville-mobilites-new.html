@@ -911,12 +911,203 @@ $("moveSearchButton").addEventListener("click",()=>{
  else renderJourney(a,b,"moveResults");
 });
 
+ /* SCHÉMA INTERACTIF DES LIGNES */
+
+let diagramRouteMode="common";
+
+function getCommonStops(line){
+  const rs=lineRoutes(line);
+
+  // Évite de compter deux fois un même parcours enregistré
+  // dans les deux sens.
+  const unique=[];
+  const signatures=new Set();
+
+  rs.forEach(r=>{
+    const ids=routeStops(r);
+    const signature=[...ids].sort().join("|");
+
+    if(!signatures.has(signature)){
+      signatures.add(signature);
+      unique.push(r);
+    }
+  });
+
+  if(unique.length<2)return [];
+
+  const commonIds=routeStops(unique[0]).filter(id=>
+    unique.every(r=>routeStops(r).includes(id))
+  );
+
+  return commonIds;
+}
+
+function renderDiagram(){
+  const select=$("diagramLine");
+  const controls=$("diagramControls");
+  const container=$("diagramStops");
+
+  if(!select||!controls||!container)return;
+
+  const line=lines().find(l=>String(l.id)===select.value);
+
+  controls.replaceChildren();
+  container.replaceChildren();
+
+  if(!line){
+    container.append(el("div","empty","Choisis une ligne pour afficher son schéma."));
+    return;
+  }
+
+  const rs=lineRoutes(line);
+
+  if(!rs.length){
+    container.append(el("div","empty","Aucun parcours enregistré pour cette ligne."));
+    return;
+  }
+
+  const isT3=lineNo(line).toUpperCase()==="T3";
+
+  function addControl(label,mode){
+    const button=el("button",
+      diagramRouteMode===mode?"active":"",
+      label
+    );
+
+    button.type="button";
+    button.addEventListener("click",()=>{
+      diagramRouteMode=mode;
+      renderDiagram();
+    });
+
+    controls.append(button);
+  }
+
+  if(isT3){
+    addControl("Tronc commun","common");
+  }
+
+  rs.forEach((r,i)=>{
+    addControl(
+      r.direction||r.name||"Parcours "+(i+1),
+      String(r.id)
+    );
+  });
+
+  let displayedStops=[];
+
+  if(isT3&&diagramRouteMode==="common"){
+    displayedStops=getCommonStops(line);
+  }else{
+    const selected=rs.find(r=>String(r.id)===diagramRouteMode)||rs[0];
+    displayedStops=routeStops(selected);
+  }
+
+  if(!displayedStops.length){
+    container.append(el("div","empty","Aucun arrêt commun trouvé."));
+    return;
+  }
+
+  container.style.setProperty("--lc",color(line));
+
+  displayedStops.forEach(id=>{
+    const stop=stops().find(s=>String(s.id)===String(id));
+    if(!stop)return;
+
+    const item=el("div","diagram-stop");
+    const button=el("button","",stop.name);
+    const detail=el("small","","Voir les correspondances");
+
+    button.addEventListener("click",()=>{
+      const serving=lines().filter(other=>
+        lineRoutes(other).some(r=>routeStops(r).includes(String(id)))
+      );
+
+      const old=container.querySelector(
+        '[data-correspondence="'+CSS.escape(String(id))+'"]'
+      );
+
+      if(old){
+        old.remove();
+        return;
+      }
+
+      const panel=el("div","diagram-correspondences");
+      panel.dataset.correspondence=String(id);
+
+      panel.append(el("strong","","Lignes desservant cet arrêt"));
+
+      const badges=el("div","tl-badges");
+
+      serving.forEach(other=>{
+        const badge=el("span","line-badge",lineNo(other));
+        badge.style.background=color(other);
+        badges.append(badge);
+      });
+
+      if(!serving.length){
+        panel.append(el("p","description","Aucune correspondance enregistrée."));
+      }else{
+        panel.append(badges);
+      }
+
+      item.after(panel);
+    });
+
+    item.append(button,detail);
+    container.append(item);
+  });
+
+  if(isT3&&diagramRouteMode==="common"){
+    container.prepend(
+      el("p","description",
+        "Tronc commun : arrêts présents sur les différentes branches de la T3."
+      )
+    );
+  }
+}
+
+function initDiagram(){
+  const select=$("diagramLine");
+  if(!select)return;
+
+  select.replaceChildren();
+
+  lines().forEach(l=>{
+    const option=el("option","",lineNo(l)+" — "+lineName(l));
+    option.value=String(l.id);
+    select.append(option);
+  });
+
+  const t3=lines().find(l=>lineNo(l).toUpperCase()==="T3");
+  if(t3)select.value=String(t3.id);
+
+  select.addEventListener("change",()=>{
+    diagramRouteMode="common";
+    renderDiagram();
+  });
+
+  renderDiagram();
+}
+
 /* RENDU INITIAL */
 function render(){
  renderLines();renderFav();renderTraffic("trafficHome");renderTraffic("trafficMove");renderNews();
  renderMap("mapHome","legendHome");renderMap("mapMove","legendMove");fillStops();
 }
 render();setMode("route");
+ function render(){
+  renderLines();
+  renderFav();
+  renderTraffic("trafficHome");
+  renderTraffic("trafficMove");
+  renderNews();
+  renderMap("mapHome","legendHome");
+  renderMap("mapMove","legendMove");
+  renderSchedules();
+  fillStops();
+  initDiagram();
+}
 </script>
 </body>
 </html>
