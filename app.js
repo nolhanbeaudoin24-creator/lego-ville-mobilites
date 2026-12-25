@@ -276,10 +276,6 @@ function lineCard(l){
  });
 
  top.append(b,h,f);
-
- if(l.status&&l.status!=="Normal"){
-  h.append(el("span","tag red",l.status));
- }
  c.append(top);
 
  const rs=lineRoutes(l);
@@ -617,14 +613,10 @@ function syncCategoryButtons(){
 
   const b=el("button",cls,value);
   b.type="button";
-  b.dataset.auto="1";
   b.dataset[key]=value;
   b.addEventListener("click",()=>action(value));
   box.append(b);
  };
-
- /* Retire les boutons devenus inutiles avant de les recréer */
- document.querySelectorAll("[data-auto]").forEach(b=>b.remove());
 
  lines().forEach(l=>{
   const c=lineCategory(l);
@@ -1177,9 +1169,6 @@ function initDiagram() {
  const select = $("diagramLine");
  if (!select) return;
 
- const previous = select.value;
- const previousMode = diagramRouteMode;
-
  select.replaceChildren();
 
  lines().forEach(l => {
@@ -1202,13 +1191,7 @@ function initDiagram() {
   diagramRouteMode = String(select.options[0].value);
  }
 
- /* Après une synchronisation, garde la ligne consultée */
- if (lines().some(l => String(l.id) === previous)) {
-  select.value = previous;
-  diagramRouteMode = previousMode;
- }
-
- select.onchange = () => {
+ select.addEventListener("change", () => {
   const line = lines().find(l => String(l.id) === select.value);
 
   if (line && lineNo(line).toUpperCase() === "T3") {
@@ -1218,7 +1201,7 @@ function initDiagram() {
   }
 
   renderDiagram();
- };
+ });
 
  renderDiagram();
 }
@@ -1582,47 +1565,20 @@ function render() {
 
 setMode("route");
 
-/* CHARGEMENT ET SYNCHRONISATION DES DONNÉES */
-function applyData(json){
- data=json;
- render();
-
- /* Actualise la ligne ouverte dans les horaires */
- if(selectedLine){
-  selectedLine=lineOfId(selectedLine.id)||null;
-  $("selectedLineArea").hidden=!selectedLine;
-
-  if(selectedLine){
-   $("selectedLineTitle").textContent="Ligne "+lineNo(selectedLine)+" — "+lineName(selectedLine);
-   renderSelectedSchedule();
-   renderSchematic();
-  }
- }
-
- if(selectedCategory){
-  document.querySelectorAll("[data-category]").forEach(b=>{
-   b.classList.toggle("active",b.dataset.category===selectedCategory);
-  });
-  renderCategoryLines();
- }
-
- /* Les anciens résultats d'itinéraire ne sont plus à jour */
- $("searchResults").replaceChildren();
- $("moveResults").replaceChildren();
-}
-
-/* Sans serveur : lecture seule de data.json */
-Sync.start(applyData)
- .catch(()=>fetch("data.json",{cache:"no-cache"})
-  .then(res=>{
-   if(!res.ok)throw new Error("HTTP "+res.status);
-   return res.json();
-  })
-  .then(applyData))
+/* CHARGEMENT DES DONNÉES */
+fetch("data.json",{cache:"no-cache"})
+ .then(res=>{
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  return res.json();
+ })
+ .then(json=>{
+  data=json;
+  render();
+ })
  .catch(err=>{
   console.error("Chargement de data.json impossible :",err);
   document.querySelector("main").prepend(
-   el("div","notice","Impossible de charger les données. Lance « node server.js ».")
+   el("div","notice","Impossible de charger data.json. Ouvre le site avec un serveur local ou un hébergement web.")
   );
  });
 
