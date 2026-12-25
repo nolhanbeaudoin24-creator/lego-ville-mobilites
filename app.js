@@ -935,105 +935,6 @@ $("selectedCalendar").addEventListener(
 );
 
 /* FIN DE LA PARTIE 1 — LA PARTIE 2 COMMENCE ICI */
-/* ADAPTATION AUTOMATIQUE DES SCHEMAS */
-function installResponsiveDiagram() {
- if (document.getElementById("responsiveDiagramStyle")) return;
-
- const style = document.createElement("style");
- style.id = "responsiveDiagramStyle";
-
- style.textContent = `
-  #diagramStops,
-  #schematicStops,
-  #lineSchematic,
-  [id*="schematicStops"] {
-   width: 100%;
-   max-width: 100%;
-   box-sizing: border-box;
-  }
-
-  #diagramStops {
-   display: grid !important;
-   grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, 150px), 1fr)
-   );
-   gap: 18px 12px;
-  }
-
-  #diagramStops .diagram-stop {
-   min-width: 0;
-   max-width: 100%;
-   box-sizing: border-box;
-   overflow-wrap: anywhere;
-  }
-
-  #diagramStops .diagram-stop button {
-   max-width: 100%;
-   white-space: normal;
-   overflow-wrap: anywhere;
-   box-sizing: border-box;
-  }
-
-  #diagramStops .diagram-correspondences {
-   min-width: 0;
-   max-width: 100%;
-   box-sizing: border-box;
-   overflow-wrap: anywhere;
-  }
-
-  #diagramStops .diagram-correspondences > div {
-   display: flex;
-   flex-wrap: wrap;
-   gap: 6px;
-  }
-
-  .schematic-row,
-  .schematic-stops,
-  .line-schematic,
-  .route-schematic {
-   display: flex;
-   flex-wrap: wrap;
-   width: 100%;
-   max-width: 100%;
-   box-sizing: border-box;
-   gap: 12px;
-  }
-
-  .schematic-stop,
-  .schematic-item {
-   min-width: 0;
-   max-width: 100%;
-   overflow-wrap: anywhere;
-   box-sizing: border-box;
-  }
-
-  @media(max-width: 480px) {
-   #diagramStops {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 8px;
-   }
-
-   .schematic-row,
-   .schematic-stops,
-   .line-schematic,
-   .route-schematic {
-    gap: 10px 6px;
-   }
-
-   .schematic-stop,
-   .schematic-item {
-    overflow-wrap: anywhere;
-    white-space: normal;
-   }
-  }
- `;
-
- document.head.append(style);
-}
-
-installResponsiveDiagram();
-
 /* SCHÉMA INDÉPENDANT DES LIGNES */
 let diagramRouteMode = "common";
 
@@ -1180,7 +1081,7 @@ function renderDiagram() {
     panel.append(badges);
    }
 
-   item.after(panel);
+   item.append(panel);
   });
 
   item.append(button, detail);
@@ -1550,8 +1451,6 @@ $("moveSearchButton").addEventListener("click", () => {
 
 /* RENDU INITIAL */
 function render() {
- installResponsiveDiagram();
-
  renderLines();
  renderFav();
 
@@ -1585,3 +1484,56 @@ fetch("data.json")
    el("div","notice","Impossible de charger data.json. Ouvre le site avec un serveur local ou un hébergement web.")
   );
  });
+
+/* SCHÉMAS RELIÉS EN SERPENTIN, SELON LA LARGEUR DE L'ÉCRAN */
+function relierSchema(id,selector){
+ const box=$(id);
+ const NS="http://www.w3.org/2000/svg";
+ const svg=document.createElementNS(NS,"svg");
+ const path=document.createElementNS(NS,"path");
+ svg.setAttribute("class","schema-trace");
+ svg.setAttribute("aria-hidden","true");
+ svg.append(path);
+
+ function draw(){
+  if(!box.clientWidth)return;
+  const items=[...box.querySelectorAll(selector)];
+  if(!items.length){svg.remove();return;}
+  if(!svg.isConnected)box.prepend(svg);
+
+  const cols=Math.max(2,Math.floor((box.clientWidth-32)/130));
+  box.style.gridTemplateColumns="repeat("+cols+",minmax(0,1fr))";
+
+  /* Les titres et menus occupent les premières rangées */
+  const others=[...box.children].filter(n=>n!==svg&&!items.includes(n));
+  others.forEach((n,i)=>{n.style.gridColumn="1 / -1";n.style.gridRow=i+1;});
+
+  items.forEach((n,i)=>{
+   const row=Math.floor(i/cols);
+   const pos=i%cols;
+   n.style.gridColumn=(row%2?cols-pos:pos+1);
+   n.style.gridRow=others.length+row+1;
+  });
+
+  let d="";
+  items.forEach((n,i)=>{
+   const x=n.offsetLeft+n.offsetWidth/2;
+   const y=n.offsetTop+11;
+   if(!i){d="M"+x+" "+y;return;}
+   if(i%cols){d+=" H"+x;return;}
+   /* Changement de rangée : le trait contourne par le côté */
+   const right=Math.floor(i/cols)%2===1;
+   const edge=right?x+n.offsetWidth/2+8:x-n.offsetWidth/2-8;
+   d+=" H"+edge+" V"+y+" H"+x;
+  });
+  path.setAttribute("d",d);
+  const s=getComputedStyle(items[0]);
+  path.style.stroke=s.getPropertyValue("--line-color")||s.getPropertyValue("--lc")||"#174b91";
+ }
+
+ new ResizeObserver(draw).observe(box);
+ new MutationObserver(draw).observe(box,{childList:true});
+}
+
+relierSchema("diagramStops",".diagram-stop");
+relierSchema("lineSchematic",".schematic-stop");
