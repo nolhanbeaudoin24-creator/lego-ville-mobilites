@@ -58,15 +58,31 @@ main{max-width:1400px;margin:auto;padding:25px 28px 65px}.page{display:none}.pag
 <section class="section"><div class="section-title"><h2>Les lignes du réseau</h2><button class="secondary" data-action="go-move">Voir les horaires</button></div><div id="linesHome" class="dynamic-list"></div></section>
 <section class="section"><div class="section-title"><h2>Plan du réseau</h2></div><div class="network-card"><div id="mapHome" class="network-map"></div><div id="legendHome" class="legend"></div></div></section>
 </div>
+
 <div class="page" id="page-move">
-<section class="section"><div class="section-title"><h2>Se déplacer</h2></div><div class="service-grid">
+<section class="section"><div class="section-title"><h2>Se déplacer</h2></div></section>
+
+<!-- SCHÉMA DES LIGNES : PLACÉ EN PREMIER -->
+<section class="section" id="independentDiagram">
+<div class="section-title"><div><h2>Schéma des lignes</h2><p class="description">Choisis une ligne pour afficher son parcours et ses correspondances.</p></div></div>
+<div class="line-diagram-panel">
+<label for="diagramLine"><strong>Choisir une ligne</strong></label>
+<select id="diagramLine" style="width:100%;max-width:380px;padding:12px;border:1px solid #cbd8e8;border-radius:12px;background:#fff;margin-top:8px"></select>
+<div id="diagramControls" class="diagram-controls"></div>
+<div id="diagramStops" class="diagram-stops"></div>
+</div>
+</section>
+
+<section class="section"><div class="section-title"><h2>Les services de déplacement</h2></div><div class="service-grid">
 <div class="service-card"><svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration itinéraire"><circle cx="23" cy="67" r="10" fill="#16865b"/><circle cx="96" cy="20" r="10" fill="#c74343"/><path d="M31 62 Q55 8 87 24" fill="none" stroke="#2868b5" stroke-width="6" stroke-dasharray="7 6"/><path d="M78 14 L91 23 L77 31" fill="none" stroke="#2868b5" stroke-width="5"/></svg><h3>Itinéraire</h3><p>Choisissez un arrêt de départ et un arrêt d'arrivée pour rechercher un trajet.</p><button class="primary" data-action="journey">Calculer un itinéraire</button></div>
 <div class="service-card"><svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration horaires"><rect x="22" y="12" width="76" height="66" rx="10" fill="#eaf2ff" stroke="#174b91" stroke-width="4"/><path d="M22 31h76M42 6v14M78 6v14" stroke="#174b91" stroke-width="4" stroke-linecap="round"/><path d="M60 40v15l12 7" fill="none" stroke="#2868b5" stroke-width="5" stroke-linecap="round"/></svg><h3>Horaires</h3><p>Choisissez une catégorie de transport, puis une ligne pour consulter ses horaires.</p><button class="primary" data-action="open-schedules">Consulter les horaires</button></div>
 <div class="service-card"><svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration plan"><path d="M12 20 42 10 77 22 108 12v60L77 83 42 70 12 80z" fill="#eaf2ff" stroke="#174b91" stroke-width="3"/><path d="M42 10v60M77 22v61" stroke="#174b91" stroke-width="2"/><path d="M20 60 39 48 59 55 81 37 101 45" fill="none" stroke="#c74343" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="60" r="5" fill="#16865b"/><circle cx="101" cy="45" r="5" fill="#16865b"/></svg><h3>Plan du réseau</h3><p>Visualisez les lignes du réseau et leurs arrêts.</p><button class="secondary" data-action="map">Afficher le plan</button></div>
 <div class="service-card"><svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration ligne scolaire"><rect x="12" y="24" width="96" height="48" rx="10" fill="#ffd84d" stroke="#174b91" stroke-width="4"/><rect x="23" y="32" width="24" height="18" rx="3" fill="#eaf2ff"/><rect x="52" y="32" width="24" height="18" rx="3" fill="#eaf2ff"/><path d="M83 33h14v18H83z" fill="#eaf2ff"/><circle cx="34" cy="73" r="8" fill="#17365f"/><circle cx="88" cy="73" r="8" fill="#17365f"/><path d="M18 18h84" stroke="#174b91" stroke-width="4" stroke-linecap="round"/></svg><h3>Lignes scolaires</h3><p>Retrouvez les informations sur les services de transport scolaire.</p><button class="secondary" data-feature="Lignes scolaires">Consulter</button></div>
 <div class="service-card"><svg class="icon-illustration" viewBox="0 0 120 90" aria-label="Illustration alerte trafic"><path d="M60 8 111 78H9z" fill="#fff1d2" stroke="#c74343" stroke-width="5" stroke-linejoin="round"/><path d="M60 31v23" stroke="#c74343" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="65" r="4" fill="#c74343"/></svg><h3>Infos trafic</h3><p>Retrouvez les perturbations et les informations du réseau.</p><button class="secondary" data-action="traffic">Consulter le trafic</button></div>
 </div></section>
+
 <section class="section" id="moveJourney"><div class="section-title"><h2>Recherche d'itinéraire</h2></div><div class="search-panel"><div class="search-row"><select id="moveDeparture"></select><select id="moveArrival"></select><button class="primary" id="moveSearchButton">Rechercher</button></div><div id="moveResults" class="dynamic-list" style="margin-top:15px"></div></div></section>
+
 <section class="section" id="moveSchedules"><div class="section-title"><h2>Horaires par catégorie</h2></div><div class="search-panel">
 <p class="description">Commence par choisir ton moyen de transport.</p>
 <div class="category-buttons" id="categoryButtons"><button class="category-button" data-category="Métro">Métro</button><button class="category-button" data-category="Tramway">Tramway</button><button class="category-button" data-category="Bus">Bus</button></div>
@@ -78,20 +94,10 @@ main{max-width:1400px;margin:auto;padding:25px 28px 65px}.page{display:none}.pag
 <div class="schematic"><h3>Schéma de la ligne</h3><p class="description">Clique sur un arrêt pour découvrir les correspondances disponibles.</p><div id="lineSchematic" class="schematic-stops"></div><div id="stopInterchanges" class="stop-interchanges"></div></div></div>
 </section>
 
-<!-- SCHÉMA INDÉPENDANT DES LIGNES -->
-<section class="section" id="independentDiagram">
-<div class="section-title"><div><h2>Schéma des lignes</h2><p class="description">Choisis une ligne pour afficher son parcours et ses correspondances.</p></div></div>
-<div class="line-diagram-panel">
-<label for="diagramLine"><strong>Choisir une ligne</strong></label>
-<select id="diagramLine" style="width:100%;max-width:380px;padding:12px;border:1px solid #cbd8e8;border-radius:12px;background:#fff;margin-top:8px"></select>
-<div id="diagramControls" class="diagram-controls"></div>
-<div id="diagramStops" class="diagram-stops"></div>
-</div>
-</section>
-
 <section class="section" id="moveMap"><div class="section-title"><h2>Plan général du réseau</h2></div><div class="network-card"><div id="mapMove" class="network-map"></div><div id="legendMove" class="legend"></div></div></section>
 <section class="section" id="moveTraffic"><div class="section-title"><h2>Info trafic</h2></div><div id="trafficMove" class="dynamic-list"></div></section>
 </div>
+
 <div class="page" id="page-tickets"><section class="section"><div class="section-title"><h2>Titres et tarifs</h2></div><div class="notice">Bienvenue dans l'espace titres et tarifs de LEGO Ville Mobilités.</div><div class="service-grid" style="margin-top:18px"><div class="service-card"><h3>Titres et abonnements</h3><p>Découvrez les titres de transport et les abonnements du réseau.</p><button class="primary" data-feature="Titres et abonnements">Consulter</button></div><div class="service-card"><h3>Acheter un titre</h3><p>Préparez votre achat de titre de transport.</p><button class="primary" data-feature="Achat de titres">Acheter</button></div><div class="service-card"><h3>Payer mon amende</h3><p>Accédez à l'espace de règlement des amendes du réseau fictif.</p><button class="secondary" data-feature="Paiement des amendes">Accéder</button></div></div><div id="ticketFeedback" class="feedback"></div></section></div>
 <div class="page" id="page-services"><section class="section"><div class="section-title"><h2>Services</h2></div><div class="service-grid"><div class="service-card"><h3>Transport scolaire</h3><p>Retrouvez les informations sur les services de transport scolaire.</p><button class="primary" data-feature="Transport scolaire">Découvrir</button></div><div class="service-card"><h3>Accessibilité</h3><p>Informations sur l'accessibilité des véhicules et des arrêts du réseau.</p><button class="primary" data-feature="Accessibilité">Découvrir</button></div><div class="service-card"><h3>Transport à la demande</h3><p>Le service LEGO Ville Flexi est présenté dans la catégorie Bus, sous-catégorie Flex.</p><button class="secondary" data-action="open-flex">Découvrir LEGO Ville Flexi</button></div></div><div id="serviceFeedback" class="feedback"></div></section></div>
 <div class="page" id="page-favorites"><section class="section"><div class="section-title"><h2>Mes lignes favorites</h2></div><div id="favoritesContent" class="dynamic-list"></div></section></div>
@@ -251,7 +257,7 @@ function chooseCategory(category){
  document.querySelectorAll("[data-category]").forEach(b=>b.classList.toggle("active",b.dataset.category===category));
  $("busSubcategories").hidden=category!=="Bus";document.querySelectorAll("[data-subcategory]").forEach(b=>b.classList.remove("active"));
  $("flexNotice").hidden=true;$("selectedLineArea").hidden=true;$("categoryPrompt").hidden=false;$("categoryLines").replaceChildren();
- if(category==="Bus")$("categoryPrompt").textContent="Choisis une catégorie de bus.";else{ $("categoryPrompt").textContent="";renderCategoryLines()}
+ if(category==="Bus")$("categoryPrompt").textContent="Choisis une catégorie de bus.";else{$("categoryPrompt").textContent="";renderCategoryLines()}
 }
 function chooseSubcategory(sub){
  selectedSubcategory=sub;selectedLine=null;document.querySelectorAll("[data-subcategory]").forEach(b=>b.classList.toggle("active",b.dataset.subcategory===sub));
@@ -270,7 +276,9 @@ function selectLine(l){
  $("busSubcategories").hidden=selectedCategory!=="Bus";document.querySelectorAll("[data-subcategory]").forEach(b=>b.classList.toggle("active",b.dataset.subcategory===selectedSubcategory));
  $("flexNotice").hidden=true;$("categoryPrompt").hidden=true;renderCategoryLines();$("selectedLineArea").hidden=false;
  $("selectedLineTitle").textContent="Ligne "+lineNo(l)+" — "+lineName(l);$("selectedCalendar").value=todayCal();
- renderSelectedSchedule();renderSchematic();$("moveSchedules").scrollIntoView({behavior:"smooth"});
+ renderSelectedSchedule();renderSchematic();
+ $("diagramLine").value=String(l.id);diagramRouteMode=lineNo(l).toUpperCase()==="T3"?"common":(lineRoutes(l)[0]?.id||"common");renderDiagram();
+ $("moveSchedules").scrollIntoView({behavior:"smooth"});
 }
 function renderSelectedSchedule(){
  const c=$("selectedSchedule");c.replaceChildren();if(!selectedLine)return;const rs=lineRoutes(selectedLine);
@@ -281,8 +289,8 @@ function renderSelectedSchedule(){
   if(!trips.length)box.append(el("p","","Aucun horaire configuré pour ce parcours et ce calendrier."));
   else{
    box.append(el("p","",trips.length+" départs générés · Premier départ "+hm(trips[0].start)+" · Dernier départ "+hm(trips[trips.length-1].start)));
-   const nav=el("div","timenav"),first=el("button","","|◀"),prev=el("button","","◀"),next=el("button","","▶"),last=el("button","","▶|"),time=el("input","");time.type="time";
-   let idx=0;const timeline=el("div","tl");timeline.style.setProperty("--lc",color(selectedLine));
+   const nav=el("div","timenav"),first=el("button","","|◀"),prev=el("button","","◀"),next=el("button","","▶"),last=el("button","","▶|"),time=el("input","");
+   time.type="time";let idx=0;const timeline=el("div","tl");timeline.style.setProperty("--lc",color(selectedLine));
    function draw(){const t=trips[idx];time.value=hm(t.start);timeline.replaceChildren();r.stopIds.forEach(id=>{const v=t.times[String(id)],item=el("div","tl-item"+(v?"":" off"));item.append(el("strong","",stopName(id)),el("div","tl-time",v||"—"));timeline.append(item)});first.disabled=prev.disabled=idx===0;next.disabled=last.disabled=idx===trips.length-1}
    first.onclick=()=>{idx=0;draw()};prev.onclick=()=>{idx=Math.max(0,idx-1);draw()};next.onclick=()=>{idx=Math.min(trips.length-1,idx+1);draw()};last.onclick=()=>{idx=trips.length-1;draw()};
    time.onchange=()=>{const m=toMin(time.value),i=trips.findIndex(t=>t.start>=m);idx=i<0?trips.length-1:i;draw()};
@@ -353,7 +361,8 @@ function initDiagram(){
  const select=$("diagramLine");if(!select)return;select.replaceChildren();
  lines().forEach(l=>{const o=el("option","",lineNo(l)+" — "+lineName(l));o.value=String(l.id);select.append(o)});
  const t3=lines().find(l=>lineNo(l).toUpperCase()==="T3");if(t3)select.value=String(t3.id);
- select.addEventListener("change",()=>{diagramRouteMode="common";renderDiagram()});renderDiagram();
+ select.addEventListener("change",()=>{const l=lines().find(x=>String(x.id)===select.value);diagramRouteMode=l&&lineNo(l).toUpperCase()==="T3"?"common":(lineRoutes(l||{})[0]?.id||"common");renderDiagram()});
+ renderDiagram();
 }
 
 /* RECHERCHE D'ITINÉRAIRE */
@@ -390,7 +399,7 @@ $("journeyForm").addEventListener("submit",e=>{
 });
 $("moveSearchButton").addEventListener("click",()=>{const a=$("moveDeparture").value,b=$("moveArrival").value,c=$("moveResults");c.replaceChildren();if(!a||!b)c.append(el("div","empty","Choisis un départ et une arrivée."));else if(a===b)c.append(el("div","empty","Choisis deux arrêts différents."));else renderJourney(a,b,"moveResults")});
 
-/* RENDU INITIAL — une seule fonction render() */
+/* RENDU INITIAL */
 function render(){
  renderLines();renderFav();renderTraffic("trafficHome");renderTraffic("trafficMove");renderNews();
  renderMap("mapHome","legendHome");renderMap("mapMove","legendMove");
