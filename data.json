@@ -148,6 +148,14 @@
       "description": "desservie par la ligne M",
       "mapX": 714.7833557128906,
       "mapY": 584.0000152587891
+    },
+    {
+      "id": "my3f77lmo2hodiq4t0k",
+      "name": "centre historique",
+      "place": "Lego ville",
+      "description": "",
+      "mapX": null,
+      "mapY": null
     }
   ],
   "routes": [
@@ -291,6 +299,21 @@
         "my1g57if2ybe09g49e4",
         "my1g3pn3310os2qu9ft",
         "my1g1t23xfo5p6cqdv"
+      ]
+    },
+    {
+      "id": "my3f9b47o6n4gloz2km",
+      "name": "les Remparts de LEGO Ville - les Remparts de LEGO Ville",
+      "lineId": "my3f1rkhjpe11ms1mdr",
+      "direction": "Direction les Remparts de LEGO Ville",
+      "description": "",
+      "groupId": "F1",
+      "stopIds": [
+        "my1gi4f1ubbj99l8f1",
+        "my3f77lmo2hodiq4t0k",
+        "my1gcdq556mf483taod",
+        "my1g57if2ybe09g49e4",
+        "my1gflnifsybrz7hdu7"
       ]
     }
   ],
