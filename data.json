@@ -1,3 +1,4 @@
+
 {
   "version": 4,
   "lines": [
@@ -37,7 +38,7 @@
       "name": "T2",
       "type": "Tramway",
       "start": "Office de tourisme",
-      "end": "Aéroport ",
+      "end": "Aéroport",
       "color": "#ff0080",
       "description": ""
     },
@@ -46,10 +47,12 @@
       "number": "F1",
       "name": "F1",
       "type": "Bus",
+      "subtype": "Flex",
       "start": "les Remparts de LEGO Ville",
       "end": "les Remparts de LEGO Ville",
+      "isLoop": true,
       "color": "#ffff00",
-      "description": ""
+      "description": "Bus Flex circulaire"
     }
   ],
   "stops": [
@@ -57,7 +60,7 @@
       "id": "my1g1t23xfo5p6cqdv",
       "name": "La Plage",
       "place": "Lego ville",
-      "description": "desservie par la lignes T1",
+      "description": "desservie par la ligne T1",
       "mapX": 833.2500152587891,
       "mapY": 456
     },
@@ -97,7 +100,7 @@
       "id": "my1gabe30fpesnvdmi3n",
       "name": "Office de tourisme",
       "place": "Lego ville",
-      "description": "Deservie par les lignes T2 et T3",
+      "description": "Desservie par les lignes T2 et T3",
       "mapX": 81.45001220703125,
       "mapY": 440.6666717529297
     },
@@ -105,7 +108,7 @@
       "id": "my1gcdq556mf483taod",
       "name": "Pont SNCF",
       "place": "Lego ville",
-      "description": "desservie par les lignes T2 et T3",
+      "description": "desservie par les lignes T2, T3 et F1",
       "mapX": 167.45001220703125,
       "mapY": 442.00001525878906
     },
@@ -123,13 +126,13 @@
       "place": "Lego ville",
       "description": "desservie par les lignes T3 et M",
       "mapX": 462.7833557128906,
-      "mapY": 356.00001525878906
+      "mapY": 356.0000152587891
     },
     {
       "id": "my1gi4f1ubbj99l8f1",
       "name": "les Remparts de LEGO Ville",
       "place": "Lego ville",
-      "description": "desservie par les lignes T3 et M",
+      "description": "desservie par les lignes T3, M et F1",
       "mapX": 464.7833557128906,
       "mapY": 583.3333282470703
     },
@@ -137,7 +140,7 @@
       "id": "my1gj9huapu5ov9dy9",
       "name": "Aquarium",
       "place": "Lego ville",
-      "description": "desservie par les ligne M et T3",
+      "description": "desservie par les lignes M et T3",
       "mapX": 609.4499816894531,
       "mapY": 584.6666717529297
     },
@@ -151,9 +154,9 @@
     },
     {
       "id": "my3f77lmo2hodiq4t0k",
-      "name": "centre historique",
+      "name": "Centre historique",
       "place": "Lego ville",
-      "description": "",
+      "description": "desservi par la ligne F1",
       "mapX": null,
       "mapY": null
     }
@@ -212,7 +215,7 @@
       "id": "my1mozf9dv379h1sq6",
       "name": "La Plage - Presqu’île",
       "lineId": "my1mlmimmmtitqfr5lm",
-      "direction": "Direction Presqu'île ",
+      "direction": "Direction Presqu'île",
       "description": "",
       "groupId": "T1",
       "stopIds": [
@@ -225,7 +228,7 @@
     },
     {
       "id": "my1oqvphvycc4htlph",
-      "name": "Aquarium - presqu'île ",
+      "name": "Aquarium - Presqu’île",
       "lineId": "my1iq07r32c8w96b2l7",
       "direction": "Direction Presqu'île",
       "description": "T3",
@@ -258,9 +261,9 @@
     },
     {
       "id": "my1psjhp4zqorpk1p8c",
-      "name": "Office de tourisme - Aéroport ",
+      "name": "Office de tourisme - Aéroport",
       "lineId": "my1pnt912gmmcdtxwwc",
-      "direction": "Direction Aéroport ",
+      "direction": "Direction Aéroport",
       "description": "",
       "groupId": "T2",
       "stopIds": [
@@ -288,7 +291,7 @@
     },
     {
       "id": "my1quzt8latjhq9tpaa",
-      "name": " Presqu’île - La Plage",
+      "name": "Presqu’île - La Plage",
       "lineId": "my1mlmimmmtitqfr5lm",
       "direction": "Direction La Plage",
       "description": "",
@@ -303,17 +306,19 @@
     },
     {
       "id": "my3f9b47o6n4gloz2km",
-      "name": "les Remparts de LEGO Ville - les Remparts de LEGO Ville",
+      "name": "Les Remparts de LEGO Ville - boucle",
       "lineId": "my3f1rkhjpe11ms1mdr",
-      "direction": "Direction les Remparts de LEGO Ville",
-      "description": "",
+      "direction": "Circuit circulaire F1",
+      "description": "Bus Flex circulaire",
       "groupId": "F1",
+      "isLoop": true,
       "stopIds": [
         "my1gi4f1ubbj99l8f1",
         "my3f77lmo2hodiq4t0k",
         "my1gcdq556mf483taod",
         "my1g57if2ybe09g49e4",
-        "my1gflnifsybrz7hdu7"
+        "my1gflnifsybrz7hdu7",
+        "my1gi4f1ubbj99l8f1"
       ]
     }
   ],
@@ -335,7 +340,7 @@
         "Jeudi",
         "Vendredi"
       ],
-      "direction": "Direction Presqu'île ",
+      "direction": "Direction Presqu'île",
       "generatedBy": "schedule-simulator",
       "enabled": true
     },
