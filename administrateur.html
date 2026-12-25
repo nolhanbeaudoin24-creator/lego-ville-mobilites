@@ -9,14 +9,9 @@
 
 <style>
 :root{
---blue:#174b91;
---blue2:#246daf;
---dark:#12365f;
---yellow:#ffd447;
---bg:#edf3fc;
---text:#173b69;
---muted:#7187a0;
---border:#dce6f2
+--blue:#174b91;--blue2:#246daf;--dark:#12365f;
+--yellow:#ffd447;--bg:#edf3fc;--text:#173b69;
+--muted:#7187a0;--border:#dce6f2
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
@@ -24,6 +19,7 @@ header{min-height:50px;padding:9px 18px;background:linear-gradient(105deg,#123f7
 .brand{font-size:18px;font-weight:bold}
 header a{color:var(--blue);background:#f4f8ff;padding:8px 12px;border-radius:20px;text-decoration:none;font-size:12px;font-weight:bold}
 button{border:1px solid transparent;padding:9px 12px;border-radius:7px;cursor:pointer;font:inherit;font-weight:bold}
+button:disabled{opacity:.45;cursor:not-allowed}
 .primary{background:var(--yellow);color:#453608;border-color:#efc63c}
 .secondary{background:#eaf3ff;color:var(--blue);border-color:#d4e4f6}
 .danger{background:#ffebed;color:#b42e3b;border-color:#f5d2d6}
@@ -77,7 +73,10 @@ td:first-child,th:first-child{text-align:left}
 .bulk-tools p{margin:0 0 12px;font-weight:bold}
 .schedule-check{display:flex;align-items:center;gap:10px;min-width:0}
 .schedule-check input{width:19px;height:19px;flex-shrink:0;margin:0}
-.schedule-check>div{min-width:0}
+.check-card{display:flex;align-items:center;gap:8px;background:#edf4fc;padding:10px;border-radius:7px;margin:8px 0 12px}
+.check-card input{width:18px;height:18px;margin:0}
+.check-card label{display:inline;font-size:13px}
+.pill{display:inline-block;padding:3px 8px;border-radius:15px;background:#e4f1ff;color:#174b91;font-size:11px;font-weight:bold;margin-left:5px}
 @media(max-width:850px){
 .layout{grid-template-columns:1fr}
 nav{display:grid;grid-template-columns:repeat(3,1fr)}
@@ -96,9 +95,9 @@ nav{grid-template-columns:repeat(2,1fr)}
 
 <body>
 <header>
-<div class="brand">🚍 LEGO Ville | Administration</div>
+<div class="brand">LEGO Ville | Administration</div>
 <div>
-<a href="lego-ville-mobilites-new.html">← Espace voyageurs</a>
+<a href="index.html">← Espace voyageurs</a>
 <button id="logout" class="secondary" style="display:none">Déconnexion</button>
 </div>
 </header>
@@ -153,14 +152,42 @@ Gère les lignes, arrêts, itinéraires et horaires du réseau.
 <h2>Gestion des lignes</h2>
 <form id="lineForm">
 <input type="hidden" id="lineId">
-<label>Numéro de ligne *</label><input id="lineNumber" required placeholder="Exemple : T3">
-<label>Nom de la ligne</label><input id="lineName">
+
+<label>Numéro de ligne *</label>
+<input id="lineNumber" required placeholder="Exemple : T3, F1 ou M1">
+
+<label>Nom de la ligne</label>
+<input id="lineName">
+
 <label>Type</label>
-<select id="lineType"><option>Bus</option><option>Tramway</option><option>Métro</option></select>
-<label>Terminus de départ</label><input id="lineStart">
-<label>Terminus d'arrivée</label><input id="lineEnd">
-<label>Couleur</label><input id="lineColor" type="color" value="#174b91">
-<label>Description</label><textarea id="lineDescription" rows="3"></textarea>
+<select id="lineType">
+<option>Bus</option><option>Tramway</option><option>Métro</option>
+</select>
+
+<div class="note">
+Le type peut être proposé automatiquement selon le numéro : F = Bus Flex, T = Tramway, M = Métro. Pour les numéros spéciaux comme Ⓜ️, le type sélectionné est conservé.
+</div>
+
+<label>Catégorie / sous-type (facultatif)</label>
+<input id="lineSubtype" placeholder="Exemple : Flex, Express, Navette">
+
+<div class="check-card">
+<input type="checkbox" id="lineIsLoop">
+<label for="lineIsLoop">Ligne circulaire (boucle)</label>
+</div>
+
+<label>Terminus de départ</label>
+<input id="lineStart">
+
+<label>Terminus d'arrivée</label>
+<input id="lineEnd">
+
+<label>Couleur</label>
+<input id="lineColor" type="color" value="#174b91">
+
+<label>Description</label>
+<textarea id="lineDescription" rows="3"></textarea>
+
 <div class="form-actions">
 <button class="primary" id="lineSubmit">Créer la ligne</button>
 <button class="secondary" type="button" id="lineCancel" hidden>Annuler</button>
@@ -187,23 +214,45 @@ Gère les lignes, arrêts, itinéraires et horaires du réseau.
 <section class="panel" id="routes">
 <h2>Gestion des itinéraires</h2>
 <div class="note">
-<strong>Pour T3 🔵 :</strong> crée une seule fiche de ligne T3 dans « Lignes », puis plusieurs itinéraires dans ce panneau. Les itinéraires peuvent partager un tronc commun et se séparer en branches. Utilise le même groupe (T3) pour les parcours associés.
+<strong>Pour T3 :</strong> crée une seule fiche de ligne T3 dans « Lignes », puis plusieurs itinéraires dans ce panneau. Les itinéraires peuvent partager un tronc commun et se séparer en branches.
+<br><br>
+Pour une boucle, coche « Itinéraire circulaire ». L'espace voyageurs pourra alors fermer le parcours automatiquement.
 </div>
+
 <form id="routeForm">
 <input type="hidden" id="routeId">
-<label>Nom de l'itinéraire *</label><input id="routeName" required placeholder="Exemple : T3 — Direction Aquarium">
-<label>Ligne associée *</label><select id="routeLine" required></select>
-<label>Nom du sens / destination</label><input id="routeDirection" placeholder="Exemple : Direction Aquarium">
-<label>Groupe de parcours (facultatif)</label><input id="routeGroup" placeholder="Exemple : T3">
+
+<label>Nom de l'itinéraire *</label>
+<input id="routeName" required placeholder="Exemple : T3 — Direction Aquarium">
+
+<label>Ligne associée *</label>
+<select id="routeLine" required></select>
+
+<label>Nom du sens / destination</label>
+<input id="routeDirection" placeholder="Exemple : Direction Aquarium">
+
+<label>Groupe de parcours (facultatif)</label>
+<input id="routeGroup" placeholder="Exemple : T3">
+
 <small>Utilise le même groupe pour les itinéraires d'une même ligne à branches.</small>
-<label>Description</label><textarea id="routeDescription" rows="2"></textarea>
+
+<div class="check-card">
+<input type="checkbox" id="routeIsLoop">
+<label for="routeIsLoop">Cet itinéraire est circulaire</label>
+</div>
+
+<label>Description</label>
+<textarea id="routeDescription" rows="2"></textarea>
+
 <label>Ajouter un arrêt au parcours</label>
 <div class="form-actions">
 <select id="routeStop" style="flex:1;min-width:180px;margin:0"><option value="">Choisir un arrêt</option></select>
 <button class="secondary" type="button" id="addRouteStop">Ajouter l'arrêt</button>
 </div>
+
 <p><strong>Ordre des arrêts</strong></p>
 <div id="routeStopOrder" class="empty">Aucun arrêt ajouté.</div>
+
 <div class="form-actions" style="margin-top:15px">
 <button class="primary" id="routeSubmit">Créer l'itinéraire</button>
 <button class="secondary" type="button" id="routeCancel" hidden>Annuler</button>
@@ -232,9 +281,9 @@ Gère les lignes, arrêts, itinéraires et horaires du réseau.
 
 <div class="note">
 <strong>Simulateur de fiches horaires</strong><br>
-Le simulateur enregistre des paramètres de circulation, sans créer une fiche pour chaque passage et chaque arrêt. L'espace voyageurs pourra calculer les heures de passage à partir de ces paramètres.
+Le simulateur enregistre des paramètres de circulation. L'espace voyageurs pourra calculer les heures de passage à partir de ces paramètres.
 <br><br>
-Pour une ligne à branches comme T3, choisis les deux itinéraires. Chaque itinéraire possède ses propres heures de départ. Le tronc commun sera calculé à partir des itinéraires.
+Pour une ligne classique à deux sens, choisis deux itinéraires. Pour une ligne circulaire, un seul itinéraire suffit : le même parcours est utilisé pour effectuer la boucle.
 </div>
 
 <form id="timetableGenerator">
@@ -243,17 +292,28 @@ Pour une ligne à branches comme T3, choisis les deux itinéraires. Chaque itin�
 
 <div class="two-cols" style="margin:10px 0">
 <div class="calendar-card">
-<h3>Sens 1</h3>
-<label>Itinéraire *</label><select id="timetableOutRoute" required></select>
-<label>Premier départ</label><input id="timetableOutStart" type="time" value="06:00" required>
-<label>Dernier départ</label><input id="timetableOutEnd" type="time" value="22:00" required>
+<h3>Sens 1 / boucle</h3>
+<label>Itinéraire *</label>
+<select id="timetableOutRoute" required></select>
+<label>Premier départ</label>
+<input id="timetableOutStart" type="time" value="06:00" required>
+<label>Dernier départ</label>
+<input id="timetableOutEnd" type="time" value="22:00" required>
 </div>
-<div class="calendar-card">
+
+<div class="calendar-card" id="timetableBackCard">
 <h3>Sens 2</h3>
-<label>Itinéraire *</label><select id="timetableBackRoute" required></select>
-<label>Premier départ</label><input id="timetableBackStart" type="time" value="06:00" required>
-<label>Dernier départ</label><input id="timetableBackEnd" type="time" value="22:00" required>
+<label>Itinéraire *</label>
+<select id="timetableBackRoute" required></select>
+<label>Premier départ</label>
+<input id="timetableBackStart" type="time" value="06:00" required>
+<label>Dernier départ</label>
+<input id="timetableBackEnd" type="time" value="22:00" required>
 </div>
+</div>
+
+<div id="loopScheduleNote" class="note" hidden>
+Cette ligne est configurée en boucle : un seul itinéraire sera enregistré. Le deuxième sens n'est pas nécessaire.
 </div>
 
 <label>Fréquence de passage</label>
@@ -292,7 +352,7 @@ Pour une ligne à branches comme T3, choisis les deux itinéraires. Chaque itin�
 </div>
 
 <div class="form-actions">
-<button class="primary">Enregistrer les paramètres des deux sens</button>
+<button class="primary">Enregistrer les paramètres horaires</button>
 </div>
 <p style="font-size:12px;color:var(--muted)">
 Les paramètres des itinéraires et calendriers sélectionnés seront remplacés. Les horaires manuels et les autres calendriers resteront conservés.
@@ -334,11 +394,8 @@ Les paramètres des itinéraires et calendriers sélectionnés seront remplacés
 <button type="button" class="secondary" id="deselectAllSchedules">Tout désélectionner</button>
 <button type="button" class="danger" id="deleteSelectedSchedules">Supprimer la sélection</button>
 </div>
-<div class="note">
-Ces actions concernent uniquement les horaires manuels cochés. Les paramètres du simulateur compact ne sont pas concernés.
+<div class="note">Ces actions concernent uniquement les horaires manuels cochés. Les paramètres du simulateur compact ne sont pas concernés.</div>
 </div>
-</div>
-
 <div id="scheduleList"></div>
 </section>
 
@@ -381,7 +438,11 @@ Ces actions concernent uniquement les horaires manuels cochés. Les paramètres 
 <button class="primary">Modifier le code</button>
 </form>
 <p id="pinMessage"></p>
-<div class="note">Le PIN est stocké dans le navigateur. Il évite les ouvertures accidentelles, mais ne protège pas des données confidentielles.</div>
+<div class="note">
+Le PIN est stocké dans le navigateur. Il évite les ouvertures accidentelles, mais ne protège pas des données confidentielles.
+<br><br>
+Les données enregistrées dans localStorage ne sont pas automatiquement synchronisées entre plusieurs appareils ou navigateurs.
+</div>
 </section>
 
 </div>
@@ -412,13 +473,44 @@ function readJSON(k){
  }catch{return null}
 }
 
+function normText(v){
+ return String(v??"").trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+}
+
+/* Classification automatique des lignes */
+function classifyLine(number,selectedType="Bus"){
+ const n=String(number||"").trim().toUpperCase();
+
+ if(n.startsWith("F")){
+  return {type:"Bus",subtype:"Flex"};
+ }
+ if(n.startsWith("T")){
+  return {type:"Tramway",subtype:""};
+ }
+ if(n.startsWith("M")){
+  return {type:"Métro",subtype:""};
+ }
+
+ return {type:String(selectedType||"Bus"),subtype:""};
+}
+
+function sameTerminus(start,end){
+ return !!String(start||"").trim()&&
+        normText(start)===normText(end);
+}
+
 function normalizeLine(x={}){
  const number=String(x.number??x.numero??x.name??x.nom??"").trim();
+ const inferred=classifyLine(number,x.type||"Bus");
+ const isLoop=Boolean(x.isLoop??x.loop??x.circular??sameTerminus(x.start??x.depart,x.end??x.arrivee));
+
  return{
   id:String(x.id||makeId()),
   number,
   name:String(x.name??x.nom??number),
-  type:String(x.type||"Bus"),
+  type:inferred.type,
+  subtype:String(x.subtype??x.category??inferred.subtype),
+  isLoop,
   start:String(x.start??x.depart??""),
   end:String(x.end??x.arrivee??""),
   color:/^#[0-9a-f]{6}$/i.test(x.color??x.couleur??"")?(x.color??x.couleur):"#174b91",
@@ -447,8 +539,22 @@ function normalizeRoute(x={}){
   direction:String(x.direction||""),
   description:String(x.description||""),
   groupId:String(x.groupId??x.branchGroup??""),
+  isLoop:Boolean(x.isLoop??x.loop??x.circular??false),
   stopIds:a.map(String)
  };
+}
+
+function lineIsLoop(line){
+ return !!line&&(line.isLoop||sameTerminus(line.start,line.end));
+}
+
+function routeIsLoop(route){
+ if(!route)return false;
+ const line=data.lines.find(l=>l.id===route.lineId);
+ if(route.isLoop||lineIsLoop(line))return true;
+
+ const ids=route.stopIds||[];
+ return ids.length>1&&ids[0]===ids[ids.length-1];
 }
 
 function inferCalendar(days){
@@ -572,8 +678,6 @@ function loadData(){
 let data=loadData();
 let routeStopIds=[];
 let mapPositions={};
-
-/* Liste des identifiants des horaires manuels sélectionnés */
 let selectedScheduleIds=new Set();
 
 function esc(v){
@@ -615,6 +719,8 @@ function resetForm(form,hidden,submit,label,cancel){
 function resetLine(){
  resetForm("lineForm","lineId","lineSubmit","Créer la ligne","lineCancel");
  $("lineColor").value="#174b91";
+ $("lineIsLoop").checked=false;
+ $("lineSubtype").value="";
 }
 function resetStop(){
  resetForm("stopForm","stopId","stopSubmit","Créer l'arrêt","stopCancel");
@@ -622,6 +728,7 @@ function resetStop(){
 function resetRoute(){
  resetForm("routeForm","routeId","routeSubmit","Créer l'itinéraire","routeCancel");
  routeStopIds=[];
+ $("routeIsLoop").checked=false;
  renderRouteStopOrder();
 }
 function resetSchedule(){
@@ -632,6 +739,15 @@ $("lineCancel").onclick=resetLine;
 $("stopCancel").onclick=resetStop;
 $("routeCancel").onclick=resetRoute;
 $("scheduleCancel").onclick=resetSchedule;
+
+/* Mise à jour du type proposé selon le numéro */
+$("lineNumber").addEventListener("input",()=>{
+ const c=classifyLine($("lineNumber").value,$("lineType").value);
+ if(/^[FTM]/i.test($("lineNumber").value.trim())){
+  $("lineType").value=c.type;
+  if(c.subtype)$("lineSubtype").value=c.subtype;
+ }
+});
 
 $("lineForm").onsubmit=e=>{
  e.preventDefault();
@@ -645,11 +761,16 @@ $("lineForm").onsubmit=e=>{
   return;
  }
 
+ const old=data.lines.find(y=>y.id===id);
+ const sameEnds=sameTerminus($("lineStart").value,$("lineEnd").value);
+
  const x=normalizeLine({
   id,
   number,
   name:$("lineName").value||number,
   type:$("lineType").value,
+  subtype:$("lineSubtype").value,
+  isLoop:$("lineIsLoop").checked||sameEnds,
   start:$("lineStart").value,
   end:$("lineEnd").value,
   color:$("lineColor").value,
@@ -722,6 +843,7 @@ $("routeForm").onsubmit=e=>{
  }
 
  const id=$("routeId").value||makeId();
+ const line=data.lines.find(l=>l.id===$("routeLine").value);
 
  const x=normalizeRoute({
   id,
@@ -730,6 +852,7 @@ $("routeForm").onsubmit=e=>{
   direction:$("routeDirection").value,
   groupId:$("routeGroup").value,
   description:$("routeDescription").value,
+  isLoop:$("routeIsLoop").checked||lineIsLoop(line),
   stopIds:routeStopIds
  });
 
@@ -752,18 +875,32 @@ const fmt=n=>{
 
 function updateTimetableRoutes(){
  const lineId=$("timetableLine").value;
+ const line=data.lines.find(l=>l.id===lineId);
+ const opts=data.routes.filter(r=>r.lineId===lineId);
+ const oldOut=$("timetableOutRoute").value;
+ const oldBack=$("timetableBackRoute").value;
 
- for(const [id,label] of [
-  ["timetableOutRoute","Choisir le sens 1"],
-  ["timetableBackRoute","Choisir le sens 2"]
- ]){
-  const s=$(id),old=s.value;
-  const opts=data.routes.filter(r=>r.lineId===lineId);
-
+ const fill=(id,label,old)=>{
+  const s=$(id);
   s.innerHTML=`<option value="">${label}</option>`+
    opts.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}${r.direction?" — "+esc(r.direction):""}</option>`).join("");
-
   if(opts.some(r=>r.id===old))s.value=old;
+ };
+
+ fill("timetableOutRoute","Choisir un itinéraire",oldOut);
+ fill("timetableBackRoute","Choisir un itinéraire",oldBack);
+
+ const chosen=opts.find(r=>r.id===$("timetableOutRoute").value);
+ const loop=lineIsLoop(line)||routeIsLoop(chosen);
+
+ $("timetableBackCard").hidden=loop;
+ $("loopScheduleNote").hidden=!loop;
+ $("timetableBackRoute").required=!loop;
+
+ if(loop&&chosen){
+  $("timetableBackRoute").value=chosen.id;
+  $("timetableBackStart").value=$("timetableOutStart").value;
+  $("timetableBackEnd").value=$("timetableOutEnd").value;
  }
 }
 
@@ -772,10 +909,11 @@ $("timetableLine").onchange=()=>{
 
  const l=data.lines.find(x=>x.id===$("timetableLine").value);
  const one=$("timetableStopInterval").querySelector('option[value="1"]');
-
  one.disabled=!!(l&&l.type==="Tramway");
  if(one.disabled)$("timetableStopInterval").value="2";
 };
+
+$("timetableOutRoute").onchange=updateTimetableRoutes;
 
 $("timetableGenerator").onsubmit=e=>{
  e.preventDefault();
@@ -783,19 +921,22 @@ $("timetableGenerator").onsubmit=e=>{
  const lineId=$("timetableLine").value;
  const line=data.lines.find(x=>x.id===lineId);
  const out=data.routes.find(x=>x.id===$("timetableOutRoute").value);
- const back=data.routes.find(x=>x.id===$("timetableBackRoute").value);
+ const backSelected=data.routes.find(x=>x.id===$("timetableBackRoute").value);
+
+ const loop=lineIsLoop(line)||routeIsLoop(out);
+ const back=loop?out:backSelected;
 
  const calendars=[...document.querySelectorAll('[name="calendarType"]:checked')].map(x=>x.value);
  const freq=Number($("timetableFrequency").value);
  const interval=Number($("timetableStopInterval").value);
 
- if(!line||!out||!back){
-  alert("Choisis une ligne et les deux itinéraires.");
+ if(!line||!out||(!loop&&!back)){
+  alert("Choisis une ligne et les itinéraires nécessaires.");
   return;
  }
 
- if(out.id===back.id){
-  alert("Les deux sens doivent être différents.");
+ if(!loop&&out.id===back.id){
+  alert("Pour une ligne classique, les deux itinéraires doivent être différents.");
   return;
  }
 
@@ -810,21 +951,25 @@ $("timetableGenerator").onsubmit=e=>{
  }
 
  const specs=[
-  {route:out,start:$("timetableOutStart").value,end:$("timetableOutEnd").value},
-  {route:back,start:$("timetableBackStart").value,end:$("timetableBackEnd").value}
+  {route:out,start:$("timetableOutStart").value,end:$("timetableOutEnd").value}
  ];
 
+ if(!loop){
+  specs.push({route:back,start:$("timetableBackStart").value,end:$("timetableBackEnd").value});
+ }
+
  if(specs.some(s=>!s.start||!s.end||mins(s.end)<mins(s.start))){
-  alert("Vérifie les heures de début et de fin des deux sens.");
+  alert("Vérifie les heures de début et de fin.");
   return;
  }
 
  if(!confirm(
-  "Enregistrer les paramètres des deux sens pour "+
-  calendars.map(c=>CALENDARS[c].label).join(", ")+" ?"
+  "Enregistrer les paramètres "+
+  (loop?"de la boucle":"des deux sens")+
+  " pour "+calendars.map(c=>CALENDARS[c].label).join(", ")+" ?"
  ))return;
 
- const ids=[out.id,back.id];
+ const ids=specs.map(s=>s.route.id);
 
  data.scheduleConfigs=data.scheduleConfigs.filter(x=>!(
   x.generatedBy==="schedule-simulator"&&
@@ -857,14 +1002,13 @@ $("timetableGenerator").onsubmit=e=>{
 
  if(saveData()){
   renderTimetablePreview(lineId);
-  alert(added+" configurations du simulateur enregistrées. Aucun horaire par arrêt n'a été généré.");
+  alert(added+" configuration(s) du simulateur enregistrée(s). Aucun horaire par arrêt n'a été généré.");
  }
 };
 
 function renderTimetablePreview(lineId){
  const target=$("timetablePreview");
  const line=data.lines.find(x=>x.id===lineId);
-
  if(!target||!line)return;
 
  const configs=data.scheduleConfigs.filter(x=>x.lineId===lineId&&x.enabled!==false);
@@ -876,12 +1020,10 @@ function renderTimetablePreview(lineId){
 
  const blocks=Object.keys(CALENDARS).map(cal=>{
   const items=configs.filter(x=>x.serviceType===cal);
-
   if(!items.length)return "";
 
   const sections=items.map(config=>{
    const route=data.routes.find(r=>r.id===config.routeId);
-
    if(!route)return "";
 
    const first=mins(config.start);
@@ -892,29 +1034,38 @@ function renderTimetablePreview(lineId){
     sample.push(dep);
    }
 
+   const loop=routeIsLoop(route);
+   const ids=[...route.stopIds];
+   if(loop&&ids.length>1&&ids[0]===ids[ids.length-1])ids.pop();
+
    return `
    <div class="calendar-card" style="margin-bottom:12px">
     <strong>${esc(config.direction||route.name)}</strong>
+    ${loop?'<span class="pill">Boucle</span>':""}
     <p><span class="simulator-badge">Paramètres du simulateur</span></p>
     <small>
      Départ : ${esc(config.start)} à ${esc(config.end)}<br>
      Fréquence : toutes les ${config.frequency} minutes<br>
      Temps entre arrêts : ${config.stopInterval} minute(s)<br>
-     Nombre d'arrêts : ${route.stopIds.length}
+     Nombre d'arrêts : ${ids.length}${loop?" + retour au premier arrêt":""}
     </small>
-
     <div class="table-wrap">
      <table>
       <thead>
        <tr><th>Arrêt</th>${sample.map(t=>`<th>${esc(fmt(t))}</th>`).join("")}</tr>
       </thead>
       <tbody>
-       ${route.stopIds.map((id,index)=>`
+       ${ids.map((id,index)=>`
         <tr>
          <td>${esc(data.stops.find(s=>s.id===id)?.name||"Arrêt inconnu")}</td>
          ${sample.map(t=>`<td>${esc(fmt(t+index*config.stopInterval))}</td>`).join("")}
         </tr>
        `).join("")}
+       ${loop?`
+        <tr>
+         <td><strong>Retour au premier arrêt</strong></td>
+         ${sample.map(t=>`<td>${esc(fmt(t+ids.length*config.stopInterval))}</td>`).join("")}
+        </tr>`:""}
       </tbody>
      </table>
     </div>
@@ -952,7 +1103,6 @@ $("scheduleForm").onsubmit=e=>{
  e.preventDefault();
 
  const days=[...document.querySelectorAll('[name="scheduleDay"]:checked')].map(x=>x.value);
-
  if(!days.length){
   alert("Choisis au moins un jour.");
   return;
@@ -1003,18 +1153,21 @@ $("newsForm").onsubmit=e=>{
 
 function renderLines(){
  $("lineList").innerHTML=data.lines.length
- ?data.lines.map(x=>`
+ ?data.lines.map(x=>{
+  const loop=lineIsLoop(x);
+  return `
   <div class="entry">
    <div>
     <strong><span class="line-color" style="background:${esc(x.color)}"></span>${esc(x.number)} — ${esc(x.name)}</strong>
-    <small>${esc([x.type,x.start,x.end,x.description].filter(Boolean).join(" · "))}</small>
+    ${loop?'<span class="pill">Circulaire</span>':""}
+    <small>${esc([x.type,x.subtype,x.start,x.end,x.description].filter(Boolean).join(" · "))}</small>
    </div>
    <div class="actions">
     <button class="secondary" data-edit-line="${esc(x.id)}">Modifier</button>
     <button class="danger" data-delete-line="${esc(x.id)}">Supprimer</button>
    </div>
-  </div>
- `).join("")
+  </div>`;
+ }).join("")
  :'<p class="empty">Aucune ligne enregistrée.</p>';
 }
 
@@ -1042,7 +1195,9 @@ function renderSelects(){
   scheduleRoute:$("scheduleRoute").value,
   routeLine:$("routeLine").value,
   routeStop:$("routeStop").value,
-  timetableLine:$("timetableLine").value
+  timetableLine:$("timetableLine").value,
+  timetableOutRoute:$("timetableOutRoute").value,
+  timetableBackRoute:$("timetableBackRoute").value
  };
 
  const lo='<option value="">Choisir une ligne</option>'+
@@ -1069,13 +1224,9 @@ function updateSelectedScheduleCount(){
 }
 
 function renderSchedules(){
- /* On retire de la sélection les horaires qui n'existent plus. */
  selectedScheduleIds=new Set(
-  [...selectedScheduleIds].filter(id=>
-   data.schedules.some(x=>x.id===id)
-  )
+  [...selectedScheduleIds].filter(id=>data.schedules.some(x=>x.id===id))
  );
-
  updateSelectedScheduleCount();
 
  const manual=data.schedules.length
@@ -1088,12 +1239,7 @@ function renderSchedules(){
   return `
    <div class="entry">
     <div class="schedule-check">
-     <input
-      type="checkbox"
-      data-select-schedule="${esc(x.id)}"
-      ${checked}
-      aria-label="Sélectionner l'horaire ${esc(x.time)}"
-     >
+     <input type="checkbox" data-select-schedule="${esc(x.id)}" ${checked} aria-label="Sélectionner l'horaire ${esc(x.time)}">
      <div>
       <strong>${esc(x.time)} — ${esc(l?.number||"Ligne inconnue")}</strong>
       <small>${esc(s?.name||"Arrêt inconnu")} · ${esc(x.direction||"Horaire manuel")} · ${esc(cal)} · ${esc(x.days.join(", "))}</small>
@@ -1112,11 +1258,13 @@ function renderSchedules(){
   const l=data.lines.find(y=>y.id===x.lineId);
   const r=data.routes.find(y=>y.id===x.routeId);
   const cal=CALENDARS[x.serviceType]?.label||"Calendrier personnalisé";
+  const loop=routeIsLoop(r);
 
   return `
    <div class="entry">
     <div>
      <strong>${esc(l?.number||"Ligne inconnue")} — ${esc(r?.name||"Itinéraire inconnu")}</strong>
+     ${loop?'<span class="pill">Boucle</span>':""}
      <small>
       ${esc(x.start)} → ${esc(x.end)} · Toutes les ${x.frequency} min · ${x.stopInterval} min entre arrêts
       <br>${esc(cal)} · ${esc(x.direction)}
@@ -1136,63 +1284,45 @@ function renderSchedules(){
   <h3 class="section-title">Horaires manuels (${data.schedules.length})</h3>
   ${manual}
  `;
-
  updateSelectedScheduleCount();
 }
 
-/* Tout sélectionner */
 $("selectAllSchedules").onclick=()=>{
  selectedScheduleIds=new Set(data.schedules.map(x=>x.id));
  renderSchedules();
 };
 
-/* Tout désélectionner */
 $("deselectAllSchedules").onclick=()=>{
  selectedScheduleIds.clear();
  renderSchedules();
 };
 
-/* Supprimer uniquement les horaires manuels sélectionnés */
 $("deleteSelectedSchedules").onclick=()=>{
  const count=selectedScheduleIds.size;
-
  if(count===0){
   alert("Aucun horaire n'est sélectionné.");
   return;
  }
 
- const confirmed=confirm(
-  "Attention : tu vas supprimer définitivement "+
-  count+" horaire(s) manuel(s).\n\n"+
-  "Les paramètres du simulateur ne seront pas supprimés.\n\n"+
-  "Veux-tu continuer ?"
- );
-
- if(!confirmed)return;
+ if(!confirm(
+  "Attention : tu vas supprimer définitivement "+count+" horaire(s) manuel(s).\n\n"+
+  "Les paramètres du simulateur ne seront pas supprimés.\n\nVeux-tu continuer ?"
+ ))return;
 
  const selected=new Set(selectedScheduleIds);
-
  data.schedules=data.schedules.filter(x=>!selected.has(x.id));
  selectedScheduleIds.clear();
 
- if(saveData()){
-  alert(count+" horaire(s) manuel(s) supprimé(s).");
- }
+ if(saveData())alert(count+" horaire(s) manuel(s) supprimé(s).");
 };
 
-/* Mise à jour de la sélection lorsqu'une case est cochée */
 document.addEventListener("change",e=>{
  const checkbox=e.target;
-
  if(!checkbox.matches("[data-select-schedule]"))return;
 
  const id=checkbox.dataset.selectSchedule;
-
- if(checkbox.checked){
-  selectedScheduleIds.add(id);
- }else{
-  selectedScheduleIds.delete(id);
- }
+ if(checkbox.checked)selectedScheduleIds.add(id);
+ else selectedScheduleIds.delete(id);
 
  updateSelectedScheduleCount();
 });
@@ -1202,15 +1332,18 @@ function renderRoutes(){
  ?data.routes.map(x=>{
   const l=data.lines.find(y=>y.id===x.lineId);
   const names=x.stopIds.map(id=>data.stops.find(y=>y.id===id)?.name||"Arrêt inconnu");
+  const loop=routeIsLoop(x);
 
   return `
    <div class="entry">
     <div>
      <strong>${esc(x.name)}</strong>
+     ${loop?'<span class="pill">Circulaire</span>':""}
      <small>
       ${esc(l?l.number+" — "+l.name:"Ligne inconnue")} · ${esc(x.direction)}
       ${x.groupId?" · Groupe : "+esc(x.groupId):""}
       <br>${esc(names.join(" → "))}
+      ${loop?"<br>Le parcours revient au premier arrêt.":""}
      </small>
     </div>
     <div class="actions">
@@ -1256,12 +1389,14 @@ function getNetworkPositions(){
    y:Number.isFinite(s.mapY)?s.mapY:130+Math.floor(i/5)*145
   };
  });
-
  return p;
 }
 
 function routePath(r,p){
- const a=r.stopIds.filter(id=>p[id]).map(id=>p[id]);
+ let ids=[...r.stopIds];
+ const loop=routeIsLoop(r);
+ if(loop&&ids.length>1&&ids[0]!==ids[ids.length-1])ids.push(ids[0]);
+ const a=ids.filter(id=>p[id]).map(id=>p[id]);
  return a.length<2?"":a.map((v,i)=>(i?"L":"M")+v.x+" "+v.y).join(" ");
 }
 
@@ -1297,7 +1432,7 @@ function renderNetworkMap(){
 
  $("networkLegend").innerHTML=[...new Set(routes.map(r=>r.lineId))].map(id=>{
   const l=data.lines.find(x=>x.id===id);
-  return l?`<p><span class="line-color" style="background:${esc(l.color)}"></span>${esc(l.number)} — ${esc(l.name)}</p>`:"";
+  return l?`<p><span class="line-color" style="background:${esc(l.color)}"></span>${esc(l.number)} — ${esc(l.name)}${lineIsLoop(l)?" · Circulaire":""}</p>`:"";
  }).join("");
 
  $("mapStatus").textContent=Object.keys(p).length+" arrêts affichés.";
@@ -1326,7 +1461,6 @@ $("mapSave").onclick=()=>{
 
 $("mapAutoLayout").onclick=()=>{
  const ids=[...new Set(getNetworkRoutes().flatMap(r=>r.stopIds))];
-
  ids.forEach((id,i)=>{
   const s=data.stops.find(x=>x.id===id);
   if(s){
@@ -1334,7 +1468,6 @@ $("mapAutoLayout").onclick=()=>{
    s.mapY=130+Math.floor(i/5)*145;
   }
  });
-
  persistMap();
  renderNetworkMap();
 };
@@ -1362,12 +1495,10 @@ $("networkEditorSvg").addEventListener("pointermove",e=>{
  const x=(e.clientX-rect.left)*1200/rect.width;
  const y=(e.clientY-rect.top)*760/rect.height;
  const s=data.stops.find(z=>z.id===dragId);
-
  if(!s)return;
 
  s.mapX=Math.max(30,Math.min(1170,x));
  s.mapY=Math.max(30,Math.min(730,y));
-
  mapPositions[dragId]={x:s.mapX,y:s.mapY};
  renderNetworkMap();
 });
@@ -1470,6 +1601,8 @@ document.addEventListener("click",e=>{
   $("lineNumber").value=x.number;
   $("lineName").value=x.name;
   $("lineType").value=x.type;
+  $("lineSubtype").value=x.subtype||"";
+  $("lineIsLoop").checked=lineIsLoop(x);
   $("lineStart").value=x.start;
   $("lineEnd").value=x.end;
   $("lineColor").value=x.color;
@@ -1498,6 +1631,7 @@ document.addEventListener("click",e=>{
   $("routeDirection").value=x.direction;
   $("routeGroup").value=x.groupId||"";
   $("routeDescription").value=x.description;
+  $("routeIsLoop").checked=routeIsLoop(x);
   routeStopIds=[...x.stopIds];
   $("routeSubmit").textContent="Enregistrer les modifications";
   $("routeCancel").hidden=false;
@@ -1536,17 +1670,14 @@ $("import").onchange=async e=>{
 
  try{
   const d=normalizeData(JSON.parse(await f.text()));
-
   if(!confirm("Cette sauvegarde va remplacer toutes les données actuelles. Continuer ?"))return;
 
   data=d;
   selectedScheduleIds.clear();
-
   if(saveData())alert("Sauvegarde importée.");
  }catch{
   alert("Fichier JSON invalide.");
  }
-
  e.target.value="";
 };
 
