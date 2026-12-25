@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,7 +9,77 @@
 <title>Centre de contrôle — LEGO Ville Mobilités</title>
 <style>
 :root{--blue:#174b91;--blue2:#246daf;--dark:#102d50;--yellow:#ffd447;--bg:#edf3fc;--white:#fff;--text:#20344d;--muted:#718096;--line:#dce5f0;--green:#16865b;--red:#c74343;--shadow:0 8px 26px rgba(20,55,95,.09)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}button{font:inherit;cursor:pointer}.app{min-height:100vh;display:flex}.sidebar{width:255px;background:linear-gradient(180deg,var(--dark),var(--blue));color:#fff;padding:22px 15px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 25px}.brand-mark{width:43px;height:43px;border-radius:13px;background:var(--yellow);color:var(--dark);display:grid;place-items:center;font-weight:900;font-size:19px}.brand strong{display:block;font-size:16px}.brand small{color:#c6d8ef}.nav-label{font-size:10px;letter-spacing:1.5px;color:#a9c2e0;padding:13px 12px 8px;font-weight:bold}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#dce9f8;text-align:left;padding:12px;border-radius:10px;font-weight:600;display:flex;gap:11px;align-items:center}.nav button:hover,.nav button.active{background:rgba(255,255,255,.15);color:#fff}.nav .ico{width:20px;text-align:center}.side-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.18);padding:17px 9px 4px;color:#c5d7ed;font-size:12px;line-height:1.6}.main{min-width:0;flex:1}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}.crumb{font-size:13px;color:var(--muted)}.crumb strong{color:var(--dark)}.top-right{display:flex;align-items:center;gap:12px}.live{display:flex;align-items:center;gap:7px;background:#e8f7f0;color:var(--green);padding:8px 11px;border-radius:20px;font-size:12px;font-weight:bold}.dot{width:8px;height:8px;border-radius:50%;background:#20a66d}.clock{font-variant-numeric:tabular-nums;color:var(--dark);font-weight:bold}.content{padding:28px;max-width:1500px;margin:auto}.page{display:none}.page.active{display:block}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:22px}.page-head h1{margin:0 0 7px;color:var(--dark);font-size:26px}.page-head p{margin:0;color:var(--muted);font-size:14px}.btn{border:0;border-radius:9px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:bold}.btn:hover{background:var(--blue2)}.btn.secondary{background:#e8eff8;color:var(--blue)}.btn.yellow{background:var(--yellow);color:var(--dark)}.grid{display:grid;gap:17px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:var(--shadow);min-width:0}.stat{display:flex;justify-content:space-between;align-items:center}.stat small{color:var(--muted);font-weight:600}.stat strong{display:block;font-size:30px;color:var(--dark);margin-top:8px}.stat-icon{width:43px;height:43px;border-radius:12px;background:#eaf1fb;color:var(--blue);display:grid;place-items:center;font-size:21px}.section-title{font-size:16px;color:var(--dark);margin:0 0 14px}.split{grid-template-columns:1.3fr 1fr}.muted{color:var(--muted)}.empty{padding:24px;text-align:center;color:var(--muted);background:#f7f9fc;border-radius:10px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}th{background:#f1f5fa;color:#53677f;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px}th,td{padding:12px 13px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}td strong{color:var(--dark)}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#eaf1fb;color:var(--blue);font-size:11px;font-weight:bold}.pill.green{background:#e5f6ee;color:var(--green)}.pill.yellow{background:#fff5d5;color:#8a6500}.pill.red{background:#fdeaea;color:var(--red)}.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}.field{border:1px solid #cfdbea;background:#fff;border-radius:9px;padding:10px 12px;color:var(--text);min-width:150px}.field:focus{outline:2px solid #b8d3f4;border-color:var(--blue)}.line-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.line-card{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center;background:#fff}.line-color{width:12px;height:42px;border-radius:8px;flex-shrink:0}.line-card strong{display:block;color:var(--dark)}.line-card small{color:var(--muted)}.schedule-group{margin-bottom:20px}.schedule-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}.schedule-head h3{margin:0;color:var(--dark);font-size:16px}.trip-table{min-width:560px}.trip-table th:first-child,.trip-table td:first-child{position:sticky;left:0;background:#f8fafd;z-index:1}.trip-table td:first-child{font-weight:bold;color:var(--dark)}.time-cell{font-variant-numeric:tabular-nums;font-weight:bold;color:var(--blue)}.notice{padding:13px 15px;border-radius:10px;background:#fff8df;border:1px solid #f4df9b;color:#725400;font-size:13px;line-height:1.5;margin-bottom:16px}.search-empty{padding:22px;text-align:center;color:var(--muted)}.footer-note{font-size:12px;color:var(--muted);margin-top:15px}.mobile-menu{display:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+button{font:inherit;cursor:pointer}
+.app{min-height:100vh;display:flex}
+.sidebar{width:255px;background:linear-gradient(180deg,var(--dark),var(--blue));color:#fff;padding:22px 15px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 25px}
+.brand-mark{width:43px;height:43px;border-radius:13px;background:var(--yellow);color:var(--dark);display:grid;place-items:center;font-weight:900;font-size:19px}
+.brand strong{display:block;font-size:16px}
+.brand small{color:#c6d8ef}
+.nav-label{font-size:10px;letter-spacing:1.5px;color:#a9c2e0;padding:13px 12px 8px;font-weight:bold}
+.nav{display:grid;gap:5px}
+.nav button{border:0;background:transparent;color:#dce9f8;text-align:left;padding:12px;border-radius:10px;font-weight:600;display:flex;gap:11px;align-items:center}
+.nav button:hover,.nav button.active{background:rgba(255,255,255,.15);color:#fff}
+.nav .ico{width:20px;text-align:center}
+.side-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.18);padding:17px 9px 4px;color:#c5d7ed;font-size:12px;line-height:1.6}
+.main{min-width:0;flex:1}
+.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}
+.crumb{font-size:13px;color:var(--muted)}
+.crumb strong{color:var(--dark)}
+.top-right{display:flex;align-items:center;gap:12px}
+.live{display:flex;align-items:center;gap:7px;background:#e8f7f0;color:var(--green);padding:8px 11px;border-radius:20px;font-size:12px;font-weight:bold}
+.dot{width:8px;height:8px;border-radius:50%;background:#20a66d}
+.clock{font-variant-numeric:tabular-nums;color:var(--dark);font-weight:bold}
+.content{padding:28px;max-width:1500px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:22px}
+.page-head h1{margin:0 0 7px;color:var(--dark);font-size:26px}
+.page-head p{margin:0;color:var(--muted);font-size:14px}
+.btn{border:0;border-radius:9px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:bold}
+.btn:hover{background:var(--blue2)}
+.btn.secondary{background:#e8eff8;color:var(--blue)}
+.grid{display:grid;gap:17px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:var(--shadow);min-width:0}
+.stat{display:flex;justify-content:space-between;align-items:center}
+.stat small{color:var(--muted);font-weight:600}
+.stat strong{display:block;font-size:30px;color:var(--dark);margin-top:8px}
+.stat-icon{width:43px;height:43px;border-radius:12px;background:#eaf1fb;color:var(--blue);display:grid;place-items:center;font-size:21px}
+.section-title{font-size:16px;color:var(--dark);margin:0 0 14px}
+.split{grid-template-columns:1.3fr 1fr}
+.muted{color:var(--muted)}
+.empty{padding:24px;text-align:center;color:var(--muted);background:#f7f9fc;border-radius:10px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}
+th{background:#f1f5fa;color:#53677f;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+th,td{padding:12px 13px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td strong{color:var(--dark)}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#eaf1fb;color:var(--blue);font-size:11px;font-weight:bold}
+.pill.green{background:#e5f6ee;color:var(--green)}
+.pill.yellow{background:#fff5d5;color:#8a6500}
+.pill.red{background:#fdeaea;color:var(--red)}
+.pill.purple{background:#eeeaff;color:#6250a6}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.field{border:1px solid #cfdbea;background:#fff;border-radius:9px;padding:10px 12px;color:var(--text);min-width:150px}
+.field:focus{outline:2px solid #b8d3f4;border-color:var(--blue)}
+.line-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.line-card{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center;background:#fff}
+.line-color{width:12px;height:42px;border-radius:8px;flex-shrink:0}
+.line-card strong{display:block;color:var(--dark)}
+.line-card small{display:block;color:var(--muted);line-height:1.5;margin-top:3px}
+.schedule-group{margin-bottom:20px}
+.schedule-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.schedule-head h3{margin:0;color:var(--dark);font-size:16px}
+.trip-table{min-width:560px}
+.trip-table th:first-child,.trip-table td:first-child{position:sticky;left:0;background:#f8fafd;z-index:1}
+.trip-table td:first-child{font-weight:bold;color:var(--dark)}
+.time-cell{font-variant-numeric:tabular-nums;font-weight:bold;color:var(--blue)}
+.notice{padding:13px 15px;border-radius:10px;background:#fff8df;border:1px solid #f4df9b;color:#725400;font-size:13px;line-height:1.5;margin-bottom:16px}
+.footer-note{font-size:12px;color:var(--muted);margin-top:15px}
 @media(max-width:900px){.sidebar{width:215px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}
 @media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:12px}.brand{padding:2px 6px 12px}.nav{display:flex;overflow:auto}.nav-label,.side-foot{display:none}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.topbar{height:58px;padding:0 15px}.content{padding:18px 13px}.page-head h1{font-size:22px}.stats{gap:10px}.card{padding:14px}.stat strong{font-size:25px}.live{display:none}}
 </style>
@@ -16,7 +87,10 @@
 <body>
 <div class="app">
 <aside class="sidebar">
-  <div class="brand"><div class="brand-mark">LV</div><div><strong>LEGO Ville</strong><small>Centre de contrôle</small></div></div>
+  <div class="brand">
+    <div class="brand-mark">LV</div>
+    <div><strong>LEGO Ville</strong><small>Centre de contrôle</small></div>
+  </div>
   <div class="nav-label">SUPERVISION</div>
   <nav class="nav">
     <button class="active" data-page="dashboard"><span class="ico">▦</span>Vue générale</button>
@@ -29,13 +103,27 @@
     <button data-page="backups"><span class="ico">▣</span>Sauvegardes</button>
     <button data-page="settings"><span class="ico">⚙</span>Paramètres</button>
   </nav>
-  <div class="side-foot">LEGO Ville Mobilités<br>Console de consultation<br><span id="syncState">Lecture des données…</span></div>
+  <div class="side-foot">
+    LEGO Ville Mobilités<br>Console de consultation<br>
+    <span id="syncState">Lecture des données…</span>
+  </div>
 </aside>
+
 <main class="main">
-<header class="topbar"><div class="crumb">LEGO Ville Mobilités / <strong id="crumbName">Vue générale</strong></div><div class="top-right"><span class="live"><i class="dot"></i> Données locales</span><span class="clock" id="clock">--:--:--</span></div></header>
+<header class="topbar">
+  <div class="crumb">LEGO Ville Mobilités / <strong id="crumbName">Vue générale</strong></div>
+  <div class="top-right">
+    <span class="live"><i class="dot"></i> Données locales</span>
+    <span class="clock" id="clock">--:--:--</span>
+  </div>
+</header>
+
 <div class="content">
 <section class="page active" id="page-dashboard">
- <div class="page-head"><div><h1>Vue générale</h1><p>Tableau de supervision du réseau LEGO Ville Mobilités.</p></div><button class="btn secondary" onclick="refreshData()">↻ Actualiser</button></div>
+ <div class="page-head">
+  <div><h1>Vue générale</h1><p>Tableau de supervision du réseau LEGO Ville Mobilités.</p></div>
+  <button class="btn secondary" onclick="refreshData()">↻ Actualiser</button>
+ </div>
  <div class="grid stats">
   <div class="card stat"><div><small>Lignes enregistrées</small><strong id="statLines">0</strong></div><div class="stat-icon">🚍</div></div>
   <div class="card stat"><div><small>Arrêts enregistrés</small><strong id="statStops">0</strong></div><div class="stat-icon">📍</div></div>
@@ -48,18 +136,25 @@
  </div>
  <p class="footer-note">Le centre de contrôle consulte les données de l'administration. Les modifications doivent être effectuées dans l'espace Administration.</p>
 </section>
+
 <section class="page" id="page-lines">
  <div class="page-head"><div><h1>Lignes du réseau</h1><p>Liste des lignes configurées dans l'administration.</p></div></div>
  <div class="card"><div id="allLines" class="line-list"></div></div>
 </section>
+
 <section class="page" id="page-stops">
  <div class="page-head"><div><h1>Arrêts</h1><p>Arrêts et points de desserte du réseau.</p></div></div>
- <div class="card"><div class="toolbar"><input class="field" id="stopSearch" placeholder="Rechercher un arrêt…" oninput="renderStops()"></div><div id="stopsTable"></div></div>
+ <div class="card">
+  <div class="toolbar"><input class="field" id="stopSearch" placeholder="Rechercher un arrêt…" oninput="renderStops()"></div>
+  <div id="stopsTable"></div>
+ </div>
 </section>
+
 <section class="page" id="page-routes">
  <div class="page-head"><div><h1>Itinéraires</h1><p>Parcours et directions configurés pour chaque ligne.</p></div></div>
  <div class="card"><div id="routesTable"></div></div>
 </section>
+
 <section class="page" id="page-schedules">
  <div class="page-head"><div><h1>Horaires et passages</h1><p>Consultation des horaires générés ou saisis dans l'administration.</p></div></div>
  <div class="notice">Les horaires sont regroupés par ligne, calendrier et direction. Les heures de chaque arrêt sont affichées dans l'ordre du trajet lorsque les données possèdent un identifiant de voyage commun.</div>
@@ -73,145 +168,720 @@
   <div id="scheduleResults"></div>
  </div>
 </section>
+
 <section class="page" id="page-traffic">
- <div class="page-head"><div><h1>Information trafic</h1><p>Messages et perturbations publiés par l'administration.</p></div></div><div class="card"><div id="trafficList"></div></div>
+ <div class="page-head"><div><h1>Information trafic</h1><p>Messages et perturbations publiés par l'administration.</p></div></div>
+ <div class="card"><div id="trafficList"></div></div>
 </section>
+
 <section class="page" id="page-news">
- <div class="page-head"><div><h1>Nouveautés</h1><p>Actualités du réseau.</p></div></div><div class="card"><div id="newsList"></div></div>
+ <div class="page-head"><div><h1>Nouveautés</h1><p>Actualités du réseau.</p></div></div>
+ <div class="card"><div id="newsList"></div></div>
 </section>
+
 <section class="page" id="page-backups">
  <div class="page-head"><div><h1>Sauvegardes</h1><p>Exportation ou consultation d'une sauvegarde du réseau.</p></div></div>
- <div class="grid split"><div class="card"><h2 class="section-title">Exporter les données</h2><p class="muted">Télécharge une copie JSON des données actuellement enregistrées dans ce navigateur.</p><button class="btn" onclick="exportData()">Télécharger une sauvegarde</button></div><div class="card"><h2 class="section-title">État de la source</h2><p id="backupInfo" class="muted">Aucune information disponible.</p></div></div>
+ <div class="grid split">
+  <div class="card">
+   <h2 class="section-title">Exporter les données</h2>
+   <p class="muted">Télécharge une copie JSON des données actuellement enregistrées dans ce navigateur.</p>
+   <button class="btn" onclick="exportData()">Télécharger une sauvegarde</button>
+  </div>
+  <div class="card">
+   <h2 class="section-title">État de la source</h2>
+   <p id="backupInfo" class="muted">Aucune information disponible.</p>
+  </div>
+ </div>
 </section>
+
 <section class="page" id="page-settings">
  <div class="page-head"><div><h1>Paramètres</h1><p>Informations techniques de la console.</p></div></div>
- <div class="card"><h2 class="section-title">Connexion aux données</h2><p>Clé principale : <strong>legoVilleMobilitesData_v2</strong></p><p class="muted">Cette page lit les données stockées dans le même navigateur et le même profil que l'administration et l'espace voyageurs. Le stockage local ne synchronise pas automatiquement plusieurs appareils.</p><p id="dataStatus"></p><button class="btn secondary" onclick="refreshData()">Recharger les données</button></div>
+ <div class="card">
+  <h2 class="section-title">Connexion aux données</h2>
+  <p>Clé principale : <strong>legoVilleMobilitesData_v2</strong></p>
+  <p class="muted">Cette page lit les données stockées dans le même navigateur et le même profil que l'administration et l'espace voyageurs. Le stockage local ne synchronise pas automatiquement plusieurs appareils.</p>
+  <p id="dataStatus"></p>
+  <button class="btn secondary" onclick="refreshData()">Recharger les données</button>
+ </div>
 </section>
-</div></main></div>
+</div>
+</main>
+</div>
+
 <script>
 "use strict";
+
 const STORAGE_KEY="legoVilleMobilitesData_v2";
-const LEGACY_KEYS={lines:["legoVilleAdminLines_v1"],stops:["legoVilleAdminStops_v1"],routes:["legoVilleAdminRoutes_v1"],schedules:["legoVilleAdminSchedules_v1"]};
-const DAYS={Lundi:"Lundi",Mardi:"Mardi",Mercredi:"Mercredi",Jeudi:"Jeudi",Vendredi:"Vendredi",Samedi:"Samedi",Dimanche:"Dimanche"};
-const CALENDAR_LABELS={weekdays:"Semaine",saturday:"Samedi", "sunday-holiday":"Dimanche et jours fériés",custom:"Calendrier personnalisé / ancien"};
-let data={version:2,lines:[],stops:[],routes:[],schedules:[],traffic:[],news:[]};
+
+const LEGACY_KEYS={
+ lines:["legoVilleAdminLines_v1"],
+ stops:["legoVilleAdminStops_v1"],
+ routes:["legoVilleAdminRoutes_v1"],
+ schedules:["legoVilleAdminSchedules_v1"]
+};
+
+const CALENDAR_LABELS={
+ weekdays:"Semaine",
+ saturday:"Samedi",
+ "sunday-holiday":"Dimanche et jours fériés",
+ custom:"Calendrier personnalisé / ancien"
+};
+
+let data={
+ version:4,
+ lines:[],
+ stops:[],
+ routes:[],
+ schedules:[],
+ scheduleConfigs:[],
+ traffic:[],
+ news:[]
+};
+
 let lastLoaded=0;
-function safeArray(value){return Array.isArray(value)?value:[]}
-function readJSON(key){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):null}catch(e){return null}}
-function normalizeSchedule(s){
- const days=safeArray(s.days);
- let serviceType=s.serviceType||"";
- if(!serviceType){
-  if(days.length===5&&days.every(d=>["Lundi","Mardi","Mercredi","Jeudi","Vendredi"].includes(d)))serviceType="weekdays";
-  else if(days.length===1&&days[0]==="Samedi")serviceType="saturday";
-  else if(days.length===1&&days[0]==="Dimanche")serviceType="sunday-holiday";
-  else serviceType="custom";
- }
- return {...s,days,serviceType};
+
+function safeArray(value){
+ return Array.isArray(value)?value:[];
 }
+
+function readJSON(key){
+ try{
+  const raw=localStorage.getItem(key);
+  return raw?JSON.parse(raw):null;
+ }catch(error){
+  console.warn("Lecture impossible :",key,error);
+  return null;
+ }
+}
+
+function normalizeName(value){
+ return String(value||"")
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"")
+  .trim()
+  .toLowerCase()
+  .replace(/\s+/g," ");
+}
+
+function classifyLine(line){
+ const number=String(line.number||"").trim().toUpperCase();
+
+ if(number.startsWith("F")){
+  return {type:"Bus",subtype:"Flex"};
+ }
+
+ if(number.startsWith("T")){
+  return {type:"Tramway",subtype:""};
+ }
+
+ if(number.startsWith("M")){
+  return {type:"Métro",subtype:""};
+ }
+
+ const originalType=String(line.type||"Réseau");
+ return {
+  type:originalType,
+  subtype:String(line.subtype||"")
+ };
+}
+
+function isCircularLine(line){
+ if(!line)return false;
+
+ if(line.isLoop===true || line.loop===true || line.circular===true){
+  return true;
+ }
+
+ const start=normalizeName(line.start);
+ const end=normalizeName(line.end);
+
+ return !!start && start===end;
+}
+
+function isCircularRoute(route){
+ if(!route)return false;
+
+ if(route.isLoop===true || route.loop===true || route.circular===true){
+  return true;
+ }
+
+ const line=data.lines.find(l=>String(l.id)===String(route.lineId));
+
+ if(isCircularLine(line)){
+  return true;
+ }
+
+ const ids=safeArray(route.stopIds);
+
+ return ids.length>2 && String(ids[0])===String(ids[ids.length-1]);
+}
+
+function normalizeLine(line){
+ const source={...line};
+ const classification=classifyLine(source);
+
+ return {
+  ...source,
+  type:classification.type,
+  subtype:classification.subtype,
+  isLoop:isCircularLine(source)
+ };
+}
+
+function normalizeRoute(route){
+ return {
+  ...route,
+  stopIds:safeArray(route.stopIds),
+  isLoop:!!(
+   route.isLoop===true ||
+   route.loop===true ||
+   route.circular===true
+  )
+ };
+}
+
+function normalizeSchedule(schedule){
+ const days=safeArray(schedule.days);
+ let serviceType=schedule.serviceType||"";
+
+ if(!serviceType){
+  if(
+   days.length===5 &&
+   days.every(day=>["Lundi","Mardi","Mercredi","Jeudi","Vendredi"].includes(day))
+  ){
+   serviceType="weekdays";
+  }else if(days.length===1 && days[0]==="Samedi"){
+   serviceType="saturday";
+  }else if(days.length===1 && days[0]==="Dimanche"){
+   serviceType="sunday-holiday";
+  }else{
+   serviceType="custom";
+  }
+ }
+
+ return {...schedule,days,serviceType};
+}
+
+function normalizeData(source){
+ const lines=safeArray(source.lines).map(normalizeLine);
+ const routes=safeArray(source.routes).map(normalizeRoute);
+
+ return {
+  ...source,
+  version:source.version||4,
+  lines,
+  stops:safeArray(source.stops),
+  routes,
+  schedules:safeArray(source.schedules).map(normalizeSchedule),
+  scheduleConfigs:safeArray(source.scheduleConfigs),
+  traffic:safeArray(source.traffic),
+  news:safeArray(source.news)
+ };
+}
+
 function loadData(){
  let saved=readJSON(STORAGE_KEY);
- if(saved&&typeof saved==="object"){
-  data={version:2,lines:safeArray(saved.lines),stops:safeArray(saved.stops),routes:safeArray(saved.routes),schedules:safeArray(saved.schedules).map(normalizeSchedule),traffic:safeArray(saved.traffic),news:safeArray(saved.news)};
+
+ if(saved && typeof saved==="object"){
+  data=normalizeData(saved);
  }else{
-  data={version:2,lines:[],stops:[],routes:[],schedules:[],traffic:[],news:[]};
-  for(const [kind,keys] of Object.entries(LEGACY_KEYS)){for(const key of keys){const old=readJSON(key);if(Array.isArray(old)){data[kind]=old;break}}}
+  data={
+   version:4,
+   lines:[],
+   stops:[],
+   routes:[],
+   schedules:[],
+   scheduleConfigs:[],
+   traffic:[],
+   news:[]
+  };
+
+  for(const [kind,keys] of Object.entries(LEGACY_KEYS)){
+   for(const key of keys){
+    const old=readJSON(key);
+    if(Array.isArray(old)){
+     data[kind]=old;
+     break;
+    }
+   }
+  }
+
+  data=normalizeData(data);
  }
+
  lastLoaded=Date.now();
- document.getElementById("syncState").textContent=saved?"Données chargées":"En attente de données";
- document.getElementById("dataStatus").textContent=saved?"✓ Source v2 détectée.":"Aucune source v2 détectée dans ce navigateur.";
- document.getElementById("backupInfo").textContent=saved?"Version des données : "+(saved.version||"non précisée")+" · Dernière lecture : "+new Date(lastLoaded).toLocaleString("fr-FR"):"Aucune donnée v2 trouvée.";
+
+ document.getElementById("syncState").textContent=
+  saved?"Données chargées":"En attente de données";
+
+ document.getElementById("dataStatus").textContent=
+  saved
+   ?"✓ Source v2 détectée."
+   :"Aucune source v2 détectée dans ce navigateur.";
+
+ document.getElementById("backupInfo").textContent=
+  saved
+   ?"Version des données : "+(saved.version||"non précisée")+" · Dernière lecture : "+new Date(lastLoaded).toLocaleString("fr-FR")
+   :"Aucune donnée v2 trouvée.";
+
  renderAll();
 }
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function lineById(id){return data.lines.find(x=>String(x.id)===String(id))}
-function stopById(id){return data.stops.find(x=>String(x.id)===String(id))}
-function lineName(line){return line?((line.number||"")+" "+(line.name||"")).trim():"Ligne inconnue"}
-function stopName(id){const s=stopById(id);return s?s.name||"Arrêt sans nom":"Arrêt supprimé"}
-function calendarLabel(s){return CALENDAR_LABELS[s.serviceType]||CALENDAR_LABELS.custom}
-function daysLabel(s){return safeArray(s.days).join(", ")||"Jours non précisés"}
-function timeMinutes(t){if(!/^\d{1,2}:\d{2}$/.test(String(t||"")))return 99999;const [h,m]=t.split(":").map(Number);return h*60+m}
+
+function esc(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[char]));
+}
+
+function lineById(id){
+ return data.lines.find(line=>String(line.id)===String(id));
+}
+
+function stopById(id){
+ return data.stops.find(stop=>String(stop.id)===String(id));
+}
+
+function lineName(line){
+ if(!line)return "Ligne inconnue";
+ return ((line.number||"")+" "+(line.name||"")).trim();
+}
+
+function lineCategory(line){
+ if(!line)return "Réseau";
+
+ const classification=classifyLine(line);
+
+ if(classification.type==="Bus" && classification.subtype==="Flex"){
+  return "Bus Flex";
+ }
+
+ if(classification.type==="Bus"){
+  return "Bus";
+ }
+
+ return classification.type;
+}
+
+function lineDescription(line){
+ const parts=[lineCategory(line)];
+
+ if(isCircularLine(line)){
+  parts.push("Circulaire");
+ }
+
+ return parts.join(" · ");
+}
+
+function stopName(id){
+ const stop=stopById(id);
+ return stop?stop.name||"Arrêt sans nom":"Arrêt supprimé";
+}
+
+function calendarLabel(schedule){
+ return CALENDAR_LABELS[schedule.serviceType]||CALENDAR_LABELS.custom;
+}
+
+function timeMinutes(time){
+ if(!/^\d{1,2}:\d{2}$/.test(String(time||"")))return 99999;
+
+ const [hours,minutes]=time.split(":").map(Number);
+ return hours*60+minutes;
+}
+
 function renderLineCards(targetId){
  const target=document.getElementById(targetId);
- if(!data.lines.length){target.innerHTML='<div class="empty">Aucune ligne enregistrée.</div>';return}
- target.innerHTML=data.lines.map(l=>`<div class="line-card"><span class="line-color" style="background:${esc(l.color||"#246daf")}"></span><div><strong>${esc(lineName(l))}</strong><small>${esc(l.type||"Réseau")} · ${esc(l.start||"—")} → ${esc(l.end||"—")}</small></div></div>`).join("");
+
+ if(!data.lines.length){
+  target.innerHTML='<div class="empty">Aucune ligne enregistrée.</div>';
+  return;
+ }
+
+ target.innerHTML=data.lines.map(line=>{
+  const category=lineDescription(line);
+
+  return `
+   <div class="line-card">
+    <span class="line-color" style="background:${esc(line.color||"#246daf")}"></span>
+    <div>
+     <strong>${esc(lineName(line))}</strong>
+     <small>${esc(category)} · ${esc(line.start||"—")} → ${esc(line.end||"—")}</small>
+    </div>
+   </div>
+  `;
+ }).join("");
 }
+
 function renderTraffic(targetId,limit){
- const target=document.getElementById(targetId),items=data.traffic.slice().reverse();const list=limit?items.slice(0,limit):items;
- if(!list.length){target.innerHTML='<div class="empty">Aucune information trafic publiée.</div>';return}
- target.innerHTML=list.map(t=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>${esc(t.title||"Information trafic")}</strong><p class="muted" style="margin:6px 0 0;font-size:13px">${esc(t.text||"")}</p></div>`).join("");
+ const target=document.getElementById(targetId);
+ const items=data.traffic.slice().reverse();
+ const list=limit?items.slice(0,limit):items;
+
+ if(!list.length){
+  target.innerHTML='<div class="empty">Aucune information trafic publiée.</div>';
+  return;
+ }
+
+ target.innerHTML=list.map(item=>`
+  <div style="padding:12px 0;border-bottom:1px solid var(--line)">
+   <strong>${esc(item.title||"Information trafic")}</strong>
+   <p class="muted" style="margin:6px 0 0;font-size:13px">${esc(item.text||"")}</p>
+  </div>
+ `).join("");
 }
+
 function renderDashboard(){
- document.getElementById("statLines").textContent=data.lines.length;document.getElementById("statStops").textContent=data.stops.length;document.getElementById("statRoutes").textContent=data.routes.length;document.getElementById("statSchedules").textContent=data.schedules.length;
- renderLineCards("dashboardLines");renderTraffic("dashboardTraffic",4);
+ document.getElementById("statLines").textContent=data.lines.length;
+ document.getElementById("statStops").textContent=data.stops.length;
+ document.getElementById("statRoutes").textContent=data.routes.length;
+ document.getElementById("statSchedules").textContent=data.schedules.length;
+
+ renderLineCards("dashboardLines");
+ renderTraffic("dashboardTraffic",4);
 }
+
 function renderStops(){
- const q=(document.getElementById("stopSearch")?.value||"").toLowerCase();
- const rows=data.stops.filter(s=>(s.name||"").toLowerCase().includes(q)||(s.place||"").toLowerCase().includes(q));
- document.getElementById("stopsTable").innerHTML=rows.length?`<div class="table-wrap"><table><thead><tr><th>Nom de l'arrêt</th><th>Secteur</th><th>Description</th></tr></thead><tbody>${rows.map(s=>`<tr><td><strong>${esc(s.name||"—")}</strong></td><td>${esc(s.place||"—")}</td><td>${esc(s.description||"—")}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">Aucun arrêt correspondant.</div>';
+ const query=(document.getElementById("stopSearch")?.value||"").toLowerCase();
+
+ const rows=data.stops.filter(stop=>
+  (stop.name||"").toLowerCase().includes(query) ||
+  (stop.place||"").toLowerCase().includes(query)
+ );
+
+ document.getElementById("stopsTable").innerHTML=rows.length
+  ?`
+   <div class="table-wrap">
+    <table>
+     <thead>
+      <tr><th>Nom de l'arrêt</th><th>Secteur</th><th>Description</th></tr>
+     </thead>
+     <tbody>
+      ${rows.map(stop=>`
+       <tr>
+        <td><strong>${esc(stop.name||"—")}</strong></td>
+        <td>${esc(stop.place||"—")}</td>
+        <td>${esc(stop.description||"—")}</td>
+       </tr>
+      `).join("")}
+     </tbody>
+    </table>
+   </div>
+  `
+  :'<div class="empty">Aucun arrêt correspondant.</div>';
 }
+
 function renderRoutes(){
  const rows=data.routes;
- document.getElementById("routesTable").innerHTML=rows.length?`<div class="table-wrap"><table><thead><tr><th>Itinéraire</th><th>Ligne</th><th>Direction</th><th>Arrêts</th><th>Description</th></tr></thead><tbody>${rows.map(r=>`<tr><td><strong>${esc(r.name||"Itinéraire")}</strong></td><td>${esc(lineName(lineById(r.lineId)))}</td><td>${esc(r.direction||"—")}</td><td>${safeArray(r.stopIds).length}</td><td>${esc(r.description||"—")}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">Aucun itinéraire enregistré.</div>';
+
+ document.getElementById("routesTable").innerHTML=rows.length
+  ?`
+   <div class="table-wrap">
+    <table>
+     <thead>
+      <tr>
+       <th>Itinéraire</th>
+       <th>Ligne</th>
+       <th>Direction</th>
+       <th>Arrêts</th>
+       <th>Type</th>
+       <th>Description</th>
+      </tr>
+     </thead>
+     <tbody>
+      ${rows.map(route=>{
+       const line=lineById(route.lineId);
+       const circular=isCircularRoute(route);
+
+       return `
+        <tr>
+         <td><strong>${esc(route.name||"Itinéraire")}</strong></td>
+         <td>${esc(lineName(line))}</td>
+         <td>${esc(route.direction||"—")}</td>
+         <td>${safeArray(route.stopIds).length}</td>
+         <td>
+          ${circular
+           ?'<span class="pill purple">Circulaire</span>'
+           :'<span class="pill">Classique</span>'}
+         </td>
+         <td>${esc(route.description||"—")}</td>
+        </tr>
+       `;
+      }).join("")}
+     </tbody>
+    </table>
+   </div>
+  `
+  :'<div class="empty">Aucun itinéraire enregistré.</div>';
 }
+
 function fillScheduleLines(){
- const select=document.getElementById("scheduleLine"),old=select.value;
- select.innerHTML='<option value="">Toutes les lignes</option>'+data.lines.map(l=>`<option value="${esc(l.id)}">${esc(lineName(l))}</option>`).join("");
- if([...select.options].some(o=>o.value===old))select.value=old;
+ const select=document.getElementById("scheduleLine");
+ const old=select.value;
+
+ select.innerHTML=
+  '<option value="">Toutes les lignes</option>'+
+  data.lines.map(line=>
+   `<option value="${esc(line.id)}">${esc(lineName(line))}</option>`
+  ).join("");
+
+ if([...select.options].some(option=>option.value===old)){
+  select.value=old;
+ }
 }
+
 function groupSchedules(records){
  const groups=new Map();
- records.forEach((s,i)=>{
-  const key=s.tripId?`trip:${s.tripId}`:`single:${s.id||i}`;
-  if(!groups.has(key))groups.set(key,[]);
-  groups.get(key).push(s);
+
+ records.forEach((schedule,index)=>{
+  const key=schedule.tripId
+   ?`trip:${schedule.tripId}`
+   :`single:${schedule.id||index}`;
+
+  if(!groups.has(key)){
+   groups.set(key,[]);
+  }
+
+  groups.get(key).push(schedule);
  });
- return [...groups.values()].map(g=>g.sort((a,b)=>timeMinutes(a.time)-timeMinutes(b.time)));
+
+ return [...groups.values()].map(group=>
+  group.sort((a,b)=>timeMinutes(a.time)-timeMinutes(b.time))
+ );
 }
+
 function renderSchedules(){
- const lineFilter=document.getElementById("scheduleLine").value,calFilter=document.getElementById("scheduleCalendar").value,dirFilter=document.getElementById("scheduleDirection").value,q=document.getElementById("scheduleSearch").value.trim().toLowerCase();
- let rows=data.schedules.map(normalizeSchedule).filter(s=>(!lineFilter||String(s.lineId)===lineFilter)&&(!calFilter||s.serviceType===calFilter)&&(!dirFilter||s.direction===dirFilter)&&(!q||stopName(s.stopId).toLowerCase().includes(q)));
+ const lineFilter=document.getElementById("scheduleLine").value;
+ const calendarFilter=document.getElementById("scheduleCalendar").value;
+ const directionFilter=document.getElementById("scheduleDirection").value;
+ const query=document.getElementById("scheduleSearch").value.trim().toLowerCase();
+
+ const rows=data.schedules
+  .map(normalizeSchedule)
+  .filter(schedule=>
+   (!lineFilter||String(schedule.lineId)===lineFilter) &&
+   (!calendarFilter||schedule.serviceType===calendarFilter) &&
+   (!directionFilter||schedule.direction===directionFilter) &&
+   (!query||stopName(schedule.stopId).toLowerCase().includes(query))
+  );
+
  const container=document.getElementById("scheduleResults");
- if(!rows.length){container.innerHTML='<div class="empty">Aucun horaire ne correspond aux filtres sélectionnés.</div>';return}
+
+ if(!rows.length){
+  container.innerHTML='<div class="empty">Aucun horaire ne correspond aux filtres sélectionnés.</div>';
+  return;
+ }
+
  const buckets=new Map();
- rows.forEach(s=>{const key=[s.lineId,s.serviceType||"custom",s.direction||"Sans direction",s.routeId||""].join("|");if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(s)});
+
+ rows.forEach(schedule=>{
+  const key=[
+   schedule.lineId,
+   schedule.serviceType||"custom",
+   schedule.direction||"Sans direction",
+   schedule.routeId||""
+  ].join("|");
+
+  if(!buckets.has(key)){
+   buckets.set(key,[]);
+  }
+
+  buckets.get(key).push(schedule);
+ });
+
  let html="";
+
  for(const [key,items] of buckets){
-  const [lineId,cal,dir,routeId]=key.split("|"),line=lineById(lineId),route=data.routes.find(r=>String(r.id)===routeId);
-  html+=`<div class="schedule-group"><div class="schedule-head"><h3>${esc(lineName(line))} · ${esc(dir)} ${route?.name?"— "+esc(route.name):""}</h3><span class="pill yellow">${esc(CALENDAR_LABELS[cal]||CALENDAR_LABELS.custom)}</span></div>`;
+  const [lineId,calendar,direction,routeId]=key.split("|");
+  const line=lineById(lineId);
+  const route=data.routes.find(item=>String(item.id)===routeId);
+  const circular=route?isCircularRoute(route):isCircularLine(line);
+
+  html+=`
+   <div class="schedule-group">
+    <div class="schedule-head">
+     <h3>
+      ${esc(lineName(line))} · ${esc(direction)}
+      ${route?.name?"— "+esc(route.name):""}
+     </h3>
+     <span class="pill yellow">${esc(CALENDAR_LABELS[calendar]||CALENDAR_LABELS.custom)}</span>
+    </div>
+  `;
+
+  if(circular){
+   html+='<p class="footer-note">Itinéraire circulaire : le parcours revient à son arrêt de départ.</p>';
+  }
+
   const trips=groupSchedules(items);
   const allStops=[];
-  if(route&&safeArray(route.stopIds).length){route.stopIds.forEach(id=>{if(!allStops.some(x=>String(x)===String(id)))allStops.push(id)})}
-  items.slice().sort((a,b)=>timeMinutes(a.time)-timeMinutes(b.time)).forEach(s=>{if(!allStops.some(x=>String(x)===String(s.stopId)))allStops.push(s.stopId)});
-  const tripColumns=trips.map((g,i)=>({records:g,index:i,first:Math.min(...g.map(x=>timeMinutes(x.time)))})).sort((a,b)=>a.first-b.first);
-  html+=`<div class="table-wrap"><table class="trip-table"><thead><tr><th>Arrêt</th>${tripColumns.map((t,i)=>`<th>Voyage ${i+1}<br><span style="font-weight:normal">${esc(t.records[0]?.time||"")}</span></th>`).join("")}</tr></thead><tbody>`;
+
+  if(route&&safeArray(route.stopIds).length){
+   route.stopIds.forEach(id=>{
+    if(!allStops.some(existing=>String(existing)===String(id))){
+     allStops.push(id);
+    }
+   });
+  }
+
+  items.slice().sort((a,b)=>timeMinutes(a.time)-timeMinutes(b.time)).forEach(schedule=>{
+   if(!allStops.some(id=>String(id)===String(schedule.stopId))){
+    allStops.push(schedule.stopId);
+   }
+  });
+
+  const tripColumns=trips
+   .map((group,index)=>({
+    records:group,
+    index,
+    first:Math.min(...group.map(item=>timeMinutes(item.time)))
+   }))
+   .sort((a,b)=>a.first-b.first);
+
+  html+=`
+   <div class="table-wrap">
+    <table class="trip-table">
+     <thead>
+      <tr>
+       <th>Arrêt</th>
+       ${tripColumns.map((trip,index)=>`
+        <th>
+         Voyage ${index+1}<br>
+         <span style="font-weight:normal">${esc(trip.records[0]?.time||"")}</span>
+        </th>
+       `).join("")}
+      </tr>
+     </thead>
+     <tbody>
+  `;
+
   allStops.forEach(stopId=>{
-   const cells=tripColumns.map(t=>{const rec=t.records.find(s=>String(s.stopId)===String(stopId));return `<td class="time-cell">${rec?esc(rec.time):"—"}</td>`}).join("");
+   const cells=tripColumns.map(trip=>{
+    const record=trip.records.find(item=>String(item.stopId)===String(stopId));
+
+    return `<td class="time-cell">${record?esc(record.time):"—"}</td>`;
+   }).join("");
+
    html+=`<tr><td>${esc(stopName(stopId))}</td>${cells}</tr>`;
   });
-  html+="</tbody></table></div>";
-  html+=`<p class="footer-note">${items.length} passage(s) · ${trips.length} voyage(s) regroupé(s) · Jours : ${esc([...new Set(items.flatMap(s=>s.days||[]))].join(", ")||"non précisés")}</p></div>`;
+
+  html+=`
+     </tbody>
+    </table>
+   </div>
+   <p class="footer-note">
+    ${items.length} passage(s) · ${trips.length} voyage(s) regroupé(s)
+    · Jours : ${esc([...new Set(items.flatMap(item=>item.days||[]))].join(", ")||"non précisés")}
+   </p>
+  </div>
+  `;
  }
+
  container.innerHTML=html;
 }
+
 function renderNews(){
- const el=document.getElementById("newsList");
- el.innerHTML=data.news.length?data.news.slice().reverse().map(n=>`<article style="padding:14px 0;border-bottom:1px solid var(--line)"><strong>${esc(n.title||"Nouveauté")}</strong><p class="muted">${esc(n.text||"")}</p></article>`).join(""):'<div class="empty">Aucune nouveauté publiée.</div>';
+ const element=document.getElementById("newsList");
+
+ element.innerHTML=data.news.length
+  ?data.news.slice().reverse().map(item=>`
+   <article style="padding:14px 0;border-bottom:1px solid var(--line)">
+    <strong>${esc(item.title||"Nouveauté")}</strong>
+    <p class="muted">${esc(item.text||"")}</p>
+   </article>
+  `).join("")
+  :'<div class="empty">Aucune nouveauté publiée.</div>';
 }
+
 function renderAll(){
- renderDashboard();renderLineCards("allLines");renderStops();renderRoutes();renderTraffic("trafficList");renderNews();fillScheduleLines();renderSchedules();
+ renderDashboard();
+ renderLineCards("allLines");
+ renderStops();
+ renderRoutes();
+ renderTraffic("trafficList");
+ renderNews();
+ fillScheduleLines();
+ renderSchedules();
 }
-function refreshData(){loadData()}
+
+function refreshData(){
+ loadData();
+}
+
 function exportData(){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="lego-ville-mobilites-sauvegarde.json";a.click();URL.revokeObjectURL(url);
+ const blob=new Blob(
+  [JSON.stringify(data,null,2)],
+  {type:"application/json"}
+ );
+
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+
+ link.href=url;
+ link.download="lego-ville-mobilites-sauvegarde.json";
+ link.click();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-const pageNames={dashboard:"Vue générale",lines:"Lignes",stops:"Arrêts",routes:"Itinéraires",schedules:"Horaires",traffic:"Information trafic",news:"Nouveautés",backups:"Sauvegardes",settings:"Paramètres"};
-document.querySelectorAll(".nav button").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("page-"+btn.dataset.page).classList.add("active");document.getElementById("crumbName").textContent=pageNames[btn.dataset.page]}));
-function updateClock(){document.getElementById("clock").textContent=new Date().toLocaleTimeString("fr-FR")}
-window.addEventListener("storage",e=>{if(e.key===STORAGE_KEY)refreshData()});
+
+const pageNames={
+ dashboard:"Vue générale",
+ lines:"Lignes",
+ stops:"Arrêts",
+ routes:"Itinéraires",
+ schedules:"Horaires",
+ traffic:"Information trafic",
+ news:"Nouveautés",
+ backups:"Sauvegardes",
+ settings:"Paramètres"
+};
+
+document.querySelectorAll(".nav button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".nav button").forEach(item=>
+   item.classList.remove("active")
+  );
+
+  button.classList.add("active");
+
+  document.querySelectorAll(".page").forEach(page=>
+   page.classList.remove("active")
+  );
+
+  const page=document.getElementById("page-"+button.dataset.page);
+
+  if(page){
+   page.classList.add("active");
+  }
+
+  document.getElementById("crumbName").textContent=
+   pageNames[button.dataset.page]||"";
+ });
+});
+
+function updateClock(){
+ document.getElementById("clock").textContent=
+  new Date().toLocaleTimeString("fr-FR");
+}
+
+window.addEventListener("storage",event=>{
+ if(event.key===STORAGE_KEY || event.key===null){
+  refreshData();
+ }
+});
+
 window.addEventListener("focus",refreshData);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshData()});
-updateClock();setInterval(updateClock,1000);loadData();
+
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden){
+  refreshData();
+ }
+});
+
+updateClock();
+setInterval(updateClock,1000);
+loadData();
 </script>
 </body>
 </html>
