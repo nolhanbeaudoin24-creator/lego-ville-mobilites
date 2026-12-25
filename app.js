@@ -11,15 +11,17 @@
    3. app.js
    4. data.json
 
-   Toutes les données du réseau proviennent de data.json.
+   Les données du réseau sont chargées depuis data.json.
    ========================================================= */
 
 
 /* =========================================================
-   1. DONNÉES ET VARIABLES PRINCIPALES
+   1. VARIABLES PRINCIPALES
    ========================================================= */
 
 const $ = id => document.getElementById(id);
+
+const FAV_KEY = "legoVilleFavoriteLines_v1";
 
 let data = {
   version: 4,
@@ -32,13 +34,12 @@ let data = {
   news: []
 };
 
-const FAV_KEY = "legoVilleFavoriteLines_v1";
-
 let favorites = loadFavorites();
 
 let selectedCategory = "";
 let selectedSubcategory = "all";
 let selectedLine = null;
+let selectedRoute = null;
 
 let diagramRouteMode = "common";
 let journeyMode = "route";
@@ -83,20 +84,25 @@ const lineNo = line =>
 const lineName = line =>
   line?.name || lineNo(line);
 
-const color = line =>
+const lineColor = line =>
   line?.color || "#174b91";
 
 const lineOfId = id =>
-  lines().find(line => line.id === id);
+  lines().find(line => String(line.id) === String(id));
 
 const stopOfId = id =>
-  stops().find(stop => stop.id === id);
+  stops().find(stop => String(stop.id) === String(id));
+
+const routeOfId = id =>
+  routes().find(route => String(route.id) === String(id));
 
 const stopName = id =>
   stopOfId(id)?.name || "Arrêt inconnu";
 
 const lineRoutes = line =>
-  routes().filter(route => route.lineId === line?.id);
+  routes().filter(route =>
+    String(route.lineId) === String(line?.id)
+  );
 
 const routeStops = route =>
   list(route?.stopIds);
@@ -156,8 +162,20 @@ function scrollToElement(id) {
   });
 }
 
-function isValidArray(value) {
-  return Array.isArray(value);
+function setHidden(id, hidden) {
+  const element = $(id);
+
+  if (element) {
+    element.hidden = Boolean(hidden);
+  }
+}
+
+function setText(id, value) {
+  const element = $(id);
+
+  if (element) {
+    element.textContent = safeText(value);
+  }
 }
 
 function safeText(value, fallback = "") {
@@ -166,9 +184,26 @@ function safeText(value, fallback = "") {
     : String(value);
 }
 
+function isValidArray(value) {
+  return Array.isArray(value);
+}
+
+function normalizeData(json) {
+  return {
+    version: json.version || 1,
+    lines: list(json.lines),
+    stops: list(json.stops),
+    routes: list(json.routes),
+    schedules: list(json.schedules),
+    scheduleConfigs: list(json.scheduleConfigs),
+    traffic: list(json.traffic),
+    news: list(json.news)
+  };
+}
+
 
 /* =========================================================
-   3. CHARGEMENT DE DATA.JSON
+   3. CHARGEMENT DU RÉSEAU
    ========================================================= */
 
 async function loadNetworkData() {
@@ -199,35 +234,27 @@ async function loadNetworkData() {
       );
     }
 
-    data = {
-      version: json.version || 1,
-      lines: list(json.lines),
-      stops: list(json.stops),
-      routes: list(json.routes),
-      schedules: list(json.schedules),
-      scheduleConfigs: list(json.scheduleConfigs),
-      traffic: list(json.traffic),
-      news: list(json.news)
-    };
+    data = normalizeData(json);
 
     validateNetwork();
+
     initializeApplication();
 
     setFeedback(
       "feedback",
-      "Les données du réseau ont été chargées.",
+      "Le réseau a été chargé avec succès.",
       "success"
     );
 
   } catch (error) {
     console.error(
-      "Chargement du réseau impossible :",
+      "Erreur de chargement du réseau :",
       error
     );
 
     setFeedback(
       "feedback",
-      "Impossible de charger data.json. Vérifie que le fichier existe et que son contenu est un JSON valide.",
+      "Impossible de charger data.json. Vérifie le fichier et son format JSON.",
       "error"
     );
 
@@ -240,60 +267,66 @@ async function loadNetworkData() {
 
 function validateNetwork() {
   const lineIds = new Set(
-    lines().map(line => line.id)
+    lines().map(line => String(line.id))
   );
 
   const stopIds = new Set(
-    stops().map(stop => stop.id)
+    stops().map(stop => String(stop.id))
   );
 
   const invalidRoutes = routes().filter(route =>
-    !lineIds.has(route.lineId) ||
-    routeStops(route).some(id => !stopIds.has(id))
+    !lineIds.has(String(route.lineId)) ||
+    routeStops(route).some(id =>
+      !stopIds.has(String(id))
+    )
   );
 
   if (invalidRoutes.length) {
     console.warn(
-      "Certains itinéraires contiennent des références inconnues.",
+      "Itinéraires avec références inconnues :",
       invalidRoutes
     );
   }
 
   const duplicateLineIds = lines().filter(
     (line, index, array) =>
-      array.findIndex(item => item.id === line.id) !== index
+      array.findIndex(item =>
+        String(item.id) === String(line.id)
+      ) !== index
   );
 
   if (duplicateLineIds.length) {
     console.warn(
-      "Des identifiants de lignes sont en double.",
+      "Identifiants de lignes en double :",
       duplicateLineIds
     );
   }
 
   const duplicateStopIds = stops().filter(
     (stop, index, array) =>
-      array.findIndex(item => item.id === stop.id) !== index
+      array.findIndex(item =>
+        String(item.id) === String(stop.id)
+      ) !== index
   );
 
   if (duplicateStopIds.length) {
     console.warn(
-      "Des identifiants d'arrêts sont en double.",
+      "Identifiants d'arrêts en double :",
       duplicateStopIds
     );
   }
 
   const invalidSchedules = schedules().filter(schedule =>
-    !lineIds.has(schedule.lineId) ||
+    !lineIds.has(String(schedule.lineId)) ||
     !routes().some(route =>
-      route.id === schedule.routeId &&
-      route.lineId === schedule.lineId
+      String(route.id) === String(schedule.routeId) &&
+      String(route.lineId) === String(schedule.lineId)
     )
   );
 
   if (invalidSchedules.length) {
     console.warn(
-      "Certains horaires font référence à une ligne ou un itinéraire inconnu.",
+      "Horaires avec références inconnues :",
       invalidSchedules
     );
   }
@@ -391,7 +424,7 @@ function saveFavorites() {
     );
 
     notify(
-      "Les favoris n'ont pas pu être enregistrés.",
+      "Impossible d'enregistrer les favoris.",
       "error"
     );
   }
@@ -406,13 +439,15 @@ function cleanFavorites() {
 function toggleFavorite(id) {
   if (!lineOfId(id)) return;
 
-  if (favorites.includes(id)) {
-    favorites = favorites.filter(item => item !== id);
+  if (favorites.includes(String(id))) {
+    favorites = favorites.filter(
+      item => item !== String(id)
+    );
 
     notify("Ligne retirée des favoris.");
 
   } else {
-    favorites.push(id);
+    favorites.push(String(id));
 
     notify(
       "Ligne ajoutée aux favoris.",
@@ -428,23 +463,25 @@ function toggleFavorite(id) {
 }
 
 function lineCard(line) {
-  const isFavorite = favorites.includes(line.id);
+  const isFavorite = favorites.includes(
+    String(line.id)
+  );
 
   return `
     <article class="line-card">
 
-      <div class="line-card-top">
+      <div class="line-top line-card-top">
 
         <span
           class="line-badge"
-          style="background:${esc(color(line))}"
+          style="background:${esc(lineColor(line))}"
         >
           ${esc(lineNo(line))}
         </span>
 
         <button
           type="button"
-          class="favorite-button"
+          class="favorite favorite-button"
           data-favorite="${esc(line.id)}"
           aria-label="${
             isFavorite
@@ -470,7 +507,7 @@ function lineCard(line) {
 
       <button
         type="button"
-        class="secondary-button"
+        class="secondary secondary-button"
         data-open-line="${esc(line.id)}"
       >
         Consulter les horaires
@@ -522,7 +559,7 @@ function renderFavorites() {
   if (!area) return;
 
   const favoriteLines = lines().filter(line =>
-    favorites.includes(line.id)
+    favorites.includes(String(line.id))
   );
 
   if (!favoriteLines.length) {
@@ -566,7 +603,9 @@ function fillStops() {
     `;
 
     if (
-      stops().some(stop => stop.id === previous)
+      stops().some(stop =>
+        String(stop.id) === String(previous)
+      )
     ) {
       field.value = previous;
     }
@@ -599,7 +638,7 @@ function todayCal() {
 
 function toMin(time) {
   if (!time || !String(time).includes(":")) {
-    return 0;
+    return null;
   }
 
   const [hours, minutes] = String(time)
@@ -614,7 +653,7 @@ function toMin(time) {
     minutes < 0 ||
     minutes > 59
   ) {
-    return 0;
+    return null;
   }
 
   return hours * 60 + minutes;
@@ -631,15 +670,6 @@ function hm(minutes) {
   return (
     `${String(hours).padStart(2, "0")}:` +
     `${String(mins).padStart(2, "0")}`
-  );
-}
-
-function nowMin() {
-  const date = new Date();
-
-  return (
-    date.getHours() * 60 +
-    date.getMinutes()
   );
 }
 
@@ -661,7 +691,11 @@ function generatedTrips(config, route) {
     Number(config.stopInterval) || 0
   );
 
-  if (end < start) {
+  if (
+    start === null ||
+    end === null ||
+    end < start
+  ) {
     return [];
   }
 
@@ -695,16 +729,16 @@ function tripsFor(
   calendar = todayCal()
 ) {
   const manual = schedules().filter(schedule =>
-    schedule.lineId === line.id &&
-    schedule.routeId === route.id &&
-    schedule.serviceType === calendar
+    String(schedule.lineId) === String(line.id) &&
+    String(schedule.routeId) === String(route.id) &&
+    norm(schedule.serviceType) === norm(calendar)
   );
 
   const generated = configs()
     .filter(config =>
-      config.lineId === line.id &&
-      config.routeId === route.id &&
-      config.serviceType === calendar &&
+      String(config.lineId) === String(line.id) &&
+      String(config.routeId) === String(route.id) &&
+      norm(config.serviceType) === norm(calendar) &&
       config.enabled !== false
     )
     .flatMap(config =>
@@ -713,9 +747,11 @@ function tripsFor(
 
   const combined = [...manual, ...generated];
 
-  return combined.sort((a, b) =>
-    toMin(a.time) - toMin(b.time)
-  );
+  return combined
+    .filter(trip => toMin(trip.time) !== null)
+    .sort((a, b) =>
+      toMin(a.time) - toMin(b.time)
+    );
 }
 
 function renderSelectedSchedule() {
@@ -841,6 +877,7 @@ function linesForCategory(category) {
 function chooseCategory(category) {
   selectedCategory = category;
   selectedLine = null;
+  selectedRoute = null;
   diagramRouteMode = "common";
 
   document.querySelectorAll("[data-category]").forEach(button => {
@@ -850,29 +887,14 @@ function chooseCategory(category) {
     );
   });
 
-  const busSubcategories = $("busSubcategories");
+  setHidden(
+    "busSubcategories",
+    category !== "bus"
+  );
 
-  if (busSubcategories) {
-    busSubcategories.hidden = category !== "bus";
-  }
-
-  const prompt = $("categoryPrompt");
-
-  if (prompt) {
-    prompt.hidden = true;
-  }
-
-  const selectedArea = $("selectedLineArea");
-
-  if (selectedArea) {
-    selectedArea.hidden = true;
-  }
-
-  const flexNotice = $("flexNotice");
-
-  if (flexNotice) {
-    flexNotice.hidden = true;
-  }
+  setHidden("categoryPrompt", true);
+  setHidden("selectedLineArea", true);
+  setHidden("flexNotice", true);
 
   const diagramSelect = $("diagramLine");
 
@@ -895,11 +917,10 @@ function chooseSubcategory(subcategory) {
     );
   });
 
-  const flexNotice = $("flexNotice");
-
-  if (flexNotice) {
-    flexNotice.hidden = subcategory !== "flex";
-  }
+  setHidden(
+    "flexNotice",
+    subcategory !== "flex"
+  );
 
   renderCategoryLines();
 }
@@ -934,11 +955,11 @@ function renderCategoryLines() {
   area.innerHTML = available.map(line => `
     <button
       type="button"
-      class="category-line ${
+      class="line-choice category-line ${
         selectedLine?.id === line.id ? "active" : ""
       }"
       data-select-line="${esc(line.id)}"
-      style="--line-color:${esc(color(line))}"
+      style="--line-color:${esc(lineColor(line))}"
     >
 
       <strong>${esc(lineNo(line))}</strong>
@@ -970,20 +991,15 @@ function selectLine(line) {
   if (!line) return;
 
   selectedLine = line;
+  selectedRoute = null;
   diagramRouteMode = "common";
 
-  const area = $("selectedLineArea");
+  setHidden("selectedLineArea", false);
 
-  if (area) {
-    area.hidden = false;
-  }
-
-  const title = $("selectedLineTitle");
-
-  if (title) {
-    title.textContent =
-      `${lineNo(line)} — ${lineName(line)}`;
-  }
+  setText(
+    "selectedLineTitle",
+    `${lineNo(line)} — ${lineName(line)}`
+  );
 
   const calendar = $("selectedCalendar");
 
@@ -997,7 +1013,7 @@ function selectLine(line) {
   document.querySelectorAll("[data-select-line]").forEach(button => {
     button.classList.toggle(
       "active",
-      button.dataset.selectLine === line.id
+      String(button.dataset.selectLine) === String(line.id)
     );
   });
 
@@ -1049,7 +1065,7 @@ function renderSchematic() {
 
               <span
                 class="schematic-dot"
-                style="background:${esc(color(selectedLine))}"
+                style="background:${esc(lineColor(selectedLine))}"
               ></span>
 
               <span>${esc(stopName(id))}</span>
@@ -1078,7 +1094,9 @@ function renderSchematic() {
 function linesAtStop(stopId) {
   return lines().filter(line =>
     lineRoutes(line).some(route =>
-      routeStops(route).includes(stopId)
+      routeStops(route).some(id =>
+        String(id) === String(stopId)
+      )
     )
   );
 }
@@ -1096,7 +1114,9 @@ function renderInterchanges() {
 
   const cards = stopIds.map(stopId => {
     const otherLines = linesAtStop(stopId)
-      .filter(line => line.id !== selectedLine.id);
+      .filter(line =>
+        String(line.id) !== String(selectedLine.id)
+      );
 
     if (!otherLines.length) {
       return "";
@@ -1142,10 +1162,14 @@ function getCommonStops(line) {
 
   const otherSets = routeList
     .slice(1)
-    .map(route => new Set(routeStops(route)));
+    .map(route =>
+      new Set(routeStops(route).map(String))
+    );
 
   return first.filter(id =>
-    otherSets.every(set => set.has(id))
+    otherSets.every(set =>
+      set.has(String(id))
+    )
   );
 }
 
@@ -1173,6 +1197,7 @@ function initializeDiagramLineSelect() {
 
     if (!line) {
       selectedLine = null;
+      selectedRoute = null;
       renderDiagramControls();
       renderDiagram();
       return;
@@ -1197,7 +1222,7 @@ function renderDiagramControls() {
   controls.innerHTML = `
     <button
       type="button"
-      class="secondary-button ${
+      class="secondary diagram-controls-button ${
         diagramRouteMode === "common" ? "active" : ""
       }"
       data-diagram-mode="common"
@@ -1208,7 +1233,7 @@ function renderDiagramControls() {
     ${routeList.map((route, index) => `
       <button
         type="button"
-        class="secondary-button ${
+        class="secondary diagram-controls-button ${
           diagramRouteMode === route.id ? "active" : ""
         }"
         data-diagram-mode="${esc(route.id)}"
@@ -1248,7 +1273,7 @@ function renderDiagram() {
     stopIds = getCommonStops(selectedLine);
   } else {
     const route = routeList.find(item =>
-      item.id === diagramRouteMode
+      String(item.id) === String(diagramRouteMode)
     );
 
     if (route) {
@@ -1268,7 +1293,7 @@ function renderDiagram() {
 
       <span
         class="diagram-dot"
-        style="background:${esc(color(selectedLine))}"
+        style="background:${esc(lineColor(selectedLine))}"
       ></span>
 
       <span class="diagram-stop-name">
@@ -1284,7 +1309,7 @@ function renderDiagram() {
 
   area.style.setProperty(
     "--lc",
-    color(selectedLine)
+    lineColor(selectedLine)
   );
 }
 
@@ -1299,7 +1324,9 @@ function initDiagram() {
    ========================================================= */
 
 function routeContains(route, stopId) {
-  return routeStops(route).includes(stopId);
+  return routeStops(route).some(id =>
+    String(id) === String(stopId)
+  );
 }
 
 function directJourneys(departureId, arrivalId) {
@@ -1307,10 +1334,10 @@ function directJourneys(departureId, arrivalId) {
 
   lines().forEach(line => {
     lineRoutes(line).forEach(route => {
-      const ids = routeStops(route);
+      const ids = routeStops(route).map(String);
 
-      const start = ids.indexOf(departureId);
-      const end = ids.indexOf(arrivalId);
+      const start = ids.indexOf(String(departureId));
+      const end = ids.indexOf(String(arrivalId));
 
       if (
         start !== -1 &&
@@ -1322,6 +1349,19 @@ function directJourneys(departureId, arrivalId) {
           line,
           route,
           stops: ids.slice(start, end + 1)
+        });
+      }
+
+      if (
+        start !== -1 &&
+        end !== -1 &&
+        start > end
+      ) {
+        results.push({
+          type: "direct",
+          line,
+          route,
+          stops: ids.slice(end, start + 1).reverse()
         });
       }
     });
@@ -1343,10 +1383,10 @@ function transferJourneys(departureId, arrivalId) {
   );
 
   departureRoutes.forEach(firstRoute => {
-    const firstIds = routeStops(firstRoute);
+    const firstIds = routeStops(firstRoute).map(String);
 
     const startIndex =
-      firstIds.indexOf(departureId);
+      firstIds.indexOf(String(departureId));
 
     if (startIndex < 0) return;
 
@@ -1355,71 +1395,61 @@ function transferJourneys(departureId, arrivalId) {
     if (!firstLine) return;
 
     arrivalRoutes.forEach(secondRoute => {
-      if (
-        firstRoute.lineId === secondRoute.lineId
-      ) {
-        return;
-      }
-
-      const secondIds = routeStops(secondRoute);
+      const secondIds = routeStops(secondRoute).map(String);
 
       const secondLine = lineOfId(secondRoute.lineId);
 
       if (!secondLine) return;
 
       const endIndex =
-        secondIds.indexOf(arrivalId);
+        secondIds.indexOf(String(arrivalId));
 
       if (endIndex < 0) return;
 
-      firstIds
-        .slice(startIndex + 1)
-        .forEach(transferId => {
-          const secondIndex =
-            secondIds.indexOf(transferId);
+      firstIds.forEach((transferId, firstIndex) => {
+        if (firstIndex === startIndex) return;
 
-          if (
-            secondIndex < 0 ||
-            secondIndex >= endIndex
-          ) {
-            return;
-          }
+        const secondIndex =
+          secondIds.indexOf(transferId);
 
-          const firstEndIndex =
-            firstIds.indexOf(transferId);
+        if (secondIndex < 0) return;
 
-          const key = [
-            firstRoute.id,
-            secondRoute.id,
-            transferId
-          ].join("|");
+        const key = [
+          firstRoute.id,
+          secondRoute.id,
+          transferId,
+          startIndex,
+          endIndex
+        ].join("|");
 
-          if (seen.has(key)) return;
+        if (seen.has(key)) return;
 
-          seen.add(key);
+        seen.add(key);
 
-          results.push({
-            type: "transfer",
+        const firstStops =
+          firstIds.slice(startIndex, firstIndex + 1);
 
-            firstLine,
-            firstRoute,
+        const secondStops =
+          secondIds.slice(secondIndex, endIndex + 1);
 
-            secondLine,
-            secondRoute,
+        if (
+          firstStops.length < 2 ||
+          secondStops.length < 2
+        ) {
+          return;
+        }
 
-            transferId,
-
-            firstStops: firstIds.slice(
-              startIndex,
-              firstEndIndex + 1
-            ),
-
-            secondStops: secondIds.slice(
-              secondIndex,
-              endIndex + 1
-            )
-          });
+        results.push({
+          type: "transfer",
+          firstLine,
+          firstRoute,
+          secondLine,
+          secondRoute,
+          transferId,
+          firstStops,
+          secondStops
         });
+      });
     });
   });
 
@@ -1434,7 +1464,7 @@ function journeyCard(journey) {
         <h3>Trajet direct</h3>
 
         <p>
-          <strong style="color:${esc(color(journey.line))}">
+          <strong style="color:${esc(lineColor(journey.line))}">
             ${esc(lineNo(journey.line))}
           </strong>
 
@@ -1458,13 +1488,13 @@ function journeyCard(journey) {
 
       <p>
 
-        <strong style="color:${esc(color(journey.firstLine))}">
+        <strong style="color:${esc(lineColor(journey.firstLine))}">
           ${esc(lineNo(journey.firstLine))}
         </strong>
 
         puis
 
-        <strong style="color:${esc(color(journey.secondLine))}">
+        <strong style="color:${esc(lineColor(journey.secondLine))}">
           ${esc(lineNo(journey.secondLine))}
         </strong>
 
@@ -1488,8 +1518,7 @@ function journeyCard(journey) {
       </p>
 
       <small>
-        Les horaires des deux lignes doivent être
-        vérifiés séparément.
+        Vérifie séparément les horaires des deux lignes.
       </small>
 
     </article>
@@ -1512,7 +1541,7 @@ function renderJourney(
     return;
   }
 
-  if (departureId === arrivalId) {
+  if (String(departureId) === String(arrivalId)) {
     area.innerHTML =
       "<p>Le départ et l'arrivée doivent être différents.</p>";
 
@@ -1729,7 +1758,7 @@ function renderMap(boxId, legendId) {
       <polyline
         points="${points.join(" ")}"
         fill="none"
-        stroke="${esc(color(line))}"
+        stroke="${esc(lineColor(line))}"
         stroke-width="8"
         stroke-linecap="round"
         stroke-linejoin="round"
@@ -1799,7 +1828,7 @@ function renderMap(boxId, legendId) {
     legend.innerHTML = lines().map(line => `
       <span class="map-legend-item">
 
-        <i style="background:${esc(color(line))}"></i>
+        <i style="background:${esc(lineColor(line))}"></i>
 
         ${esc(lineNo(line))}
         — ${esc(line.type || "")}
@@ -1888,9 +1917,7 @@ function featureMessage(feature) {
     "Cette fonctionnalité sera bientôt disponible.";
 
   const target =
-    feature === "billet" ||
-    feature === "abonnements" ||
-    feature === "tickets"
+    ["billet", "abonnements", "tickets"].includes(feature)
       ? "ticketFeedback"
       : "serviceFeedback";
 
@@ -1931,6 +1958,10 @@ function initializeActions() {
 
       if (actions[action]) {
         actions[action]();
+      } else {
+        console.warn(
+          `Action inconnue : ${action}`
+        );
       }
     });
   });
@@ -1960,21 +1991,9 @@ function setMode(mode) {
     mode === "time"
   );
 
-  const departureField = $("depField");
-  const arrivalField = $("arrField");
-  const searchField = $("searchField");
-
-  if (departureField) {
-    departureField.hidden = mode !== "route";
-  }
-
-  if (arrivalField) {
-    arrivalField.hidden = mode !== "route";
-  }
-
-  if (searchField) {
-    searchField.hidden = mode !== "time";
-  }
+  setHidden("depField", mode !== "route");
+  setHidden("arrField", mode !== "route");
+  setHidden("searchField", mode !== "time");
 
   const form = $("journeyForm");
 
@@ -2043,7 +2062,7 @@ function initializeForms() {
 
 
 /* =========================================================
-   21. INITIALISATION DES CATÉGORIES
+   21. CATÉGORIES
    ========================================================= */
 
 function initializeCategories() {
@@ -2089,7 +2108,6 @@ function initializeApplication() {
   applicationInitialized = true;
 
   initializeYear();
-
   initializeNavigation();
   initializeActions();
   initializeForms();
@@ -2115,35 +2133,11 @@ function initializeApplication() {
 
   renderCategoryLines();
 
-  const prompt = $("categoryPrompt");
-
-  if (prompt) {
-    prompt.hidden = false;
-  }
-
-  const selectedArea = $("selectedLineArea");
-
-  if (selectedArea) {
-    selectedArea.hidden = true;
-  }
-
-  const flexNotice = $("flexNotice");
-
-  if (flexNotice) {
-    flexNotice.hidden = true;
-  }
-
-  const busSubcategories = $("busSubcategories");
-
-  if (busSubcategories) {
-    busSubcategories.hidden = true;
-  }
-
-  const diagram = $("independentDiagram");
-
-  if (diagram) {
-    diagram.hidden = true;
-  }
+  setHidden("categoryPrompt", false);
+  setHidden("selectedLineArea", true);
+  setHidden("flexNotice", true);
+  setHidden("busSubcategories", true);
+  setHidden("independentDiagram", true);
 
   const diagramStops = $("diagramStops");
 
