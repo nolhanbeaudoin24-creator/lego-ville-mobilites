@@ -991,3 +991,49 @@ footer{
 @media(min-width:651px){
  .mobile-nav{display:none!important}
 }
+
+/* SCHÉMAS RELIÉS */
+
+#diagramStops,
+#lineSchematic{
+ position:relative;
+ display:grid;
+ align-content:start;
+ column-gap:0;
+ row-gap:10px;
+ padding:12px 16px;
+ overflow:visible;
+}
+
+#diagramStops .diagram-stop,
+#lineSchematic .schematic-stop{
+ min-width:0;
+ max-width:none;
+ overflow-wrap:anywhere;
+}
+
+#diagramStops .diagram-stop::before,
+#lineSchematic .schematic-stop::before{display:none}
+
+#diagramStops .diagram-stop::after,
+#lineSchematic .schematic-stop::after{
+ top:1px;
+ left:calc(50% - 10px);
+}
+
+.schema-trace{
+ position:absolute;
+ top:0;
+ left:0;
+ width:100%;
+ height:100%;
+ overflow:visible;
+ pointer-events:none;
+}
+
+.schema-trace path{
+ fill:none;
+ stroke-width:5;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
