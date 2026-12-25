@@ -488,6 +488,19 @@
       "enabled": true
     }
   ],
-  "traffic": [],
-  "news": []
+  "traffic": [
+    {
+      "id": "my3kl1e7ffdyn8gvdm5",
+      "title": "nouvelles lignes Flex",
+      "text": "afin de vous permette de sortir des rue étroites de lego ville, nous mettons en place les lignes Flex toutes les 5 minutes",
+      "type": "Information"
+    }
+  ],
+  "news": [
+    {
+      "id": "my3kkb4boxu1b2mfca",
+      "title": "nouvelles lignes Flex",
+      "text": "afin de vous permette de sortir des rue étroites de lego ville, nous mettons en place les lignes Flex toutes les 5 minutes"
+    }
+  ]
 }
