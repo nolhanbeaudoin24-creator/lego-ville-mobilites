@@ -48,6 +48,18 @@
       "end": "Aéroport ",
       "color": "#ff0080",
       "description": ""
+    },
+    {
+      "id": "my4ogopzig24oztohbf",
+      "number": "F1",
+      "name": "F1",
+      "type": "Bus",
+      "subtype": "Flex",
+      "isLoop": true,
+      "start": "les Remparts de LEGO Ville",
+      "end": "les Remparts de LEGO Ville",
+      "color": "#ffff00",
+      "description": ""
     }
   ],
   "stops": [
@@ -306,6 +318,21 @@
         "my1g57if2ybe09g49e4",
         "my1g3pn3310os2qu9ft",
         "my1g1t23xfo5p6cqdv"
+      ]
+    },
+    {
+      "id": "my4oij6av2ymcoyxif8",
+      "name": "les Remparts de LEGO Ville - les Remparts de LEGO Ville",
+      "lineId": "my4ogopzig24oztohbf",
+      "direction": "Direction les Remparts de LEGO Ville",
+      "description": "",
+      "groupId": "F1",
+      "isLoop": true,
+      "stopIds": [
+        "my3f77lmo2hodiq4t0k",
+        "my1gcdq556mf483taod",
+        "my1g57if2ybe09g49e4",
+        "my1gflnifsybrz7hdu7"
       ]
     }
   ],
