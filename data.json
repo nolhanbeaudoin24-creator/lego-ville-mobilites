@@ -329,11 +329,11 @@
       "groupId": "F1",
       "isLoop": true,
       "stopIds": [
-        "my1gi4f1ubbj99l8f1",
         "my3f77lmo2hodiq4t0k",
         "my1gcdq556mf483taod",
         "my1g57if2ybe09g49e4",
-        "my1gflnifsybrz7hdu7"
+        "my1gflnifsybrz7hdu7",
+        "my1gi4f1ubbj99l8f1"
       ]
     }
   ],
@@ -452,7 +452,7 @@
       "enabled": true
     },
     {
-      "id": "my4pt32zqcrkpnsfwk",
+      "id": "my4qdbtv7u191f88uwh",
       "lineId": "my4ogopzig24oztohbf",
       "routeId": "my4oij6av2ymcoyxif8",
       "start": "04:00",
@@ -472,7 +472,7 @@
       "enabled": true
     },
     {
-      "id": "my4pt32zkf7bu3kqeuj",
+      "id": "my4qdbtwcw9rzbnhztc",
       "lineId": "my4ogopzig24oztohbf",
       "routeId": "my4oij6av2ymcoyxif8",
       "start": "04:00",
