@@ -1638,6 +1638,7 @@ function generatedTrips(route,c){
   out.push({
    start:dep,
    times,
+   seq:ids.map((id,i)=>hm(dep+i*interval)),
    route,
    config:c
   });
@@ -2340,7 +2341,7 @@ function renderSelectedSchedule(){
 
     displayStops(r).forEach((id,i)=>{
      const ids=routeStops(r);
-     let v=t.times[String(id)];
+     let v=t.seq?t.seq[i]:t.times[String(id)];
 
      /* Retour au départ en fin de boucle */
      if(i===ids.length){
@@ -2748,7 +2749,7 @@ function renderJourney(a, b, targetId) {
    ids.indexOf(String(a)) >= 0 &&
    (isLoop(r)
     ? ids.indexOf(String(b)) >= 0 && String(a) !== String(b)
-    : ids.indexOf(String(b)) > ids.indexOf(String(a)))
+    : ids.lastIndexOf(String(b)) > ids.indexOf(String(a)))
   );
  });
 
@@ -2765,6 +2766,14 @@ function renderJourney(a, b, targetId) {
   const nextLap = ids.indexOf(String(b)) < ids.indexOf(String(a));
 
   const trips = tripsFor(line, r, todayCal()).map(t => {
+   /* Arrêt desservi deux fois : choisit le bon passage */
+   if (!isLoop(r) && t.seq) {
+    const i = ids.findIndex((id, k) =>
+     id === String(a) && toMin(t.seq[k]) >= nowMin() && ids.indexOf(String(b), k + 1) > k);
+    if (i < 0) return {...t, times: {}};
+    const j = ids.indexOf(String(b), i + 1);
+    return {...t, times: {[String(a)]: t.seq[i], [String(b)]: t.seq[j]}};
+   }
    if (!nextLap || !t.config || !t.times[String(b)]) return t;
    const lap = ids.length * (+t.config.stopInterval || 2);
    return {...t, times: {...t.times, [String(b)]: hm(toMin(t.times[String(b)]) + lap)}};
@@ -2818,7 +2827,7 @@ function renderJourney(a, b, targetId) {
    if (!line2 || r1 === r2) return;
 
    let ids2 = routeStops(r2);
-   let arrivalIndex = ids2.indexOf(String(b));
+   let arrivalIndex = ids2.lastIndexOf(String(b));
 
    if (arrivalIndex < 0) return;
 
@@ -2832,6 +2841,8 @@ function renderJourney(a, b, targetId) {
 
     if (
      index <= startIndex ||
+     stopId === String(a) ||
+     stopId === String(b) ||
      transferIndex < 0 ||
      transferIndex >= arrivalIndex
     ) return;
