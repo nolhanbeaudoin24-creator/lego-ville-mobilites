@@ -329,6 +329,7 @@
       "groupId": "F1",
       "isLoop": true,
       "stopIds": [
+        "my1gi4f1ubbj99l8f1",
         "my3f77lmo2hodiq4t0k",
         "my1gcdq556mf483taod",
         "my1g57if2ybe09g49e4",
@@ -452,11 +453,11 @@
       "enabled": true
     },
     {
-      "id": "my4qdbtv7u191f88uwh",
+      "id": "f1-weekdays",
       "lineId": "my4ogopzig24oztohbf",
       "routeId": "my4oij6av2ymcoyxif8",
       "start": "04:00",
-      "end": "23:55",
+      "end": "23:30",
       "frequency": 5,
       "stopInterval": 2,
       "serviceType": "weekdays",
@@ -472,16 +473,32 @@
       "enabled": true
     },
     {
-      "id": "my4qdbtwcw9rzbnhztc",
+      "id": "f1-saturday",
       "lineId": "my4ogopzig24oztohbf",
       "routeId": "my4oij6av2ymcoyxif8",
       "start": "04:00",
-      "end": "23:55",
+      "end": "23:30",
       "frequency": 5,
       "stopInterval": 2,
       "serviceType": "saturday",
       "days": [
         "Samedi"
+      ],
+      "direction": "Direction les Remparts de LEGO Ville",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "f1-sunday-holiday",
+      "lineId": "my4ogopzig24oztohbf",
+      "routeId": "my4oij6av2ymcoyxif8",
+      "start": "04:00",
+      "end": "23:30",
+      "frequency": 5,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
       ],
       "direction": "Direction les Remparts de LEGO Ville",
       "generatedBy": "schedule-simulator",
