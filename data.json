@@ -583,22 +583,6 @@
       "enabled": true
     },
     {
-      "id": "my4remwho6mr1antfkf",
-      "lineId": "my4ogopzig24oztohbf",
-      "routeId": "my4oij6av2ymcoyxif8",
-      "start": "05:00",
-      "end": "23:30",
-      "frequency": 10,
-      "stopInterval": 2,
-      "serviceType": "sunday-holiday",
-      "days": [
-        "Dimanche"
-      ],
-      "direction": "Direction les Remparts de LEGO Ville",
-      "generatedBy": "schedule-simulator",
-      "enabled": true
-    },
-    {
       "id": "my4rffvoyv4rdeg7cx",
       "lineId": "my1pnt912gmmcdtxwwc",
       "routeId": "my1psjhp4zqorpk1p8c",
@@ -875,6 +859,22 @@
         "Dimanche"
       ],
       "direction": "Direction Presqu’île",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5144np12bkytlo20mp",
+      "lineId": "my4ogopzig24oztohbf",
+      "routeId": "my4oij6av2ymcoyxif8",
+      "start": "06:00",
+      "end": "22:00",
+      "frequency": 15,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction les Remparts de LEGO Ville",
       "generatedBy": "schedule-simulator",
       "enabled": true
     }
