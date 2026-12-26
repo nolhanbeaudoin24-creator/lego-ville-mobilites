@@ -70,7 +70,7 @@
       "isLoop": true,
       "start": "Aquarium",
       "end": "Aquaville",
-      "color": "#800040",
+      "color": "#408080",
       "description": ""
     }
   ],
@@ -112,8 +112,8 @@
       "name": "Presqu’île",
       "place": "Lego ville",
       "description": "desservie par les lignes T1, T3 et M",
-      "mapX": 252.3333282470703,
-      "mapY": 108.33334350585938
+      "mapX": 707.6666717529297,
+      "mapY": 76.33334350585938
     },
     {
       "id": "my1gabe30fpesnvdmi3n",
@@ -144,24 +144,24 @@
       "name": "Gare SNCF – TER",
       "place": "Lego ville",
       "description": "desservie par les lignes T3 et M",
-      "mapX": 512.9999847412109,
-      "mapY": 313
+      "mapX": 75.66667175292969,
+      "mapY": 412.3333435058594
     },
     {
       "id": "my1gi4f1ubbj99l8f1",
       "name": "les Remparts de LEGO Ville",
       "place": "Lego ville",
       "description": "desservie par les lignes T3 et M",
-      "mapX": 309.00001525878906,
-      "mapY": 427.00001525878906
+      "mapX": 920.3332977294922,
+      "mapY": 485.6666717529297
     },
     {
       "id": "my1gj9huapu5ov9dy9",
       "name": "Aquarium",
       "place": "Lego ville",
       "description": "desservie par les ligne M et T3",
-      "mapX": 374.99998474121094,
-      "mapY": 501.00001525878906
+      "mapX": 422.33335876464844,
+      "mapY": 625
     },
     {
       "id": "my1gk9kesvel5xu45r",
@@ -178,6 +178,22 @@
       "description": "deservie par F1",
       "mapX": 152.3333282470703,
       "mapY": 589.6666564941406
+    },
+    {
+      "id": "my4yv5xjo5vyw9nuxx",
+      "name": "porte de Lego ville",
+      "place": "Lego ville",
+      "description": "",
+      "mapX": null,
+      "mapY": null
+    },
+    {
+      "id": "my4yvsng46nwvwzt1yy",
+      "name": "les rives de Lego ville",
+      "place": "Lego ville",
+      "description": "",
+      "mapX": null,
+      "mapY": null
     }
   ],
   "routes": [
@@ -367,21 +383,20 @@
     },
     {
       "id": "my4sexx36qa2gm6nxvl",
-      "name": " Aquarium -  Aquaville",
+      "name": "les rives de Lego ville - les rives de Lego ville",
       "lineId": "my4s9cxygg70dzcgnzh",
-      "direction": "Direction Aquaville",
+      "direction": "Direction les rives de Lego ville",
       "description": "",
       "groupId": "F2",
       "isLoop": true,
       "stopIds": [
-        "my1gk9kesvel5xu45r",
-        "my1g3pn3310os2qu9ft",
-        "my1gef7wyfmwgs2uxz",
-        "my1g868z19whv31qpup",
-        "my1gi4f1ubbj99l8f1",
-        "my1gflnifsybrz7hdu7",
+        "my4yvsng46nwvwzt1yy",
+        "my4yv5xjo5vyw9nuxx",
         "my3f77lmo2hodiq4t0k",
-        "my1gj9huapu5ov9dy9"
+        "my1gcdq556mf483taod",
+        "my1g57if2ybe09g49e4",
+        "my1gflnifsybrz7hdu7",
+        "my4yvsng46nwvwzt1yy"
       ]
     }
   ],
@@ -624,70 +639,6 @@
       "enabled": true
     },
     {
-      "id": "my4rhxugwi6u652ajki",
-      "lineId": "my1pnt912gmmcdtxwwc",
-      "routeId": "my1psjhp4zqorpk1p8c",
-      "start": "07:00",
-      "end": "22:30",
-      "frequency": 30,
-      "stopInterval": 2,
-      "serviceType": "sunday-holiday",
-      "days": [
-        "Dimanche"
-      ],
-      "direction": "Direction Aéroport ",
-      "generatedBy": "schedule-simulator",
-      "enabled": true
-    },
-    {
-      "id": "my4rhxugiff3nbmepdg",
-      "lineId": "my1pnt912gmmcdtxwwc",
-      "routeId": "my1pv1h8knwmayb1mo9",
-      "start": "07:00",
-      "end": "22:30",
-      "frequency": 30,
-      "stopInterval": 2,
-      "serviceType": "sunday-holiday",
-      "days": [
-        "Dimanche"
-      ],
-      "direction": "Direction Office de tourisme",
-      "generatedBy": "schedule-simulator",
-      "enabled": true
-    },
-    {
-      "id": "my4rj3erc4obm1ak93",
-      "lineId": "my1pnt912gmmcdtxwwc",
-      "routeId": "my1psjhp4zqorpk1p8c",
-      "start": "05:00",
-      "end": "23:30",
-      "frequency": 15,
-      "stopInterval": 2,
-      "serviceType": "saturday",
-      "days": [
-        "Samedi"
-      ],
-      "direction": "Direction Aéroport ",
-      "generatedBy": "schedule-simulator",
-      "enabled": true
-    },
-    {
-      "id": "my4rj3ercblhw4kr81c",
-      "lineId": "my1pnt912gmmcdtxwwc",
-      "routeId": "my1pv1h8knwmayb1mo9",
-      "start": "05:00",
-      "end": "23:30",
-      "frequency": 15,
-      "stopInterval": 2,
-      "serviceType": "saturday",
-      "days": [
-        "Samedi"
-      ],
-      "direction": "Direction Office de tourisme",
-      "generatedBy": "schedule-simulator",
-      "enabled": true
-    },
-    {
       "id": "my4rq6f1wy4dn669zk",
       "lineId": "my1iq07r32c8w96b2l7",
       "routeId": "my1iwukp7ynh091vmhd",
@@ -728,38 +679,6 @@
       "enabled": true
     },
     {
-      "id": "my4rq6f1lb5dfe7c3nm",
-      "lineId": "my1iq07r32c8w96b2l7",
-      "routeId": "my1iwukp7ynh091vmhd",
-      "start": "05:04",
-      "end": "23:54",
-      "frequency": 10,
-      "stopInterval": 2,
-      "serviceType": "saturday",
-      "days": [
-        "Samedi"
-      ],
-      "direction": "Direction Aquarium",
-      "generatedBy": "schedule-simulator",
-      "enabled": true
-    },
-    {
-      "id": "my4rq6f1gdebe8p0cl",
-      "lineId": "my1iq07r32c8w96b2l7",
-      "routeId": "my1oqvphvycc4htlph",
-      "start": "05:07",
-      "end": "23:57",
-      "frequency": 10,
-      "stopInterval": 2,
-      "serviceType": "saturday",
-      "days": [
-        "Samedi"
-      ],
-      "direction": "Direction Presqu'île",
-      "generatedBy": "schedule-simulator",
-      "enabled": true
-    },
-    {
       "id": "my4rtbryhu1ba55netf",
       "lineId": "my1iq07r32c8w96b2l7",
       "routeId": "my1j3g6wme5cz5tocg",
@@ -780,12 +699,12 @@
       "enabled": true
     },
     {
-      "id": "my4rtbryr67yln41tm",
-      "lineId": "my1iq07r32c8w96b2l7",
-      "routeId": "my4rmhbyisawgwpdbc",
-      "start": "05:12",
-      "end": "23:52",
-      "frequency": 10,
+      "id": "my4zdrcbl8jknncs8uc",
+      "lineId": "my4s9cxygg70dzcgnzh",
+      "routeId": "my4sexx36qa2gm6nxvl",
+      "start": "05:02",
+      "end": "23:57",
+      "frequency": 5,
       "stopInterval": 2,
       "serviceType": "weekdays",
       "days": [
@@ -795,17 +714,65 @@
         "Jeudi",
         "Vendredi"
       ],
-      "direction": "Direction Presqu’île",
+      "direction": "Direction les rives de Lego ville",
       "generatedBy": "schedule-simulator",
       "enabled": true
     },
     {
-      "id": "my4rtbry8oqrzvocai9",
-      "lineId": "my1iq07r32c8w96b2l7",
-      "routeId": "my1j3g6wme5cz5tocg",
-      "start": "05:09",
-      "end": "23:59",
-      "frequency": 10,
+      "id": "my4zdrcb4m9tmyuuvid",
+      "lineId": "my4s9cxygg70dzcgnzh",
+      "routeId": "my4sexx36qa2gm6nxvl",
+      "start": "05:02",
+      "end": "23:57",
+      "frequency": 5,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction les rives de Lego ville",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4zgru21defwo9sgq9",
+      "lineId": "my4s9cxygg70dzcgnzh",
+      "routeId": "my4sexx36qa2gm6nxvl",
+      "start": "07:02",
+      "end": "23:57",
+      "frequency": 15,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction les rives de Lego ville",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4zisqnt3k0rmivhp",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "routeId": "my1psjhp4zqorpk1p8c",
+      "start": "05:02",
+      "end": "23:57",
+      "frequency": 15,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Aéroport ",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4zisqnfnr7v0yz2il",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "routeId": "my1pv1h8knwmayb1mo9",
+      "start": "05:02",
+      "end": "23:57",
+      "frequency": 15,
       "stopInterval": 2,
       "serviceType": "saturday",
       "days": [
@@ -816,70 +783,98 @@
       "enabled": true
     },
     {
-      "id": "my4rtbryg4zrahzrz9d",
-      "lineId": "my1iq07r32c8w96b2l7",
-      "routeId": "my4rmhbyisawgwpdbc",
-      "start": "05:12",
-      "end": "23:52",
-      "frequency": 10,
-      "stopInterval": 2,
-      "serviceType": "saturday",
-      "days": [
-        "Samedi"
-      ],
-      "direction": "Direction Presqu’île",
-      "generatedBy": "schedule-simulator",
-      "enabled": true
-    },
-    {
-      "id": "my4sfz2b1toclpezdjw",
-      "lineId": "my4s9cxygg70dzcgnzh",
-      "routeId": "my4sexx36qa2gm6nxvl",
-      "start": "05:02",
+      "id": "my4zjfsf01v8j129oiur",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "routeId": "my1psjhp4zqorpk1p8c",
+      "start": "07:02",
       "end": "23:57",
-      "frequency": 5,
-      "stopInterval": 2,
-      "serviceType": "weekdays",
-      "days": [
-        "Lundi",
-        "Mardi",
-        "Mercredi",
-        "Jeudi",
-        "Vendredi"
-      ],
-      "direction": "Direction Aquaville",
-      "generatedBy": "schedule-simulator",
-      "enabled": true
-    },
-    {
-      "id": "my4sfz2cfht8mgrs04u",
-      "lineId": "my4s9cxygg70dzcgnzh",
-      "routeId": "my4sexx36qa2gm6nxvl",
-      "start": "05:02",
-      "end": "23:57",
-      "frequency": 5,
-      "stopInterval": 2,
-      "serviceType": "saturday",
-      "days": [
-        "Samedi"
-      ],
-      "direction": "Direction Aquaville",
-      "generatedBy": "schedule-simulator",
-      "enabled": true
-    },
-    {
-      "id": "my4sgm2qd7hpswxpq9l",
-      "lineId": "my4s9cxygg70dzcgnzh",
-      "routeId": "my4sexx36qa2gm6nxvl",
-      "start": "06:02",
-      "end": "23:57",
-      "frequency": 10,
+      "frequency": 30,
       "stopInterval": 2,
       "serviceType": "sunday-holiday",
       "days": [
         "Dimanche"
       ],
-      "direction": "Direction Aquaville",
+      "direction": "Direction Aéroport ",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4zjfsfkaa2mhabm4b",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "routeId": "my1pv1h8knwmayb1mo9",
+      "start": "07:02",
+      "end": "23:57",
+      "frequency": 30,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Office de tourisme",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4zk3xlkuuqbrul6sh",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my1iwukp7ynh091vmhd",
+      "start": "07:02",
+      "end": "23:57",
+      "frequency": 30,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Aquarium",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4zk3xlc1s8714stps",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my1oqvphvycc4htlph",
+      "start": "07:02",
+      "end": "23:57",
+      "frequency": 30,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Presqu'île",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4zlgbpwvnadegkmga",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my1j3g6wme5cz5tocg",
+      "start": "07:02",
+      "end": "23:42",
+      "frequency": 30,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Office de tourisme",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4zlgbp8dyarm3ke4",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my4rmhbyisawgwpdbc",
+      "start": "07:17",
+      "end": "23:57",
+      "frequency": 30,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Presqu’île",
       "generatedBy": "schedule-simulator",
       "enabled": true
     }
