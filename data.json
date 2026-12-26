@@ -380,26 +380,6 @@
       "enabled": true
     },
     {
-      "id": "my3kc71izkd6s2wfrnb",
-      "lineId": "my3f1rkhjpe11ms1mdr",
-      "routeId": "my3f9b47o6n4gloz2km",
-      "start": "04:00",
-      "end": "23:30",
-      "frequency": 5,
-      "stopInterval": 2,
-      "serviceType": "weekdays",
-      "days": [
-        "Lundi",
-        "Mardi",
-        "Mercredi",
-        "Jeudi",
-        "Vendredi"
-      ],
-      "direction": "Direction les Remparts de LEGO Ville",
-      "generatedBy": "schedule-simulator",
-      "enabled": true
-    },
-    {
       "id": "my3kc71i9o9u87hnzyd",
       "lineId": "my3f1rkhjpe11ms1mdr",
       "routeId": "my3f9b47o6n4gloz2km",
