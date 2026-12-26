@@ -80,24 +80,24 @@
       "name": "La Plage",
       "place": "Lego ville",
       "description": "desservie par la lignes T1",
-      "mapX": 500.33335876464844,
-      "mapY": 385.6666717529297
+      "mapX": 597.6666717529297,
+      "mapY": 457.1333312988281
     },
     {
       "id": "my1g3pn3310os2qu9ft",
       "name": "Hôtel de ville",
       "place": "Lego ville",
       "description": "Desservie par les lignes T1 et M",
-      "mapX": 297.00001525878906,
-      "mapY": 347.6666717529297
+      "mapX": 520.9999847412109,
+      "mapY": 397.79998779296875
     },
     {
       "id": "my1g57if2ybe09g49e4",
       "name": "Gare SNCF – TGV",
       "place": "Lego ville",
       "description": "desservie par les lignes T1, T2, T3 et M",
-      "mapX": 171.6666717529297,
-      "mapY": 308.3333435058594
+      "mapX": 185.6666717529297,
+      "mapY": 343.3333282470703
     },
     {
       "id": "my1g6vza4hnyh8b8mzt",
@@ -112,31 +112,31 @@
       "name": "Presqu’île",
       "place": "Lego ville",
       "description": "desservie par les lignes T1, T3 et M",
-      "mapX": 707.6666717529297,
-      "mapY": 76.33334350585938
+      "mapX": 150.3333282470703,
+      "mapY": 30
     },
     {
       "id": "my1gabe30fpesnvdmi3n",
       "name": "Office de tourisme",
       "place": "Lego ville",
       "description": "Deservie par les lignes T2 et T3",
-      "mapX": 49,
-      "mapY": 441.00001525878906
+      "mapX": 81.00001525878906,
+      "mapY": 592.6666564941406
     },
     {
       "id": "my1gcdq556mf483taod",
       "name": "Pont SNCF",
       "place": "Lego ville",
       "description": "desservie par les lignes T2 et T3",
-      "mapX": 185.6666717529297,
-      "mapY": 449.6666717529297
+      "mapX": 182.3333282470703,
+      "mapY": 462.00001525878906
     },
     {
       "id": "my1gef7wyfmwgs2uxz",
       "name": "Aéroport",
       "place": "Lego ville",
       "description": "desservie par les lignes T2 et M",
-      "mapX": 159.6666717529297,
+      "mapX": 36.333343505859375,
       "mapY": 30
     },
     {
@@ -144,16 +144,16 @@
       "name": "Gare SNCF – TER",
       "place": "Lego ville",
       "description": "desservie par les lignes T3 et M",
-      "mapX": 75.66667175292969,
-      "mapY": 412.3333435058594
+      "mapX": 320.99998474121094,
+      "mapY": 170.6666717529297
     },
     {
       "id": "my1gi4f1ubbj99l8f1",
       "name": "les Remparts de LEGO Ville",
       "place": "Lego ville",
       "description": "desservie par les lignes T3 et M",
-      "mapX": 920.3332977294922,
-      "mapY": 485.6666717529297
+      "mapX": 305.6666717529297,
+      "mapY": 609.1333312988281
     },
     {
       "id": "my1gj9huapu5ov9dy9",
@@ -168,32 +168,32 @@
       "name": "Aquaville",
       "place": "Lego ville",
       "description": "desservie par la ligne M",
-      "mapX": 482.33335876464844,
-      "mapY": 455.00001525878906
+      "mapX": 596.9999847412109,
+      "mapY": 593.1333312988281
     },
     {
       "id": "my3f77lmo2hodiq4t0k",
       "name": "centre historique",
       "place": "Lego ville",
       "description": "deservie par F1",
-      "mapX": 152.3333282470703,
-      "mapY": 589.6666564941406
+      "mapX": 462.33335876464844,
+      "mapY": 462
     },
     {
       "id": "my4yv5xjo5vyw9nuxx",
       "name": "porte de Lego ville",
       "place": "Lego ville",
       "description": "",
-      "mapX": null,
-      "mapY": null
+      "mapX": 652.5999755859375,
+      "mapY": 536.4666595458984
     },
     {
       "id": "my4yvsng46nwvwzt1yy",
       "name": "les rives de Lego ville",
       "place": "Lego ville",
       "description": "",
-      "mapX": null,
-      "mapY": null
+      "mapX": 543.6666717529297,
+      "mapY": 172.00001525878906
     }
   ],
   "routes": [
