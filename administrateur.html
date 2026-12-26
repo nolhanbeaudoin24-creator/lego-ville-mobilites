@@ -806,12 +806,18 @@ $("stopForm").onsubmit=e=>{
  if(saveData())resetStop();
 };
 
+/* Lignes Flex (numéro commençant par F) : un arrêt peut figurer deux fois */
+function maxStopUses(){
+ const line=data.lines.find(l=>l.id===$("routeLine").value);
+ return /^F/i.test(String(line?.number||"").trim())?2:1;
+}
+
 $("addRouteStop").onclick=()=>{
  const id=$("routeStop").value;
  if(!id)return;
 
- if(routeStopIds.includes(id)){
-  alert("Cet arrêt est déjà dans l'itinéraire.");
+ if(routeStopIds.filter(x=>x===id).length>=maxStopUses()){
+  alert(maxStopUses()>1?"Cet arrêt figure déjà deux fois dans l'itinéraire.":"Cet arrêt est déjà dans l'itinéraire.");
   return;
  }
 
@@ -839,6 +845,11 @@ $("routeForm").onsubmit=e=>{
 
  if(routeStopIds.length<2){
   alert("Ajoute au moins deux arrêts.");
+  return;
+ }
+
+ if(routeStopIds.some(s=>routeStopIds.filter(x=>x===s).length>maxStopUses())){
+  alert("Seules les lignes F peuvent passer deux fois au même arrêt. Retire les doublons.");
   return;
  }
 
@@ -1037,6 +1048,7 @@ function renderTimetablePreview(lineId){
    const loop=routeIsLoop(route);
    const ids=[...route.stopIds];
    if(loop&&ids.length>1&&ids[0]===ids[ids.length-1])ids.pop();
+   const firstName=data.stops.find(s=>s.id===ids[0])?.name||"Arrêt inconnu";
 
    return `
    <div class="calendar-card" style="margin-bottom:12px">
@@ -1063,7 +1075,7 @@ function renderTimetablePreview(lineId){
        `).join("")}
        ${loop?`
         <tr>
-         <td><strong>Retour au premier arrêt</strong></td>
+         <td><strong>${esc(firstName)}</strong> (retour)</td>
          ${sample.map(t=>`<td>${esc(fmt(t+ids.length*config.stopInterval))}</td>`).join("")}
         </tr>`:""}
       </tbody>
