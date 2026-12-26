@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -1002,6 +1001,52 @@ footer{
 @media(min-width:651px){
  .mobile-nav{display:none!important}
 }
+
+/* SCHÉMAS RELIÉS */
+
+#diagramStops,
+#lineSchematic{
+ position:relative;
+ display:grid;
+ align-content:start;
+ column-gap:0;
+ row-gap:10px;
+ padding:12px 16px;
+ overflow:visible;
+}
+
+#diagramStops .diagram-stop,
+#lineSchematic .schematic-stop{
+ min-width:0;
+ max-width:none;
+ overflow-wrap:anywhere;
+}
+
+#diagramStops .diagram-stop::before,
+#lineSchematic .schematic-stop::before{display:none}
+
+#diagramStops .diagram-stop::after,
+#lineSchematic .schematic-stop::after{
+ top:1px;
+ left:calc(50% - 10px);
+}
+
+.schema-trace{
+ position:absolute;
+ top:0;
+ left:0;
+ width:100%;
+ height:100%;
+ overflow:visible;
+ pointer-events:none;
+}
+
+.schema-trace path{
+ fill:none;
+ stroke-width:5;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
 </style>
 </head>
 
@@ -1467,250 +1512,8 @@ footer{
 <script>
 "use strict";
 
-/* DONNÉES DU RÉSEAU */
-
-const SAVED_DATA={
-version:4,
-
-lines:[
- {
-  id:"my1iq07r32c8w96b2l7",
-  number:"T3",
-  name:"T3",
-  type:"Tramway",
-  start:"Presqu’île",
-  end:"Office de tourisme",
-  color:"#174b91",
-  description:""
- },
- {
-  id:"my1m8p48hhtwvdnu31",
-  number:"M",
-  name:"M",
-  type:"Métro",
-  start:"Aéroport",
-  end:"Hôtel de ville",
-  color:"#8080ff",
-  description:""
- },
- {
-  id:"my1mlmimmmtitqfr5lm",
-  number:"T1",
-  name:"T1",
-  type:"Tramway",
-  start:"La Plage",
-  end:"Presqu’île",
-  color:"#80ff80",
-  description:""
- },
- {
-  id:"my1pnt912gmmcdtxwwc",
-  number:"T2",
-  name:"T2",
-  type:"Tramway",
-  start:"Office de tourisme",
-  end:"Aéroport",
-  color:"#ff0080",
-  description:""
- }
-],
-
-stops:[
- {id:"my1g1t23xfo5p6cqdv",name:"La Plage",place:"Lego ville",description:"desservie par la ligne T1",mapX:833.25,mapY:456},
- {id:"my1g3pn3310os2qu9ft",name:"Hôtel de ville",place:"Lego ville",description:"Desservie par les lignes T1 et M",mapX:615.25,mapY:450.67},
- {id:"my1g57if2ybe09g49e4",name:"Gare SNCF – TGV",place:"Lego ville",description:"desservie par les lignes T1, T2, T3 et M",mapX:463.67,mapY:447.67},
- {id:"my1g6vza4hnyh8b8mzt",name:"Centre commercial",place:"Lego ville",description:"Desservie par les lignes T1 et T2",mapX:331.45,mapY:405.33},
- {id:"my1g868z19whv31qpup",name:"Presqu’île",place:"Lego ville",description:"desservie par les lignes T1, T3 et M",mapX:354.12,mapY:333.33},
- {id:"my1gabe30fpesnvdmi3n",name:"Office de tourisme",place:"Lego ville",description:"desservie par les lignes T2 et T3",mapX:81.45,mapY:440.67},
- {id:"my1gcdq556mf483taod",name:"Pont SNCF",place:"Lego ville",description:"desservie par les lignes T2 et T3",mapX:167.45,mapY:442},
- {id:"my1gef7wyfmwgs2uxz",name:"Aéroport",place:"Lego ville",description:"desservie par les lignes T2 et M",mapX:240.78,mapY:326.67},
- {id:"my1gflnifsybrz7hdu7",name:"Gare SNCF – TER",place:"Lego ville",description:"desservie par les lignes T3 et M",mapX:462.78,mapY:356},
- {id:"my1gi4f1ubbj99l8f1",name:"Remparts de LEGO Ville",place:"Lego ville",description:"desservie par les lignes T3 et M",mapX:464.78,mapY:583.33},
- {id:"my1gj9huapu5ov9dy9",name:"Aquarium",place:"Lego ville",description:"desservie par les lignes M et T3",mapX:609.45,mapY:584.67},
- {id:"my1gk9kesvel5xu45r",name:"Aquaville",place:"Lego ville",description:"desservie par la ligne M",mapX:714.78,mapY:584}
-],
-
-routes:[
- {
-  id:"my1iwukp7ynh091vmhd",
-  name:"Presqu’île - Aquarium",
-  lineId:"my1iq07r32c8w96b2l7",
-  direction:"Direction Aquarium",
-  description:"",
-  groupId:"T3",
-  stopIds:[
-   "my1g868z19whv31qpup",
-   "my1gflnifsybrz7hdu7",
-   "my1g57if2ybe09g49e4",
-   "my1gcdq556mf483taod",
-   "my1gi4f1ubbj99l8f1",
-   "my1gj9huapu5ov9dy9"
-  ]
- },
- {
-  id:"my1j3g6wme5cz5tocg",
-  name:"Presqu’île - Office de tourisme",
-  lineId:"my1iq07r32c8w96b2l7",
-  direction:"Direction Office de tourisme",
-  description:"",
-  groupId:"T3",
-  stopIds:[
-   "my1g868z19whv31qpup",
-   "my1gflnifsybrz7hdu7",
-   "my1g57if2ybe09g49e4",
-   "my1gcdq556mf483taod",
-   "my1gabe30fpesnvdmi3n"
-  ]
- },
- {
-  id:"my1meeyrrkriuim6iq",
-  name:"Aéroport - Hôtel de ville",
-  lineId:"my1m8p48hhtwvdnu31",
-  direction:"Direction Hôtel de ville",
-  description:"",
-  groupId:"M",
-  stopIds:[
-   "my1gef7wyfmwgs2uxz",
-   "my1g868z19whv31qpup",
-   "my1gflnifsybrz7hdu7",
-   "my1g57if2ybe09g49e4",
-   "my1gi4f1ubbj99l8f1",
-   "my1gj9huapu5ov9dy9",
-   "my1gk9kesvel5xu45r",
-   "my1g3pn3310os2qu9ft"
-  ]
- },
- {
-  id:"my1mozf9dv379h1sq6",
-  name:"La Plage - Presqu’île",
-  lineId:"my1mlmimmmtitqfr5lm",
-  direction:"Direction Presqu'île",
-  description:"",
-  groupId:"T1",
-  stopIds:[
-   "my1g1t23xfo5p6cqdv",
-   "my1g3pn3310os2qu9ft",
-   "my1g57if2ybe09g49e4",
-   "my1g6vza4hnyh8b8mzt",
-   "my1g868z19whv31qpup"
-  ]
- },
- {
-  id:"my1oqvphvycc4htlph",
-  name:"Office de tourisme - Presqu’île",
-  lineId:"my1iq07r32c8w96b2l7",
-  direction:"Direction Presqu'île",
-  description:"",
-  groupId:"T3",
-  stopIds:[
-   "my1gabe30fpesnvdmi3n",
-   "my1gcdq556mf483taod",
-   "my1g57if2ybe09g49e4",
-   "my1gflnifsybrz7hdu7",
-   "my1g868z19whv31qpup"
-  ]
- },
- {
-  id:"my1out43jjqkke5vhgs",
-  name:"Hôtel de ville - Aéroport",
-  lineId:"my1m8p48hhtwvdnu31",
-  direction:"Direction Aéroport",
-  description:"",
-  groupId:"M",
-  stopIds:[
-   "my1g3pn3310os2qu9ft",
-   "my1gk9kesvel5xu45r",
-   "my1gj9huapu5ov9dy9",
-   "my1gi4f1ubbj99l8f1",
-   "my1g57if2ybe09g49e4",
-   "my1gflnifsybrz7hdu7",
-   "my1g868z19whv31qpup",
-   "my1gef7wyfmwgs2uxz"
-  ]
- },
- {
-  id:"my1psjhp4zqorpk1p8c",
-  name:"Office de tourisme - Aéroport",
-  lineId:"my1pnt912gmmcdtxwwc",
-  direction:"Direction Aéroport",
-  description:"",
-  groupId:"T2",
-  stopIds:[
-   "my1gabe30fpesnvdmi3n",
-   "my1gcdq556mf483taod",
-   "my1g57if2ybe09g49e4",
-   "my1g6vza4hnyh8b8mzt",
-   "my1gef7wyfmwgs2uxz"
-  ]
- },
- {
-  id:"my1pv1h8knwmayb1mo9",
-  name:"Aéroport - Office de tourisme",
-  lineId:"my1pnt912gmmcdtxwwc",
-  direction:"Direction Office de tourisme",
-  description:"",
-  groupId:"T2",
-  stopIds:[
-   "my1gef7wyfmwgs2uxz",
-   "my1g6vza4hnyh8b8mzt",
-   "my1g57if2ybe09g49e4",
-   "my1gcdq556mf483taod",
-   "my1gabe30fpesnvdmi3n"
-  ]
- },
- {
-  id:"my1quzt8latjhq9tpaa",
-  name:"Presqu’île - La Plage",
-  lineId:"my1mlmimmmtitqfr5lm",
-  direction:"Direction La Plage",
-  description:"",
-  groupId:"T1",
-  stopIds:[
-   "my1g868z19whv31qpup",
-   "my1g6vza4hnyh8b8mzt",
-   "my1g57if2ybe09g49e4",
-   "my1g3pn3310os2qu9ft",
-   "my1g1t23xfo5p6cqdv"
-  ]
- }
-],
-
-schedules:[],
-
-scheduleConfigs:[
- {
-  id:"my25ac2d0epv5mg0tj7j",
-  lineId:"my1mlmimmmtitqfr5lm",
-  routeId:"my1mozf9dv379h1sq6",
-  start:"04:00",
-  end:"23:30",
-  frequency:10,
-  stopInterval:2,
-  serviceType:"weekdays",
-  days:["Lundi","Mardi","Mercredi","Jeudi","Vendredi"],
-  direction:"Direction Presqu'île",
-  generatedBy:"schedule-simulator",
-  enabled:true
- },
- {
-  id:"my25ac2d8j8hm9f5wot",
-  lineId:"my1mlmimmmtitqfr5lm",
-  routeId:"my1quzt8latjhq9tpaa",
-  start:"04:02",
-  end:"23:32",
-  frequency:10,
-  stopInterval:2,
-  serviceType:"weekdays",
-  days:["Lundi","Mardi","Mercredi","Jeudi","Vendredi"],
-  direction:"Direction La Plage",
-  generatedBy:"schedule-simulator",
-  enabled:true
- }
-],
-
-traffic:[],
-news:[]
-};
+/* Les données du réseau sont intégrées ci-dessous (NETWORK_DATA) */
+const NETWORK_DATA={"version":4,"lines":[{"id":"my1iq07r32c8w96b2l7","number":"T3","name":"T3","type":"Tramway","subtype":"","isLoop":false,"start":"Presqu’île","end":"Office de tourisme","color":"#174b91","description":""},{"id":"my1m8p48hhtwvdnu31","number":"Ⓜ️","name":"Ⓜ️","type":"Métro","subtype":"","isLoop":false,"start":"Aéroport","end":"Hôtel de ville","color":"#8080ff","description":""},{"id":"my1mlmimmmtitqfr5lm","number":"T1","name":"T1","type":"Tramway","subtype":"","isLoop":false,"start":"La Plage","end":"Presqu’île","color":"#80ff80","description":""},{"id":"my1pnt912gmmcdtxwwc","number":"T2","name":"T2","type":"Tramway","subtype":"","isLoop":false,"start":"Office de tourisme","end":"Aéroport ","color":"#ff0080","description":""},{"id":"my4ogopzig24oztohbf","number":"F1","name":"F1","type":"Bus","subtype":"Flex","isLoop":true,"start":"les Remparts de LEGO Ville","end":"les Remparts de LEGO Ville","color":"#ffff00","description":""}],"stops":[{"id":"my1g1t23xfo5p6cqdv","name":"La Plage","place":"Lego ville","description":"desservie par la lignes T1","mapX":833.2500152587891,"mapY":456},{"id":"my1g3pn3310os2qu9ft","name":"Hôtel de ville","place":"Lego ville","description":"Desservie par les lignes T1 et M","mapX":615.2500152587891,"mapY":450.6666717529297},{"id":"my1g57if2ybe09g49e4","name":"Gare SNCF – TGV","place":"Lego ville","description":"desservie par les lignes T1, T2, T3 et M","mapX":450.99998474121094,"mapY":228.66665649414062},{"id":"my1g6vza4hnyh8b8mzt","name":"Centre commercial","place":"Lego ville","description":"Desservie par les lignes T1 et T2","mapX":168.3333282470703,"mapY":237.33334350585938},{"id":"my1g868z19whv31qpup","name":"Presqu’île","place":"Lego ville","description":"desservie par les lignes T1, T3 et M","mapX":305.00001525878906,"mapY":96.66667175292969},{"id":"my1gabe30fpesnvdmi3n","name":"Office de tourisme","place":"Lego ville","description":"Deservie par les lignes T2 et T3","mapX":81.45001220703125,"mapY":440.6666717529297},{"id":"my1gcdq556mf483taod","name":"Pont SNCF","place":"Lego ville","description":"desservie par les lignes T2 et T3","mapX":167.45001220703125,"mapY":442.00001525878906},{"id":"my1gef7wyfmwgs2uxz","name":"Aéroport","place":"Lego ville","description":"desservie par les lignes T2 et M","mapX":158.3333282470703,"mapY":92.66666412353516},{"id":"my1gflnifsybrz7hdu7","name":"Gare SNCF – TER","place":"Lego ville","description":"desservie par les lignes T3 et M","mapX":388.99998474121094,"mapY":154.6666717529297},{"id":"my1gi4f1ubbj99l8f1","name":"les Remparts de LEGO Ville","place":"Lego ville","description":"desservie par les lignes T3 et M","mapX":447.6666717529297,"mapY":431.1499938964844},{"id":"my1gj9huapu5ov9dy9","name":"Aquarium","place":"Lego ville","description":"desservie par les ligne M et T3","mapX":458.33335876464844,"mapY":586.4833374023438},{"id":"my1gk9kesvel5xu45r","name":"Aquaville","place":"Lego ville","description":"desservie par la ligne M","mapX":633.6666717529297,"mapY":593.816650390625},{"id":"my3f77lmo2hodiq4t0k","name":"centre historique","place":"Lego ville","description":"","mapX":152.3333282470703,"mapY":589.6666564941406}],"routes":[{"id":"my1iwukp7ynh091vmhd","name":"Presqu’île - Aquarium","lineId":"my1iq07r32c8w96b2l7","direction":"Direction Aquarium","description":"","groupId":"T3","isLoop":false,"stopIds":["my1g868z19whv31qpup","my1gflnifsybrz7hdu7","my1g57if2ybe09g49e4","my1gcdq556mf483taod","my1gi4f1ubbj99l8f1","my1gj9huapu5ov9dy9"]},{"id":"my1j3g6wme5cz5tocg","name":"Presqu’île - Office de tourisme","lineId":"my1iq07r32c8w96b2l7","direction":"Direction Office de tourisme","description":"","groupId":"T3","isLoop":false,"stopIds":["my1g868z19whv31qpup","my1gflnifsybrz7hdu7","my1g57if2ybe09g49e4","my1gcdq556mf483taod","my1gabe30fpesnvdmi3n"]},{"id":"my1meeyrrkriuim6iq","name":"Aéroport - Hôtel de ville","lineId":"my1m8p48hhtwvdnu31","direction":"Direction Hôtel de ville","description":"","groupId":"Ⓜ️","isLoop":false,"stopIds":["my1gef7wyfmwgs2uxz","my1g868z19whv31qpup","my1gflnifsybrz7hdu7","my1g57if2ybe09g49e4","my1gi4f1ubbj99l8f1","my1gj9huapu5ov9dy9","my1gk9kesvel5xu45r","my1g3pn3310os2qu9ft"]},{"id":"my1mozf9dv379h1sq6","name":"La Plage - Presqu’île","lineId":"my1mlmimmmtitqfr5lm","direction":"Direction Presqu'île ","description":"","groupId":"T1","isLoop":false,"stopIds":["my1g1t23xfo5p6cqdv","my1g3pn3310os2qu9ft","my1g57if2ybe09g49e4","my1g6vza4hnyh8b8mzt","my1g868z19whv31qpup"]},{"id":"my1oqvphvycc4htlph","name":"Aquarium - presqu'île ","lineId":"my1iq07r32c8w96b2l7","direction":"Direction Presqu'île","description":"T3","groupId":"T3","isLoop":false,"stopIds":["my1gabe30fpesnvdmi3n","my1gcdq556mf483taod","my1g57if2ybe09g49e4","my1gflnifsybrz7hdu7","my1g868z19whv31qpup"]},{"id":"my1out43jjqkke5vhgs","name":"Hôtel de ville - Aéroport","lineId":"my1m8p48hhtwvdnu31","direction":"Direction Aéroport","description":"","groupId":"Ⓜ️","isLoop":false,"stopIds":["my1g3pn3310os2qu9ft","my1gk9kesvel5xu45r","my1gj9huapu5ov9dy9","my1gi4f1ubbj99l8f1","my1g57if2ybe09g49e4","my1gflnifsybrz7hdu7","my1g868z19whv31qpup","my1gef7wyfmwgs2uxz"]},{"id":"my1psjhp4zqorpk1p8c","name":"Office de tourisme - Aéroport ","lineId":"my1pnt912gmmcdtxwwc","direction":"Direction Aéroport ","description":"","groupId":"T2","isLoop":false,"stopIds":["my1gabe30fpesnvdmi3n","my1gcdq556mf483taod","my1g57if2ybe09g49e4","my1g6vza4hnyh8b8mzt","my1gef7wyfmwgs2uxz"]},{"id":"my1pv1h8knwmayb1mo9","name":"Aéroport - Office de tourisme","lineId":"my1pnt912gmmcdtxwwc","direction":"Direction Office de tourisme","description":"","groupId":"T2","isLoop":false,"stopIds":["my1gef7wyfmwgs2uxz","my1g6vza4hnyh8b8mzt","my1g57if2ybe09g49e4","my1gcdq556mf483taod","my1gabe30fpesnvdmi3n"]},{"id":"my1quzt8latjhq9tpaa","name":" Presqu’île - La Plage","lineId":"my1mlmimmmtitqfr5lm","direction":"Direction La Plage","description":"","groupId":"T1","isLoop":false,"stopIds":["my1g868z19whv31qpup","my1g6vza4hnyh8b8mzt","my1g57if2ybe09g49e4","my1g3pn3310os2qu9ft","my1g1t23xfo5p6cqdv"]},{"id":"my4oij6av2ymcoyxif8","name":"les Remparts de LEGO Ville - les Remparts de LEGO Ville","lineId":"my4ogopzig24oztohbf","direction":"Direction les Remparts de LEGO Ville","description":"","groupId":"F1","isLoop":true,"stopIds":["my3f77lmo2hodiq4t0k","my1gcdq556mf483taod","my1g57if2ybe09g49e4","my1gflnifsybrz7hdu7"]}],"schedules":[],"scheduleConfigs":[{"id":"my25ac2d0epv5mg0tj7j","lineId":"my1mlmimmmtitqfr5lm","routeId":"my1mozf9dv379h1sq6","start":"04:00","end":"23:30","frequency":10,"stopInterval":2,"serviceType":"weekdays","days":["Lundi","Mardi","Mercredi","Jeudi","Vendredi"],"direction":"Direction Presqu'île ","generatedBy":"schedule-simulator","enabled":true},{"id":"my25ac2d8j8hm9f5wot","lineId":"my1mlmimmmtitqfr5lm","routeId":"my1quzt8latjhq9tpaa","start":"04:02","end":"23:32","frequency":10,"stopInterval":2,"serviceType":"weekdays","days":["Lundi","Mardi","Mercredi","Jeudi","Vendredi"],"direction":"Direction La Plage","generatedBy":"schedule-simulator","enabled":true},{"id":"my3kflbykbjwdk3neqc","lineId":"my1m8p48hhtwvdnu31","routeId":"my1meeyrrkriuim6iq","start":"04:00","end":"23:30","frequency":5,"stopInterval":2,"serviceType":"weekdays","days":["Lundi","Mardi","Mercredi","Jeudi","Vendredi"],"direction":"Direction Hôtel de ville","generatedBy":"schedule-simulator","enabled":true},{"id":"my3kflbyk17zr07sn5k","lineId":"my1m8p48hhtwvdnu31","routeId":"my1out43jjqkke5vhgs","start":"04:00","end":"23:30","frequency":5,"stopInterval":2,"serviceType":"weekdays","days":["Lundi","Mardi","Mercredi","Jeudi","Vendredi"],"direction":"Direction Aéroport","generatedBy":"schedule-simulator","enabled":true},{"id":"my3kflbyrgxh0nnt7z","lineId":"my1m8p48hhtwvdnu31","routeId":"my1meeyrrkriuim6iq","start":"04:00","end":"23:30","frequency":5,"stopInterval":2,"serviceType":"saturday","days":["Samedi"],"direction":"Direction Hôtel de ville","generatedBy":"schedule-simulator","enabled":true},{"id":"my3kflby1qmnho376h8","lineId":"my1m8p48hhtwvdnu31","routeId":"my1out43jjqkke5vhgs","start":"04:00","end":"23:30","frequency":5,"stopInterval":2,"serviceType":"saturday","days":["Samedi"],"direction":"Direction Aéroport","generatedBy":"schedule-simulator","enabled":true}],"traffic":[{"id":"my3kl1e7ffdyn8gvdm5","title":"nouvelles lignes Flex","text":"afin de vous permette de sortir des rue étroites de lego ville, nous mettons en place les lignes Flex toutes les 5 minutes","type":"Information"}],"news":[{"id":"my3kkb4boxu1b2mfca","title":"nouvelles lignes Flex","text":"afin de vous permette de sortir des rue étroites de lego ville, nous mettons en place les lignes Flex toutes les 5 minutes"}]};
 
 /* OUTILS GÉNÉRAUX */
 
@@ -1718,7 +1521,7 @@ const $=id=>document.getElementById(id);
 
 $("year").textContent=new Date().getFullYear();
 
-let data=SAVED_DATA;
+let data={};
 
 const list=k=>Array.isArray(data[k])?data[k]:[];
 
@@ -1970,7 +1773,7 @@ function lineCard(l){
   el(
    "p",
    "",
-   (l.type||"Transport")+" · "+[l.start,l.end].filter(Boolean).join(" → ")
+   typeLabel(l)+" · "+[l.start,l.end].filter(Boolean).join(" → ")
   )
  );
 
@@ -1986,6 +1789,10 @@ function lineCard(l){
  });
 
  top.append(b,h,f);
+
+ if(l.status&&l.status!=="Normal"){
+  h.append(el("span","tag red",l.status));
+ }
  c.append(top);
 
  const rs=lineRoutes(l);
@@ -2000,7 +1807,7 @@ function lineCard(l){
 
    d.append(
     el("strong","",routeLabel(r)),
-    el("div","",routeStops(r).map(stopName).join(" → "))
+    el("div","",displayStops(r).map(stopName).join(" → "))
    );
 
    wrap.append(d);
@@ -2162,13 +1969,39 @@ function renderMap(boxId,legendId){
 
  const pos={};
 
- used.forEach((id,i)=>{
+ const known=v=>v!==null&&v!==""&&Number.isFinite(+v);
+
+ used.forEach(id=>{
   const s=stops().find(x=>String(x.id)===id);
 
+  if(known(s.mapX)&&known(s.mapY)){
+   pos[id]={x:+s.mapX,y:+s.mapY,name:s.name};
+  }
+ });
+
+ /* Arrêt sans coordonnées : placé entre ses voisins sur le parcours */
+ used.forEach((id,i)=>{
+  if(pos[id])return;
+
+  const near=[];
+
+  rs.forEach(r=>{
+   const ids=routeStops(r);
+   const k=ids.indexOf(id);
+
+   if(k<0)return;
+
+   [ids[k-1],ids[k+1]].forEach(n=>{
+    if(pos[n])near.push(pos[n]);
+   });
+  });
+
+  const avg=key=>near.reduce((t,p)=>t+p[key],0)/near.length;
+
   pos[id]={
-   x:Number.isFinite(+s.mapX)?+s.mapX:130+(i%5)*230,
-   y:Number.isFinite(+s.mapY)?+s.mapY:130+Math.floor(i/5)*145,
-   name:s.name
+   x:near.length?avg("x"):130+(i%5)*230,
+   y:near.length?avg("y"):130+Math.floor(i/5)*145,
+   name:stops().find(x=>String(x.id)===id).name
   };
  });
 
@@ -2183,7 +2016,7 @@ function renderMap(boxId,legendId){
  let svg='<svg viewBox="0 0 1200 760" role="img" aria-label="Plan du réseau">';
 
  rs.forEach(r=>{
-  const pts=routeStops(r)
+  const pts=displayStops(r)
    .filter(id=>pos[id])
    .map(id=>pos[id]);
 
@@ -2238,29 +2071,83 @@ let selectedCategory=null;
 let selectedSubcategory=null;
 let selectedLine=null;
 
+/* Catégorie et sous-catégorie déduites des données de chaque ligne */
 function lineCategory(l){
- return norm(l.type);
+ const type=norm(l.type);
+ const sub=String(l.subtype||l.busType||l.category||"").trim();
+ const text=type+" "+norm(sub);
+
+ if(/navette/.test(text))return{category:"Navette",sub:""};
+
+ if(type==="metro")return{category:"Métro",sub:""};
+ if(type==="tramway"||type==="tram")return{category:"Tramway",sub:""};
+
+ if(/flex|demande/.test(text))return{category:"Bus",sub:"Flex"};
+
+ if(/bus/.test(type)){
+  if(/regulier/.test(text))return{category:"Bus",sub:"Régulier"};
+  if(/urbain/.test(text))return{category:"Bus",sub:"Urbain"};
+  return{category:"Bus",sub};
+ }
+
+ return{category:String(l.type||"").trim()||"Autres",sub:""};
 }
 
+/* Navette urbaine : type affiché et parcours en boucle */
+const isShuttle=l=>lineCategory(l).category==="Navette";
+const typeLabel=l=>isShuttle(l)?"Navette urbaine":(l.type||"Transport");
+const isLoop=r=>{
+ const l=lineOfId(r.lineId);
+ return !!l&&isShuttle(l)&&!!norm(l.start)&&norm(l.start)===norm(l.end);
+};
+
+/* Arrêts à dessiner : une boucle revient à son premier arrêt */
+function displayStops(r){
+ const ids=routeStops(r);
+
+ return isLoop(r)&&ids.length>1&&ids[0]!==ids[ids.length-1]
+  ?[...ids,ids[0]]
+  :ids;
+}
+
+const rotate=(ids,k)=>[...ids.slice(k),...ids.slice(0,k)];
+
 function linesForCategory(){
- if(!selectedCategory)return[];
+ return lines().filter(l=>{
+  const c=lineCategory(l);
 
- if(selectedCategory==="Métro"){
-  return lines().filter(l=>lineCategory(l)==="metro");
- }
+  return c.category===selectedCategory&&
+   (!selectedSubcategory||norm(c.sub)===norm(selectedSubcategory));
+ });
+}
 
- if(selectedCategory==="Tramway"){
-  return lines().filter(l=>lineCategory(l)==="tramway");
- }
+/* Ajoute les boutons manquants pour les types présents dans data.json */
+function syncCategoryButtons(){
+ const add=(boxId,cls,key,value,action)=>{
+  const box=$(boxId);
 
- if(selectedCategory==="Bus"){
-  return lines().filter(l=>
-   lineCategory(l)==="bus"&&
-   norm(l.subtype||l.busType||l.category)===norm(selectedSubcategory)
-  );
- }
+  if([...box.children].some(b=>norm(b.dataset[key])===norm(value)))return;
 
- return[];
+  const b=el("button",cls,value);
+  b.type="button";
+  b.dataset.auto="1";
+  b.dataset[key]=value;
+  b.addEventListener("click",()=>action(value));
+  box.append(b);
+ };
+
+ /* Retire les boutons devenus inutiles avant de les recréer */
+ document.querySelectorAll("[data-auto]").forEach(b=>b.remove());
+
+ lines().forEach(l=>{
+  const c=lineCategory(l);
+
+  add("categoryButtons","category-button","category",c.category,chooseCategory);
+
+  if(c.category==="Bus"&&c.sub){
+   add("busSubcategories","subcategory-button","subcategory",c.sub,chooseSubcategory);
+  }
+ });
 }
 
 function chooseCategory(category){
@@ -2284,12 +2171,17 @@ function chooseCategory(category){
  $("categoryPrompt").hidden=false;
  $("categoryLines").replaceChildren();
 
- if(category==="Bus"){
-  $("categoryPrompt").textContent="Choisis une catégorie de bus.";
- }else{
-  $("categoryPrompt").textContent="";
-  renderCategoryLines();
- }
+ renderCategoryLines();
+}
+
+function updateFlexNotice(){
+ const flex=selectedSubcategory==="Flex";
+
+ $("flexNotice").hidden=!flex;
+
+ /* Le message "aucun parcours" ne vaut que sans ligne Flex */
+ $("flexNotice").querySelector(".description").hidden=
+  lines().some(l=>lineCategory(l).sub==="Flex");
 }
 
 function chooseSubcategory(sub){
@@ -2300,16 +2192,9 @@ function chooseSubcategory(sub){
   b.classList.toggle("active",b.dataset.subcategory===sub);
  });
 
- $("flexNotice").hidden=sub!=="Flex";
  $("selectedLineArea").hidden=true;
-
- if(sub==="Flex"){
-  $("categoryPrompt").hidden=true;
-  $("categoryLines").replaceChildren();
- }else{
-  $("categoryPrompt").textContent="";
-  renderCategoryLines();
- }
+ updateFlexNotice();
+ renderCategoryLines();
 }
 
 function renderCategoryLines(){
@@ -2352,12 +2237,10 @@ function renderCategoryLines(){
 function selectLine(l){
  showPage("move");
 
- selectedCategory=l.type;
- selectedSubcategory=null;
+ const found=lineCategory(l);
 
- if(norm(l.type)==="bus"){
-  selectedSubcategory=l.subtype||l.busType||l.category||"Urbain";
- }
+ selectedCategory=found.category;
+ selectedSubcategory=found.sub||null;
 
  selectedLine=l;
 
@@ -2368,12 +2251,10 @@ function selectLine(l){
  $("busSubcategories").hidden=selectedCategory!=="Bus";
 
  document.querySelectorAll("[data-subcategory]").forEach(b=>{
-  b.classList.toggle("active",b.dataset.subcategory===selectedSubcategory);
+  b.classList.toggle("active",norm(b.dataset.subcategory)===norm(selectedSubcategory));
  });
 
- $("flexNotice").hidden=true;
- $("categoryPrompt").hidden=true;
-
+ updateFlexNotice();
  renderCategoryLines();
 
  $("selectedLineArea").hidden=false;
@@ -2458,8 +2339,14 @@ function renderSelectedSchedule(){
     time.value=hm(t.start);
     timeline.replaceChildren();
 
-    routeStops(r).forEach(id=>{
-     const v=t.times[String(id)];
+    displayStops(r).forEach((id,i)=>{
+     const ids=routeStops(r);
+     let v=t.times[String(id)];
+
+     /* Retour au départ en fin de boucle */
+     if(i===ids.length){
+      v=t.config?hm(t.start+i*(+t.config.stopInterval||2)):null;
+     }
      const item=el("div","tl-item"+(v?"":" off"));
 
      item.append(
@@ -2548,7 +2435,7 @@ function renderSchematic(){
 
   const r=rs.find(x=>String(x.id)===routeSelect.value)||rs[0];
 
-  routeStops(r).forEach(id=>{
+  displayStops(r).forEach(id=>{
    const b=el("button","schematic-stop");
 
    b.style.setProperty("--line-color",color(selectedLine));
@@ -2645,105 +2532,6 @@ $("selectedCalendar").addEventListener(
 );
 
 /* FIN DE LA PARTIE 1 — LA PARTIE 2 COMMENCE ICI */
-/* ADAPTATION AUTOMATIQUE DES SCHEMAS */
-function installResponsiveDiagram() {
- if (document.getElementById("responsiveDiagramStyle")) return;
-
- const style = document.createElement("style");
- style.id = "responsiveDiagramStyle";
-
- style.textContent = `
-  #diagramStops,
-  #schematicStops,
-  #lineSchematic,
-  [id*="schematicStops"] {
-   width: 100%;
-   max-width: 100%;
-   box-sizing: border-box;
-  }
-
-  #diagramStops {
-   display: grid !important;
-   grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, 150px), 1fr)
-   );
-   gap: 18px 12px;
-  }
-
-  #diagramStops .diagram-stop {
-   min-width: 0;
-   max-width: 100%;
-   box-sizing: border-box;
-   overflow-wrap: anywhere;
-  }
-
-  #diagramStops .diagram-stop button {
-   max-width: 100%;
-   white-space: normal;
-   overflow-wrap: anywhere;
-   box-sizing: border-box;
-  }
-
-  #diagramStops .diagram-correspondences {
-   min-width: 0;
-   max-width: 100%;
-   box-sizing: border-box;
-   overflow-wrap: anywhere;
-  }
-
-  #diagramStops .diagram-correspondences > div {
-   display: flex;
-   flex-wrap: wrap;
-   gap: 6px;
-  }
-
-  .schematic-row,
-  .schematic-stops,
-  .line-schematic,
-  .route-schematic {
-   display: flex;
-   flex-wrap: wrap;
-   width: 100%;
-   max-width: 100%;
-   box-sizing: border-box;
-   gap: 12px;
-  }
-
-  .schematic-stop,
-  .schematic-item {
-   min-width: 0;
-   max-width: 100%;
-   overflow-wrap: anywhere;
-   box-sizing: border-box;
-  }
-
-  @media(max-width: 480px) {
-   #diagramStops {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 8px;
-   }
-
-   .schematic-row,
-   .schematic-stops,
-   .line-schematic,
-   .route-schematic {
-    gap: 10px 6px;
-   }
-
-   .schematic-stop,
-   .schematic-item {
-    overflow-wrap: anywhere;
-    white-space: normal;
-   }
-  }
- `;
-
- document.head.append(style);
-}
-
-installResponsiveDiagram();
-
 /* SCHÉMA INDÉPENDANT DES LIGNES */
 let diagramRouteMode = "common";
 
@@ -2828,7 +2616,7 @@ function renderDiagram() {
   displayedStops = getCommonStops(line);
  } else {
   const chosen = rs.find(r => String(r.id) === diagramRouteMode) || rs[0];
-  displayedStops = routeStops(chosen);
+  displayedStops = displayStops(chosen);
  }
 
  if (!displayedStops.length) {
@@ -2860,8 +2648,8 @@ function renderDiagram() {
 
   button.addEventListener("click", () => {
    const existing = [
-    ...container.querySelectorAll(".diagram-correspondences")
-   ].find(p => p.dataset.stopId === String(id));
+    ...item.querySelectorAll(".diagram-correspondences")
+   ].find(p => p.parentElement === item);
 
    if (existing) {
     existing.remove();
@@ -2890,7 +2678,7 @@ function renderDiagram() {
     panel.append(badges);
    }
 
-   item.after(panel);
+   item.append(panel);
   });
 
   item.append(button, detail);
@@ -2902,13 +2690,16 @@ function initDiagram() {
  const select = $("diagramLine");
  if (!select) return;
 
+ const previous = select.value;
+ const previousMode = diagramRouteMode;
+
  select.replaceChildren();
 
  lines().forEach(l => {
   const option = el(
    "option",
    "",
-   lineNo(l) + " — " + lineName(l)
+   lineNo(l) + " — " + (isShuttle(l) ? "Navette urbaine" : lineName(l))
   );
 
   option.value = String(l.id);
@@ -2924,7 +2715,13 @@ function initDiagram() {
   diagramRouteMode = String(select.options[0].value);
  }
 
- select.addEventListener("change", () => {
+ /* Après une synchronisation, garde la ligne consultée */
+ if (lines().some(l => String(l.id) === previous)) {
+  select.value = previous;
+  diagramRouteMode = previousMode;
+ }
+
+ select.onchange = () => {
   const line = lines().find(l => String(l.id) === select.value);
 
   if (line && lineNo(line).toUpperCase() === "T3") {
@@ -2934,7 +2731,7 @@ function initDiagram() {
   }
 
   renderDiagram();
- });
+ };
 
  renderDiagram();
 }
@@ -2950,7 +2747,9 @@ function renderJourney(a, b, targetId) {
   return (
    lineOfId(r.lineId) &&
    ids.indexOf(String(a)) >= 0 &&
-   ids.indexOf(String(b)) > ids.indexOf(String(a))
+   (isLoop(r)
+    ? ids.indexOf(String(b)) >= 0 && String(a) !== String(b)
+    : ids.indexOf(String(b)) > ids.indexOf(String(a)))
   );
  });
 
@@ -2962,7 +2761,15 @@ function renderJourney(a, b, targetId) {
 
   const box = el("article", "entry");
 
-  const trips = tripsFor(line, r, todayCal()).filter(t =>
+  /* Boucle : une arrivée "avant" le départ a lieu au tour suivant */
+  const ids = routeStops(r);
+  const nextLap = ids.indexOf(String(b)) < ids.indexOf(String(a));
+
+  const trips = tripsFor(line, r, todayCal()).map(t => {
+   if (!nextLap || !t.config || !t.times[String(b)]) return t;
+   const lap = ids.length * (+t.config.stopInterval || 2);
+   return {...t, times: {...t.times, [String(b)]: hm(toMin(t.times[String(b)]) + lap)}};
+  }).filter(t =>
    t.times[String(a)] &&
    t.times[String(b)] &&
    toMin(t.times[String(a)]) >= nowMin()
@@ -2997,19 +2804,29 @@ function renderJourney(a, b, targetId) {
   const line1 = lineOfId(r1.lineId);
   if (!line1) return;
 
-  const ids1 = routeStops(r1);
-  const startIndex = ids1.indexOf(String(a));
+  let ids1 = routeStops(r1);
+  let startIndex = ids1.indexOf(String(a));
 
   if (startIndex < 0) return;
+
+  if (isLoop(r1)) {
+   ids1 = rotate(ids1, startIndex);
+   startIndex = 0;
+  }
 
   routes().forEach(r2 => {
    const line2 = lineOfId(r2.lineId);
    if (!line2 || r1 === r2) return;
 
-   const ids2 = routeStops(r2);
-   const arrivalIndex = ids2.indexOf(String(b));
+   let ids2 = routeStops(r2);
+   let arrivalIndex = ids2.indexOf(String(b));
 
    if (arrivalIndex < 0) return;
+
+   if (isLoop(r2)) {
+    ids2 = rotate(ids2, arrivalIndex + 1);
+    arrivalIndex = ids2.length - 1;
+   }
 
    ids1.forEach((stopId, index) => {
     const transferIndex = ids2.indexOf(stopId);
@@ -3260,8 +3077,7 @@ $("moveSearchButton").addEventListener("click", () => {
 
 /* RENDU INITIAL */
 function render() {
- installResponsiveDiagram();
-
+ syncCategoryButtons();
  renderLines();
  renderFav();
 
@@ -3277,8 +3093,92 @@ function render() {
  initDiagram();
 }
 
-render();
 setMode("route");
+
+/* CHARGEMENT ET SYNCHRONISATION DES DONNÉES */
+function applyData(json){
+ data=json;
+ render();
+
+ /* Actualise la ligne ouverte dans les horaires */
+ if(selectedLine){
+  selectedLine=lineOfId(selectedLine.id)||null;
+  $("selectedLineArea").hidden=!selectedLine;
+
+  if(selectedLine){
+   $("selectedLineTitle").textContent="Ligne "+lineNo(selectedLine)+" — "+lineName(selectedLine);
+   renderSelectedSchedule();
+   renderSchematic();
+  }
+ }
+
+ if(selectedCategory){
+  document.querySelectorAll("[data-category]").forEach(b=>{
+   b.classList.toggle("active",b.dataset.category===selectedCategory);
+  });
+  renderCategoryLines();
+ }
+
+ /* Les anciens résultats d'itinéraire ne sont plus à jour */
+ $("searchResults").replaceChildren();
+ $("moveResults").replaceChildren();
+}
+
+/* Données intégrées au fichier */
+applyData(NETWORK_DATA);
+
+/* SCHÉMAS RELIÉS EN SERPENTIN, SELON LA LARGEUR DE L'ÉCRAN */
+function relierSchema(id,selector){
+ const box=$(id);
+ const NS="http://www.w3.org/2000/svg";
+ const svg=document.createElementNS(NS,"svg");
+ const path=document.createElementNS(NS,"path");
+ svg.setAttribute("class","schema-trace");
+ svg.setAttribute("aria-hidden","true");
+ svg.append(path);
+
+ function draw(){
+  if(!box.clientWidth)return;
+  const items=[...box.querySelectorAll(selector)];
+  if(!items.length){svg.remove();return;}
+  if(!svg.isConnected)box.prepend(svg);
+
+  const cols=Math.max(2,Math.floor((box.clientWidth-32)/130));
+  box.style.gridTemplateColumns="repeat("+cols+",minmax(0,1fr))";
+
+  /* Les titres et menus occupent les premières rangées */
+  const others=[...box.children].filter(n=>n!==svg&&!items.includes(n));
+  others.forEach((n,i)=>{n.style.gridColumn="1 / -1";n.style.gridRow=i+1;});
+
+  items.forEach((n,i)=>{
+   const row=Math.floor(i/cols);
+   const pos=i%cols;
+   n.style.gridColumn=(row%2?cols-pos:pos+1);
+   n.style.gridRow=others.length+row+1;
+  });
+
+  let d="";
+  items.forEach((n,i)=>{
+   const x=n.offsetLeft+n.offsetWidth/2;
+   const y=n.offsetTop+11;
+   if(!i){d="M"+x+" "+y;return;}
+   if(i%cols){d+=" H"+x;return;}
+   /* Changement de rangée : le trait contourne par le côté */
+   const right=Math.floor(i/cols)%2===1;
+   const edge=right?x+n.offsetWidth/2+8:x-n.offsetWidth/2-8;
+   d+=" H"+edge+" V"+y+" H"+x;
+  });
+  path.setAttribute("d",d);
+  const s=getComputedStyle(items[0]);
+  path.style.stroke=s.getPropertyValue("--line-color")||s.getPropertyValue("--lc")||"#174b91";
+ }
+
+ new ResizeObserver(draw).observe(box);
+ new MutationObserver(draw).observe(box,{childList:true});
+}
+
+relierSchema("diagramStops",".diagram-stop");
+relierSchema("lineSchematic",".schematic-stop");
 </script>
 </body>
 </html>
