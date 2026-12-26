@@ -60,6 +60,18 @@
       "end": "les Remparts de LEGO Ville",
       "color": "#ffff00",
       "description": ""
+    },
+    {
+      "id": "my4s9cxygg70dzcgnzh",
+      "number": "F2",
+      "name": "F2",
+      "type": "Bus",
+      "subtype": "Flex",
+      "isLoop": true,
+      "start": "Aquarium",
+      "end": "Aquaville",
+      "color": "#800040",
+      "description": ""
     }
   ],
   "stops": [
@@ -163,7 +175,7 @@
       "id": "my3f77lmo2hodiq4t0k",
       "name": "centre historique",
       "place": "Lego ville",
-      "description": "",
+      "description": "deservie par F1",
       "mapX": 152.3333282470703,
       "mapY": 589.6666564941406
     }
@@ -351,6 +363,25 @@
         "my1g57if2ybe09g49e4",
         "my1gflnifsybrz7hdu7",
         "my1g868z19whv31qpup"
+      ]
+    },
+    {
+      "id": "my4sexx36qa2gm6nxvl",
+      "name": " Aquarium -  Aquaville",
+      "lineId": "my4s9cxygg70dzcgnzh",
+      "direction": "Direction Aquaville",
+      "description": "",
+      "groupId": "F2",
+      "isLoop": true,
+      "stopIds": [
+        "my1gk9kesvel5xu45r",
+        "my1g3pn3310os2qu9ft",
+        "my1gef7wyfmwgs2uxz",
+        "my1g868z19whv31qpup",
+        "my1gi4f1ubbj99l8f1",
+        "my1gflnifsybrz7hdu7",
+        "my3f77lmo2hodiq4t0k",
+        "my1gj9huapu5ov9dy9"
       ]
     }
   ],
@@ -797,6 +828,58 @@
         "Samedi"
       ],
       "direction": "Direction Presqu’île",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4sfz2b1toclpezdjw",
+      "lineId": "my4s9cxygg70dzcgnzh",
+      "routeId": "my4sexx36qa2gm6nxvl",
+      "start": "05:02",
+      "end": "23:57",
+      "frequency": 5,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Aquaville",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4sfz2cfht8mgrs04u",
+      "lineId": "my4s9cxygg70dzcgnzh",
+      "routeId": "my4sexx36qa2gm6nxvl",
+      "start": "05:02",
+      "end": "23:57",
+      "frequency": 5,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Aquaville",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4sgm2qd7hpswxpq9l",
+      "lineId": "my4s9cxygg70dzcgnzh",
+      "routeId": "my4sexx36qa2gm6nxvl",
+      "start": "06:02",
+      "end": "23:57",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Aquaville",
       "generatedBy": "schedule-simulator",
       "enabled": true
     }
