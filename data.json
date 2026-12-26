@@ -68,24 +68,24 @@
       "name": "La Plage",
       "place": "Lego ville",
       "description": "desservie par la lignes T1",
-      "mapX": 833.2500152587891,
-      "mapY": 456
+      "mapX": 500.33335876464844,
+      "mapY": 385.6666717529297
     },
     {
       "id": "my1g3pn3310os2qu9ft",
       "name": "Hôtel de ville",
       "place": "Lego ville",
       "description": "Desservie par les lignes T1 et M",
-      "mapX": 615.2500152587891,
-      "mapY": 450.6666717529297
+      "mapX": 297.00001525878906,
+      "mapY": 347.6666717529297
     },
     {
       "id": "my1g57if2ybe09g49e4",
       "name": "Gare SNCF – TGV",
       "place": "Lego ville",
       "description": "desservie par les lignes T1, T2, T3 et M",
-      "mapX": 450.99998474121094,
-      "mapY": 228.66665649414062
+      "mapX": 171.6666717529297,
+      "mapY": 308.3333435058594
     },
     {
       "id": "my1g6vza4hnyh8b8mzt",
@@ -100,64 +100,64 @@
       "name": "Presqu’île",
       "place": "Lego ville",
       "description": "desservie par les lignes T1, T3 et M",
-      "mapX": 305.00001525878906,
-      "mapY": 96.66667175292969
+      "mapX": 252.3333282470703,
+      "mapY": 108.33334350585938
     },
     {
       "id": "my1gabe30fpesnvdmi3n",
       "name": "Office de tourisme",
       "place": "Lego ville",
       "description": "Deservie par les lignes T2 et T3",
-      "mapX": 81.45001220703125,
-      "mapY": 440.6666717529297
+      "mapX": 49,
+      "mapY": 441.00001525878906
     },
     {
       "id": "my1gcdq556mf483taod",
       "name": "Pont SNCF",
       "place": "Lego ville",
       "description": "desservie par les lignes T2 et T3",
-      "mapX": 167.45001220703125,
-      "mapY": 442.00001525878906
+      "mapX": 185.6666717529297,
+      "mapY": 449.6666717529297
     },
     {
       "id": "my1gef7wyfmwgs2uxz",
       "name": "Aéroport",
       "place": "Lego ville",
       "description": "desservie par les lignes T2 et M",
-      "mapX": 158.3333282470703,
-      "mapY": 92.66666412353516
+      "mapX": 159.6666717529297,
+      "mapY": 30
     },
     {
       "id": "my1gflnifsybrz7hdu7",
       "name": "Gare SNCF – TER",
       "place": "Lego ville",
       "description": "desservie par les lignes T3 et M",
-      "mapX": 388.99998474121094,
-      "mapY": 154.6666717529297
+      "mapX": 512.9999847412109,
+      "mapY": 313
     },
     {
       "id": "my1gi4f1ubbj99l8f1",
       "name": "les Remparts de LEGO Ville",
       "place": "Lego ville",
       "description": "desservie par les lignes T3 et M",
-      "mapX": 447.6666717529297,
-      "mapY": 431.1499938964844
+      "mapX": 309.00001525878906,
+      "mapY": 427.00001525878906
     },
     {
       "id": "my1gj9huapu5ov9dy9",
       "name": "Aquarium",
       "place": "Lego ville",
       "description": "desservie par les ligne M et T3",
-      "mapX": 458.33335876464844,
-      "mapY": 586.4833374023438
+      "mapX": 374.99998474121094,
+      "mapY": 501.00001525878906
     },
     {
       "id": "my1gk9kesvel5xu45r",
       "name": "Aquaville",
       "place": "Lego ville",
       "description": "desservie par la ligne M",
-      "mapX": 633.6666717529297,
-      "mapY": 593.816650390625
+      "mapX": 482.33335876464844,
+      "mapY": 455.00001525878906
     },
     {
       "id": "my3f77lmo2hodiq4t0k",
@@ -336,6 +336,22 @@
         "my1gflnifsybrz7hdu7",
         "my1gi4f1ubbj99l8f1"
       ]
+    },
+    {
+      "id": "my4rmhbyisawgwpdbc",
+      "name": " Office de tourisme - Presqu’île",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "direction": "Direction Presqu’île",
+      "description": "",
+      "groupId": "T3",
+      "isLoop": false,
+      "stopIds": [
+        "my1gabe30fpesnvdmi3n",
+        "my1gcdq556mf483taod",
+        "my1g57if2ybe09g49e4",
+        "my1gflnifsybrz7hdu7",
+        "my1g868z19whv31qpup"
+      ]
     }
   ],
   "schedules": [],
@@ -485,6 +501,302 @@
         "Samedi"
       ],
       "direction": "Direction les Remparts de LEGO Ville",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4rduh3q7rvnx6u74e",
+      "lineId": "my1mlmimmmtitqfr5lm",
+      "routeId": "my1mozf9dv379h1sq6",
+      "start": "04:30",
+      "end": "23:30",
+      "frequency": 15,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Presqu'île ",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4rduh30vip9pjairkj",
+      "lineId": "my1mlmimmmtitqfr5lm",
+      "routeId": "my1quzt8latjhq9tpaa",
+      "start": "04:45",
+      "end": "23:45",
+      "frequency": 15,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction La Plage",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4remwho6mr1antfkf",
+      "lineId": "my4ogopzig24oztohbf",
+      "routeId": "my4oij6av2ymcoyxif8",
+      "start": "05:00",
+      "end": "23:30",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction les Remparts de LEGO Ville",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4rffvoyv4rdeg7cx",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "routeId": "my1psjhp4zqorpk1p8c",
+      "start": "05:00",
+      "end": "23:30",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Aéroport ",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4rffvobl3ihstgwfl",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "routeId": "my1pv1h8knwmayb1mo9",
+      "start": "05:00",
+      "end": "23:30",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Office de tourisme",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4rhxugwi6u652ajki",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "routeId": "my1psjhp4zqorpk1p8c",
+      "start": "07:00",
+      "end": "22:30",
+      "frequency": 30,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Aéroport ",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4rhxugiff3nbmepdg",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "routeId": "my1pv1h8knwmayb1mo9",
+      "start": "07:00",
+      "end": "22:30",
+      "frequency": 30,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Office de tourisme",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4rj3erc4obm1ak93",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "routeId": "my1psjhp4zqorpk1p8c",
+      "start": "05:00",
+      "end": "23:30",
+      "frequency": 15,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Aéroport ",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4rj3ercblhw4kr81c",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "routeId": "my1pv1h8knwmayb1mo9",
+      "start": "05:00",
+      "end": "23:30",
+      "frequency": 15,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Office de tourisme",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4rq6f1wy4dn669zk",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my1iwukp7ynh091vmhd",
+      "start": "05:04",
+      "end": "23:54",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Aquarium",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4rq6f17ywohkqtiz",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my1oqvphvycc4htlph",
+      "start": "05:07",
+      "end": "23:57",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Presqu'île",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4rq6f1lb5dfe7c3nm",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my1iwukp7ynh091vmhd",
+      "start": "05:04",
+      "end": "23:54",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Aquarium",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4rq6f1gdebe8p0cl",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my1oqvphvycc4htlph",
+      "start": "05:07",
+      "end": "23:57",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Presqu'île",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4rtbryhu1ba55netf",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my1j3g6wme5cz5tocg",
+      "start": "05:09",
+      "end": "23:59",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Office de tourisme",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4rtbryr67yln41tm",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my4rmhbyisawgwpdbc",
+      "start": "05:12",
+      "end": "23:52",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Presqu’île",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4rtbry8oqrzvocai9",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my1j3g6wme5cz5tocg",
+      "start": "05:09",
+      "end": "23:59",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Office de tourisme",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4rtbryg4zrahzrz9d",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my4rmhbyisawgwpdbc",
+      "start": "05:12",
+      "end": "23:52",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Presqu’île",
       "generatedBy": "schedule-simulator",
       "enabled": true
     }
