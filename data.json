@@ -329,6 +329,7 @@
       "groupId": "F1",
       "isLoop": true,
       "stopIds": [
+        "my1gi4f1ubbj99l8f1",
         "my3f77lmo2hodiq4t0k",
         "my1gcdq556mf483taod",
         "my1g57if2ybe09g49e4",
@@ -447,6 +448,42 @@
         "Samedi"
       ],
       "direction": "Direction Aéroport",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4pt32zqcrkpnsfwk",
+      "lineId": "my4ogopzig24oztohbf",
+      "routeId": "my4oij6av2ymcoyxif8",
+      "start": "04:00",
+      "end": "23:55",
+      "frequency": 5,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction les Remparts de LEGO Ville",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my4pt32zkf7bu3kqeuj",
+      "lineId": "my4ogopzig24oztohbf",
+      "routeId": "my4oij6av2ymcoyxif8",
+      "start": "04:00",
+      "end": "23:55",
+      "frequency": 5,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction les Remparts de LEGO Ville",
       "generatedBy": "schedule-simulator",
       "enabled": true
     }
