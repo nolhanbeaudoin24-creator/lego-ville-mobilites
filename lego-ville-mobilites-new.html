@@ -2736,182 +2736,7 @@ function initDiagram() {
  renderDiagram();
 }
 
-/* RECHERCHE D'ITINÉRAIRE */
-function renderJourney(a, b, targetId) {
- const container = $(targetId);
- container.replaceChildren();
-
- const direct = routes().filter(r => {
-  const ids = routeStops(r);
-
-  return (
-   lineOfId(r.lineId) &&
-   ids.indexOf(String(a)) >= 0 &&
-   (isLoop(r)
-    ? ids.indexOf(String(b)) >= 0 && String(a) !== String(b)
-    : ids.lastIndexOf(String(b)) > ids.indexOf(String(a)))
-  );
- });
-
- let directCount = 0;
-
- direct.forEach(r => {
-  const line = lineOfId(r.lineId);
-  if (!line) return;
-
-  const box = el("article", "entry");
-
-  /* Boucle : une arrivée "avant" le départ a lieu au tour suivant */
-  const ids = routeStops(r);
-  const nextLap = ids.indexOf(String(b)) < ids.indexOf(String(a));
-
-  const trips = tripsFor(line, r, todayCal()).map(t => {
-   /* Arrêt desservi deux fois : choisit le bon passage */
-   if (!isLoop(r) && t.seq) {
-    const i = ids.findIndex((id, k) =>
-     id === String(a) && toMin(t.seq[k]) >= nowMin() && ids.indexOf(String(b), k + 1) > k);
-    if (i < 0) return {...t, times: {}};
-    const j = ids.indexOf(String(b), i + 1);
-    return {...t, times: {[String(a)]: t.seq[i], [String(b)]: t.seq[j]}};
-   }
-   if (!nextLap || !t.config || !t.times[String(b)]) return t;
-   const lap = ids.length * (+t.config.stopInterval || 2);
-   return {...t, times: {...t.times, [String(b)]: hm(toMin(t.times[String(b)]) + lap)}};
-  }).filter(t =>
-   t.times[String(a)] &&
-   t.times[String(b)] &&
-   toMin(t.times[String(a)]) >= nowMin()
-  );
-
-  box.append(
-   el("strong", "", "Ligne " + lineNo(line) + " · " + routeLabel(r))
-  );
-
-  box.append(
-   el(
-    "p",
-    "",
-    trips.length
-     ? "Prochains départs : " +
-       trips.slice(0, 3).map(t =>
-        t.times[String(a)] + " → " + t.times[String(b)]
-       ).join(" · ")
-     : "Parcours direct trouvé, mais aucun départ restant aujourd'hui dans les horaires."
-   )
-  );
-
-  container.append(box);
-  directCount++;
- });
-
- /* RECHERCHE AVEC UNE CORRESPONDANCE */
- const found = [];
- const seen = new Set();
-
- routes().forEach(r1 => {
-  const line1 = lineOfId(r1.lineId);
-  if (!line1) return;
-
-  let ids1 = routeStops(r1);
-  let startIndex = ids1.indexOf(String(a));
-
-  if (startIndex < 0) return;
-
-  if (isLoop(r1)) {
-   ids1 = rotate(ids1, startIndex);
-   startIndex = 0;
-  }
-
-  routes().forEach(r2 => {
-   const line2 = lineOfId(r2.lineId);
-   if (!line2 || r1 === r2) return;
-
-   let ids2 = routeStops(r2);
-   let arrivalIndex = ids2.lastIndexOf(String(b));
-
-   if (arrivalIndex < 0) return;
-
-   if (isLoop(r2)) {
-    ids2 = rotate(ids2, arrivalIndex + 1);
-    arrivalIndex = ids2.length - 1;
-   }
-
-   ids1.forEach((stopId, index) => {
-    const transferIndex = ids2.indexOf(stopId);
-
-    if (
-     index <= startIndex ||
-     stopId === String(a) ||
-     stopId === String(b) ||
-     transferIndex < 0 ||
-     transferIndex >= arrivalIndex
-    ) return;
-
-    const key = String(r1.id) + "|" + String(r2.id);
-
-    if (seen.has(key)) return;
-
-    seen.add(key);
-
-    found.push({
-     r1,
-     r2,
-     line1,
-     line2,
-     stopId
-    });
-   });
-  });
- });
-
- if (directCount) {
-  container.append(
-   el("p", "description", "Autres possibilités avec correspondance :")
-  );
- }
-
- found.slice(0, 3).forEach(f => {
-  const box = el("article", "entry");
-
-  box.append(
-   el(
-    "strong",
-    "",
-    "Ligne " + lineNo(f.line1) + " puis ligne " + lineNo(f.line2)
-   )
-  );
-
-  box.append(
-   el(
-    "p",
-    "",
-    "Prendre la ligne " + lineNo(f.line1) +
-    ", puis changer à " + stopName(f.stopId) +
-    " pour rejoindre la ligne " + lineNo(f.line2) + "."
-   )
-  );
-
-  box.append(
-   el(
-    "p",
-    "description",
-    "Correspondance identifiée à partir des parcours enregistrés. Les horaires des deux lignes ne sont pas encore coordonnés."
-   )
-  );
-
-  container.append(box);
- });
-
- if (!directCount && !found.length) {
-  container.append(
-   el(
-    "div",
-    "empty",
-    "Aucun trajet trouvé entre ces deux arrêts avec les parcours enregistrés."
-   )
-  );
- }
-}
+/* La recherche d'itinéraire est dans app.js */
 
 /* ACTIONS */
 function showJourney() {
@@ -3200,6 +3025,204 @@ function relierSchema(id,selector){
 
 relierSchema("diagramStops",".diagram-stop");
 relierSchema("lineSchematic",".schematic-stop");
+</script>
+<script>
+"use strict";
+/* Calculateur d'itinéraires. Intégré à la page.
+   Il réutilise ses fonctions de données et remplace renderJourney. */
+
+const CHANGE_MIN=2,MAX_LEGS=4;
+
+/* Ligne circulaire : boucle fermée, ou même terminus de départ et d'arrivée */
+function isCircular(r){
+ const ids=routeStops(r),l=lineOfId(r.lineId);
+ return ids.length>2&&(ids[0]===ids[ids.length-1]||isLoop(r)||(!!norm(l.start)&&norm(l.start)===norm(l.end)));
+}
+
+/* Courses du jour : liste de passages {id, v en minutes} */
+function timedTrips(cal){
+ const out=[];
+ routes().forEach(r=>{
+  const line=lineOfId(r.lineId);
+  if(!line)return;
+  let ids=routeStops(r);
+  const circular=isCircular(r);
+  if(circular&&ids[0]===ids[ids.length-1])ids=ids.slice(0,-1);
+  tripsFor(line,r,cal).forEach(t=>{
+   let pts;
+   if(t.config){
+    const step=Math.max(0,+t.config.stopInterval||2);
+    /* Sur une boucle, deux tours permettent de dépasser le terminus */
+    const seq=circular?[...ids,...ids]:ids;
+    pts=seq.map((id,i)=>({id,v:t.start+i*step}));
+   }else{
+    pts=Object.entries(t.times).map(([id,time])=>{
+     let v=toMin(time);
+     if(v<t.start)v+=1440;
+     return{id:String(id),v};
+    }).filter(p=>p.v<99999).sort((x,y)=>x.v-y.v);
+   }
+   out.push({r,line,pts});
+  });
+ });
+ return out;
+}
+
+/* Arrivées au plus tôt, un trajet de plus à chaque tour */
+function searchFrom(trips,a,b,start){
+ const found=[],best=new Map([[a,start]]);
+ let frontier=new Map([[a,[]]]);
+ for(let round=0;round<MAX_LEGS&&frontier.size;round++){
+  const next=new Map();
+  frontier.forEach((path,stop)=>{
+   const last=path[path.length-1];
+   const ready=last?last.arr+CHANGE_MIN:start;
+   const seen=new Set(path.flatMap(l=>l.pts.map(p=>p.id)));
+   const boarding=new Map();
+   trips.forEach(t=>{
+    if(last&&last.r===t.r)return;
+    const i=t.pts.findIndex(p=>p.id===stop&&p.v>=ready);
+    if(i<0||i===t.pts.length-1)return;
+    const old=boarding.get(t.r);
+    if(!old||t.pts[i].v<old.t.pts[old.i].v)boarding.set(t.r,{t,i});
+   });
+   boarding.forEach(({t,i})=>{
+    const local=new Set([stop]);
+    for(let j=i+1;j<t.pts.length;j++){
+     const p=t.pts[j];
+     /* jamais deux fois le même arrêt */
+     if(local.has(p.id)||seen.has(p.id))break;
+     local.add(p.id);
+     const leg={r:t.r,line:t.line,pts:t.pts.slice(i,j+1),dep:t.pts[i].v,arr:p.v};
+     const legs=[...path,leg];
+     if(p.id===b){found.push(legs);break;}
+     if(!best.has(p.id)||p.v<best.get(p.id)){best.set(p.id,p.v);next.set(p.id,legs);}
+    }
+   });
+  });
+  frontier=next;
+ }
+ return found;
+}
+
+function journeys(trips,a,b,start){
+ const all=new Map();
+ let from=start;
+ /* Plusieurs recherches successives pour proposer les départs suivants */
+ for(let n=0;n<4;n++){
+  const found=searchFrom(trips,a,b,from);
+  if(!found.length)break;
+  found.forEach(j=>{
+   const o={legs:j,dep:j[0].dep,arr:j[j.length-1].arr,changes:j.length-1};
+   all.set(o.dep+"|"+o.arr+"|"+j.map(l=>l.r.id).join(),o);
+  });
+  from=Math.min(...found.map(j=>j[0].dep))+1;
+ }
+ const list=[...all.values()].sort((x,y)=>x.arr-y.arr||x.changes-y.changes||y.dep-x.dep);
+ return list.filter((j,i)=>!list.slice(0,i).some(k=>k.dep>=j.dep&&k.arr<=j.arr&&k.changes<=j.changes)).slice(0,4);
+}
+
+function lineBadge(line){
+ const b=el("span","line-badge",lineNo(line));
+ b.style.background=color(line);
+ return b;
+}
+
+function stepRow(time,label,name,strong){
+ const row=el("div","jp-row"+(strong?" jp-key":""));
+ row.append(el("b","",hm(time)),el("span","",(label?label+" : ":"")+name));
+ return row;
+}
+
+function journeyCard(j,tags){
+ const card=el("article","entry jp-card");
+ if(tags.length)card.append(el("span","tag green",tags.join(", ")));
+ const top=el("div","jp-top");
+ top.append(el("strong","jp-hours",hm(j.dep)+" – "+hm(j.arr)),el("strong","",(j.arr-j.dep)+" min"));
+ const chain=el("div","jp-chain");
+ j.legs.forEach((l,i)=>{if(i)chain.append("›");chain.append(lineBadge(l.line));});
+ chain.append(el("span","",j.changes?j.changes+" correspondance"+(j.changes>1?"s":""):"Direct"));
+ const details=el("details","");
+ details.append(el("summary","","Voir les étapes"));
+ j.legs.forEach((l,i)=>{
+  if(i)details.append(el("p","jp-change","Changement à "+stopName(l.pts[0].id)+" : "+(l.dep-j.legs[i-1].arr)+" min jusqu'au départ"));
+  const box=el("div","jp-leg");
+  box.style.setProperty("--lc",color(l.line));
+  const head=el("div","jp-chain");
+  head.append(lineBadge(l.line),el("span","",routeLabel(l.r)));
+  box.append(head,stepRow(l.dep,"Montée",stopName(l.pts[0].id),true));
+  l.pts.slice(1,-1).forEach(p=>box.append(stepRow(p.v,"",stopName(p.id))));
+  box.append(stepRow(l.arr,"Descente",stopName(l.pts[l.pts.length-1].id),true));
+  details.append(box);
+ });
+ card.append(top,chain,details);
+ return card;
+}
+
+/* Remplace la fonction d'origine, appelée par les deux formulaires */
+function renderJourney(a,b,targetId){
+ const box=$(targetId);
+ box.replaceChildren();
+ const home=targetId==="searchResults";
+ const time=$(home?"homeTime":"moveTime").value;
+ const cal=$(home?"homeDay":"moveDay").value;
+ const start=time?toMin(time):nowMin();
+ const trips=timedTrips(cal);
+ const found=journeys(trips,String(a),String(b),start);
+ if(found.length){
+  const fastest=Math.min(...found.map(j=>j.arr-j.dep));
+  const fewest=Math.min(...found.map(j=>j.changes));
+  found.forEach(j=>{
+   const tags=[];
+   if(found.length>1&&j.arr-j.dep===fastest)tags.push("Le plus rapide");
+   if(j.changes===fewest&&found.some(k=>k.changes>fewest))tags.push("Le moins de changements");
+   box.append(journeyCard(j,tags));
+  });
+  return;
+ }
+ box.append(el("div","empty","Aucun trajet trouvé après "+hm(start)+" pour ce jour. Essayez une autre heure."));
+ const missing=lines().filter(l=>!trips.some(t=>t.line===l)).map(lineNo);
+ if(missing.length)box.append(el("p","description","Sans horaire ce jour, donc non utilisées : "+missing.join(", ")+"."));
+}
+
+/* Inversion, jour et heure ajoutés aux deux formulaires */
+function equip(prefix,from,to,button,results){
+ const wrap=el("div","jp-options"),swap=el("button","secondary","⇅ Inverser"),day=el("select",""),time=el("input","");
+ swap.type="button";
+ swap.onclick=()=>{
+  [$(from).value,$(to).value]=[$(to).value,$(from).value];
+  $(results).replaceChildren();
+  $("feedback").style.display="none";
+ };
+ day.id=prefix+"Day";day.setAttribute("aria-label","Jour du trajet");
+ Object.entries(CAL).forEach(([v,t])=>{const o=el("option","",t);o.value=v;day.append(o);});
+ day.value=todayCal();
+ time.type="time";time.id=prefix+"Time";time.setAttribute("aria-label","Heure de départ (vide : maintenant)");
+ wrap.append(swap,day,time);
+ $(button).before(wrap);
+ return wrap;
+}
+const homeOptions=equip("home","departure","arrival","searchButton","searchResults");
+equip("move","moveDeparture","moveArrival","moveSearchButton","moveResults");
+$("routeTab").addEventListener("click",()=>homeOptions.hidden=false);
+$("timeTab").addEventListener("click",()=>homeOptions.hidden=true);
+
+document.head.append(el("style","",`
+.journey-card{min-width:0}
+#moveJourney .search-row{flex-direction:column}
+#moveJourney .search-row select,.jp-options input,.jp-options select{width:100%;min-width:0;min-height:48px;border:1px solid #b8c5d5;border-radius:12px;padding:0 12px;background:#fff;flex:none}
+.jp-options{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;margin:8px 0}
+.jp-card{color:var(--ink)}
+.jp-top,.jp-chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
+.jp-top{justify-content:space-between}
+.jp-hours{font-size:22px}
+.jp-card summary{cursor:pointer;color:var(--blue);font-weight:bold;padding:10px 0}
+.jp-leg{border-left:6px solid var(--lc);padding-left:12px;margin:8px 0}
+.jp-row{display:flex;gap:10px;padding:4px 0;font-size:13px}
+.jp-key{font-weight:bold;font-size:15px}
+.jp-change{background:#fff7d6;border-radius:8px;padding:9px}
+@media(max-width:650px){.jp-options{grid-template-columns:1fr 1fr}.jp-options button{grid-column:1/-1}}
+`));
 </script>
 </body>
 </html>
