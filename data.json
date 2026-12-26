@@ -48,18 +48,6 @@
       "end": "Aéroport ",
       "color": "#ff0080",
       "description": ""
-    },
-    {
-      "id": "my3f1rkhjpe11ms1mdr",
-      "number": "F1",
-      "name": "F1",
-      "type": "Bus",
-      "subtype": "Flex",
-      "isLoop": true,
-      "start": "les Remparts de LEGO Ville",
-      "end": "les Remparts de LEGO Ville",
-      "color": "#ffff00",
-      "description": ""
     }
   ],
   "stops": [
@@ -319,22 +307,6 @@
         "my1g3pn3310os2qu9ft",
         "my1g1t23xfo5p6cqdv"
       ]
-    },
-    {
-      "id": "my3f9b47o6n4gloz2km",
-      "name": "les Remparts de LEGO Ville - les Remparts de LEGO Ville",
-      "lineId": "my3f1rkhjpe11ms1mdr",
-      "direction": "Direction les Remparts de LEGO Ville",
-      "description": "",
-      "groupId": "F1",
-      "isLoop": true,
-      "stopIds": [
-        "my1gi4f1ubbj99l8f1",
-        "my3f77lmo2hodiq4t0k",
-        "my1gcdq556mf483taod",
-        "my1g57if2ybe09g49e4",
-        "my1gflnifsybrz7hdu7"
-      ]
     }
   ],
   "schedules": [],
@@ -376,22 +348,6 @@
         "Vendredi"
       ],
       "direction": "Direction La Plage",
-      "generatedBy": "schedule-simulator",
-      "enabled": true
-    },
-    {
-      "id": "my3kc71i9o9u87hnzyd",
-      "lineId": "my3f1rkhjpe11ms1mdr",
-      "routeId": "my3f9b47o6n4gloz2km",
-      "start": "04:00",
-      "end": "23:30",
-      "frequency": 5,
-      "stopInterval": 2,
-      "serviceType": "saturday",
-      "days": [
-        "Samedi"
-      ],
-      "direction": "Direction les Remparts de LEGO Ville",
       "generatedBy": "schedule-simulator",
       "enabled": true
     },
