@@ -1190,6 +1190,38 @@
       "direction": "Direction Aquarium",
       "generatedBy": "schedule-simulator",
       "enabled": true
+    },
+    {
+      "id": "my63srurtw6gfkx99oq",
+      "lineId": "my1m8p48hhtwvdnu31",
+      "routeId": "my1meeyrrkriuim6iq",
+      "start": "07:42",
+      "end": "23:52",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Hôtel de ville",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my63srurjjrxuvmq3q",
+      "lineId": "my1m8p48hhtwvdnu31",
+      "routeId": "my1out43jjqkke5vhgs",
+      "start": "07:45",
+      "end": "23:55",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Aéroport",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
     }
   ],
   "traffic": [
