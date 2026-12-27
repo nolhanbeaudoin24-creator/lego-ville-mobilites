@@ -904,6 +904,70 @@
       "direction": "Direction Les Rives de LEGO Ville",
       "generatedBy": "schedule-simulator",
       "enabled": true
+    },
+    {
+      "id": "my5yt4idm4mfesemkr",
+      "lineId": "my4ogopzig24oztohbf",
+      "routeId": "my5xt6ssvmxg0293o8r",
+      "start": "07:32",
+      "end": "23:52",
+      "frequency": 15,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Office de tourisme",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5ytkvkul20bk2fj7",
+      "lineId": "my4s9cxygg70dzcgnzh",
+      "routeId": "my5y60iia4uh0c0dgg",
+      "start": "07:32",
+      "end": "23:52",
+      "frequency": 15,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Les Rives de LEGO Ville",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5yvm7d5crwk7bdhc",
+      "lineId": "my1mlmimmmtitqfr5lm",
+      "routeId": "my5unf71ghcq6wmkmm5",
+      "start": "07:32",
+      "end": "23:52",
+      "frequency": 20,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Presqu’île",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5yvm7dke0bwuuczd",
+      "lineId": "my1mlmimmmtitqfr5lm",
+      "routeId": "my5uq5nv1l89w2ztrlx",
+      "start": "07:32",
+      "end": "23:52",
+      "frequency": 20,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction La Plage",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
     }
   ],
   "traffic": [
