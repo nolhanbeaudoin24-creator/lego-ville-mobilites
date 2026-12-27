@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -82,6 +81,16 @@ td strong{color:var(--dark)}
 .footer-note{font-size:12px;color:var(--muted);margin-top:15px}
 @media(max-width:900px){.sidebar{width:215px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}
 @media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:12px}.brand{padding:2px 6px 12px}.nav{display:flex;overflow:auto}.nav-label,.side-foot{display:none}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.topbar{height:58px;padding:0 15px}.content{padding:18px 13px}.page-head h1{font-size:22px}.stats{gap:10px}.card{padding:14px}.stat strong{font-size:25px}.live{display:none}}
+.trip-scroll{max-height:70vh;overflow:auto}
+.trip-table{border-collapse:separate;border-spacing:0}
+.trip-table th{position:sticky;top:0;z-index:2;background:#f1f5fa;min-width:100px;vertical-align:bottom}
+.trip-table th small{display:block;color:var(--blue)}
+.trip-table th:first-child{z-index:3;min-width:75px}
+.trip-table td:first-child{min-width:75px;white-space:nowrap}
+.trip-table td{white-space:nowrap;padding:8px 13px}
+.trip-table tbody tr:nth-child(even) td{background:#f7f9fc}
+details.trip-block>summary{cursor:pointer;justify-content:flex-start}
+.trip-block{border-bottom:1px solid var(--line);padding-bottom:14px}
 </style>
 </head>
 <body>
@@ -157,7 +166,7 @@ td strong{color:var(--dark)}
 
 <section class="page" id="page-schedules">
  <div class="page-head"><div><h1>Horaires et passages</h1><p>Consultation des horaires générés ou saisis dans l'administration.</p></div></div>
- <div class="notice">Les horaires sont regroupés par ligne, calendrier et direction. Les heures de chaque arrêt sont affichées dans l'ordre du trajet lorsque les données possèdent un identifiant de voyage commun.</div>
+ <div class="notice">Toutes les courses sont générées à partir des réglages de l'administration (début, fin, fréquence, temps entre arrêts), avec les horaires saisis. Une ligne par course, une colonne par arrêt. Cliquez sur un titre pour ouvrir son tableau.</div>
  <div class="card">
   <div class="toolbar">
    <select class="field" id="scheduleLine" onchange="renderSchedules()"><option value="">Toutes les lignes</option></select>
@@ -630,157 +639,226 @@ function fillScheduleLines(){
  if([...select.options].some(option=>option.value===old)){
   select.value=old;
  }
+ const directionSelect=document.getElementById("scheduleDirection");
+ const oldDirection=directionSelect.value;
+ const directions=[...new Set(["Aller","Retour",...data.routes.map(directionOf)])];
+ directionSelect.innerHTML='<option value="">Toutes les directions</option>'+
+  directions.map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join("");
+ if(directions.includes(oldDirection))directionSelect.value=oldDirection;
 }
 
-function groupSchedules(records){
- const groups=new Map();
+/* TABLEAU D'EXPLOITATION
+   Même règle de calcul que l'espace voyageur : départ, puis +fréquence jusqu'à la fin,
+   et +stopInterval minutes à chaque arrêt. */
+const openTables=new Map();
+const tableScroll=new Map();
+let currentTables=new Map();
 
- records.forEach((schedule,index)=>{
-  const key=schedule.tripId
-   ?`trip:${schedule.tripId}`
-   :`single:${schedule.id||index}`;
-
-  if(!groups.has(key)){
-   groups.set(key,[]);
+function calendarOf(item){
+ if(CALENDAR_LABELS[item.serviceType])return item.serviceType;
+ const days=safeArray(item.days);
+ if(days.length&&days.every(d=>["Lundi","Mardi","Mercredi","Jeudi","Vendredi"].includes(d)))return "weekdays";
+ if(days.length===1&&days[0]==="Samedi")return "saturday";
+ if(days.length===1&&days[0]==="Dimanche")return "sunday-holiday";
+ return "custom";
+}
+function clockText(total){
+ const m=total%1440;
+ return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")+(total>=1440?" (+1)":"");
+}
+function directionOf(route){
+ return route.direction||route.name||"Parcours";
+}
+/* Arrêts dans l'ordre enregistré ; une ligne circulaire revient à son départ */
+function columnsOf(route){
+ const ids=safeArray(route.stopIds).map(String);
+ if(ids.length>1&&isCircularRoute(route)&&ids[0]!==ids[ids.length-1])ids.push(ids[0]);
+ return ids;
+}
+function buildTables(){
+ const tables=new Map();
+ const problems=[];
+ const orphans=[];
+ const tableFor=(route,calendar,days)=>{
+  const extra=calendar==="custom"?safeArray(days).join(", "):"";
+  const key=JSON.stringify([String(route.lineId),String(route.id),calendar,extra]);
+  if(!tables.has(key)){
+   tables.set(key,{key,route,line:lineById(route.lineId),calendar,extra,
+    columns:columnsOf(route),trips:[],periods:[],notes:new Set(),seen:new Set(),duplicates:0});
   }
+  return tables.get(key);
+ };
+ const findRoute=item=>data.routes.find(r=>
+  String(r.id)===String(item.routeId)&&String(r.lineId)===String(item.lineId));
 
-  groups.get(key).push(schedule);
+ data.scheduleConfigs.forEach(config=>{
+  const route=findRoute(config);
+  const label=lineName(lineById(config.lineId))+" ("+CALENDAR_LABELS[calendarOf(config)]+")";
+  if(!route){
+   problems.push({lineId:config.lineId,text:label+" : réglage lié à un itinéraire introuvable."});
+   return;
+  }
+  const table=tableFor(route,calendarOf(config),config.days);
+  if(config.enabled===false){
+   table.notes.add("Un réglage désactivé n'est pas généré.");
+   return;
+  }
+  const start=timeMinutes(config.start);
+  let end=timeMinutes(config.end);
+  const frequency=Number(config.frequency);
+  if(start===99999||end===99999){
+   table.notes.add("Heure de début ou de fin absente ou invalide : réglage non généré.");
+   return;
+  }
+  if(!(frequency>0)){
+   table.notes.add("Fréquence absente ou invalide : réglage non généré.");
+   return;
+  }
+  if(table.columns.length<2){
+   table.notes.add("L'itinéraire doit comporter au moins deux arrêts.");
+   return;
+  }
+  if(end<start){
+   end+=1440;
+   table.notes.add("Service après minuit : (+1) désigne le lendemain. L'espace voyageur actuel n'affiche pas ce réglage.");
+  }
+  if(!+config.stopInterval){
+   table.notes.add("Temps entre arrêts non renseigné : 2 min appliquées, comme dans l'espace voyageur.");
+  }
+  const step=Math.max(1,frequency);
+  const interval=Math.max(0,+config.stopInterval||2);
+  table.periods.push(config.start+"–"+config.end+" toutes les "+step+" min, "+interval+" min entre arrêts");
+  for(let departure=start;departure<=end;departure+=step){
+   const times=table.columns.map((id,i)=>departure+i*interval);
+   const signature=times.join();
+   if(table.seen.has(signature)){table.duplicates++;continue;}
+   table.seen.add(signature);
+   table.trips.push({start:departure,times,manual:false});
+  }
  });
 
- return [...groups.values()].map(group=>
-  group.sort((a,b)=>timeMinutes(a.time)-timeMinutes(b.time))
- );
-}
+ /* Horaires saisis : regroupés par voyage, sans rien écarter */
+ const groups=new Map();
+ data.schedules.forEach(record=>{
+  const route=findRoute(record);
+  if(!route||!record.tripId||timeMinutes(record.time)===99999){orphans.push(record);return;}
+  const key=JSON.stringify([record.tripId,route.id,route.lineId,calendarOf(record),
+   calendarOf(record)==="custom"?safeArray(record.days).join(", "):""]);
+  if(!groups.has(key))groups.set(key,{route,records:[]});
+  groups.get(key).records.push(record);
+ });
+ groups.forEach(({route,records})=>{
+  const table=tableFor(route,calendarOf(records[0]),records[0].days);
+  const left=records.slice().sort((a,b)=>timeMinutes(a.time)-timeMinutes(b.time));
+  const start=timeMinutes(left[0].time);
+  const times=table.columns.map(id=>{
+   const i=left.findIndex(r=>String(r.stopId)===id);
+   return i<0?null:timeMinutes(left.splice(i,1)[0].time);
+  });
+  orphans.push(...left);
+  if(times.some(t=>t!==null))table.trips.push({start,times,manual:true});
+ });
 
+ /* Parcours sans aucun horaire : ils restent visibles */
+ data.routes.forEach(route=>{
+  if(![...tables.values()].some(t=>t.route===route))tableFor(route,"none");
+ });
+ tables.forEach(t=>t.trips.sort((a,b)=>a.start-b.start));
+ return {tables,problems,orphans};
+}
+function tableHTML(table,query){
+ const shown=table.columns.map((id,i)=>({id,i}))
+  .filter(c=>!query||stopName(c.id).toLowerCase().includes(query));
+ return `<div class="table-wrap trip-scroll"><table class="trip-table">
+  <thead><tr><th>Course</th>${shown.map(c=>`<th>${esc(stopName(c.id))}${
+   c.i===0?"<small>Départ</small>":c.i===table.columns.length-1?"<small>Terminus</small>":""}</th>`).join("")}</tr></thead>
+  <tbody>${table.trips.map((trip,n)=>`<tr><td>${n+1}${trip.manual?" · saisi":""}</td>${
+   shown.map(c=>`<td class="time-cell">${trip.times[c.i]===null?"—":clockText(trip.times[c.i])}</td>`).join("")}</tr>`).join("")}</tbody>
+ </table></div>`;
+}
+function fillBody(details){
+ const key=details.dataset.key;
+ const body=details.querySelector(".trip-body");
+ if(!details.open||body.firstChild)return;
+ const query=document.getElementById("scheduleSearch").value.trim().toLowerCase();
+ body.innerHTML=tableHTML(currentTables.get(key),query);
+ const scroller=body.firstElementChild;
+ const saved=tableScroll.get(key);
+ if(saved){scroller.scrollTop=saved[0];scroller.scrollLeft=saved[1];}
+ scroller.addEventListener("scroll",()=>tableScroll.set(key,[scroller.scrollTop,scroller.scrollLeft]));
+}
+function toggleAllTables(open){
+ document.querySelectorAll("#scheduleResults details.schedule-group").forEach(d=>{
+  d.open=open;
+  openTables.set(d.dataset.key,open);
+  fillBody(d);
+ });
+}
 function renderSchedules(){
  const lineFilter=document.getElementById("scheduleLine").value;
  const calendarFilter=document.getElementById("scheduleCalendar").value;
  const directionFilter=document.getElementById("scheduleDirection").value;
  const query=document.getElementById("scheduleSearch").value.trim().toLowerCase();
-
- const rows=data.schedules
-  .map(normalizeSchedule)
-  .filter(schedule=>
-   (!lineFilter||String(schedule.lineId)===lineFilter) &&
-   (!calendarFilter||schedule.serviceType===calendarFilter) &&
-   (!directionFilter||schedule.direction===directionFilter) &&
-   (!query||stopName(schedule.stopId).toLowerCase().includes(query))
-  );
-
- const container=document.getElementById("scheduleResults");
-
- if(!rows.length){
-  container.innerHTML='<div class="empty">Aucun horaire ne correspond aux filtres sélectionnés.</div>';
-  return;
+ const {tables,problems,orphans}=buildTables();
+ currentTables=tables;
+ const rows=[...tables.values()].filter(t=>
+  (!lineFilter||String(t.route.lineId)===lineFilter) &&
+  (!calendarFilter||t.calendar===calendarFilter) &&
+  (!directionFilter||directionOf(t.route)===directionFilter) &&
+  (!query||t.columns.some(id=>stopName(id).toLowerCase().includes(query)))
+ ).sort((a,b)=>
+  lineName(a.line).localeCompare(lineName(b.line),"fr",{numeric:true}) ||
+  String(a.route.id).localeCompare(String(b.route.id),"fr",{numeric:true}) ||
+  a.calendar.localeCompare(b.calendar));
+ const loose=orphans.filter(s=>
+  (!lineFilter||String(s.lineId)===lineFilter) &&
+  (!calendarFilter||calendarOf(s)===calendarFilter) &&
+  (!directionFilter||s.direction===directionFilter) &&
+  (!query||stopName(s.stopId).toLowerCase().includes(query)));
+ const alerts=problems.filter(p=>!lineFilter||String(p.lineId)===lineFilter);
+ const total=rows.reduce((sum,t)=>sum+t.trips.length,0);
+ let html=alerts.map(p=>`<div class="notice">${esc(p.text)}</div>`).join("");
+ if(rows.length){
+  html+=`<div class="toolbar">
+   <strong>${total} courses dans ${rows.filter(t=>t.trips.length).length} tableau(x)</strong>
+   <button class="btn secondary" onclick="toggleAllTables(true)">Tout déplier</button>
+   <button class="btn secondary" onclick="toggleAllTables(false)">Tout replier</button>
+  </div>`;
  }
-
- const buckets=new Map();
-
- rows.forEach(schedule=>{
-  const key=[
-   schedule.lineId,
-   schedule.serviceType||"custom",
-   schedule.direction||"Sans direction",
-   schedule.routeId||""
-  ].join("|");
-
-  if(!buckets.has(key)){
-   buckets.set(key,[]);
+ rows.forEach((t,index)=>{
+  const title=`${esc(lineName(t.line))} · ${esc(directionOf(t.route))}${t.route.name&&t.route.name!==directionOf(t.route)?" — "+esc(t.route.name):""}`;
+  const pill=t.calendar==="none"?"Aucun horaire":CALENDAR_LABELS[t.calendar]+(t.extra?" · "+t.extra:"");
+  const notes=[...t.notes].map(n=>`<div class="notice">${esc(n)}</div>`).join("");
+  if(!t.trips.length){
+   html+=`<div class="schedule-group trip-block"><div class="schedule-head"><h3>${title}</h3><span class="pill red">${esc(pill)}</span></div>
+    ${notes||'<p class="footer-note">Aucun horaire configuré pour ce parcours.</p>'}</div>`;
+   return;
   }
-
-  buckets.get(key).push(schedule);
+  const open=openTables.has(t.key)?openTables.get(t.key):(!!lineFilter||index===0);
+  html+=`<details class="schedule-group trip-block" data-key="${esc(t.key)}"${open?" open":""}>
+   <summary class="schedule-head"><h3>${title}</h3><span class="pill yellow">${esc(pill)}</span>
+    <span class="pill">${t.trips.length} courses · ${clockText(t.trips[0].start)} → ${clockText(t.trips[t.trips.length-1].start)}</span>
+    ${isCircularRoute(t.route)?'<span class="pill purple">Circulaire</span>':""}</summary>
+   ${t.periods.length?`<p class="footer-note">${esc([...new Set(t.periods)].join(" | "))}${t.duplicates?" · "+t.duplicates+" départ(s) en double fusionné(s)":""}</p>`:""}
+   ${notes}<div class="trip-body"></div></details>`;
  });
-
- let html="";
-
- for(const [key,items] of buckets){
-  const [lineId,calendar,direction,routeId]=key.split("|");
-  const line=lineById(lineId);
-  const route=data.routes.find(item=>String(item.id)===routeId);
-  const circular=route?isCircularRoute(route):isCircularLine(line);
-
-  html+=`
-   <div class="schedule-group">
-    <div class="schedule-head">
-     <h3>
-      ${esc(lineName(line))} · ${esc(direction)}
-      ${route?.name?"— "+esc(route.name):""}
-     </h3>
-     <span class="pill yellow">${esc(CALENDAR_LABELS[calendar]||CALENDAR_LABELS.custom)}</span>
-    </div>
-  `;
-
-  if(circular){
-   html+='<p class="footer-note">Itinéraire circulaire : le parcours revient à son arrêt de départ.</p>';
-  }
-
-  const trips=groupSchedules(items);
-  const allStops=[];
-
-  if(route&&safeArray(route.stopIds).length){
-   route.stopIds.forEach(id=>{
-    if(!allStops.some(existing=>String(existing)===String(id))){
-     allStops.push(id);
-    }
-   });
-  }
-
-  items.slice().sort((a,b)=>timeMinutes(a.time)-timeMinutes(b.time)).forEach(schedule=>{
-   if(!allStops.some(id=>String(id)===String(schedule.stopId))){
-    allStops.push(schedule.stopId);
-   }
-  });
-
-  const tripColumns=trips
-   .map((group,index)=>({
-    records:group,
-    index,
-    first:Math.min(...group.map(item=>timeMinutes(item.time)))
-   }))
-   .sort((a,b)=>a.first-b.first);
-
-  html+=`
-   <div class="table-wrap">
-    <table class="trip-table">
-     <thead>
-      <tr>
-       <th>Arrêt</th>
-       ${tripColumns.map((trip,index)=>`
-        <th>
-         Voyage ${index+1}<br>
-         <span style="font-weight:normal">${esc(trip.records[0]?.time||"")}</span>
-        </th>
-       `).join("")}
-      </tr>
-     </thead>
-     <tbody>
-  `;
-
-  allStops.forEach(stopId=>{
-   const cells=tripColumns.map(trip=>{
-    const record=trip.records.find(item=>String(item.stopId)===String(stopId));
-
-    return `<td class="time-cell">${record?esc(record.time):"—"}</td>`;
-   }).join("");
-
-   html+=`<tr><td>${esc(stopName(stopId))}</td>${cells}</tr>`;
-  });
-
-  html+=`
-     </tbody>
-    </table>
-   </div>
-   <p class="footer-note">
-    ${items.length} passage(s) · ${trips.length} voyage(s) regroupé(s)
-    · Jours : ${esc([...new Set(items.flatMap(item=>item.days||[]))].join(", ")||"non précisés")}
-   </p>
-  </div>
-  `;
+ if(loose.length){
+  html+=`<div class="schedule-group"><div class="schedule-head"><h3>Passages saisis isolés (${loose.length})</h3></div>
+   <p class="footer-note">Sans identifiant de voyage, sans itinéraire valide ou hors parcours.</p>
+   <div class="table-wrap trip-scroll"><table><thead><tr><th>Heure</th><th>Ligne</th><th>Direction</th><th>Arrêt</th><th>Calendrier</th></tr></thead><tbody>
+   ${loose.slice().sort((a,b)=>timeMinutes(a.time)-timeMinutes(b.time)).map(s=>`<tr><td class="time-cell">${esc(s.time||"—")}</td><td>${esc(lineName(lineById(s.lineId)))}</td><td>${esc(s.direction||"—")}</td><td>${esc(stopName(s.stopId))}</td><td>${esc(CALENDAR_LABELS[calendarOf(s)])}</td></tr>`).join("")}
+   </tbody></table></div></div>`;
  }
-
- container.innerHTML=html;
+ const container=document.getElementById("scheduleResults");
+ container.innerHTML=html||'<div class="empty">Aucun horaire ne correspond aux filtres sélectionnés.</div>';
+ container.querySelectorAll("details.schedule-group").forEach(details=>{
+  fillBody(details);
+  details.querySelector("summary").addEventListener("click",()=>{
+   openTables.set(details.dataset.key,!details.open);
+  });
+  details.addEventListener("toggle",()=>fillBody(details));
+ });
 }
-
 function renderNews(){
  const element=document.getElementById("newsList");
 
