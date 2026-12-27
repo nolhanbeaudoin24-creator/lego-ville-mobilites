@@ -128,8 +128,8 @@
       "name": "La Plage",
       "place": "Plage des LEGO",
       "description": "",
-      "mapX": null,
-      "mapY": null
+      "mapX": 713.7500152587891,
+      "mapY": 488.6666564941406
     },
     {
       "id": "my5tck6in0q54e0sd8s",
@@ -300,6 +300,38 @@
         "my5teiycauzmbm0y56v",
         "my5tf4ep6y8u9xabmci"
       ]
+    },
+    {
+      "id": "my5unf71ghcq6wmkmm5",
+      "name": "La Plage ↔ Presqu’île",
+      "lineId": "my1mlmimmmtitqfr5lm",
+      "direction": "Direction Presqu’île",
+      "description": "",
+      "groupId": "T1",
+      "isLoop": false,
+      "stopIds": [
+        "my5tbpx8kdvtbgjivwf",
+        "my5t78mf6vfz5d217px",
+        "my5tck6in0q54e0sd8s",
+        "my5teiycauzmbm0y56v",
+        "my5ta6pjp6us4krz69"
+      ]
+    },
+    {
+      "id": "my5uq5nv1l89w2ztrlx",
+      "name": "La Plage ↔ Presqu’île",
+      "lineId": "my1mlmimmmtitqfr5lm",
+      "direction": "Direction La Plage",
+      "description": "",
+      "groupId": "T1",
+      "isLoop": false,
+      "stopIds": [
+        "my5ta6pjp6us4krz69",
+        "my5teiycauzmbm0y56v",
+        "my5tck6in0q54e0sd8s",
+        "my5t78mf6vfz5d217px",
+        "my5tbpx8kdvtbgjivwf"
+      ]
     }
   ],
   "schedules": [],
@@ -373,6 +405,78 @@
         "Samedi"
       ],
       "direction": "Direction Aéroport",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5urksp4mw5ikf56ve",
+      "lineId": "my1mlmimmmtitqfr5lm",
+      "routeId": "my5unf71ghcq6wmkmm5",
+      "start": "05:27",
+      "end": "23:47",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Presqu’île",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5urkspnixeipp2jbg",
+      "lineId": "my1mlmimmmtitqfr5lm",
+      "routeId": "my5uq5nv1l89w2ztrlx",
+      "start": "05:32",
+      "end": "23:52",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction La Plage",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5urkspcb64x9ttqc",
+      "lineId": "my1mlmimmmtitqfr5lm",
+      "routeId": "my5unf71ghcq6wmkmm5",
+      "start": "05:27",
+      "end": "23:47",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Presqu’île",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5urkspx7sa7awv2ud",
+      "lineId": "my1mlmimmmtitqfr5lm",
+      "routeId": "my5uq5nv1l89w2ztrlx",
+      "start": "05:32",
+      "end": "23:52",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction La Plage",
       "generatedBy": "schedule-simulator",
       "enabled": true
     }
