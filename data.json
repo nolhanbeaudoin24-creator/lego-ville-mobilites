@@ -56,9 +56,9 @@
       "type": "Bus",
       "subtype": "Flex",
       "isLoop": true,
-      "start": "les Remparts de LEGO Ville",
-      "end": "les Remparts de LEGO Ville",
-      "color": "#ffff00",
+      "start": "Office de tourisme",
+      "end": "Office de tourisme",
+      "color": "#80ffff",
       "description": ""
     },
     {
@@ -68,9 +68,9 @@
       "type": "Bus",
       "subtype": "Flex",
       "isLoop": true,
-      "start": "Aquarium",
-      "end": "Aquaville",
-      "color": "#408080",
+      "start": "Les Rives de LEGO Ville",
+      "end": "Les Rives de LEGO Ville",
+      "color": "#ff8000",
       "description": ""
     }
   ],
@@ -80,48 +80,48 @@
       "name": "Hôtel de ville",
       "place": "Centre-Ville",
       "description": "",
-      "mapX": 423.6166687011719,
-      "mapY": 206.6666717529297
+      "mapX": 516.9499816894531,
+      "mapY": 325.00001525878906
     },
     {
       "id": "my5t85j337nhgydwt94",
       "name": "Centre historique",
       "place": "Vieux LEGO",
       "description": "",
-      "mapX": null,
-      "mapY": null
+      "mapX": 309.6666717529297,
+      "mapY": 431.3333282470703
     },
     {
       "id": "my5t8svjp9fipwp1pyi",
       "name": "Porte de LEGO Ville",
       "place": "Vieux LEGO",
       "description": "",
-      "mapX": null,
-      "mapY": null
+      "mapX": 130,
+      "mapY": 565
     },
     {
       "id": "my5t9d12rsvkzpfassr",
       "name": "Les Rives de LEGO Ville",
       "place": "Quartier des Rives",
       "description": "",
-      "mapX": null,
-      "mapY": null
+      "mapX": 574.9999847412109,
+      "mapY": 549.3333282470703
     },
     {
       "id": "my5ta6pjp6us4krz69",
       "name": "Presqu’île",
       "place": "La Presqu’île",
       "description": "",
-      "mapX": 103.00001525878906,
-      "mapY": 478.6666717529297
+      "mapX": 102.33332824707031,
+      "mapY": 146
     },
     {
       "id": "my5tavquiryb6g9qows",
       "name": "Office de tourisme",
       "place": "La Presqu’île",
       "description": "",
-      "mapX": 892.9500427246094,
-      "mapY": 50.333335876464844
+      "mapX": 215.61666870117188,
+      "mapY": 143.6666717529297
     },
     {
       "id": "my5tbpx8kdvtbgjivwf",
@@ -136,24 +136,24 @@
       "name": "Gare SNCF – TGV",
       "place": "Quartier de la Gare",
       "description": "",
-      "mapX": 344.2833557128906,
-      "mapY": 82.33334350585938
+      "mapX": 352.2833557128906,
+      "mapY": 137
     },
     {
       "id": "my5td66cz3hjig50l8",
       "name": "Gare SNCF – TER",
       "place": "Quartier de la Gare",
       "description": "",
-      "mapX": 229.61666870117188,
-      "mapY": 237.6666717529297
+      "mapX": 550,
+      "mapY": 63.333335876464844
     },
     {
       "id": "my5tdxlnkxoqdn0vbc",
       "name": "Pont SNCF",
       "place": "Quartier de la Gare",
       "description": "",
-      "mapX": 552.9499816894531,
-      "mapY": 74.66665649414062
+      "mapX": 210.3333282470703,
+      "mapY": 210.6666717529297
     },
     {
       "id": "my5teiycauzmbm0y56v",
@@ -176,32 +176,32 @@
       "name": "Aquarium",
       "place": "Aquaville",
       "description": "",
-      "mapX": 451.6166687011719,
-      "mapY": 408.00001525878906
+      "mapX": 447.6166687011719,
+      "mapY": 493.6666717529297
     },
     {
       "id": "my5tgeqzd4ffkka9z2v",
       "name": "Aquaville",
       "place": "Aquaville",
       "description": "",
-      "mapX": 374.2833557128906,
-      "mapY": 274.6666717529297
+      "mapX": 391.6166687011719,
+      "mapY": 367.00001525878906
     },
     {
       "id": "my5th0fbjptggijm07s",
       "name": "Château de LEGO Ville",
       "place": "Quartier du Château",
       "description": "",
-      "mapX": 272.56666564941406,
-      "mapY": 363.99998474121094
+      "mapX": 93.66667175292969,
+      "mapY": 430.6666717529297
     },
     {
       "id": "my5thr7w1f5i461iqbw",
       "name": "Les Remparts de LEGO Ville",
       "place": "Quartier du Château",
       "description": "",
-      "mapX": 742.9499816894531,
-      "mapY": 308.6666717529297
+      "mapX": 733.3333129882812,
+      "mapY": 311.3333282470703
     },
     {
       "id": "my5tihj7xq0ef7270nq",
@@ -429,6 +429,45 @@
         "my5tck6in0q54e0sd8s",
         "my5td66cz3hjig50l8",
         "my5ta6pjp6us4krz69"
+      ]
+    },
+    {
+      "id": "my5xt6ssvmxg0293o8r",
+      "name": "Office de tourisme ↔ Office de tourisme ",
+      "lineId": "my4ogopzig24oztohbf",
+      "direction": "Direction Office de tourisme",
+      "description": "",
+      "groupId": "F1",
+      "isLoop": true,
+      "stopIds": [
+        "my5tavquiryb6g9qows",
+        "my5t85j337nhgydwt94",
+        "my5thr7w1f5i461iqbw",
+        "my5tck6in0q54e0sd8s",
+        "my5td66cz3hjig50l8",
+        "my5tavquiryb6g9qows"
+      ]
+    },
+    {
+      "id": "my5y60iia4uh0c0dgg",
+      "name": "Les Rives de LEGO Ville ↔ Les Rives de LEGO Ville",
+      "lineId": "my4s9cxygg70dzcgnzh",
+      "direction": "Direction Les Rives de LEGO Ville",
+      "description": "",
+      "groupId": "F2",
+      "isLoop": true,
+      "stopIds": [
+        "my5t9d12rsvkzpfassr",
+        "my5t8svjp9fipwp1pyi",
+        "my5t85j337nhgydwt94",
+        "my5tdxlnkxoqdn0vbc",
+        "my5tck6in0q54e0sd8s",
+        "my5td66cz3hjig50l8",
+        "my5teiycauzmbm0y56v",
+        "my5tf4ep6y8u9xabmci",
+        "my5teiycauzmbm0y56v",
+        "my5td66cz3hjig50l8",
+        "my5t9d12rsvkzpfassr"
       ]
     }
   ],
@@ -791,6 +830,78 @@
         "Samedi"
       ],
       "direction": "Direction  Presqu’île",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5y11r1jd33vq0pjft",
+      "lineId": "my4ogopzig24oztohbf",
+      "routeId": "my5xt6ssvmxg0293o8r",
+      "start": "05:32",
+      "end": "23:52",
+      "frequency": 5,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Office de tourisme",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5y11r2od2k02mcn",
+      "lineId": "my4ogopzig24oztohbf",
+      "routeId": "my5xt6ssvmxg0293o8r",
+      "start": "05:32",
+      "end": "23:52",
+      "frequency": 5,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Office de tourisme",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5y8renf8oah1gge1g",
+      "lineId": "my4s9cxygg70dzcgnzh",
+      "routeId": "my5y60iia4uh0c0dgg",
+      "start": "05:32",
+      "end": "23:52",
+      "frequency": 5,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Les Rives de LEGO Ville",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5y8reonimwx8najtr",
+      "lineId": "my4s9cxygg70dzcgnzh",
+      "routeId": "my5y60iia4uh0c0dgg",
+      "start": "05:32",
+      "end": "23:52",
+      "frequency": 5,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Les Rives de LEGO Ville",
       "generatedBy": "schedule-simulator",
       "enabled": true
     }
