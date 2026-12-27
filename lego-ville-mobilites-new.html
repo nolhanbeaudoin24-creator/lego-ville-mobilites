@@ -949,6 +949,20 @@ main{
 @media(max-width:950px){.fare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.fare-grid{grid-template-columns:1fr}}
 
+/* ANNONCES SONORES */
+.ann{scroll-margin-top:90px}
+.ann-card{background:#fff;border:2px solid var(--blue);border-radius:16px;padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ann-card>p,.ann-buttons{grid-column:1/-1;margin:0}
+.ann-card label{display:flex;flex-direction:column;gap:6px;font-weight:bold;min-width:0}
+.ann-card label.ann-check{flex-direction:row;align-items:center;gap:12px;min-height:48px}
+.ann-check input{width:28px;height:28px}
+.ann-card select,.ann-card input[type=range]{width:100%;min-height:48px;font-size:16px}
+.ann-buttons{display:flex;flex-wrap:wrap;gap:10px}
+.ann-buttons button{min-height:48px}
+.ann-text{font-size:22px;font-weight:bold;color:var(--deep)}
+.ann-text:empty{display:none}
+@media(max-width:650px){.ann-card{grid-template-columns:1fr}.ann-buttons button{flex:1 1 100%}}
+
 /* PIED DE PAGE */
 
 footer{
@@ -1224,6 +1238,25 @@ footer{
 <!-- SE DÉPLACER -->
 
 <div class="page" id="page-move">
+
+<section class="section ann" id="annonces" aria-labelledby="annTitle">
+ <div class="section-title"><h2 id="annTitle" tabindex="-1">Annonces sonores</h2></div>
+ <div class="ann-card">
+  <p>Choisissez votre course : les arrêts sont annoncés à voix haute selon les horaires du jour. Gardez la page ouverte et l’écran allumé.</p>
+  <label class="ann-check"><input type="checkbox" id="annEnabled"> Activer les annonces sonores</label>
+  <label>Volume des annonces<input type="range" id="annVolume" min="0" max="100" step="10"></label>
+  <label>Ligne<select id="annLine"></select></label>
+  <label>Direction<select id="annRoute"></select></label>
+  <label>Course<select id="annTrip"></select></label>
+  <div class="ann-buttons">
+   <button type="button" class="primary" id="annStart">Démarrer le suivi</button>
+   <button type="button" class="secondary" id="annRepeat">Répéter</button>
+   <button type="button" class="secondary" id="annTest">Tester la voix</button>
+  </div>
+  <p id="annStatus" class="notice">Suivi arrêté.</p>
+  <p id="annText" class="ann-text" aria-live="assertive"></p>
+ </div>
+</section>
 
 <section class="section">
  <div class="section-title"><h2>Se déplacer</h2></div>
@@ -1633,7 +1666,7 @@ footer{
 </svg>
 <h3>Accessibilité</h3>
    <p>Informations sur l'accessibilité des véhicules et des arrêts du réseau.</p>
-   <button class="primary" data-feature="Accessibilité">Découvrir</button>
+   <button class="primary" type="button" id="openAnnouncements">Découvrir</button>
   </div>
 
   <div class="service-card">
@@ -3119,6 +3152,7 @@ function render() {
 
  fillStops();
  initDiagram();
+ window.annoncesRemplir?.();
 }
 
 setMode("route");
@@ -3417,6 +3451,195 @@ document.head.append(el("style","",`
 .jp-change{background:#fff7d6;border-radius:8px;padding:9px}
 @media(max-width:650px){.jp-options{grid-template-columns:1fr 1fr}.jp-options button{grid-column:1/-1}}
 `));
+</script>
+<script>
+"use strict";
+/* MODULE VOCAL — indépendant des horaires : réutilisable par un simulateur.
+   LVMAnnonces.arret(clé, nom, {terminus, correspondances})  : le véhicule arrive
+   LVMAnnonces.prochain(clé, nom, {terminus})                : le véhicule est reparti
+   LVMAnnonces.reinitialiser()                               : nouveau trajet
+   Une même clé (course + arrêt) n'est annoncée qu'une fois. */
+window.LVMAnnonces=(()=>{
+ const KEY="legoVilleAnnonces_v1";
+ let settings={enabled:false,volume:1};
+ try{settings={...settings,...JSON.parse(localStorage.getItem(KEY)||"{}")};}catch(e){}
+ const synth="speechSynthesis" in window?window.speechSynthesis:null;
+ const done=new Set();
+ let last="";
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(settings));}catch(e){}};
+ const frenchVoice=()=>{
+  const v=synth?synth.getVoices().filter(x=>/^fr/i.test(x.lang)):[];
+  return v.find(x=>/fr[-_]FR/i.test(x.lang)&&x.localService)||v.find(x=>/fr[-_]FR/i.test(x.lang))||v[0]||null;
+ };
+ function say(text){
+  last=text;
+  const box=document.getElementById("annText");
+  if(box){
+   /* Voix activée : le lecteur d'écran se tait pour éviter une double lecture */
+   box.setAttribute("aria-live",settings.enabled&&synth?"off":"assertive");
+   box.textContent=text;
+  }
+  if(!settings.enabled||!synth)return;
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="fr-FR";
+  u.voice=frenchVoice();
+  u.rate=.9;
+  u.volume=settings.volume;
+  synth.speak(u);
+ }
+ function once(key,text){
+  if(done.has(key))return;
+  done.add(key);
+  say(text);
+ }
+ return{
+  settings,
+  disponible:!!synth,
+  dire:say,
+  repeter:()=>{if(last)say(last);},
+  activer(on){settings.enabled=on;save();if(!on&&synth)synth.cancel();},
+  volume(v){settings.volume=Math.min(1,Math.max(0,v));save();},
+  reinitialiser(){done.clear();if(synth)synth.cancel();},
+  arret(key,name,{terminus=false,correspondances=[]}={}){
+   once("a|"+key,"Arrêt : "+name+"."+(terminus?" Terminus.":"")+
+    (correspondances.length?" Correspondances : "+correspondances.join(", ")+".":""));
+  },
+  prochain(key,name,{terminus=false}={}){
+   once("p|"+key,"Prochain arrêt : "+name+(terminus?", terminus.":"."));
+  }
+ };
+})();
+</script>
+<script>
+"use strict";
+/* ESPACE VOYAGEUR : annonces calées sur les horaires du jour */
+(()=>{
+const A=window.LVMAnnonces;
+const DEPART_APRES=20; /* secondes après l'heure de passage */
+let timer=null,follow=null,trips=[],wake=null;
+const status=t=>{$("annStatus").textContent=t;};
+const spoken=l=>{
+ const kind=isSchool(l)?"ligne scolaire":norm(l.subtype||l.type).includes("flex")?"bus Flex":isShuttle(l)?"navette":(l.type||"ligne");
+ return kind+" "+lineNo(l);
+};
+const connections=(id,line)=>lines()
+ .filter(l=>l!==line&&lineRoutes(l).some(r=>routeStops(r).includes(String(id))))
+ .map(spoken);
+/* Arrêts réellement desservis par une course, avec leur heure en minutes */
+function passages(route,t){
+ let ids=routeStops(route);
+ if(t.config){
+  if(isCircular(route)&&ids[0]!==ids[ids.length-1])ids=[...ids,ids[0]];
+  const step=Math.max(0,+t.config.stopInterval||2);
+  return ids.map((id,i)=>({id,m:t.start+i*step}));
+ }
+ return Object.entries(t.times)
+  .map(([id,time])=>({id:String(id),m:toMin(time)<t.start?toMin(time)+1440:toMin(time)}))
+  .filter(p=>p.m<99999).sort((a,b)=>a.m-b.m);
+}
+function options(select,items,keep){
+ const old=select.value;
+ select.replaceChildren(...items.map(([v,t])=>{const o=el("option","",t);o.value=v;return o;}));
+ if(keep&&items.some(i=>i[0]===old))select.value=old;
+}
+const currentLine=()=>lineOfId($("annLine").value);
+const currentRoute=()=>currentLine()&&lineRoutes(currentLine()).find(r=>String(r.id)===$("annRoute").value);
+function fillLines(){
+ options($("annLine"),lines().map(l=>[String(l.id),spoken(l)+(lineName(l)!==lineNo(l)?" — "+lineName(l):"")]),true);
+ fillRoutes();
+}
+function fillRoutes(){
+ const l=currentLine();
+ options($("annRoute"),(l?lineRoutes(l):[]).map(r=>{
+  const ids=routeStops(r);
+  return[String(r.id),routeLabel(r)+" : "+stopName(ids[0])+" vers "+stopName(ids[ids.length-1])];
+ }),true);
+ fillTrips();
+}
+function fillTrips(){
+ const l=currentLine(),r=currentRoute();
+ trips=l&&r?tripsFor(l,r,todayCal()).map(t=>passages(r,t)).filter(p=>p.length>1):[];
+ options($("annTrip"),trips.length
+  ?[["auto","Course en cours ou prochaine"],...trips.map((p,i)=>[String(i),"Départ de "+hm(p[0].m)])]
+  :[["","Aucune course aujourd’hui"]],true);
+}
+function stop(message){
+ clearInterval(timer);timer=null;follow=null;
+ wake?.release().catch(()=>{});wake=null;
+ $("annStart").textContent="Démarrer le suivi";
+ if(message)status(message);
+}
+const seconds=()=>{const d=new Date();return d.getHours()*3600+d.getMinutes()*60+d.getSeconds();};
+function tick(){
+ const {p,line,key}=follow,now=seconds(),end=p.length-1;
+ let i=-1;
+ while(i<end&&p[i+1].m*60<=now)i++;
+ if(i<0)return;
+ const id=p[i].id;
+ if(i<end&&now>=p[i].m*60+DEPART_APRES){
+  const next=stopName(p[i+1].id);
+  A.prochain(key+"|"+i,next,{terminus:i+1===end});
+  status("Prochain arrêt : "+next+", à "+hm(p[i+1].m));
+ }else{
+  A.arret(key+"|"+i,stopName(id),{terminus:i===end,correspondances:connections(id,line)});
+  status("Arrêt : "+stopName(id)+", "+hm(p[i].m));
+  if(i===end)stop("Terminus : "+stopName(id)+". Suivi terminé.");
+ }
+}
+async function keepAwake(){
+ try{wake=await navigator.wakeLock?.request("screen");}catch(e){}
+}
+function start(){
+ const l=currentLine(),r=currentRoute(),choice=$("annTrip").value,now=seconds();
+ const i=choice==="auto"?trips.findIndex(p=>p[p.length-1].m*60+59>=now):choice===""?-1:+choice;
+ const p=trips[i];
+ A.reinitialiser();
+ if(!p){status("Aucune course à suivre aujourd’hui pour ce parcours.");A.dire($("annStatus").textContent);return;}
+ if(p[p.length-1].m*60+59<now){status("Cette course est déjà terminée.");A.dire($("annStatus").textContent);return;}
+ follow={p,line:l,key:[l.id,r.id,p[0].m].join("|")};
+ $("annStart").textContent="Arrêter le suivi";
+ keepAwake();
+ if(p[0].m*60>now){
+  const text=spoken(l)+", direction "+stopName(p[p.length-1].id)+". Départ à "+hm(p[0].m)+" de "+stopName(p[0].id)+".";
+  status(text);A.dire(text);
+ }
+ timer=setInterval(tick,1000);
+ tick();
+}
+window.annoncesRemplir=fillLines;
+$("annEnabled").checked=A.settings.enabled;
+$("annVolume").value=Math.round(A.settings.volume*100);
+if(!A.disponible){$("annEnabled").disabled=true;status("Ce navigateur ne propose pas de synthèse vocale. Les annonces restent affichées en texte.");}
+$("annEnabled").addEventListener("change",e=>{
+ A.activer(e.target.checked);
+ if(e.target.checked)A.dire("Annonces sonores activées.");
+});
+$("annVolume").addEventListener("input",e=>A.volume(e.target.value/100));
+$("annTest").addEventListener("click",()=>{
+ if(!A.settings.enabled){$("annEnabled").checked=true;A.activer(true);}
+ A.dire("Arrêt : Aquarium. Ceci est un essai de la voix.");
+});
+$("annRepeat").addEventListener("click",()=>A.repeter());
+$("annLine").addEventListener("change",()=>{stop("Suivi arrêté.");fillRoutes();});
+$("annRoute").addEventListener("change",()=>{stop("Suivi arrêté.");fillTrips();});
+$("annTrip").addEventListener("change",()=>stop("Suivi arrêté."));
+$("annStart").addEventListener("click",()=>{
+ if(follow){stop("Suivi arrêté.");A.reinitialiser();return;}
+ /* Les heures sont recalculées au démarrage (le jour a pu changer) */
+ fillTrips();start();
+});
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden&&follow){keepAwake();tick();}
+});
+/* Le bouton « Découvrir » de la rubrique Accessibilité mène aux annonces */
+$("openAnnouncements").addEventListener("click",()=>{
+ showPage("move");
+ $("annTitle").focus({preventScroll:true});
+ $("annonces").scrollIntoView();
+});
+fillLines();
+})();
 </script>
 </body>
 </html>
