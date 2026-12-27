@@ -968,6 +968,70 @@
       "direction": "Direction La Plage",
       "generatedBy": "schedule-simulator",
       "enabled": true
+    },
+    {
+      "id": "my60hscgjlhvk068m2j",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my5wflcdfj0s7lxsogi",
+      "start": "07:32",
+      "end": "23:52",
+      "frequency": 20,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Office de tourisme",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my60hscg6u7jf6dxpwj",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my5wsjnfoto0663ilt",
+      "start": "07:35",
+      "end": "23:55",
+      "frequency": 20,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Presqu’île",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my60iwee7efmwwa7wv",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my5wox0cr710dhcnh3",
+      "start": "07:42",
+      "end": "23:52",
+      "frequency": 20,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Aquarium",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my60iweelocx7q4sko",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my5wvkmqfdnddo2wgiu",
+      "start": "07:45",
+      "end": "23:55",
+      "frequency": 20,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction  Presqu’île",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
     }
   ],
   "traffic": [
