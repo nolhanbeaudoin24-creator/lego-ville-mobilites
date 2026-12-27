@@ -80,8 +80,8 @@
       "name": "Hôtel de ville",
       "place": "Centre-Ville",
       "description": "",
-      "mapX": 567.3666687011719,
-      "mapY": 488.6666717529297
+      "mapX": 423.6166687011719,
+      "mapY": 206.6666717529297
     },
     {
       "id": "my5t85j337nhgydwt94",
@@ -120,8 +120,8 @@
       "name": "Office de tourisme",
       "place": "La Presqu’île",
       "description": "",
-      "mapX": 687.6166687011719,
-      "mapY": 128.6666603088379
+      "mapX": 892.9500427246094,
+      "mapY": 50.333335876464844
     },
     {
       "id": "my5tbpx8kdvtbgjivwf",
@@ -136,56 +136,56 @@
       "name": "Gare SNCF – TGV",
       "place": "Quartier de la Gare",
       "description": "",
-      "mapX": 555.6666717529297,
-      "mapY": 236
+      "mapX": 344.2833557128906,
+      "mapY": 82.33334350585938
     },
     {
       "id": "my5td66cz3hjig50l8",
       "name": "Gare SNCF – TER",
       "place": "Quartier de la Gare",
       "description": "",
-      "mapX": 562.9499816894531,
-      "mapY": 346.6666564941406
+      "mapX": 229.61666870117188,
+      "mapY": 237.6666717529297
     },
     {
       "id": "my5tdxlnkxoqdn0vbc",
       "name": "Pont SNCF",
       "place": "Quartier de la Gare",
       "description": "",
-      "mapX": 550.9499816894531,
-      "mapY": 127.99999618530273
+      "mapX": 552.9499816894531,
+      "mapY": 74.66665649414062
     },
     {
       "id": "my5teiycauzmbm0y56v",
       "name": "Centre commercial",
       "place": "Zone Commerciale",
       "description": "",
-      "mapX": 303.00001525878906,
-      "mapY": 127.33332824707031
+      "mapX": 168.95001220703125,
+      "mapY": 30
     },
     {
       "id": "my5tf4ep6y8u9xabmci",
       "name": "Aéroport",
       "place": "Quartier Aéroportuaire",
       "description": "",
-      "mapX": 130,
-      "mapY": 130
+      "mapX": 68.28334045410156,
+      "mapY": 30
     },
     {
       "id": "my5tfsp8zvr90dm77p",
       "name": "Aquarium",
       "place": "Aquaville",
       "description": "",
-      "mapX": 234.0333251953125,
-      "mapY": 481.3333282470703
+      "mapX": 451.6166687011719,
+      "mapY": 408.00001525878906
     },
     {
       "id": "my5tgeqzd4ffkka9z2v",
       "name": "Aquaville",
       "place": "Aquaville",
       "description": "",
-      "mapX": 387.3666687011719,
-      "mapY": 483.3333282470703
+      "mapX": 374.2833557128906,
+      "mapY": 274.6666717529297
     },
     {
       "id": "my5th0fbjptggijm07s",
@@ -200,8 +200,8 @@
       "name": "Les Remparts de LEGO Ville",
       "place": "Quartier du Château",
       "description": "",
-      "mapX": null,
-      "mapY": null
+      "mapX": 742.9499816894531,
+      "mapY": 308.6666717529297
     },
     {
       "id": "my5tihj7xq0ef7270nq",
@@ -425,6 +425,7 @@
       "stopIds": [
         "my5tfsp8zvr90dm77p",
         "my5thr7w1f5i461iqbw",
+        "my5tdxlnkxoqdn0vbc",
         "my5tck6in0q54e0sd8s",
         "my5td66cz3hjig50l8",
         "my5ta6pjp6us4krz69"
