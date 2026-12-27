@@ -920,9 +920,9 @@ main{
 .service-card .icon-illustration{margin-left:0}
 
 .card-visual{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:11px;margin-bottom:14px}
-#page-tickets .service-card{display:flex;flex-direction:column;align-items:flex-start}
-#page-tickets .service-card button{margin-top:auto}
-#page-tickets .service-card h3{margin:0}
+#page-tickets .service-card,#page-services .service-card{display:flex;flex-direction:column;align-items:flex-start}
+#page-tickets .service-card button,#page-services .service-card button{margin-top:auto}
+#page-tickets .service-card h3,#page-services .service-card h3{margin:0}
 
 /* TARIFS */
 
@@ -1580,19 +1580,65 @@ footer{
  <div class="service-grid">
 
   <div class="service-card">
-   <h3>Transport scolaire</h3>
+   <svg class="card-visual" viewBox="0 0 320 180" role="img" aria-label="Illustration d’un bus scolaire jaune">
+<rect width="320" height="180" fill="#eaf2ff"/>
+<rect y="148" width="320" height="32" fill="#68788d"/><path d="M0 166h320" stroke="#fff" stroke-width="4" stroke-dasharray="24 18"/>
+<path d="M30 58q0-18 18-18h200q16 0 20 16l8 36h12q10 2 10 14v36H30z" fill="#ffc61a"/>
+<rect x="88" y="45" width="112" height="15" rx="3" fill="#142b49"/><text x="144" y="56.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">BUS SCOLAIRE</text>
+<path d="M42 66h32v30H42zm39 0h32v30H81zm39 0h32v30h-32zm39 0h32v30h-32z" fill="#bfdcff" stroke="#142b49" stroke-width="3"/>
+<path d="M200 66h24v72h-24zM234 66h29l7 30h-36z" fill="#bfdcff" stroke="#142b49" stroke-width="3"/><path d="M212 66v72" stroke="#142b49" stroke-width="2"/>
+<path d="M30 108h168M228 108h60" stroke="#142b49" stroke-width="5"/><rect x="290" y="117" width="8" height="10" rx="2" fill="#fff"/><rect x="30" y="112" width="6" height="14" fill="#c74343"/>
+<circle cx="76" cy="142" r="19" fill="#142b49"/><circle cx="76" cy="142" r="8" fill="#dce4ee"/><circle cx="250" cy="142" r="19" fill="#142b49"/><circle cx="250" cy="142" r="8" fill="#dce4ee"/>
+</svg>
+<h3>Transport scolaire</h3>
    <p>Retrouvez les informations sur les services de transport scolaire.</p>
    <button class="primary" data-feature="Transport scolaire">Découvrir</button>
   </div>
 
   <div class="service-card">
-   <h3>Accessibilité</h3>
+   <svg class="card-visual" viewBox="0 0 320 180" role="img" aria-label="Illustration d’un arrêt de bus en briques LEGO dans une ville LEGO">
+<rect width="320" height="180" fill="#eaf2ff"/>
+<rect x="6" y="124" width="68" height="16" fill="#e8d3a2" stroke="#103568" stroke-opacity=".3"/>
+<rect x="6" y="108" width="68" height="16" fill="#e8d3a2" stroke="#103568" stroke-opacity=".3"/>
+<rect x="6" y="92" width="68" height="16" fill="#e8d3a2" stroke="#103568" stroke-opacity=".3"/>
+<rect x="6" y="76" width="68" height="16" fill="#e8d3a2" stroke="#103568" stroke-opacity=".3"/>
+<rect x="6" y="60" width="68" height="16" fill="#e8d3a2" stroke="#103568" stroke-opacity=".3"/>
+<rect x="6" y="44" width="68" height="16" fill="#e8d3a2" stroke="#103568" stroke-opacity=".3"/>
+<rect x="10.0" y="23" width="9.0" height="6" rx="2" fill="#e8d3a2"/><rect x="27.0" y="23" width="9.0" height="6" rx="2" fill="#e8d3a2"/><rect x="44.0" y="23" width="9.0" height="6" rx="2" fill="#e8d3a2"/><rect x="61.0" y="23" width="9.0" height="6" rx="2" fill="#e8d3a2"/><rect x="6" y="28" width="68" height="16" fill="#e8d3a2" stroke="#103568" stroke-opacity=".45"/>
+<path d="M16 66h18v22h-18zm30 0h18v22h-18zm-30 36h18v22h-18zm30 0h18v22h-18z" fill="#174b91"/>
+<rect x="246" y="124" width="68" height="16" fill="#c9775a" stroke="#103568" stroke-opacity=".3"/>
+<rect x="246" y="108" width="68" height="16" fill="#c9775a" stroke="#103568" stroke-opacity=".3"/>
+<rect x="246" y="92" width="68" height="16" fill="#c9775a" stroke="#103568" stroke-opacity=".3"/>
+<rect x="246" y="76" width="68" height="16" fill="#c9775a" stroke="#103568" stroke-opacity=".3"/>
+<rect x="246" y="60" width="68" height="16" fill="#c9775a" stroke="#103568" stroke-opacity=".3"/>
+<rect x="250.0" y="39" width="9.0" height="6" rx="2" fill="#c9775a"/><rect x="267.0" y="39" width="9.0" height="6" rx="2" fill="#c9775a"/><rect x="284.0" y="39" width="9.0" height="6" rx="2" fill="#c9775a"/><rect x="301.0" y="39" width="9.0" height="6" rx="2" fill="#c9775a"/><rect x="246" y="44" width="68" height="16" fill="#c9775a" stroke="#103568" stroke-opacity=".45"/>
+<path d="M256 66h18v22h-18zm30 0h18v22h-18zm-30 36h18v22h-18zm30 0h18v22h-18z" fill="#174b91"/>
+<rect x="4.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="20.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="0" y="146" width="32" height="12" fill="#9aa8ba" stroke="#103568" stroke-opacity=".45"/>
+<rect x="36.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="52.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="32" y="146" width="32" height="12" fill="#9aa8ba" stroke="#103568" stroke-opacity=".45"/>
+<rect x="68.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="84.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="64" y="146" width="32" height="12" fill="#9aa8ba" stroke="#103568" stroke-opacity=".45"/>
+<rect x="100.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="116.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="96" y="146" width="32" height="12" fill="#9aa8ba" stroke="#103568" stroke-opacity=".45"/>
+<rect x="132.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="148.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="128" y="146" width="32" height="12" fill="#9aa8ba" stroke="#103568" stroke-opacity=".45"/>
+<rect x="164.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="180.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="160" y="146" width="32" height="12" fill="#9aa8ba" stroke="#103568" stroke-opacity=".45"/>
+<rect x="196.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="212.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="192" y="146" width="32" height="12" fill="#9aa8ba" stroke="#103568" stroke-opacity=".45"/>
+<rect x="228.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="244.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="224" y="146" width="32" height="12" fill="#9aa8ba" stroke="#103568" stroke-opacity=".45"/>
+<rect x="260.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="276.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="256" y="146" width="32" height="12" fill="#9aa8ba" stroke="#103568" stroke-opacity=".45"/>
+<rect x="292.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="308.0" y="141" width="8.0" height="6" rx="2" fill="#9aa8ba"/><rect x="288" y="146" width="32" height="12" fill="#9aa8ba" stroke="#103568" stroke-opacity=".45"/>
+<rect y="158" width="320" height="22" fill="#4d5b70"/>
+<rect x="96" y="66" width="10" height="80" fill="#142b49"/><rect x="198" y="66" width="10" height="80" fill="#142b49"/><rect x="106" y="70" width="92" height="56" fill="#bfdcff" opacity=".85"/><path d="M137 70v56M168 70v56" stroke="#174b91" stroke-width="3"/>
+<rect x="92.0" y="49" width="8.0" height="6" rx="2" fill="#174b91"/><rect x="108.0" y="49" width="8.0" height="6" rx="2" fill="#174b91"/><rect x="124.0" y="49" width="8.0" height="6" rx="2" fill="#174b91"/><rect x="140.0" y="49" width="8.0" height="6" rx="2" fill="#174b91"/><rect x="156.0" y="49" width="8.0" height="6" rx="2" fill="#174b91"/><rect x="172.0" y="49" width="8.0" height="6" rx="2" fill="#174b91"/><rect x="188.0" y="49" width="8.0" height="6" rx="2" fill="#174b91"/><rect x="204.0" y="49" width="8.0" height="6" rx="2" fill="#174b91"/><rect x="88" y="54" width="128" height="12" fill="#174b91" stroke="#103568" stroke-opacity=".45"/>
+<rect x="116.0" y="121" width="10.0" height="6" rx="2" fill="#ffd84d"/><rect x="134.0" y="121" width="10.0" height="6" rx="2" fill="#ffd84d"/><rect x="152.0" y="121" width="10.0" height="6" rx="2" fill="#ffd84d"/><rect x="170.0" y="121" width="10.0" height="6" rx="2" fill="#ffd84d"/><rect x="112" y="126" width="72" height="9" fill="#ffd84d" stroke="#103568" stroke-opacity=".45"/>
+<path d="M118 135v11M178 135v11" stroke="#142b49" stroke-width="6"/>
+<rect x="226" y="72" width="6" height="74" fill="#68788d"/><rect x="219.0" y="51" width="6.0" height="6" rx="2" fill="#174b91"/><rect x="233.0" y="51" width="6.0" height="6" rx="2" fill="#174b91"/><rect x="215" y="56" width="28" height="24" fill="#174b91" stroke="#103568" stroke-opacity=".45"/>
+<text x="229" y="73" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">BUS</text>
+</svg>
+<h3>Accessibilité</h3>
    <p>Informations sur l'accessibilité des véhicules et des arrêts du réseau.</p>
    <button class="primary" data-feature="Accessibilité">Découvrir</button>
   </div>
 
   <div class="service-card">
-   <h3>Transport à la demande</h3>
+   <img class="card-visual" src="transport-a-la-demande.png" width="1672" height="941" alt="Bus articulé LEGO Ville Mobilités dans une rue très étroite" loading="lazy">
+<h3>Transport à la demande</h3>
    <p>Le service LEGO Ville Flexi est présenté dans la catégorie Bus, sous-catégorie Flex.</p>
    <button class="secondary" data-action="open-flex">Découvrir LEGO Ville Flexi</button>
   </div>
