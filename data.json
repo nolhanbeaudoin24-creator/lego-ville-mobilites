@@ -1086,6 +1086,110 @@
       "direction": "Direction  Presqu’île",
       "generatedBy": "schedule-simulator",
       "enabled": true
+    },
+    {
+      "id": "my61lduev31cbugegi",
+      "lineId": "my60yvi46yzbm2gxnji",
+      "routeId": "my612s5lhkg4b2hnm65",
+      "start": "05:42",
+      "end": "23:52",
+      "frequency": 15,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Château de LEGO Ville",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my61ldufhbonke6lwj8",
+      "lineId": "my60yvi46yzbm2gxnji",
+      "routeId": "my6171dmk5jojegihof",
+      "start": "05:45",
+      "end": "23:55",
+      "frequency": 15,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Aquarium",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my61ldufmja8v2jdeic",
+      "lineId": "my60yvi46yzbm2gxnji",
+      "routeId": "my612s5lhkg4b2hnm65",
+      "start": "05:42",
+      "end": "23:52",
+      "frequency": 15,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Château de LEGO Ville",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my61ldufuhztbjg4se9",
+      "lineId": "my60yvi46yzbm2gxnji",
+      "routeId": "my6171dmk5jojegihof",
+      "start": "05:45",
+      "end": "23:55",
+      "frequency": 15,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Aquarium",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my61m89ra48n7hf61tn",
+      "lineId": "my60yvi46yzbm2gxnji",
+      "routeId": "my612s5lhkg4b2hnm65",
+      "start": "07:42",
+      "end": "23:52",
+      "frequency": 30,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Château de LEGO Ville",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my61m89r60fbzcz2s5y",
+      "lineId": "my60yvi46yzbm2gxnji",
+      "routeId": "my6171dmk5jojegihof",
+      "start": "07:45",
+      "end": "23:55",
+      "frequency": 30,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Aquarium",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
     }
   ],
   "traffic": [
