@@ -120,8 +120,8 @@
       "name": "Office de tourisme",
       "place": "La Presqu’île",
       "description": "",
-      "mapX": null,
-      "mapY": null
+      "mapX": 130,
+      "mapY": 420
     },
     {
       "id": "my5tbpx8kdvtbgjivwf",
@@ -152,8 +152,8 @@
       "name": "Pont SNCF",
       "place": "Quartier de la Gare",
       "description": "",
-      "mapX": null,
-      "mapY": null
+      "mapX": 360,
+      "mapY": 420
     },
     {
       "id": "my5teiycauzmbm0y56v",
@@ -332,6 +332,38 @@
         "my5t78mf6vfz5d217px",
         "my5tbpx8kdvtbgjivwf"
       ]
+    },
+    {
+      "id": "my5vwghspx4efiszgb",
+      "name": "T2 — Office de tourisme ↔ Aéroport",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "direction": "Direction Aéroport",
+      "description": "",
+      "groupId": "T2",
+      "isLoop": false,
+      "stopIds": [
+        "my5tavquiryb6g9qows",
+        "my5tdxlnkxoqdn0vbc",
+        "my5tck6in0q54e0sd8s",
+        "my5teiycauzmbm0y56v",
+        "my5tf4ep6y8u9xabmci"
+      ]
+    },
+    {
+      "id": "my5vyrmxdbm85gdy3of",
+      "name": "T2 — Office de tourisme ↔ Aéroport",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "direction": "Direction Office de tourisme",
+      "description": "",
+      "groupId": "T2",
+      "isLoop": false,
+      "stopIds": [
+        "my5tf4ep6y8u9xabmci",
+        "my5teiycauzmbm0y56v",
+        "my5tck6in0q54e0sd8s",
+        "my5tdxlnkxoqdn0vbc",
+        "my5tavquiryb6g9qows"
+      ]
     }
   ],
   "schedules": [],
@@ -477,6 +509,78 @@
         "Samedi"
       ],
       "direction": "Direction La Plage",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5w082kvyuywjkjdus",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "routeId": "my5vwghspx4efiszgb",
+      "start": "05:29",
+      "end": "23:49",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Aéroport",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5w082kv7kupot7pmn",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "routeId": "my5vyrmxdbm85gdy3of",
+      "start": "05:31",
+      "end": "23:51",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Office de tourisme",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5w082kemcvws81h4a",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "routeId": "my5vwghspx4efiszgb",
+      "start": "05:29",
+      "end": "23:49",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Aéroport",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5w082kb9he1xtt214",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "routeId": "my5vyrmxdbm85gdy3of",
+      "start": "05:31",
+      "end": "23:51",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Office de tourisme",
       "generatedBy": "schedule-simulator",
       "enabled": true
     }
