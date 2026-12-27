@@ -262,26 +262,6 @@
   ],
   "routes": [
     {
-      "id": "my1iwukp7ynh091vmhd",
-      "name": "Presqu’île - Aquarium",
-      "lineId": "my1iq07r32c8w96b2l7",
-      "direction": "Direction Aquarium",
-      "description": "",
-      "groupId": "T3",
-      "isLoop": false,
-      "stopIds": []
-    },
-    {
-      "id": "my1j3g6wme5cz5tocg",
-      "name": "Presqu’île - Office de tourisme",
-      "lineId": "my1iq07r32c8w96b2l7",
-      "direction": "Direction Office de tourisme",
-      "description": "",
-      "groupId": "T3",
-      "isLoop": false,
-      "stopIds": []
-    },
-    {
       "id": "my1meeyrrkriuim6iq",
       "name": "Aéroport - Hôtel de ville",
       "lineId": "my1m8p48hhtwvdnu31",
@@ -302,26 +282,6 @@
       ]
     },
     {
-      "id": "my1mozf9dv379h1sq6",
-      "name": "La Plage - Presqu’île",
-      "lineId": "my1mlmimmmtitqfr5lm",
-      "direction": "Direction Presqu'île ",
-      "description": "",
-      "groupId": "T1",
-      "isLoop": false,
-      "stopIds": []
-    },
-    {
-      "id": "my1oqvphvycc4htlph",
-      "name": "Aquarium - presqu'île ",
-      "lineId": "my1iq07r32c8w96b2l7",
-      "direction": "Direction Presqu'île",
-      "description": "T3",
-      "groupId": "T3",
-      "isLoop": false,
-      "stopIds": []
-    },
-    {
       "id": "my1out43jjqkke5vhgs",
       "name": "Hôtel de ville - Aéroport",
       "lineId": "my1m8p48hhtwvdnu31",
@@ -340,66 +300,6 @@
         "my5teiycauzmbm0y56v",
         "my5tf4ep6y8u9xabmci"
       ]
-    },
-    {
-      "id": "my1psjhp4zqorpk1p8c",
-      "name": "Office de tourisme - Aéroport ",
-      "lineId": "my1pnt912gmmcdtxwwc",
-      "direction": "Direction Aéroport ",
-      "description": "",
-      "groupId": "T2",
-      "isLoop": false,
-      "stopIds": []
-    },
-    {
-      "id": "my1pv1h8knwmayb1mo9",
-      "name": "Aéroport - Office de tourisme",
-      "lineId": "my1pnt912gmmcdtxwwc",
-      "direction": "Direction Office de tourisme",
-      "description": "",
-      "groupId": "T2",
-      "isLoop": false,
-      "stopIds": []
-    },
-    {
-      "id": "my1quzt8latjhq9tpaa",
-      "name": " Presqu’île - La Plage",
-      "lineId": "my1mlmimmmtitqfr5lm",
-      "direction": "Direction La Plage",
-      "description": "",
-      "groupId": "T1",
-      "isLoop": false,
-      "stopIds": []
-    },
-    {
-      "id": "my4oij6av2ymcoyxif8",
-      "name": "les Remparts de LEGO Ville - les Remparts de LEGO Ville",
-      "lineId": "my4ogopzig24oztohbf",
-      "direction": "Direction les Remparts de LEGO Ville",
-      "description": "",
-      "groupId": "F1",
-      "isLoop": true,
-      "stopIds": []
-    },
-    {
-      "id": "my4rmhbyisawgwpdbc",
-      "name": " Office de tourisme - Presqu’île",
-      "lineId": "my1iq07r32c8w96b2l7",
-      "direction": "Direction Presqu’île",
-      "description": "",
-      "groupId": "T3",
-      "isLoop": false,
-      "stopIds": []
-    },
-    {
-      "id": "my4sexx36qa2gm6nxvl",
-      "name": "les rives de Lego ville - les rives de Lego ville",
-      "lineId": "my4s9cxygg70dzcgnzh",
-      "direction": "Direction les rives de Lego ville",
-      "description": "",
-      "groupId": "F2",
-      "isLoop": true,
-      "stopIds": []
     }
   ],
   "schedules": [],
