@@ -1222,6 +1222,38 @@
       "direction": "Direction Aéroport",
       "generatedBy": "schedule-simulator",
       "enabled": true
+    },
+    {
+      "id": "my63ym1zyhmdt5zu5s",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "routeId": "my5vwghspx4efiszgb",
+      "start": "07:42",
+      "end": "23:52",
+      "frequency": 20,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Aéroport",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my63ym1zvolnomzkbho",
+      "lineId": "my1pnt912gmmcdtxwwc",
+      "routeId": "my5vyrmxdbm85gdy3of",
+      "start": "07:45",
+      "end": "23:55",
+      "frequency": 20,
+      "stopInterval": 2,
+      "serviceType": "sunday-holiday",
+      "days": [
+        "Dimanche"
+      ],
+      "direction": "Direction Office de tourisme",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
     }
   ],
   "traffic": [
