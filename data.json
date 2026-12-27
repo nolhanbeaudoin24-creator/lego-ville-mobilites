@@ -120,8 +120,8 @@
       "name": "Office de tourisme",
       "place": "La Presqu’île",
       "description": "",
-      "mapX": 130,
-      "mapY": 420
+      "mapX": 687.6166687011719,
+      "mapY": 128.6666603088379
     },
     {
       "id": "my5tbpx8kdvtbgjivwf",
@@ -144,16 +144,16 @@
       "name": "Gare SNCF – TER",
       "place": "Quartier de la Gare",
       "description": "",
-      "mapX": 556.0333557128906,
-      "mapY": 351.99998474121094
+      "mapX": 562.9499816894531,
+      "mapY": 346.6666564941406
     },
     {
       "id": "my5tdxlnkxoqdn0vbc",
       "name": "Pont SNCF",
       "place": "Quartier de la Gare",
       "description": "",
-      "mapX": 360,
-      "mapY": 420
+      "mapX": 550.9499816894531,
+      "mapY": 127.99999618530273
     },
     {
       "id": "my5teiycauzmbm0y56v",
@@ -363,6 +363,71 @@
         "my5tck6in0q54e0sd8s",
         "my5tdxlnkxoqdn0vbc",
         "my5tavquiryb6g9qows"
+      ]
+    },
+    {
+      "id": "my5wflcdfj0s7lxsogi",
+      "name": "Presqu’île ↔ Office de tourisme",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "direction": "Direction Office de tourisme",
+      "description": "",
+      "groupId": "T3",
+      "isLoop": false,
+      "stopIds": [
+        "my5ta6pjp6us4krz69",
+        "my5td66cz3hjig50l8",
+        "my5tck6in0q54e0sd8s",
+        "my5tdxlnkxoqdn0vbc",
+        "my5tavquiryb6g9qows"
+      ]
+    },
+    {
+      "id": "my5wox0cr710dhcnh3",
+      "name": "Presqu’île ↔ Aquarium",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "direction": "Direction Aquarium",
+      "description": "",
+      "groupId": "T3",
+      "isLoop": false,
+      "stopIds": [
+        "my5ta6pjp6us4krz69",
+        "my5td66cz3hjig50l8",
+        "my5tck6in0q54e0sd8s",
+        "my5tdxlnkxoqdn0vbc",
+        "my5thr7w1f5i461iqbw",
+        "my5tfsp8zvr90dm77p"
+      ]
+    },
+    {
+      "id": "my5wsjnfoto0663ilt",
+      "name": "Office de tourisme ↔ Presqu’île",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "direction": "Direction Presqu’île",
+      "description": "",
+      "groupId": "T3",
+      "isLoop": false,
+      "stopIds": [
+        "my5tavquiryb6g9qows",
+        "my5tdxlnkxoqdn0vbc",
+        "my5tck6in0q54e0sd8s",
+        "my5td66cz3hjig50l8",
+        "my5ta6pjp6us4krz69"
+      ]
+    },
+    {
+      "id": "my5wvkmqfdnddo2wgiu",
+      "name": " Aquarium ↔  Presqu’île",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "direction": "Direction  Presqu’île",
+      "description": "",
+      "groupId": "",
+      "isLoop": false,
+      "stopIds": [
+        "my5tfsp8zvr90dm77p",
+        "my5thr7w1f5i461iqbw",
+        "my5tck6in0q54e0sd8s",
+        "my5td66cz3hjig50l8",
+        "my5ta6pjp6us4krz69"
       ]
     }
   ],
@@ -581,6 +646,150 @@
         "Samedi"
       ],
       "direction": "Direction Office de tourisme",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5wwrsf3e8wrwdbrc",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my5wflcdfj0s7lxsogi",
+      "start": "05:27",
+      "end": "23:47",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Office de tourisme",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5wwrshn2h4zzos79l",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my5wsjnfoto0663ilt",
+      "start": "05:29",
+      "end": "23:49",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Presqu’île",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5wwrshg3r2k3mfpsu",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my5wflcdfj0s7lxsogi",
+      "start": "05:27",
+      "end": "23:47",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Office de tourisme",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5wwrsh55pj1wh81ue",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my5wsjnfoto0663ilt",
+      "start": "05:29",
+      "end": "23:49",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Presqu’île",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5wxrilf4e3bvzz34j",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my5wox0cr710dhcnh3",
+      "start": "05:32",
+      "end": "23:52",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction Aquarium",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5wxril93n0pkq7xbm",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my5wvkmqfdnddo2wgiu",
+      "start": "05:34",
+      "end": "23:54",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "weekdays",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "direction": "Direction  Presqu’île",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5wxrilxe7gkexg9rl",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my5wox0cr710dhcnh3",
+      "start": "05:32",
+      "end": "23:52",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction Aquarium",
+      "generatedBy": "schedule-simulator",
+      "enabled": true
+    },
+    {
+      "id": "my5wxripq68r2or6ey",
+      "lineId": "my1iq07r32c8w96b2l7",
+      "routeId": "my5wvkmqfdnddo2wgiu",
+      "start": "05:34",
+      "end": "23:54",
+      "frequency": 10,
+      "stopInterval": 2,
+      "serviceType": "saturday",
+      "days": [
+        "Samedi"
+      ],
+      "direction": "Direction  Presqu’île",
       "generatedBy": "schedule-simulator",
       "enabled": true
     }
