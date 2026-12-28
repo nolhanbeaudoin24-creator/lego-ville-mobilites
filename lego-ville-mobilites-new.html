@@ -1092,6 +1092,11 @@ footer{
  stroke-linejoin:round;
 }
 </style>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-512.png">
+<link rel="apple-touch-icon" href="./icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LEGO Mobilités">
 </head>
 
 <body>
@@ -3786,6 +3791,20 @@ document.head.append(el("style","",".veh-bar{display:flex;flex-wrap:wrap;gap:8px
 setInterval(draw,100);
 return{actualiser(){trips=null;},draw};
 })();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(registration => {
+        console.log("LEGO Ville Mobilités : PWA activée", registration);
+      })
+      .catch(error => {
+        console.error("Erreur PWA :", error);
+      });
+  });
+}
 </script>
 </body>
 </html>
