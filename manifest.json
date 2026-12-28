@@ -1,0 +1,25 @@
+
+{
+  "name": "LEGO Ville Mobilités",
+  "short_name": "LEGO Mobilités",
+  "description": "Application du réseau de transport LEGO Ville Mobilités",
+  "start_url": "./lego-ville-mobilites-new.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#174B91",
+  "theme_color": "#174B91",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
