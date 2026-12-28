@@ -1239,24 +1239,7 @@ footer{
 
 <div class="page" id="page-move">
 
-<section class="section ann" id="annonces" aria-labelledby="annTitle">
- <div class="section-title"><h2 id="annTitle" tabindex="-1">Annonces sonores</h2></div>
- <div class="ann-card">
-  <p>Choisissez votre course : les arrêts sont annoncés à voix haute selon les horaires du jour. Gardez la page ouverte et l’écran allumé.</p>
-  <label class="ann-check"><input type="checkbox" id="annEnabled"> Activer les annonces sonores</label>
-  <label>Volume des annonces<input type="range" id="annVolume" min="0" max="100" step="10"></label>
-  <label>Ligne<select id="annLine"></select></label>
-  <label>Direction<select id="annRoute"></select></label>
-  <label>Course<select id="annTrip"></select></label>
-  <div class="ann-buttons">
-   <button type="button" class="primary" id="annStart">Démarrer le suivi</button>
-   <button type="button" class="secondary" id="annRepeat">Répéter</button>
-   <button type="button" class="secondary" id="annTest">Tester la voix</button>
-  </div>
-  <p id="annStatus" class="notice">Suivi arrêté.</p>
-  <p id="annText" class="ann-text" aria-live="assertive"></p>
- </div>
-</section>
+
 
 <section class="section">
  <div class="section-title"><h2>Se déplacer</h2></div>
@@ -1344,6 +1327,12 @@ footer{
    <button class="secondary" data-action="diagram">Afficher les schémas</button>
   </div>
 
+  <div class="service-card">
+   <h3>Annonces sonores</h3>
+   <p>Complément du schéma : suivez un véhicule et écoutez ses arrêts.</p>
+   <button class="secondary" type="button" onclick="document.getElementById('annonces').scrollIntoView({behavior:'smooth'})">Écouter</button>
+  </div>
+
  </div>
 </section>
 
@@ -1365,6 +1354,25 @@ footer{
   <div id="diagramStops" class="diagram-stops"></div>
  </div>
 
+</section>
+
+<section class="section ann" id="annonces" aria-labelledby="annTitle">
+ <div class="section-title"><h2 id="annTitle" tabindex="-1">Annonces sonores</h2></div>
+ <div class="ann-card">
+  <p>Choisissez votre course : les arrêts sont annoncés à voix haute selon les horaires du jour. Gardez la page ouverte et l’écran allumé.</p>
+  <label class="ann-check"><input type="checkbox" id="annEnabled"> Activer les annonces sonores</label>
+  <label>Volume des annonces<input type="range" id="annVolume" min="0" max="100" step="10"></label>
+  <label>Ligne<select id="annLine"></select></label>
+  <label>Direction<select id="annRoute"></select></label>
+  <label>Course<select id="annTrip"></select></label>
+  <div class="ann-buttons">
+   <button type="button" class="primary" id="annStart">Démarrer le suivi</button>
+   <button type="button" class="secondary" id="annRepeat">Répéter</button>
+   <button type="button" class="secondary" id="annTest">Tester la voix</button>
+  </div>
+  <p id="annStatus" class="notice">Suivi arrêté.</p>
+  <p id="annText" class="ann-text" aria-live="assertive"></p>
+ </div>
 </section>
 
 <!-- RECHERCHE D'ITINÉRAIRE -->
@@ -2281,6 +2289,7 @@ function renderMap(boxId,legendId){
  });
 
  box.innerHTML=svg+"</svg>";
+ box.vehPos=pos;box.vehLayer=null;window.LVMVehicules?.actualiser();
 
  [...new Set(rs.map(r=>String(r.lineId)))]
   .map(lineOfId)
@@ -3671,6 +3680,111 @@ $("openAnnouncements").addEventListener("click",()=>{
  $("annonces").scrollIntoView();
 });
 fillLines();
+})();
+</script>
+<script>
+"use strict";
+/* VÉHICULES EN MOUVEMENT : positions calculées d'après les horaires */
+window.LVMVehicules=(()=>{
+const NS="http://www.w3.org/2000/svg",boxes=["mapHome","mapMove"],ui={};
+let trips=null,cacheDay="",sim=null;
+const clock=()=>{
+ if(sim)return sim.start+(Date.now()-sim.at)/60000*sim.speed;
+ const d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60;
+};
+const day=()=>sim?sim.day:todayCal();
+function build(){
+ cacheDay=day()+new Date().toDateString();trips=[];
+ routes().forEach(r=>{
+  const line=lineOfId(r.lineId);
+  if(!line)return;
+  tripsFor(line,r,day()).forEach((t,n)=>{
+   let p;
+   if(t.config){
+    let ids=routeStops(r);
+    if(isCircular(r)&&ids[0]!==ids[ids.length-1])ids=[...ids,ids[0]];
+    const step=Math.max(0,+t.config.stopInterval||2);
+    p=ids.map((id,i)=>({id,m:t.start+i*step}));
+   }else p=Object.entries(t.times).map(([id,h])=>({id,m:toMin(h)<t.start?toMin(h)+1440:toMin(h)})).filter(x=>x.m<99999).sort((a,b)=>a.m-b.m);
+   if(p.length>1)trips.push({key:r.id+"|"+n,r,line,n,p});
+  });
+ });
+}
+function svg(tag,attrs,parent){
+ const e=document.createElementNS(NS,tag);
+ for(const k in attrs)e.setAttribute(k,attrs[k]);
+ parent?.append(e);return e;
+}
+function icon(t,layer){
+ const g=svg("g",{style:"cursor:pointer"},layer),type=norm(t.line.type);
+ g.arrow=svg("path",{d:"M19 -7L29 0L19 7Z",fill:color(t.line),stroke:"#fff"},g);
+ svg("rect",{x:-19,y:-12,width:38,height:24,rx:type.includes("metro")?12:type.includes("tram")?3:8,fill:color(t.line),stroke:"#fff","stroke-width":3},g);
+ svg("text",{y:5,"text-anchor":"middle","font-size":13,"font-weight":"bold",fill:"#fff",stroke:"#000","stroke-width":2,"paint-order":"stroke"},g).textContent=lineNo(t.line);
+ g.addEventListener("click",()=>select(t));
+ return g;
+}
+function select(t){
+ ui.info.replaceChildren(el("span","",(t.line.type||"Ligne")+" "+lineNo(t.line)+" vers "+stopName(t.p[t.p.length-1].id)+" (départ "+hm(t.p[0].m)+") "));
+ if(sim)return;
+ const b=el("button","secondary","Écouter ce véhicule");
+ b.type="button";
+ b.onclick=()=>{
+  const set=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event("change"));};
+  set("annLine",String(t.line.id));set("annRoute",String(t.r.id));set("annTrip",String(t.n));
+  $("annStart").click();
+  $("annonces").scrollIntoView({behavior:"smooth"});
+ };
+ ui.info.append(b);
+}
+function draw(){
+ if(document.hidden)return;
+ if(!trips||cacheDay!==day()+new Date().toDateString())build();
+ const now=clock()%1440;
+ ui.clock.textContent=(sim?"Simulation ":"En direct ")+hm(Math.floor(now));
+ boxes.forEach(id=>{
+  const box=$(id),root=box.querySelector("svg"),pos=box.vehPos;
+  if(!root||!pos||!box.offsetParent)return;
+  if(!box.vehLayer){box.vehLayer=svg("g",{},root);box.vehicles=new Map();}
+  const seen=new Set();
+  trips.forEach(t=>{
+   const p=t.p,m=now<p[0].m&&now+1440<=p[p.length-1].m?now+1440:now;
+   if(m<p[0].m||m>p[p.length-1].m)return;
+   let i=0;while(i<p.length-2&&m>=p[i+1].m)i++;
+   const a=pos[p[i].id],b=pos[p[i+1].id];
+   if(!a||!b)return;
+   const span=p[i+1].m-p[i].m,dwell=Math.min(.4,span*.3);
+   const f=span>dwell?Math.min(1,Math.max(0,(m-p[i].m-dwell)/(span-dwell))):1;
+   const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;
+   let g=box.vehicles.get(t.key);
+   if(!g){g=icon(t,box.vehLayer);box.vehicles.set(t.key,g);}
+   /* décalage latéral : les deux sens restent visibles */
+   g.setAttribute("transform","translate("+(a.x+dx*f-dy/d*13)+" "+(a.y+dy*f+dx/d*13)+")");
+   g.arrow.setAttribute("transform","rotate("+Math.atan2(dy,dx)*180/Math.PI+")");
+   seen.add(t.key);
+  });
+  box.vehicles.forEach((g,k)=>{if(!seen.has(k)){g.remove();box.vehicles.delete(k);}});
+ });
+}
+/* Commandes d'essai, au-dessus de la carte « Se déplacer » */
+const bar=el("div","veh-bar"),time=el("input",""),dayS=el("select",""),speed=el("select",""),live=el("button","secondary","Temps réel");
+ui.clock=el("strong","");ui.info=el("div","veh-info");
+time.type="time";time.setAttribute("aria-label","Heure simulée");dayS.setAttribute("aria-label","Jour simulé");speed.setAttribute("aria-label","Vitesse");live.type="button";
+Object.entries(CAL).forEach(([v,n])=>{const o=el("option","",n);o.value=v;dayS.append(o);});
+[1,10,60].forEach(v=>{const o=el("option","","Vitesse ×"+v);o.value=v;speed.append(o);});
+dayS.value=todayCal();
+const simulate=()=>{
+ const start=time.value?toMin(time.value):clock()%1440;
+ sim={start,at:Date.now(),speed:+speed.value,day:dayS.value};
+ ui.info.replaceChildren();draw();
+};
+time.onchange=dayS.onchange=simulate;
+speed.onchange=()=>{time.value=hm(Math.floor(clock()));simulate();};
+live.onclick=()=>{sim=null;time.value="";dayS.value=todayCal();speed.value="1";ui.info.replaceChildren();draw();};
+bar.append(ui.clock,time,dayS,speed,live);
+$("mapMove").before(bar,ui.info);
+document.head.append(el("style","",".veh-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.veh-bar>*{min-height:44px;display:flex;align-items:center}.veh-info{margin-bottom:8px}@media(max-width:650px){.network-map{overflow:auto}.network-map svg{min-width:720px}}"));
+setInterval(draw,100);
+return{actualiser(){trips=null;},draw};
 })();
 </script>
 </body>
