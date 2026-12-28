@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -127,6 +126,7 @@ nav{grid-template-columns:repeat(2,1fr)}
 <button data-page="map">Carte</button>
 <button data-page="schedules">Horaires</button>
 <button data-page="traffic">Information trafic</button>
+<button data-page="school">Scolaire</button>
 <button data-page="news">Nouveautés</button>
 <button data-page="backup">Sauvegardes</button>
 <button data-page="settings">Paramètres</button>
@@ -420,6 +420,34 @@ Les paramètres des itinéraires et calendriers sélectionnés seront remplacés
 <div id="newsList"></div>
 </section>
 
+<section class="panel" id="school">
+<h2>Transport scolaire</h2>
+<p>Une ligne est scolaire quand son numéro commence par S. Créez-la dans Lignes, avec ses itinéraires et horaires.</p>
+<div id="schoolLines"></div>
+<h3 class="section-title">Message aux familles</h3>
+<textarea id="schoolMessage" rows="3"></textarea>
+<button class="primary" id="schoolMessageSave">Enregistrer le message</button>
+<h3 class="section-title">Établissements</h3>
+<form id="schoolForm">
+<input type="hidden" id="schoolId">
+<label for="schoolName">Nom</label><input id="schoolName" required>
+<label for="schoolStop">Arrêt desservi</label><select id="schoolStop"></select>
+<label for="schoolLineIds">Lignes (plusieurs choix possibles)</label><select id="schoolLineIds" multiple></select>
+<label for="schoolEntry">Heure d'entrée</label><input id="schoolEntry" type="time">
+<label for="schoolExit">Heure de sortie</label><input id="schoolExit" type="time">
+<button class="primary">Enregistrer l'établissement</button>
+</form>
+<div id="schoolList"></div>
+<h3 class="section-title">Vacances scolaires</h3>
+<p>Pendant ces dates, les lignes S ne circulent pas.</p>
+<form id="vacationForm">
+<label for="vacName">Nom</label><input id="vacName" required>
+<label for="vacStart">Premier jour</label><input id="vacStart" type="date" required>
+<label for="vacEnd">Dernier jour</label><input id="vacEnd" type="date" required>
+<button class="primary">Ajouter la période</button>
+</form>
+<div id="vacationList"></div>
+</section>
 <section class="panel" id="backup">
 <h2>Sauvegardes</h2>
 <p>Exporter ou restaurer toutes les données du réseau, itinéraires et paramètres du simulateur compris.</p>
@@ -599,6 +627,15 @@ function normalizeScheduleConfig(x={}){
  };
 }
 
+function normalizeSchool(s){
+ s=s&&typeof s==="object"?s:{};
+ const list=v=>Array.isArray(v)?v:[];
+ return{
+  message:String(s.message||""),
+  schools:list(s.schools).map(x=>({id:String(x.id||makeId()),name:String(x.name||""),stopId:String(x.stopId||""),lineIds:list(x.lineIds).map(String),entry:String(x.entry||""),exit:String(x.exit||"")})),
+  vacations:list(s.vacations).map(x=>({id:String(x.id||makeId()),name:String(x.name||""),start:String(x.start||""),end:String(x.end||"")}))
+ };
+}
 function normalizeData(raw){
  const d=raw&&typeof raw==="object"?raw:{};
 
@@ -631,6 +668,7 @@ function normalizeData(raw){
 
  return{
   version:4,
+  school:normalizeSchool(d.school),
   lines,
   stops:(Array.isArray(d.stops)?d.stops:[]).map(normalizeStop),
   routes,
@@ -1523,7 +1561,45 @@ $("networkEditorSvg").addEventListener("pointerup",()=>{
  }
 });
 
+const isSchoolLine=l=>/^\s*s/i.test(l.number);
+function renderSchool(){
+ const s=data.school,lines=data.lines.filter(isSchoolLine);
+ const row=(title,sub,attr,id,edit)=>`<div class="entry"><div><strong>${esc(title)}</strong><small>${esc(sub)}</small></div>${edit?`<button data-school-edit="${esc(id)}">Modifier</button>`:""}<button class="danger" ${attr}="${esc(id)}">Supprimer</button></div>`;
+ $("schoolLines").innerHTML=lines.length?lines.map(l=>`<div class="entry"><strong>${esc(l.number)} — ${esc(l.name)}</strong></div>`).join(""):'<p class="empty">Aucune ligne scolaire. Ajoutez par exemple une ligne S1.</p>';
+ $("schoolMessage").value=s.message;
+ $("schoolStop").innerHTML=data.stops.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");
+ $("schoolLineIds").innerHTML=lines.map(x=>`<option value="${esc(x.id)}">${esc(x.number)}</option>`).join("");
+ $("schoolList").innerHTML=s.schools.map(x=>row(x.name,[data.stops.find(p=>p.id===x.stopId)?.name,x.entry&&"Entrée "+x.entry,x.exit&&"Sortie "+x.exit].filter(Boolean).join(" · "),"data-school-del",x.id,true)).join("");
+ $("vacationList").innerHTML=s.vacations.map(x=>row(x.name,"Du "+x.start.split("-").reverse().join("/")+" au "+x.end.split("-").reverse().join("/"),"data-vac-del",x.id)).join("");
+}
+$("schoolMessageSave").onclick=()=>{data.school.message=$("schoolMessage").value.trim();if(saveData())alert("Message enregistré.")};
+$("schoolForm").onsubmit=e=>{
+ e.preventDefault();
+ const x={id:$("schoolId").value||makeId(),name:$("schoolName").value.trim(),stopId:$("schoolStop").value,lineIds:[...$("schoolLineIds").selectedOptions].map(o=>o.value),entry:$("schoolEntry").value,exit:$("schoolExit").value};
+ const i=data.school.schools.findIndex(y=>y.id===x.id);
+ if(i<0)data.school.schools.push(x);else data.school.schools[i]=x;
+ if(saveData()){e.target.reset();$("schoolId").value=""}
+};
+$("vacationForm").onsubmit=e=>{
+ e.preventDefault();
+ const x={id:makeId(),name:$("vacName").value.trim(),start:$("vacStart").value,end:$("vacEnd").value};
+ if(x.end<x.start)return alert("Le dernier jour doit suivre le premier.");
+ data.school.vacations.push(x);
+ if(saveData())e.target.reset();
+};
+$("school").addEventListener("click",e=>{
+ const d=e.target.dataset;
+ if(d.schoolEdit){
+  const x=data.school.schools.find(y=>y.id===d.schoolEdit);
+  $("schoolId").value=x.id;$("schoolName").value=x.name;$("schoolStop").value=x.stopId;$("schoolEntry").value=x.entry;$("schoolExit").value=x.exit;
+  [...$("schoolLineIds").options].forEach(o=>o.selected=x.lineIds.includes(o.value));
+  $("schoolName").focus();
+ }
+ const key=d.schoolDel?"schools":d.vacDel?"vacations":"";
+ if(key&&confirm("Supprimer cet élément ?")){data.school[key]=data.school[key].filter(y=>y.id!==(d.schoolDel||d.vacDel));saveData()}
+});
 function renderAll(){
+ renderSchool();
  $("countLines").textContent=data.lines.length;
  $("countStops").textContent=data.stops.length;
  $("countRoutes").textContent=data.routes.length;
@@ -1671,7 +1747,7 @@ $("export").onclick=()=>{
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
  a.href=url;
- a.download="lego-ville-mobilites-sauvegarde.json";
+ a.download="data.json";
  a.click();
  URL.revokeObjectURL(url);
 };
