@@ -1,12 +1,56 @@
-const CACHE="lvm-v1";
-const FILES=["./","index.html","administrateur.html","centre-controle.html","data.json","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
-self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-/* Réseau d’abord (données à jour), cache si hors connexion */
-self.addEventListener("fetch",e=>{
- if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;
- e.respondWith(fetch(e.request).then(r=>{
-  if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}
-  return r;
- }).catch(()=>caches.match(e.request,{ignoreSearch:true})));
+
+const CACHE = "lvm-v2";
+
+const FILES = [
+  "./",
+  "./index.html",
+  "./lego-ville-mobilites-new.html",
+  "./administrateur.html",
+  "./centre-controle.html",
+  "./controle%20plus.js",
+  "./data.json",
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then(cache => cache.addAll(FILES))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(
+        keys.filter(key => key !== CACHE)
+          .map(key => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", event => {
+  if (
+    event.request.method !== "GET" ||
+    new URL(event.request.url).origin !== location.origin
+  ) return;
+
+  event.respondWith(
+    fetch(event.request)
+      .then(response => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE)
+            .then(cache => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() =>
+        caches.match(event.request, { ignoreSearch: true })
+      )
+  );
 });
