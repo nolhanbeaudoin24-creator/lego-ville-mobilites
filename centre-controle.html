@@ -92,6 +92,11 @@ td strong{color:var(--dark)}
 details.trip-block>summary{cursor:pointer;justify-content:flex-start}
 .trip-block{border-bottom:1px solid var(--line);padding-bottom:14px}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="LEGO Ville Mobilités">
+<meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
 <div class="app">
@@ -111,6 +116,7 @@ details.trip-block>summary{cursor:pointer;justify-content:flex-start}
     <button data-page="news"><span class="ico">▤</span>Nouveautés</button>
     <button data-page="backups"><span class="ico">▣</span>Sauvegardes</button>
     <button data-page="settings"><span class="ico">⚙</span>Paramètres</button>
+    <a href="administrateur.html" style="color:inherit;padding:12px">Administration</a><a href="index.html" style="color:inherit;padding:12px">Espace voyageurs</a>
   </nav>
   <div class="side-foot">
     LEGO Ville Mobilités<br>Console de consultation<br>
@@ -888,6 +894,7 @@ function refreshData(){
 }
 
 function exportData(){
+ if(!data.lines.length||!data.stops.length){alert("Export bloqué : aucune donnée réseau.");return;}
  const blob=new Blob(
   [JSON.stringify(data,null,2)],
   {type:"application/json"}
@@ -960,6 +967,19 @@ document.addEventListener("visibilitychange",()=>{
 updateClock();
 setInterval(updateClock,1000);
 loadData();
+
+/* Premier accès : reprendre le data.json publié au lieu de démarrer vide */
+(async()=>{
+ try{
+  const cur=JSON.parse(localStorage.getItem("legoVilleMobilitesData_v2")||"null");
+  if(cur?.lines?.length||cur?.stops?.length)return;
+  const d=await (await fetch("data.json",{cache:"no-store"})).json();
+  if(!d.lines?.length)return;
+  localStorage.setItem("legoVilleMobilitesData_v2",JSON.stringify(d));
+  location.reload();
+ }catch(e){console.warn("data.json non chargé",e)}
+})();
 </script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(console.error);</script>
 </body>
 </html>
